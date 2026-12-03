@@ -931,6 +931,12 @@
         /* ✨ [v20.4] 과목별 보기 - 제목 옆 과목 버튼 (여러 과목 체크) */
         .subj-chips { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; margin-left: 8px; flex: 1; min-width: 0; }
         .subj-chips.grade-chips { flex: 0 0 auto; margin-left: auto; }
+        /* ✨ [v21.1] 분기 상세 현황 줄: 글씨·버튼 간격을 살짝 좁혀서 인원 필터·금액·학년 필터가 한 줄에 들어가게 */
+        #tabBanner .qb-one .qf-wrap { gap: 3px; }
+        #tabBanner .qb-one .qf-btn { height: 28px; padding: 0 7px; gap: 4px; font-size: 13px; letter-spacing: -0.3px; }
+        #tabBanner .qb-one .grade-chips { gap: 3px; margin-left: auto; }
+        #tabBanner .qb-one .grade-chips .rf-chk { padding: 4px 7px 4px 5px; gap: 3px; letter-spacing: -0.3px; }
+        #tabBanner .qb-one .grade-chips .rf-chk input { width: 13px; height: 13px; }
         #tabBanner .cha-badge { flex-shrink: 0; white-space: nowrap; margin-top: 4px; }
         .subj-chips .rf-chk { font-size: 12px; }
         /* ✨ [v20.2] 전환 환불 표시 + 지원 시작 시점 3단계 마법사 */
@@ -8556,14 +8562,14 @@ function toggleStatusPanel() {
 
                     // ✨ [v20.4] '환불금액 보기' 버튼 삭제 - 환불 명단은 환불 관리 화면에서 봄 (isRefundViewOn은 항상 false)
                   document.getElementById('tabBanner').innerHTML = `
-                        <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 8px 16px; width: 100%; margin-bottom: 2px;">
-                            <div style="display: flex; flex-direction: column; gap:3px;">
-                                <div style="display: flex; align-items: center; flex-wrap: wrap; gap: 8px;">
-                                    <span style="color:var(--text-dark); font-weight:700; font-size:16px;">${qText} 상세 현황</span>
+                        <div class="qb-one" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px 10px; width: 100%; margin-bottom: 2px;">
+                            <div style="display: flex; flex-direction: column; gap:3px; min-width:0;">
+                                <div style="display: flex; align-items: center; flex-wrap: wrap; gap: 6px;">
+                                    <span style="color:var(--text-dark); font-weight:700; font-size:16px; white-space:nowrap;">${qText} 상세 현황</span>
                                     <span class="qf-wrap">
                                         ${qfBtn('all', '#64748b', '전체인원', qfCnt.all, '모든 학생 보기 (필터 풀기)')}${qfBtn('sk', '#b91c1c', '수익자', qfCnt.sk, '수익자 부담금이 있는 학생만 보기')}${qfBtn('g3', 'var(--color-g3)', getG3LabelShort(), qfCnt.g3, getG3LabelShort() + ' 지원금을 쓴 학생만 보기')}${qfBtn('fr', 'var(--color-free)', '자유', qfCnt.fr, '자유수강권을 쓴 학생만 보기')}
 									</span>
-									<div style="font-size:14px;">
+									<div class="qb-money" style="font-size:13px; white-space:nowrap; letter-spacing:-0.3px;">
                                     <span style="font-weight:bold; color:var(--sidebar-accent);">총액: ${formatMoney(sumExp)}</span>
                                     <span style="font-size:13px; font-weight:bold; color:var(--text-dark);">(</span>
                                     <span style="color:#b91c1c; font-size:13px; font-weight:bold;">수익자: ${formatMoney(sumOver)}</span>
