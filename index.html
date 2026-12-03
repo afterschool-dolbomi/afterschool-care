@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>방과후 지원금 돌보미 V20.8</title>
+    <title>방과후 지원금 돌보미 V21.1</title>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap">
    <script src="https://unpkg.com/lucide@1.67.0/dist/umd/lucide.js"></script>
     <script defer src="https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.3.0/exceljs.min.js"></script>
@@ -1369,7 +1369,8 @@
         <div style="background:white; border-radius:16px; padding:24px; width:90%; max-width:420px; max-height:70vh; overflow-y:auto; box-shadow:0 20px 25px -5px rgba(0,0,0,0.2);">
             <div style="font-weight:800; font-size:16px; margin-bottom:12px; color:#b91c1c;">🍼 육아기근로단축 지원기간 확인 필요</div>
             <div id="yukaExpiryList" style="font-size:13px; line-height:1.6;"></div>
-            <button onclick="closeYukaExpiryPopup()" style="margin-top:16px; width:100%; padding:10px; border-radius:8px; border:none; background:#2563eb; color:white; font-weight:700; cursor:pointer;">확인</button>
+            <button id="yukaExpiryApplyBtn" onclick="applyYukaExpiryLimits()" style="display:none; margin-top:16px; width:100%; padding:10px; border-radius:8px; border:none; background:#b91c1c; color:white; font-weight:800; cursor:pointer;">확인 — 체크한 학생 한도를 사용액으로 줄이기</button>
+            <button id="yukaExpiryLaterBtn" onclick="yukaExpiryLater()" style="margin-top:8px; width:100%; padding:10px; border-radius:8px; border:1px solid #cbd5e1; background:white; color:#475569; font-weight:700; cursor:pointer;">나중에 하기</button>
         </div>
     </div>
 
@@ -1863,8 +1864,9 @@
         </button>
         <div>
             <div class="brand">
-                <span class="brand-version">V20.8</span>
+                <span class="brand-version">V21.1</span>
                 <div class="brand-title">방과후 지원금 돌보미</div>
+                <div id="dataYearBadge" title="지금 명단이 몇 학년도 자료인지 표시합니다. 금액은 이 학년도 설정으로 계산돼요." style="margin-top:6px; font-size:12px; font-weight:800; color:#fde68a; background:rgba(253,230,138,0.12); border:1px solid rgba(253,230,138,0.35); padding:2px 8px; border-radius:999px; white-space:nowrap;"></div>
             </div>
     </div>
     
@@ -1900,6 +1902,7 @@
                 <div class="side-sec">백업, 복원, 초기화</div>
                 <button class="side-item" id="btn-excel-export" onclick="exportExcel()"><span class="side-num">6</span><span class="side-label">전체 명단 백업 (엑셀)</span></button>
                 <button class="side-item" id="btn-snapshot-manage" onclick="openSnapshotModal()"><span class="side-num">7</span><span class="side-label">날짜별 과거 기록</span></button>
+                <button class="side-item" id="btn-new-year" onclick="openNewYearWizard()"><span class="side-num ic">🎓</span><span class="side-label">새 학년도 시작</span></button>
                 <button class="side-item danger" onclick="openResetModal()"><span class="side-num ic">⚠️</span><span class="side-label">데이터 초기화</span></button>
                 <div class="side-sec">기타</div>
                 <button class="side-item" onclick="window.open('https://youtu.be/tHAhCjcMA2s', '_blank')"><span class="side-num ic">📞</span><span class="side-label">문의 · 실습 영상</span></button>
@@ -1929,10 +1932,16 @@
 	        <!-- ✨ 타임머신 과거 모드 작동 시 나타나는 강력 경고 배너 -->
         <div id="timeTravelBanner" style="display:none; width:100%; height:45px; color:white; z-index:99999; justify-content:center; align-items:center; gap:16px; font-weight:bold; box-shadow:0 4px 10px rgba(0,0,0,0.2); flex-shrink: 0; animation: pulse-bg 1s infinite alternate;">
             <span id="timeTravelText" style="font-size:14px; letter-spacing:-0.5px;"></span>
-            <button onclick="overwriteWithSnapshot()" style="background:#fef08a; color:#854d0e; border:none; padding:6px 16px; border-radius:4px; font-weight:900; font-size:13px; cursor:pointer; box-shadow:0 2px 5px rgba(0,0,0,0.2);">⚠️ 이 날짜로 프로그램 덮어쓰기</button>
+            <button id="ttOverwriteBtn" onclick="overwriteWithSnapshot()" style="background:#fef08a; color:#854d0e; border:none; padding:6px 16px; border-radius:4px; font-weight:900; font-size:13px; cursor:pointer; box-shadow:0 2px 5px rgba(0,0,0,0.2);">⚠️ 이 날짜로 프로그램 덮어쓰기</button>
             <button onclick="returnToLive()" style="background:white; color:#ef4444; border:none; padding:6px 16px; border-radius:4px; font-weight:900; font-size:13px; cursor:pointer; box-shadow:0 2px 5px rgba(0,0,0,0.2);">🔙 최신(오늘) 상태로 돌아가기</button>
         </div>
 	
+        <!-- ✨ [v21.0] 새 학년도 준비 알림 띠 (2월 15일부터) -->
+        <div id="newYearBanner" style="display:none; width:100%; min-height:42px; padding:6px 14px; background:linear-gradient(90deg,#1e3a5f,#0f172a); color:white; justify-content:center; align-items:center; gap:12px; font-weight:700; font-size:13.5px; flex-shrink:0; flex-wrap:wrap; box-shadow:0 4px 10px rgba(0,0,0,0.15);">
+            <span id="newYearBannerText"></span>
+            <button onclick="openNewYearWizard()" style="background:#d4af37; color:#1e293b; border:none; padding:6px 14px; border-radius:6px; font-weight:900; font-size:13px; cursor:pointer;">🎓 새 학년도 시작</button>
+            <button onclick="hideNewYearBannerToday()" style="background:transparent; color:#cbd5e1; border:1px solid #475569; padding:5px 10px; border-radius:6px; font-weight:700; font-size:12px; cursor:pointer;">오늘은 그만 보기</button>
+        </div>
      <header class="top-header">
     <div class="header-row">
         <!-- 탭과 이름 검색을 한 줄로 배치 -->
@@ -2166,7 +2175,7 @@
                         <div style="font-weight:800; font-size:16px; color:white;">⚙️ 학년도 지원금, 분기제 설정</div>
         </div>
         <div style="padding:8px 24px 24px;">
-            <button onclick="saveYearSetting()" style="width:100%; padding:10px; border-radius:8px; border:none; background:#2563eb; color:white; font-weight:700; cursor:pointer; font-size:14px; margin-bottom:16px;">💾 저장</button>
+            <button id="ysSaveBtn" onclick="saveYearSetting()" style="width:100%; padding:10px; border-radius:8px; border:none; background:#2563eb; color:white; font-weight:700; cursor:pointer; font-size:14px; margin-bottom:16px;">💾 저장</button>
             <div style="margin-bottom:16px;">
                 <label style="font-size:12px; font-weight:700; color:#374151; display:block; margin-bottom:6px;">학년도 선택</label>
                 <select id="ys_year" onchange="loadYearSetting()" style="width:100%; padding:8px; border:1px solid #d1d5db; border-radius:6px; font-size:14px; box-sizing:border-box;"></select>
@@ -3082,6 +3091,7 @@
         ];
         let savedSubjects = [];
         let visibleRows = {1:3, 2:3, 3:3, 4:3, 5:3, 6:3}; 
+        const MAX_SUBS = 12; // ✨ [v20.9] 한 분기 최대 과목 수 (예전 6과목 → 12과목: 7과목 이상 듣는 아동의 과목이 사라지던 문제 수정)
 
         const __appInit = () => {
             if(isDarkMode) {
@@ -3170,6 +3180,7 @@
             
             // ✨ 분기제는 이제 '학년도 지원금, 분기제 설정'에서 학년도별로 관리됩니다.
             //    현재 학년도에 저장된 값이 있으면 그 값을, 없으면 예전 방식(localStorage 전역값 또는 기본 4분기제)을 사용합니다.
+            ensureDataYear(); // ✨ [v21.0] 학년도 꼬리표 정하기
             let curYearSetting = getYearSetting(getCurrentAcademicYear());
             let initMq = curYearSetting.quarterSystem || parseInt(localStorage.getItem('edusync_maxQuarter')) || 4;
             maxQuarter = initMq;
@@ -3199,6 +3210,7 @@
             renderGrid(); 
 
             checkYukaExpiry(); checkYukaMissingNeis(); checkMissingFreeTier();
+            updateDataYearBadge(); checkNewYearBanner(); // ✨ [v21.0]
 
 
             if (!localStorage.getItem('edusync_tutorial_done')) {
@@ -3459,6 +3471,9 @@
             let diffDays = Math.round((endDate - today) / (1000*60*60*24));
             
             if (diffDays <= 0) {
+                // ✨ [v21.0] 한도를 아직 사용액으로 줄이지 않았으면 눌러서 바로 상세창(한도 맞추기)으로
+                let info = yukaExpiredInfo(r);
+                if (info && info.needAdjust) return ` <span onclick="event.stopPropagation(); showDetailModal('${r.id}');" title="눌러서 자유수강권 한도를 사용액(${formatMoney(info.used)})으로 맞추기" style="cursor:pointer; background:#fee2e2; color:#b91c1c; font-size:10px; font-weight:800; padding:2px 6px; border-radius:10px; margin-left:4px; white-space:nowrap; border:1px solid #f87171;">🔴 기간만료 · 한도조정</span>`;
                 return ` <span style="background:#fee2e2; color:#b91c1c; font-size:10px; font-weight:800; padding:2px 6px; border-radius:10px; margin-left:4px; white-space:nowrap;">🔴 기간만료</span>`;
             } else if (diffDays <= 7) {
                 return ` <span style="background:#ffedd5; color:#c2410c; font-size:10px; font-weight:800; padding:2px 6px; border-radius:10px; margin-left:4px; white-space:nowrap;">🟠 D-${diffDays}</span>`;
@@ -3532,23 +3547,47 @@
 
             // ✨ 1단계: 엑셀은 학생-과목 한 줄씩이라, 먼저 학생별로 묶어줌
             let studentGroups = {};
+            let numWarnings = []; // ✨ [v20.9] 금액 칸을 숫자로 읽지 못한 줄
+
+            // ✨ [v20.9] 엑셀 칸 값을 안전하게 읽기: 수식 칸(계산 결과), 서식 있는 글자, "120,000" 같은 콤마 글자도 숫자로 읽음
+            //    (예전엔 수식 칸이나 콤마가 들어간 글자를 0원으로 읽었음)
+            const cellRaw = c => {
+                let v = c ? c.value : null;
+                if (v && typeof v === 'object') {
+                    if (v.result !== undefined) v = v.result;
+                    else if (Array.isArray(v.richText)) v = v.richText.map(x => x.text).join('');
+                    else if (v.text !== undefined) v = v.text;
+                }
+                return v;
+            };
+            const cellText = c => { let v = cellRaw(c); return (v === null || v === undefined) ? '' : String(v); };
+            const cellMoney = (c, rowNumber, label) => {
+                let v = cellRaw(c);
+                if (v === null || v === undefined || v === '') return 0;
+                if (typeof v === 'number') return Math.floor(v);
+                let sv = String(v).replace(/[,\s원₩]/g, '');
+                if (sv === '' || sv === '-') return 0;
+                let n = Number(sv);
+                if (!isFinite(n)) { numWarnings.push(`${rowNumber}번째 줄 ${label}: "${v}"`); return 0; }
+                return Math.floor(n);
+            };
 
             ws.eachRow((row, rowNumber) => {
                 if (rowNumber === 1) return; // 헤더줄 건너뜀
 
-                let subjectName = String(row.getCell(5).value || '').trim();  // E: 과목명
-                subjectName = subjectName.replace(/(\d+부)\([^)]*\)$/, '$1').trim(); // ✨ 모든 분기 공통: "배드민턴1부(월)" → "배드민턴1부" (N부는 유지, 요일만 정리)
-                let fClass = String(row.getCell(6).value || '');              // F: 구분(3학년지원비/자유수강지원금)
-                let grade = toNum(row.getCell(7).value);                       // G: 학년
-                let classNum = toNum(row.getCell(8).value);                    // H: 반
-                let studentNum = toNum(row.getCell(9).value);                  // I: 번호
-                let studentName = String(row.getCell(10).value || '').trim();  // J: 이름
+                let rawSubjectName = cellText(row.getCell(5)).trim();  // E: 과목명
+                let subjectName = rawSubjectName.replace(/(\d+부)\([^)]*\)$/, '$1').trim(); // ✨ 모든 분기 공통: "배드민턴1부(월)" → "배드민턴1부" (N부는 유지, 요일만 정리)
+                let fClass = cellText(row.getCell(6));              // F: 구분(3학년지원비/자유수강지원금)
+                let grade = toNum(cellText(row.getCell(7)).trim());                       // G: 학년
+                let classNum = toNum(cellText(row.getCell(8)).trim());                    // H: 반
+                let studentNum = toNum(cellText(row.getCell(9)).trim());                  // I: 번호
+                let studentName = cellText(row.getCell(10)).trim();  // J: 이름
 
                 if (!grade || !studentName || !subjectName) return;
 
-                let quarterSu = Math.floor(toNum(row.getCell(16).value)); // P: 기수수강료 (이미 분기 최종 반영된 금액)
-                let quarterGy = Math.floor(toNum(row.getCell(18).value)); // R: 기수교재비
-                let quarterJ = Math.floor(toNum(row.getCell(19).value)); // S: 기수재료비
+                let quarterSu = cellMoney(row.getCell(16), rowNumber, 'P열(기수수강료)'); // P: 기수수강료 (이미 분기 최종 반영된 금액)
+                let quarterGy = cellMoney(row.getCell(18), rowNumber, 'R열(기수교재비)'); // R: 기수교재비
+                let quarterJ = cellMoney(row.getCell(19), rowNumber, 'S열(기수재료비)'); // S: 기수재료비
 
                 let isFree = fClass.includes('자유수강');
 
@@ -3570,7 +3609,34 @@
                 }
 
                 // 교재비/재료비는 항상 코디마스터 파일의 학생별 개별 금액 그대로 사용
-                studentGroups[key].subs.push({ name: subjectName, g, s, su, gy: quarterGy, j: quarterJ });
+                studentGroups[key].subs.push({ name: subjectName, g, s, su, gy: quarterGy, j: quarterJ, _raw: rawSubjectName });
+            });
+
+            // ✨ [v20.9] 요일을 지운 과목명이 한 학생 안에서 겹치면(예: 배드민턴1부(월)·배드민턴1부(수)) 서로 덮어쓰지 않도록 원래 이름(요일 포함)을 그대로 씀
+            let dupNameNotes = [];
+            Object.values(studentGroups).forEach(sg => {
+                let cnt = {};
+                sg.subs.forEach(ps => { cnt[ps.name] = (cnt[ps.name] || 0) + 1; });
+                sg.subs.forEach(ps => {
+                    if (cnt[ps.name] > 1 && ps._raw && ps._raw !== ps.name) {
+                        dupNameNotes.push(`${sg.grade}-${sg.classNum}-${sg.studentNum} ${sg.name}: '${ps._raw}' (요일 포함 이름으로 등록)`);
+                        ps.name = ps._raw;
+                        let m2 = savedSubjects.find(sub => sub.name === ps.name);
+                        if (m2 && m2.fees && m2.fees[q] && toNum(m2.fees[q].su) === ps.su) { ps.g = toNum(m2.fees[q].g) || 0; ps.s = toNum(m2.fees[q].s) || 0; }
+                        else { ps.g = 0; ps.s = 0; }
+                    }
+                });
+                // 원래 이름까지 똑같은 줄이 두 번 있으면 금액을 합쳐서 한 과목으로 (한 줄도 버리지 않음)
+                let merged = [];
+                sg.subs.forEach(ps => {
+                    let ex2 = merged.find(m => m.name === ps.name);
+                    if (ex2) {
+                        dupNameNotes.push(`${sg.grade}-${sg.classNum}-${sg.studentNum} ${sg.name}: '${ps.name}' 같은 과목이 2줄 → 금액 합산`);
+                        ex2.su += ps.su; ex2.gy += ps.gy; ex2.j += ps.j; ex2.g = 0; ex2.s = 0;
+                    } else merged.push(ps);
+                });
+                merged.forEach(ps => delete ps._raw);
+                sg.subs = merged;
             });
 
             // ✨ 2단계: 묶인 학생 데이터를 실제 명단(db)에 반영
@@ -3615,7 +3681,7 @@
                     };
                     for (let qi = 1; qi <= 6; qi++) newRec[`q${qi}`] = { subs: [{name:'',g:0,s:0,su:0,gy:0,j:0},{name:'',g:0,s:0,su:0,gy:0,j:0},{name:'',g:0,s:0,su:0,gy:0,j:0},{name:'',g:0,s:0,su:0,gy:0,j:0},{name:'',g:0,s:0,su:0,gy:0,j:0},{name:'',g:0,s:0,su:0,gy:0,j:0}] };
                                       sg.subs.forEach((ps, idx) => {
-                        if (idx < 6) newRec[qKey].subs[idx] = ps;
+                        if (idx < 6) newRec[qKey].subs[idx] = ps; else newRec[qKey].subs.push(ps); // ✨ [v20.9] 7번째 과목부터도 버리지 않고 추가
                         if (!savedSubjects.some(sub => sub.name === ps.name)) {
                             savedSubjects.push({ name: ps.name, fees: {1:{su:0,gy:0,j:0},2:{su:0,gy:0,j:0},3:{su:0,gy:0,j:0},4:{su:0,gy:0,j:0},5:{su:0,gy:0,j:0},6:{su:0,gy:0,j:0}} });
                         }
@@ -3632,6 +3698,14 @@
             renderGrid();
 
             let msg = `${q}분기 코디마스터(강좌별) 업로드 완료\n총: ${newCount + mergeCount}명 (신규 ${newCount}명, 업데이트 ${mergeCount}명)\n자유수강 자동인식: ${freeDetected}명`;
+            if (numWarnings.length > 0) {
+                msg += `\n\n[⚠️ 금액을 숫자로 읽지 못해 0원으로 넣은 칸 - 꼭 확인해 주세요]\n` + numWarnings.slice(0, 15).join('\n');
+                if (numWarnings.length > 15) msg += `\n... 외 ${numWarnings.length - 15}건`;
+            }
+            if (dupNameNotes.length > 0) {
+                msg += `\n\n[ℹ️ 한 학생이 같은 이름의 과목을 여러 개 수강]\n` + dupNameNotes.slice(0, 15).join('\n');
+                if (dupNameNotes.length > 15) msg += `\n... 외 ${dupNameNotes.length - 15}건`;
+            }
             if (nameMismatches.length > 0) {
                 msg += `\n\n[⚠️ 학번은 일치하지만 이름이 다른 학생 - NEIS 명단과 대조 필요]\n` + nameMismatches.slice(0, 15).join('\n');
                 if (nameMismatches.length > 15) msg += `\n... 외 ${nameMismatches.length - 15}건`;
@@ -6789,6 +6863,11 @@ function toggleStatusPanel() {
                                     if ((isMatch || s.name === newName) && s.name === newName) {
                                         let matchesOld = (toNum(s.su) === toNum(oldFees[q].su) && toNum(s.gy) === toNum(oldFees[q].gy) && toNum(s.j) === toNum(oldFees[q].j));
                                         if (matchesOld) {
+                                            // ✨ [v20.9] 강사료·수용비도 새 단가로 함께 바꿈 (예전엔 수강료만 바꿔서, 강사료·수용비가 있는 학생은
+                                            //    계산할 때 '강사료+수용비'로 다시 맞춰지며 옛 금액으로 되돌아가던 오류 수정)
+                                            let nG = toNum(fees[q].g), nS = toNum(fees[q].s);
+                                            if (nG > 0 || nS > 0) { s.g = nG; s.s = nS; }
+                                            else { s.g = 0; s.s = 0; } // 새 단가에 강사료·수용비가 없으면 수강료만 사용
                                             s.su = fees[q].su; s.gy = fees[q].gy; s.j = fees[q].j;
                                             updatedFeeCount++;
                                         } else if (toNum(s.su) > 0 || toNum(s.gy) > 0 || toNum(s.j) > 0) {
@@ -6801,6 +6880,7 @@ function toggleStatusPanel() {
                     }
                 });
                 let filledG = fillGSFromSubjectFees([newName]);
+                if (feesChanged) validateAndFixCalculations(); // ✨ [v20.9] 분기 합계(강사료·수용비·수강료)도 새 단가로 다시 맞춤
                 persistData();
                 renderGrid();
                 let resultMsg = '반영 완료.' + (filledG ? `\n강사료·수용비가 비어 있던 학생 기록 ${filledG}건을 기준단가로 채웠습니다.` : '');
@@ -6996,6 +7076,24 @@ function toggleStatusPanel() {
             return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
         }
         const formatMoney = v => v.toLocaleString() + '원';
+        // ✨ [v20.9] 차시 금액 공통 규칙 (지원 시작 시점 차시비율·차시 환불 공용)
+        //   · 분기 수강료 × 차시 ÷ 총차시가 10원 단위로 딱 나누어떨어지면 그 금액 그대로 (예: 100,000원 12차시 중 6차시 → 50,000원)
+        //   · 나누어떨어지지 않으면 1차시 단가를 10원 단위로 올린 뒤 × 차시 (예: 100,000원 12차시 중 5차시 → 8,340 × 5 = 41,700원)
+        // ✨ [v21.1] 예전(v20.8까지) 차시 금액 규칙: 1차시 단가를 10원 단위로 올린 뒤 × 차시
+        //   v21.1 이전에 '지원 시작 시점(차시)'을 정해 둔 과목은 이미 마감·청구된 금액이 바뀌지 않도록 이 규칙을 그대로 사용
+        function legacySessionAmount(fee, totalSessions, n) {
+            fee = toNum(fee); totalSessions = toNum(totalSessions); n = toNum(n);
+            if (!(totalSessions > 0)) return 0;
+            return Math.ceil((fee / totalSessions) / 10) * 10 * n;
+        }
+        function sessionAmount(fee, totalSessions, n) {
+            fee = toNum(fee); totalSessions = toNum(totalSessions); n = toNum(n);
+            if (!(fee > 0) || !(totalSessions > 0) || !(n > 0)) return 0;
+            let exactX10 = fee * n * 10 / totalSessions; // 1원의 1/10 단위까지 계산해서 정확히 나누어떨어지는지 확인 (부동소수점 오차 방지)
+            let exact = fee * n / totalSessions;
+            if (Math.abs(exactX10 - Math.round(exactX10)) < 1e-6 && Math.round(exactX10) % 100 === 0) return Math.round(exact);
+            return Math.ceil((fee / totalSessions) / 10 - 1e-9) * 10 * n;
+        }
         
 
 
@@ -7010,14 +7108,46 @@ function toggleStatusPanel() {
 		
 
        function getYearSetting(year) {
-            return yearlySettings[year] || { g3: 500000, free: 600000, g3MinGrade: 3, g3MaxGrade: 3, quarterSystem: 4 }; // ✨ 기본값(인천 기준) - 설정 안 하면 지금까지처럼 작동
+            year = toNum(year);
+            if (yearlySettings[year]) return yearlySettings[year];
+            // ✨ [v21.0] 아직 설정하지 않은 학년도는 가장 가까운 지난 학년도 설정을 그대로 가져와 보여 줌 (없으면 기본값)
+            let prev = Object.keys(yearlySettings).map(Number).filter(y => y < year && yearlySettings[y]).sort((a, b) => b - a)[0];
+            if (prev) return Object.assign({}, yearlySettings[prev]);
+            return { g3: 500000, free: 600000, g3MinGrade: 3, g3MaxGrade: 3, quarterSystem: 4 }; // ✨ 기본값(인천 기준) - 설정 안 하면 지금까지처럼 작동
         }
 
-        function getCurrentAcademicYear() { // ✨ 학년도 계산: 3월~다음해 2월을 같은 학년도로 취급
+        // ✨ 날짜로 본 학년도: 3월~다음해 2월을 같은 학년도로 취급
+        function getDateAcademicYear() {
             let now = new Date();
             let y = now.getFullYear();
             let m = now.getMonth() + 1; // 1~12
             return (m <= 2) ? y - 1 : y;
+        }
+        // ✨ [v21.0] 학년도 꼬리표: 지금 명단이 몇 학년도 자료인지 저장해 두고, 금액은 항상 그 학년도 설정으로 계산
+        //   (예전엔 오늘 날짜로 학년도를 정해서, 3월 1일이 되면 작년 명단의 계산 기준이 저절로 바뀌었음)
+        var viewYearOverride = null; // 과거 기록·지난 학년도 백업을 '보기 전용'으로 볼 때 그 자료의 학년도
+        function getDataYear() { let v = toNum(localStorage.getItem('edusync_data_year')); return v > 2000 ? v : 0; }
+        function setDataYear(y) { localStorage.setItem('edusync_data_year', String(toNum(y))); if (typeof updateDataYearBadge === 'function') updateDataYearBadge(); }
+        function getCurrentAcademicYear() {
+            if (viewYearOverride) return viewYearOverride;
+            return getDataYear() || getDateAcademicYear();
+        }
+        // 처음 V21.1을 열 때 한 번: 지금 명단의 학년도를 정해 둠 (3~5월에 명단이 있으면 작년/올해 자료인지 물어봄)
+        function ensureDataYear() {
+            if (getDataYear()) return;
+            let y = getDateAcademicYear();
+            let m = new Date().getMonth() + 1;
+            let hasData = Array.isArray(db) && db.some(r => [1,2,3,4,5,6].some(q => r[`q${q}`] && (r[`q${q}`].subs || []).some(s => s && s.name)));
+            if (hasData && m >= 3 && m <= 5) {
+                if (confirm(`지금 프로그램에 들어 있는 명단은 몇 학년도 자료인가요?\n\n[확인] ${y - 1}학년도 (작년 자료)\n[취소] ${y}학년도 (올해 새로 입력한 자료)`)) y = y - 1;
+            }
+            localStorage.setItem('edusync_data_year', String(y));
+        }
+        function updateDataYearBadge() {
+            let el = document.getElementById('dataYearBadge');
+            if (!el) return;
+            let y = getCurrentAcademicYear();
+            el.textContent = viewYearOverride ? `👀 ${y}학년도 자료 보는 중` : `📅 ${y}학년도 명단`;
         }
 
         function getG3MaxGrade() {
@@ -7172,16 +7302,17 @@ function toggleStatusPanel() {
                         // ✨ 육아기근로단축 차시 비율 적용 - 환불과 무관한 구조적 제외라 GROSS 기준으로 적용
                         let exclSu = 0, exclGy = 0, exclJ = 0;
                                                     if (s.sessionRatioEnabled && toNum(s.totalSessions) > 0) {
-                            let perSessionSu = Math.ceil((grossSu / toNum(s.totalSessions)) / 10) * 10; // ✨ 차시당 단가를 먼저 10원 단위로 올림 (몇 차시를 환불하든 항상 같은 단가 유지)
-                            let coveredSu = perSessionSu * toNum(s.coveredSessions); // ✨ 올림한 단가 × 지원차시 수
+                            // ✨ [v20.9] 10원 단위로 나누어떨어지면 정확한 금액, 아니면 10원 올림 단가 × 지원차시 수
+                            // ✨ [v21.1] v21.1부터 새로 정한 과목(cvSess=2)만 새 규칙, 그 전에 정해 둔 과목은 예전 금액 그대로
+                            let coveredSu = s.cvSess === 2 ? sessionAmount(grossSu, s.totalSessions, s.coveredSessions) : legacySessionAmount(grossSu, s.totalSessions, s.coveredSessions);
                             exclSu = Math.max(0, grossSu - coveredSu); // ✨ 그만큼 본인부담분에서 더 가져옴
                             // ✨ 교재비/재료비는 차시별로 쪼갤 수 없는 일시불 성격이라, 이미 수업 초반에 전액 지급 완료된 것으로 보고 통째로 본인부담(수익자) 처리
                             exclGy = grossGy;
                             exclJ = grossJ;
                             // ✨ [v16.7 예외] 차시비율적용 과목은 '항목별 결제 출처 영수증'에서 교재비/재료비를 초3·자유수강 칸에 직접 입력하면
                             //    그 금액만큼은 지원금으로 인정 (나머지만 수익자). 학교마다 교재/재료비도 차시비율로 쪼개 지원하는 경우 대응
-                            let manSupGy = (s.mG3Gy !== undefined ? toNum(s.mG3Gy) : 0) + (s.mFreeGy !== undefined ? toNum(s.mFreeGy) : 0);
-                            let manSupJ  = (s.mG3J  !== undefined ? toNum(s.mG3J)  : 0) + (s.mFreeJ  !== undefined ? toNum(s.mFreeJ)  : 0);
+                            let manSupGy = Math.max(0, toNum(s.mG3Gy)) + Math.max(0, toNum(s.mFreeGy));
+                            let manSupJ  = Math.max(0, toNum(s.mG3J))  + Math.max(0, toNum(s.mFreeJ));
                             if (manSupGy > 0) exclGy = Math.max(0, grossGy - manSupGy);
                             if (manSupJ  > 0) exclJ  = Math.max(0, grossJ  - manSupJ);
                         }
@@ -7192,13 +7323,15 @@ function toggleStatusPanel() {
 
 
                        // 1. 수동 입력값 세팅 (우선순위 1순위) - ✨ GROSS(환불 반영 전) 기준으로 제한
-                        let m_g3Su = s.mG3Su !== undefined ? s.mG3Su : 0, m_frSu = s.mFreeSu !== undefined ? s.mFreeSu : 0, m_skSu = s.mSuikSu !== undefined ? s.mSuikSu : 0;
+                        // ✨ [v20.9] 수동 입력값은 0원 이상 숫자로만 인정 (마이너스·문자 입력으로 한도가 늘어나거나 계산이 깨지는 것 방지)
+                        const mv = v => v !== undefined ? Math.max(0, toNum(v)) : 0;
+                        let m_g3Su = mv(s.mG3Su), m_frSu = mv(s.mFreeSu), m_skSu = mv(s.mSuikSu);
                         let g3Su = Math.min(m_g3Su, allocBaseSu); let frSu = Math.min(m_frSu, allocBaseSu - g3Su); let skSu = Math.min(m_skSu, allocBaseSu - g3Su - frSu);
                         
-                        let m_g3Gy = s.mG3Gy !== undefined ? s.mG3Gy : 0, m_frGy = s.mFreeGy !== undefined ? s.mFreeGy : 0, m_skGy = s.mSuikGy !== undefined ? s.mSuikGy : 0;
+                        let m_g3Gy = mv(s.mG3Gy), m_frGy = mv(s.mFreeGy), m_skGy = mv(s.mSuikGy);
                         let g3Gy = Math.min(m_g3Gy, allocBaseGy); let frGy = Math.min(m_frGy, allocBaseGy - g3Gy); let skGy = Math.min(m_skGy, allocBaseGy - g3Gy - frGy);
                         
-                        let m_g3J = s.mG3J !== undefined ? s.mG3J : 0, m_frJ = s.mFreeJ !== undefined ? s.mFreeJ : 0, m_skJ = s.mSuikJ !== undefined ? s.mSuikJ : 0;
+                        let m_g3J = mv(s.mG3J), m_frJ = mv(s.mFreeJ), m_skJ = mv(s.mSuikJ);
                         let g3J = Math.min(m_g3J, allocBaseJ); let frJ = Math.min(m_frJ, allocBaseJ - g3J); let skJ = Math.min(m_skJ, allocBaseJ - g3J - frJ);
 
                         let a = {
@@ -7207,7 +7340,7 @@ function toggleStatusPanel() {
                             mfrSu: s.mFreeSu !== undefined, mfrGy: s.mFreeGy !== undefined, mfrJ: s.mFreeJ !== undefined,
                             mskSu: s.mSuikSu !== undefined, mskGy: s.mSuikGy !== undefined, mskJ: s.mSuikJ !== undefined,
                             netSu: allocBaseSu, netGy: allocBaseGy, netJ: allocBaseJ, sIdx, hasMats: (allocBaseGy > 0 || allocBaseJ > 0) ? 1 : 0,
-                            exclSu, exclGy, exclJ,
+                            exclSu, exclGy, exclJ, isRatioSub: !!(s.sessionRatioEnabled && toNum(s.totalSessions) > 0), newMan: s.cvMan === 2,
                             rSu, rGy, rJ // ✨ 5단계 환불 비율 배분용
                         };
 
@@ -7249,7 +7382,8 @@ function toggleStatusPanel() {
                                     if (!a.mg3Gy && r.hasG3 && availableG3ForQ >= remGy) { a.g3Gy += remGy; availableG3ForQ -= remGy; remG3_Total -= remGy; if(idx <= h1CutoffIndex) remG3_H1 -= remGy; q_usedG3 += remGy; remGy = 0; }
                                     else if (!a.mfrGy && r.hasFree && remFree >= remGy) { a.frGy += remGy; remFree -= remGy; q_usedFree += remGy; remGy = 0; }
                                 }
-                                if (remGy > 0 && !a.mskGy) { a.skGy += remGy; }
+                                // ✨ [v20.9] 수익자 칸을 일부만 직접 입력했어도, 지원금으로 못 낸 나머지는 반드시 수익자로 (금액이 사라지지 않게)
+                                if (remGy > 0 && (a.newMan || !a.mskGy)) { a.skGy += remGy; } // ✨ [v21.1] 예전에 수동 입력한 과목은 예전 방식 그대로
                             }
                             
                             // 재료비 결제
@@ -7262,7 +7396,7 @@ function toggleStatusPanel() {
                                     if (!a.mg3J && r.hasG3 && availableG3ForQ >= remJ) { a.g3J += remJ; availableG3ForQ -= remJ; remG3_Total -= remJ; if(idx <= h1CutoffIndex) remG3_H1 -= remJ; q_usedG3 += remJ; remJ = 0; }
                                     else if (!a.mfrJ && r.hasFree && remFree >= remJ) { a.frJ += remJ; remFree -= remJ; q_usedFree += remJ; remJ = 0; }
                                 }
-                                if (remJ > 0 && !a.mskJ) { a.skJ += remJ; }
+                                if (remJ > 0 && (a.newMan || !a.mskJ)) { a.skJ += remJ; } // ✨ [v20.9] 나머지는 수익자로 ([v21.1] 예전 수동 입력 과목은 예전 방식)
                             }
                         }
                     });
@@ -7286,7 +7420,7 @@ function toggleStatusPanel() {
                                     let take = Math.min(remSu, availableG3ForQ);
                                     a.g3Su += take; availableG3ForQ -= take; remG3_Total -= take; if(idx <= h1CutoffIndex) remG3_H1 -= take; q_usedG3 += take; remSu -= take;
                                 }
-                                if (remSu > 0 && !a.mskSu) { a.skSu += remSu; remSu = 0; }
+                                if (remSu > 0 && (a.newMan || !a.mskSu)) { a.skSu += remSu; remSu = 0; } // ✨ [v20.9] 나머지는 수익자로 ([v21.1] 예전 수동 입력 과목은 예전 방식)
                             } else {
                                 if (!a.mg3Su && r.hasG3 && availableG3ForQ > 0) {
                                     let take = Math.min(remSu, availableG3ForQ);
@@ -7296,7 +7430,7 @@ function toggleStatusPanel() {
                                     let take = Math.min(remSu, remFree);
                                     a.frSu += take; remFree -= take; q_usedFree += take; remSu -= take;
                                 }
-                                if (remSu > 0 && !a.mskSu) { a.skSu += remSu; remSu = 0; }
+                                if (remSu > 0 && (a.newMan || !a.mskSu)) { a.skSu += remSu; remSu = 0; } // ✨ [v20.9] 나머지는 수익자로 ([v21.1] 예전 수동 입력 과목은 예전 방식)
                             }
                         }
                         
@@ -7333,7 +7467,7 @@ function toggleStatusPanel() {
                             let chunks = [];
                             order.forEach(li => {
                                 let amt = Math.min(toNum(logs[li][lKey]), remaining - chunks.reduce((s2, c2) => s2 + c2.amt, 0));
-                                if (amt > 0) chunks.push({ li, amt, fund: logs[li].fund });
+                                if (amt > 0) chunks.push({ li, amt, fund: logs[li].fund, nw: logs[li].cv === 2 });
                             });
                             let logged = chunks.reduce((s2, c2) => s2 + c2.amt, 0);
                             if (remaining - logged > 0) chunks.push({ li: -1, amt: remaining - logged, fund: undefined });
@@ -7352,7 +7486,17 @@ function toggleStatusPanel() {
                                 if (b2) put(c2, b2, Math.min(c2.left, avail[b2]));
                             });
                             // ② 나머지(자동 + 지정 칸이 모자라 넘친 몫): 수익자 → 자유수강 → 초3
-                            chunks.forEach(c2 => { ['sk', 'fr', 'g3'].forEach(b2 => put(c2, b2, Math.min(c2.left, avail[b2]))); });
+                            //   ✨ [v20.9] 분기 중간부터 지원(지원 시작 시점·차시비율) 과목은, 지원 시작 전 차시에 낸 수익자 금액을
+                            //   맨 마지막에 환불 (지원 기간 차시를 환불하면 자유수강으로 돌아오게). 지원금이 모자라 추가로 낸 수익자는 먼저 환불
+                            //   ✨ [v21.1] 이 새 순서는 v21.1부터 새로 입력한 환불 항목(cv=2)에만 적용. 그 전에 입력한 환불(이미 마감·청구된 분기)은
+                            //   예전 순서(수익자 → 자유수강 → 초3) 그대로 계산해서 금액이 절대 바뀌지 않음
+                            chunks.forEach(c2 => {
+                                let preSk = (a.isRatioSub && c2.nw) ? Math.min(avail.sk, toNum(a['excl' + suffix])) : 0;
+                                avail.sk -= preSk;
+                                ['sk', 'fr', 'g3'].forEach(b2 => put(c2, b2, Math.min(c2.left, avail[b2])));
+                                avail.sk += preSk;
+                                put(c2, 'sk', Math.min(c2.left, avail.sk));
+                            });
 
                             let refSk = taken.sk, refFr = taken.fr, refG3 = taken.g3;
                             a[g3Key] -= refG3; a[frKey] -= refFr; a[skKey] -= refSk;
@@ -8477,11 +8621,11 @@ function toggleStatusPanel() {
         }
 
         function addRow(q) {
-            if(visibleRows[q] < 6) {
+            if(visibleRows[q] < MAX_SUBS) {
                 visibleRows[q]++;
                 document.getElementById(`row_q${q}_s${visibleRows[q]}`).style.display = 'table-row';
             } else {
-                alert("최대 6과목까지만 입력 가능합니다.");
+                alert(`최대 ${MAX_SUBS}과목까지만 입력 가능합니다.`);
             }
         }
 
@@ -8518,7 +8662,7 @@ function toggleStatusPanel() {
             wrap.innerHTML = '';
             for(let q=1; q<=maxQuarter; q++) { // ✨ 4에서 maxQuarter로 유연하게 변경
                 let rowsHtml = '';
-                for(let s=1; s<=6; s++) {
+                for(let s=1; s<=MAX_SUBS; s++) {
                     let displayStyle = s > 3 ? 'display:none;' : '';
                     rowsHtml += `
                         <tr id="row_q${q}_s${s}" style="${displayStyle}">
@@ -8536,7 +8680,7 @@ function toggleStatusPanel() {
                 <div class="q-section">
                     <div class="q-header">
                         <div style="display:flex; align-items:center;">
-                            <span>${q}분기 집행 내역 (최대 6과목)</span>
+                            <span>${q}분기 집행 내역 (최대 ${MAX_SUBS}과목)</span>
                             <button type="button" class="btn-row-control" onclick="addRow(${q})" title="과목 칸 추가">➕</button>
                             <button type="button" class="btn-row-control" onclick="removeRow(${q})" title="과목 칸 삭제">➖</button>
                         </div>
@@ -8562,7 +8706,7 @@ function toggleStatusPanel() {
             }
 
             for(let q=1; q<=maxQuarter; q++) { // ✨ 여기도 maxQuarter
-                for(let s=1; s<=6; s++) {
+                for(let s=1; s<=MAX_SUBS; s++) {
                     let g = document.getElementById(`fq${q}_g${s}`), acc = document.getElementById(`fq${q}_s${s}`);
                     let su = document.getElementById(`fq${q}_su${s}`);
                     let gy = document.getElementById(`fq${q}_gy${s}`), j = document.getElementById(`fq${q}_j${s}`);
@@ -8591,7 +8735,7 @@ function toggleStatusPanel() {
 
         function updateQuarterTotal(q) {
             let sumG=0, sumS=0, sumSu=0, sumGy=0, sumJ=0;
-            for(let s=1; s<=6; s++) {
+            for(let s=1; s<=MAX_SUBS; s++) {
                 sumG += toNum(document.getElementById(`fq${q}_g${s}`).value);
                 sumS += toNum(document.getElementById(`fq${q}_s${s}`).value);
                 sumSu += toNum(document.getElementById(`fq${q}_su${s}`).value);
@@ -8690,7 +8834,7 @@ function toggleStatusPanel() {
 function openPanel(mode, id = null) {
             document.getElementById('studentForm').reset();
             for(let q=1; q<=maxQuarter; q++) {
-                for(let s=1; s<=6; s++) {
+                for(let s=1; s<=MAX_SUBS; s++) {
                     let el = document.getElementById(`fq${q}_su${s}`);
                     if(el) el.disabled = false;
                 }
@@ -8708,7 +8852,7 @@ function openPanel(mode, id = null) {
                 
                 for(let q=1; q<=maxQuarter; q++) {
                     visibleRows[q] = 3;
-                    for(let s=1; s<=6; s++) {
+                    for(let s=1; s<=MAX_SUBS; s++) {
                         let rowEl = document.getElementById(`row_q${q}_s${s}`);
                         if(rowEl) rowEl.style.display = (s <= 3) ? 'table-row' : 'none';
                     }
@@ -8744,7 +8888,7 @@ function openPanel(mode, id = null) {
                     let subs = r[`q${q}`] ? r[`q${q}`].subs || [] : [];
                     let maxIndexWithData = 0;
 
-                    for(let s=1; s<=6; s++) {
+                    for(let s=1; s<=MAX_SUBS; s++) {
                         let sub = subs[s-1] || {name:'', g:'', s:'', su:'', gy:'', j:''};
                         
                         if(sub.name || sub.g>0 || sub.s>0 || sub.su>0 || sub.gy>0 || sub.j>0) {
@@ -8764,7 +8908,7 @@ function openPanel(mode, id = null) {
                     }
 
                     visibleRows[q] = Math.max(3, maxIndexWithData);
-                    for(let s=1; s<=6; s++) {
+                    for(let s=1; s<=MAX_SUBS; s++) {
                         let rowEl = document.getElementById(`row_q${q}_s${s}`);
                         if(rowEl) rowEl.style.display = (s <= visibleRows[q]) ? 'table-row' : 'none';
                     }
@@ -8894,9 +9038,47 @@ function updateG3LimitTotal() {
                 persistNeisList();
             }
 
+            // ✨ [v20.9] 과목명을 고친 칸의 환불·수동입력·보강 기록이 사라지지 않도록 확인 후 그대로 옮김
+            //   (예전엔 과목명으로만 예전 기록을 찾아서, 이름을 고치면 환불 기록이 통째로 지워졌음)
+            const subHasRecords = x => !!x && (
+                (toNum(x.rSu) + toNum(x.rGy) + toNum(x.rJ) + toNum(x.rG) + toNum(x.rS)) > 0 ||
+                (Array.isArray(x.refundLog) && x.refundLog.length > 0) || (Array.isArray(x.bogangLog) && x.bogangLog.length > 0) ||
+                !!x.convRefund || !!x.sessionRatioEnabled ||
+                ['mG3Su', 'mG3Gy', 'mG3J', 'mFreeSu', 'mFreeGy', 'mFreeJ', 'mSuikSu', 'mSuikGy', 'mSuikJ'].some(k => x[k] !== undefined));
+            let renameMap = {}, renameList = [], dropList = [];
+            if (oldR) {
+                for (let q = 1; q <= maxQuarter; q++) {
+                    let oldSubs = (oldR[`q${q}`] && oldR[`q${q}`].subs) || [];
+                    let newNames = [];
+                    for (let s = 1; s <= MAX_SUBS; s++) { let el = document.getElementById(`fq${q}_n${s}`); newNames[s] = el ? el.value.trim() : ''; }
+                    let newNameSet = new Set(newNames.filter(Boolean));
+                    let oldNameSet = new Set(oldSubs.map(x => (x && x.name) || '').filter(Boolean));
+                    let mapped = new Set();
+                    for (let s = 1; s <= MAX_SUBS; s++) {
+                        let o = oldSubs[s - 1], nn = newNames[s];
+                        if (!o || !o.name || !nn || o.name === nn) continue;
+                        if (newNameSet.has(o.name) || oldNameSet.has(nn) || !subHasRecords(o)) continue;
+                        (renameMap[q] = renameMap[q] || {})[s] = o; mapped.add(o);
+                        renameList.push(`${q}분기: '${o.name}' → '${nn}'`);
+                    }
+                    oldSubs.forEach(o => {
+                        if (o && o.name && !newNameSet.has(o.name) && !mapped.has(o) && subHasRecords(o)) dropList.push(`${q}분기: '${o.name}'`);
+                    });
+                }
+            }
+            if (renameList.length) {
+                let keep = confirm(`과목명이 바뀐 칸에 환불·수동입력 기록이 있습니다.\n\n${renameList.join('\n')}\n\n[확인] 같은 과목의 이름만 고친 것 → 기록을 새 이름으로 그대로 옮깁니다.\n[취소] 다른 과목으로 바꾼 것 → 예전 과목의 기록을 지웁니다.`);
+                if (!keep) {
+                    if (!confirm(`예전 과목의 환불·수동입력 기록을 지우고 저장할까요?\n(취소하면 저장하지 않습니다)`)) return;
+                    renameList.forEach(x => dropList.push(x.split(' → ')[0]));
+                    renameMap = {};
+                }
+            }
+            if (dropList.length && !confirm(`아래 과목이 목록에서 빠지면서 환불·수동입력 기록도 함께 지워집니다.\n\n${dropList.join('\n')}\n\n그래도 저장할까요?`)) return;
+
             let isAnyNewSubject = false;
             for(let q=1; q<=maxQuarter; q++) {
-                                for(let s=1; s<=6; s++) {
+                                for(let s=1; s<=MAX_SUBS; s++) {
                     let nEl = document.getElementById(`fq${q}_n${s}`);
                     if(nEl && nEl.value.trim()) {
                         let name = nEl.value.trim();
@@ -8929,7 +9111,7 @@ function updateG3LimitTotal() {
                 let sumG=0, sumS=0, sumSu=0, sumGy=0, sumJ=0;
                 
                 if (q <= maxQuarter) {
-                    for(let s=1; s<=6; s++) {
+                    for(let s=1; s<=MAX_SUBS; s++) {
                         let nEl = document.getElementById(`fq${q}_n${s}`);
                         if(nEl) {
                             let name = nEl.value.trim();
@@ -8950,6 +9132,7 @@ function updateG3LimitTotal() {
                             if(oldR && oldR[`q${q}`] && oldR[`q${q}`].subs) {
                                 oldSub = oldR[`q${q}`].subs.find(sub => sub.name === name);
                             }
+                            if (!oldSub && renameMap[q] && renameMap[q][s]) oldSub = renameMap[q][s]; // ✨ [v20.9] 이름만 고친 과목은 예전 기록 유지
 
                             if(oldSub) {
                                 burdenSu = oldSub.burdenSu; burdenGy = oldSub.burdenGy; burdenJ = oldSub.burdenJ;
@@ -8962,7 +9145,7 @@ function updateG3LimitTotal() {
 
                             let keepExtra = {};
                             // ✨ [v18.3] 개별 수정창으로 저장해도 환불 내역(사유·몇차·환불지원금 지정)과 수동 배분이 지워지지 않도록 그대로 유지
-                            if (oldSub) ['refundLog', 'bogangLog', 'convRefund', 'manualAlloc', 'rMonth', 'reasonManual', 'reason', 'mG3Su', 'mG3Gy', 'mG3J', 'mFreeSu', 'mFreeGy', 'mFreeJ', 'mSuikSu', 'mSuikGy', 'mSuikJ', '_refundLogMigratedV2'].forEach(k => { if (oldSub[k] !== undefined) keepExtra[k] = JSON.parse(JSON.stringify(oldSub[k])); });
+                            if (oldSub) ['refundLog', 'bogangLog', 'convRefund', 'manualAlloc', 'rMonth', 'reasonManual', 'reason', 'mG3Su', 'mG3Gy', 'mG3J', 'mFreeSu', 'mFreeGy', 'mFreeJ', 'mSuikSu', 'mSuikGy', 'mSuikJ', '_refundLogMigratedV2', 'cvSess', 'cvMan'].forEach(k => { if (oldSub[k] !== undefined) keepExtra[k] = JSON.parse(JSON.stringify(oldSub[k])); });
                             subs.push(Object.assign(keepExtra, { name, g, s:acc, su, gy, j, burdenSu, burdenGy, burdenJ, rG, rS, rSu, rGy, rJ, isNew: isNewTime, sessionRatioEnabled, totalSessions, coveredSessions, freeApplyDate }));
                             sumG += g; sumS += acc; sumSu += su; sumGy += gy; sumJ += j;
 
@@ -8983,6 +9166,11 @@ function updateG3LimitTotal() {
                     } else {
                         for(let s=1; s<=6; s++) subs.push({name:'', g:0, s:0, su:0, gy:0, j:0});
                     }
+                }
+                // ✨ [v20.9] 7번째 칸부터 비어 있는 칸은 저장하지 않음 (기본 6칸은 유지)
+                while (subs.length > 6) {
+                    let last = subs[subs.length - 1];
+                    if (last && !(last.name || '').trim() && !toNum(last.su) && !toNum(last.g) && !toNum(last.s) && !toNum(last.gy) && !toNum(last.j)) subs.pop(); else break;
                 }
                 rec[`q${q}`] = { subs, g:sumG, s:sumS, su:sumSu, gy:sumGy, j:sumJ };
             }
@@ -9298,7 +9486,7 @@ function updateG3LimitTotal() {
 
             // ── 우측: 표시 항목 도구막대 ──
             const tg = (key, label, cls) => `<button type="button" class="sd-toggle ${cls}${V[key] ? ' on' : ''}" onclick="sdToggleView('${key}')">${V[key] ? '✓ ' : ''}${label}</button>`;
-            let main = `<section class="sd-main">
+            let main = `<section class="sd-main">${yukaLimitBannerHtml(r, c)}
                 <div class="sd-toolbar no-print">
                     <span class="lbl">표시할 항목</span>
                     ${tg('apply', '신청', 'a')}${tg('ref', '환불', 'r')}${tg('net', '최종', 'n')}
@@ -9736,8 +9924,15 @@ function updateG3LimitTotal() {
             let r = db.find(x => x.id == id);
             if(!r) return;
             let s = r[`q${q}`].subs[sIdx];
-            let numVal = val.toString().replace(/,/g, ''); // ✨ 콤마 제거 후 숫자로 변환
-            s[field] = numVal === '' ? undefined : toNum(numVal); // 지우면 다시 자동 계산(undefined)으로 복귀c
+            let numVal = val.toString().replace(/,/g, '').trim(); // ✨ 콤마 제거 후 숫자로 변환
+            // ✨ [v20.9] 마이너스·숫자가 아닌 값은 받지 않음 (지원금 잔액이 늘어나는 오류 방지)
+            if (numVal !== '' && (!/^\d+(\.\d+)?$/.test(numVal))) {
+                alert('0 이상의 숫자만 입력할 수 있어요. (마이너스(-)·문자는 입력할 수 없습니다)\n자동 계산으로 되돌리려면 칸을 비워 주세요.');
+                showDetailModal(id);
+                return;
+            }
+            s[field] = numVal === '' ? undefined : Math.round(toNum(numVal)); // 지우면 다시 자동 계산(undefined)으로 복귀
+            s.cvMan = 2; // ✨ [v21.1] 이 과목의 수동 배분을 새로 고쳤으므로 새 계산 규칙 적용
             
             let scrollWrap3 = document.getElementById('receiptScrollWrap_' + q);
             let scrollPos3 = scrollWrap3 ? scrollWrap3.scrollLeft : 0;
@@ -9892,7 +10087,7 @@ function updateG3LimitTotal() {
                     cs.rG = toNum(cs.rG) + p.row.fg; cs.rS = toNum(cs.rS) + p.row.fs; cs.rSu = toNum(cs.rSu) + p.row.su;
                     cs.rGy = toNum(cs.rGy) + p.row.gy; cs.rJ = toNum(cs.rJ) + p.row.j;
                     if (!Array.isArray(cs.refundLog)) cs.refundLog = [];
-                    cs.refundLog.push({ sessions: p.row.sessions, amount: p.row.su, month: it.month, g: p.row.fg, s: p.row.fs, gy: p.row.gy, j: p.row.j, source: 'cart', monthFirst: !!it.monthFirst, fund: it.fund || undefined });
+                    cs.refundLog.push({ sessions: p.row.sessions, amount: p.row.su, month: it.month, g: p.row.fg, s: p.row.fs, gy: p.row.gy, j: p.row.j, source: 'cart', monthFirst: !!it.monthFirst, fund: it.fund || undefined, cv: 2 });
                     cl.list.push({ p, cs, li: cs.refundLog.length - 1 });
                 } catch (e) {}
             });
@@ -10694,7 +10889,7 @@ function updateG3LimitTotal() {
             if (!s.refundLog) s.refundLog = [];
             let entry = {
                 date: todayLocal(),
-                month, reason, g, s: sVal, gy, j, amount: suAmount, source: 'manual', monthFirst: monthFirstState.mrf
+                month, reason, g, s: sVal, gy, j, amount: suAmount, source: 'manual', monthFirst: monthFirstState.mrf, cv: 2 // ✨ [v21.1] 새 계산 규칙 적용 표시
             };
             if (sessions !== undefined) entry.sessions = sessions;
             s.refundLog.push(entry);
@@ -11093,8 +11288,9 @@ function updateG3LimitTotal() {
             let masterSessions = sub ? getSubjectTotalSessions(sub, q) : 0;
             let totalSessions = toNum(s.totalSessions) || masterSessions;
             if (sessionCount > 0 && !totalSessions) return { ok:false };
-            let perSessionSu = totalSessions ? Math.ceil((toNum(s.su) / totalSessions) / 10) * 10 : 0;
-            let amount = Math.min(perSessionSu * sessionCount, Math.max(0, toNum(s.su) - toNum(s.rSu)));
+            let perSessionSu = totalSessions ? Math.ceil((toNum(s.su) / totalSessions) / 10 - 1e-9) * 10 : 0;
+            // ✨ [v20.9] 10원 단위로 나누어떨어지면 정확한 금액 (예: 100,000원 12차시 중 6차시 → 50,000원), 아니면 올림 단가 × 차시
+            let amount = Math.min(sessionAmount(s.su, totalSessions, sessionCount), Math.max(0, toNum(s.su) - toNum(s.rSu)));
             return { ok:true, amount, totalSessions, perSessionSu, hasSessionRatio: !!s.sessionRatioEnabled, existingRSu: toNum(s.rSu) };
         }
 
@@ -11569,7 +11765,7 @@ function updateG3LimitTotal() {
                 s.rJ = toNum(s.rJ) + addJ;
 
                  if (!s.refundLog) s.refundLog = [];
-                s.refundLog.push({ date: today, sessions: item.sessionCount, amount: preview.amount, month: item.month, reason: item.reason || '', g: addG, s: addS, gy: addGy, j: addJ, source: 'cart', monthFirst: !!item.monthFirst, ...(item.fund ? { fund: item.fund } : {}) }); // ✨ [v20.8] 담을 때 정한 '돌려받는 곳' 유지
+                s.refundLog.push({ date: today, sessions: item.sessionCount, amount: preview.amount, month: item.month, reason: item.reason || '', g: addG, s: addS, gy: addGy, j: addJ, source: 'cart', monthFirst: !!item.monthFirst, cv: 2, ...(item.fund ? { fund: item.fund } : {}) }); // ✨ [v20.8] 담을 때 정한 '돌려받는 곳' 유지
 
                 appliedCount++;
             });
@@ -11850,7 +12046,11 @@ function updateG3LimitTotal() {
             let st = swState;
             st.subs.forEach(o => {
                 let s = r['q' + st.q].subs[o.i]; if (!s) return;
-                if (o.on) { s.sessionRatioEnabled = true; s.totalSessions = swNum(o.total); s.coveredSessions = swNum(o.covered); s.freeApplyDate = st.date || undefined; }
+                if (o.on) {
+                    // ✨ [v21.1] 차시를 새로 정하거나 바꾼 과목만 새 차시 금액 규칙 적용 (그대로 두면 예전 금액 유지)
+                    if (!s.sessionRatioEnabled || toNum(s.totalSessions) !== swNum(o.total) || toNum(s.coveredSessions) !== swNum(o.covered)) s.cvSess = 2;
+                    s.sessionRatioEnabled = true; s.totalSessions = swNum(o.total); s.coveredSessions = swNum(o.covered); s.freeApplyDate = st.date || undefined;
+                }
                 else if (s.sessionRatioEnabled) { s.sessionRatioEnabled = false; s.totalSessions = undefined; s.coveredSessions = undefined; s.freeApplyDate = undefined; }
             });
         }
@@ -12172,39 +12372,71 @@ function updateG3LimitTotal() {
         document.getElementById('yukaMissingPopupOverlay').style.display = 'none';
     }
 
-    function checkYukaExpiry() {
+    function checkYukaExpiry(force) {
             let today = new Date(); today.setHours(0,0,0,0);
             let todayStr = todayLocal();
             
-            if (localStorage.getItem('yuka_expiry_popup_shown_date') === todayStr) return;
+            if (!force && localStorage.getItem('yuka_expiry_popup_shown_date') === todayStr) return;
+            if (isTimeTravelMode) return;
             
+            // ✨ [v21.0] 지원기간이 끝난 학생: 지금까지 쓴 자유수강 금액보다 한도가 크면 '한도를 사용액으로 줄이기' 대상
             let expiredList = [], soonList = [];
             db.forEach(r => {
                 if (r.hasFree && r.freeTier === '육아기근로단축' && r.freeEndDate) {
-                    // ✨ 자유수강권 한도를 기본값보다 줄여 이미 조정한 학생은 알림 제외
-                    if (getFreeLimitFor(r) < getFreeAllowanceDefault()) return;
                     let endDate = new Date(r.freeEndDate); endDate.setHours(0,0,0,0);
                     let diffDays = Math.round((endDate - today) / (1000*60*60*24));
-                    if (diffDays <= 0) expiredList.push(r);
-                    else if (diffDays <= 7) soonList.push({ r, diffDays });
+                    if (diffDays <= 0) { let info = yukaExpiredInfo(r); if (info && info.needAdjust) expiredList.push(Object.assign({ r }, info)); }
+                    else if (diffDays <= 7 && getFreeLimitFor(r) >= getFreeAllowanceDefault()) soonList.push({ r, diffDays });
                 }
             });
             
             if (expiredList.length === 0 && soonList.length === 0) return;
+            yukaExpiryPending = expiredList;
             
             let html = '';
             if (expiredList.length > 0) {
-                html += `<div style="font-weight:800; color:#b91c1c; margin-bottom:6px;">🔴 지원기간 만료 (${expiredList.length}명) — 자유수강권 총 한도를 지금까지 사용한 금액으로 줄여주세요</div>`;
-                html += expiredList.map(r => `<div style="margin-bottom:4px; cursor:pointer; text-decoration:underline;" onclick="closeYukaExpiryPopup(); openPanel('edit','${r.id}');">- ${r.grade}학년 ${r.classNum}반 ${r.studentNum}번 ${r.name} (마감일: ${r.freeEndDate})</div>`).join('');
+                html += `<div style="font-weight:800; color:#b91c1c; margin-bottom:6px;">🔴 지원기간 만료 (${expiredList.length}명)</div>`;
+                html += `<div style="background:#fef2f2; border:1px solid #fecaca; border-radius:8px; padding:8px 10px; color:#7f1d1d; margin-bottom:8px;">⚠️ <b>마감일 이후에 수강한 과목은 모두 수익자</b>로 들어가야 해요.<br>마감일 이후 수강금액이 수익자로 되어 있는지 <b>다시 한번 확인</b>해 주세요. (학생 이름을 누르면 상세창이 열려요)</div>`;
+                html += `<div style="color:#475569; margin-bottom:8px;">확인했으면 <b>[확인]</b>을 눌러 자유수강권 총 한도를 <b>지금까지 사용한 금액</b>으로 줄여요. 체크한 학생만 바뀝니다.</div>`;
+                html += expiredList.map((o, i) => `<div style="display:flex; gap:8px; align-items:flex-start; margin-bottom:6px; padding:6px 8px; border:1px solid #fecaca; border-radius:8px; background:#fff7f7;">
+                        <input type="checkbox" class="yukaExpChk" data-i="${i}" checked style="margin-top:4px; cursor:pointer;">
+                        <span><b style="cursor:pointer; text-decoration:underline;" onclick="closeYukaExpiryPopup(); showDetailModal('${o.r.id}');">${o.r.grade}학년 ${o.r.classNum}반 ${o.r.studentNum}번 ${escHtmlAttr(o.r.name)}</b> (마감일: ${o.r.freeEndDate})<br>
+                        한도 ${formatMoney(o.limit)} → <b style="color:#b91c1c;">${formatMoney(o.used)}</b> <span style="color:#64748b;">(사용액)</span><br>
+                        <span style="font-size:12px; color:#64748b;">분기별 자유수강 사용: ${o.perQ.length ? o.perQ.join(' · ') : '없음'}</span></span></div>`).join('');
             }
             if (soonList.length > 0) {
-                html += `<div style="font-weight:800; color:#c2410c; margin-top:10px; margin-bottom:6px;">🟠 만료 임박 (${soonList.length}명) — 곧 지원기간이 끝나니 한도 조정을 준비해주세요</div>`;
-                html += soonList.map(o => `<div style="margin-bottom:4px; cursor:pointer; text-decoration:underline;" onclick="closeYukaExpiryPopup(); openPanel('edit','${o.r.id}');">- ${o.r.grade}학년 ${o.r.classNum}반 ${o.r.studentNum}번 ${o.r.name} (D-${o.diffDays}, 마감일: ${o.r.freeEndDate})</div>`).join('');
+                html += `<div style="font-weight:800; color:#c2410c; margin-top:10px; margin-bottom:6px;">🟠 만료 임박 (${soonList.length}명) — 마감일이 지나면 한도 줄이기를 안내해 드려요</div>`;
+                html += soonList.map(o => `<div style="margin-bottom:4px; cursor:pointer; text-decoration:underline;" onclick="closeYukaExpiryPopup(); openPanel('edit','${o.r.id}');">- ${o.r.grade}학년 ${o.r.classNum}반 ${o.r.studentNum}번 ${escHtmlAttr(o.r.name)} (D-${o.diffDays}, 마감일: ${o.r.freeEndDate})</div>`).join('');
             }
             
             document.getElementById('yukaExpiryList').innerHTML = html;
+            document.getElementById('yukaExpiryApplyBtn').style.display = expiredList.length ? 'block' : 'none';
+            document.getElementById('yukaExpiryLaterBtn').textContent = expiredList.length ? '나중에 하기' : '확인';
             document.getElementById('yukaExpiryPopupOverlay').style.display = 'flex';
             localStorage.setItem('yuka_expiry_popup_shown_date', todayStr);
+        }
+        // ✨ [v21.0] 나중에 하기: 금액을 고친 뒤 한도를 맞출 수 있는 곳을 알려 줌
+        function yukaExpiryLater() {
+            let had = yukaExpiryPending.length > 0;
+            closeYukaExpiryPopup();
+            if (had) alert('나중에 마감일 이후 금액을 수익자로 고치고 나면,\n\n· 메인 화면 학생 이름 옆 [🔴 기간만료 · 한도조정] 표시를 누르거나\n· 그 학생의 상세창 맨 위 빨간 안내의 [한도 맞추기] 버튼을 누르면\n\n그때의 사용액으로 한도를 바로 맞출 수 있어요. (이 알림은 내일 다시 보여 드려요)');
+        }
+        let yukaExpiryPending = [];
+        // ✨ [v20.9] 체크한 학생의 자유수강권 한도를 지금까지 사용한 금액으로 자동 조정
+        function applyYukaExpiryLimits() {
+            let picked = [];
+            document.querySelectorAll('.yukaExpChk').forEach(el => { if (el.checked) picked.push(yukaExpiryPending[Number(el.dataset.i)]); });
+            if (!picked.length) { closeYukaExpiryPopup(); return; }
+            picked.forEach(o => {
+                let used = calcStudent(o.r).total.usedFree; // 확인 누르는 순간의 사용액으로 다시 계산
+                o.r.freeLimit = used;
+                let nt = neisList.find(s => String(s.grade) === String(o.r.grade) && String(s.classNum) === String(o.r.classNum) && String(s.studentNum) === String(o.r.studentNum));
+                if (nt) nt.freeLimit = used;
+            });
+            persistData(); persistNeisList();
+            closeYukaExpiryPopup();
+            renderGrid(); updateGlobalStats();
+            alert(`${picked.length}명의 자유수강권 한도를 지금까지 사용한 금액으로 줄였습니다.\n(다시 바꾸려면 학생 수정창의 '자유수강권 한도'에서 고칠 수 있어요)`);
         }
 
         function closeYukaExpiryPopup() {
@@ -12234,6 +12466,7 @@ function updateG3LimitTotal() {
                 s.freeApplyDate = undefined;
             } else {
                 if (covered < 0 || covered > total) { alert('지원 대상 차시는 0 이상, 총 차시 이하여야 합니다.'); return; }
+                if (!s.sessionRatioEnabled || toNum(s.totalSessions) !== total || toNum(s.coveredSessions) !== covered) s.cvSess = 2; // ✨ [v21.1]
                 s.sessionRatioEnabled = true;
                 s.totalSessions = total;
                 s.coveredSessions = covered;
@@ -13011,8 +13244,17 @@ function updateG3LimitTotal() {
 
                     db.forEach((r, s) => {
                         let isTinted = (s % 2 === 1);
+                        // ✨ [v20.9] 7과목 이상 듣는 학생은 줄을 늘려서 모든 과목을 백업 (예전엔 6줄까지만 저장)
+                        let rowCount = 6;
+                        for (let q = 1; q <= maxQuarter; q++) {
+                            let ss = (r[`q${q}`] && r[`q${q}`].subs) || [];
+                            for (let k = ss.length - 1; k >= 0; k--) {
+                                let x = ss[k];
+                                if (x && ((x.name || '').trim() || toNum(x.su) || toNum(x.g) || toNum(x.s) || toNum(x.gy) || toNum(x.j))) { rowCount = Math.max(rowCount, k + 1); break; }
+                            }
+                        }
 
-                        for(let i=0; i<6; i++) {
+                        for(let i=0; i<rowCount; i++) {
                             let rowData = [];
                             if(i === 0) rowData = [r.grade, r.classNum, r.studentNum, r.name, r.hasG3?'O':'X', r.hasFree?'O':'X', r.freeTier||''];
                             else rowData = ['', '', '', '', '', '', ''];
@@ -13092,7 +13334,8 @@ function updateG3LimitTotal() {
                                             sessionRatioEnabled: x.sessionRatioEnabled || false,
                                             totalSessions: x.totalSessions,
                                             coveredSessions: x.coveredSessions,
-                                            freeApplyDate: x.freeApplyDate || ''
+                                            freeApplyDate: x.freeApplyDate || '',
+                                            cvSess: x.cvSess, cvMan: x.cvMan // ✨ [v21.1] 새/예전 계산 규칙 구분 보존
                                         }));
                                     })
                                 };
@@ -13101,7 +13344,15 @@ function updateG3LimitTotal() {
                         }
                     });
 
-               
+                    // ✨ [v20.9] 학생 줄보다 백업 조각(과목목록·차시·과거기록 등)이 더 많으면, 남은 조각을 빈 줄을 더 만들어 끝까지 저장
+                    //    (예전엔 학생 수가 적으면 남은 조각이 저장되지 않아 과목목록·과거기록 복원이 통째로 실패했음)
+                    while (chunkCursor < bigBackupChunks.length) {
+                        let fillerRow = ws.addRow([]);
+                        fillerRow.getCell(bigBackupColIndex).value = bigBackupChunks[chunkCursor];
+                        chunkCursor++;
+                    }
+
+
 
                     // ✨ 추가 등록용 빈 서식 50명분(각 6과목)을 맨 아래에 이어서 추가 — 여기에 새 학생을 적으면 초3지원금/자유수강권/수강료가 자동 계산됩니다
                     let colLettersBk = [ ['I','J'], ['O','P'], ['U','V'], ['AA','AB'], ['AG','AH'], ['AM','AN'] ];
@@ -13130,8 +13381,18 @@ function updateG3LimitTotal() {
                         ws.getCell(`G${i}`).dataValidation = { type: 'list', allowBlank: true, formulae: ['"기초생활수급자,한부모가족,법적차상위,중위소득90%이하,학교장추천,난민인정자,육아기근로단축"'] };
                     }
 
+                    // ✨ [v21.0] 몇 학년도 자료인지 숨은 시트에 기록 (복원할 때 학년도가 다르면 알려 줌)
+                    let bkYear = getCurrentAcademicYear();
+                    try {
+                        const metaWs = wb.addWorksheet('_meta');
+                        metaWs.state = 'veryHidden';
+                        metaWs.getCell('A1').value = 'edusync_meta';
+                        metaWs.getCell('B1').value = JSON.stringify({ dataYear: bkYear, maxQuarter: maxQuarter, yearly: yearlySettings[bkYear] || getYearSetting(bkYear), version: 'V21.1' });
+                    } catch (e) {}
                     const buffer = await wb.xlsx.writeBuffer();
-                    saveAs(new Blob([buffer]), `방과후세로형정산백업_${todayLocal()}.xlsx`);
+                    saveAs(new Blob([buffer]), `방과후세로형정산백업_${bkYear}학년도_${todayLocal()}.xlsx`);
+                    if (!isTimeTravelMode) localStorage.setItem('edusync_backup_done_' + bkYear, todayLocal()); // ✨ [v21.0] 이 학년도 백업 날짜
+                    if (typeof onNewYearBackupSaved === 'function') onNewYearBackupSaved();
                     
                     btnLabel.innerText = "전체 명단 백업 (엑셀)";
                 } catch (err) {
@@ -13477,7 +13738,7 @@ function updateG3LimitTotal() {
                             
                             let gy = toNum(v(baseCol+4)), j = toNum(v(baseCol+5));
                             
-                            if(name && currentStudent[`q${q}`].subs.length < 6) {
+                            if(name && currentStudent[`q${q}`].subs.length < MAX_SUBS) { // ✨ [v20.9] 6과목 제한 해제
                                 let sIdx = currentRowSlot;   // ✅ 이름이 채워진 개수가 아니라 실제 물리적 줄 번호 사용
                                 
 								
@@ -13489,6 +13750,7 @@ function updateG3LimitTotal() {
                                 let isNewTime = uploadTime;
                                 let mG3Su, mG3Gy, mG3J, mFreeSu, mFreeGy, mFreeJ, mSuikSu, mSuikGy, mSuikJ; // ✨ 수기입력 복원용 변수
                                 let sessionRatioEnabled, totalSessions, coveredSessions, freeApplyDate; // ✨ 차시 비율 적용 복원용 변수
+                                let cvSess, cvMan; // ✨ [v21.1] 새/예전 계산 규칙 구분
 
                                 if(currentStudent._backupBurdens && currentStudent._backupBurdens[q-1] && currentStudent._backupBurdens[q-1][sIdx]) {
                                     let bk = currentStudent._backupBurdens[q-1][sIdx];
@@ -13512,9 +13774,10 @@ function updateG3LimitTotal() {
                                     totalSessions = bk.totalSessions;
                                     coveredSessions = bk.coveredSessions;
                                     freeApplyDate = bk.freeApplyDate || '';
+                                    cvSess = bk.cvSess; cvMan = bk.cvMan; // ✨ [v21.1]
                                 }
 
-                                currentStudent[`q${q}`].subs.push({ name, g, s, su, gy, j, burdenSu:bSu, burdenGy:bGy, burdenJ:bJ, rG, rS, rSu, rGy, rJ, refundLog, bogangLog, convRefund, isNew: isNewTime, mG3Su, mG3Gy, mG3J, mFreeSu, mFreeGy, mFreeJ, mSuikSu, mSuikGy, mSuikJ, sessionRatioEnabled, totalSessions, coveredSessions, freeApplyDate, _slotIdx: sIdx });
+                                currentStudent[`q${q}`].subs.push({ name, g, s, su, gy, j, burdenSu:bSu, burdenGy:bGy, burdenJ:bJ, rG, rS, rSu, rGy, rJ, refundLog, bogangLog, convRefund, isNew: isNewTime, mG3Su, mG3Gy, mG3J, mFreeSu, mFreeGy, mFreeJ, mSuikSu, mSuikGy, mSuikJ, sessionRatioEnabled, totalSessions, coveredSessions, freeApplyDate, cvSess, cvMan, _slotIdx: sIdx });
 
                               
                                 currentStudent[`q${q}`].g += g; currentStudent[`q${q}`].s += s; currentStudent[`q${q}`].su += su; currentStudent[`q${q}`].gy += gy; currentStudent[`q${q}`].j += j;
@@ -13649,6 +13912,27 @@ function updateG3LimitTotal() {
         function uwApply() {
             const r = uwState.report;
             if (!r || !uwState.wb) return;
+            // ✨ [v21.0] 다른 학년도 백업이면 섞이지 않게 먼저 물어봄
+            let meta = readBackupMeta(uwState.wb);
+            if (meta && meta.dataYear && toNum(meta.dataYear) !== getCurrentAcademicYear()) {
+                let by = toNum(meta.dataYear), cur = getCurrentAcademicYear();
+                if (isTimeTravelMode) { alert('지금은 과거 기록을 보는 중이에요. 먼저 [최신(오늘) 상태로 돌아가기]를 눌러 주세요.'); return; }
+                if (!db.length) {
+                    if (!confirm(`이 백업은 ${by}학년도 자료예요. 지금 프로그램은 ${cur}학년도이고 명단이 비어 있어요.\n\n[확인] 프로그램을 ${by}학년도로 바꾸고 이 백업을 복원\n[취소] 그만두기`)) return;
+                    if (meta.yearly && !yearlySettings[by]) { yearlySettings[by] = meta.yearly; persistYearlySettings(); }
+                    setDataYear(by);
+                    applyQuarterSystem(toNum(meta.maxQuarter) || getYearSetting(by).quarterSystem || 4);
+                    checkNewYearBanner();
+                } else {
+                    if (confirm(`이 백업은 ${by}학년도 자료예요. 지금 명단은 ${cur}학년도예요.\n\n[확인] 보기 전용으로 열기 (지금 명단은 그대로 두고, ${by}학년도 기준으로 계산해서 보여 줌)\n[취소] 다른 방법 고르기`)) {
+                        let wbKeep = uwState.wb; uwState.wb = null; closeUploadWizard();
+                        openBackupReadOnly(wbKeep, meta);
+                        return;
+                    }
+                    if (toNum(meta.maxQuarter) && toNum(meta.maxQuarter) !== maxQuarter) { alert(`분기제가 달라서(${meta.maxQuarter}분기제 → 지금 ${maxQuarter}분기제) 지금 명단에 합칠 수 없어요.`); return; }
+                    if (!confirm(`학년도가 다른 자료를 지금 명단(${cur}학년도)에 합치면 두 학년도 금액이 섞여요.\n그래도 합칠까요?`)) return;
+                }
+            }
             if (!r.isBackup) saveCurrentStateAsSnapshot(todayLocal(), `명단 업로드 전 자동 보관 (${uwState.fileName})`, false);
             runExcelImport(uwState.wb, false);
             uwState.done = true; uwState.wb = null;
@@ -14647,7 +14931,8 @@ function updateG3LimitTotal() {
                     savedSubjects: JSON.parse(JSON.stringify(savedSubjects)),
                     neisList: JSON.parse(JSON.stringify(neisList)),
                     specialList: JSON.parse(JSON.stringify(specialList)),
-                    maxQuarter: maxQuarter
+                    maxQuarter: maxQuarter,
+                    dataYear: getCurrentAcademicYear() // ✨ [v21.0] 몇 학년도 자료인지 함께 보관
                 }
             };
             snapshots.push(snap);
@@ -14681,6 +14966,8 @@ function updateG3LimitTotal() {
             if(!confirm("⚠️ 경고!\n정말 이 과거 기록으로 현재 프로그램을 완전히 덮어쓰시겠습니까?\n현재(최신) 상태의 기존 데이터는 영구적으로 삭제됩니다!")) return;
             
             isTimeTravelMode = false;
+            if (viewYearOverride) { setDataYear(viewYearOverride); viewYearOverride = null; } // ✨ [v21.0] 덮어쓴 기록의 학년도를 지금 명단의 학년도로
+            updateDataYearBadge(); checkNewYearBanner();
             
             localStorage.setItem('edusync_db_v3', JSON.stringify(db));
             localStorage.setItem('edusync_subjects_v4', JSON.stringify(savedSubjects));
@@ -14725,6 +15012,9 @@ function updateG3LimitTotal() {
             maxQuarter = snap.data.maxQuarter || 4;
 
             isTimeTravelMode = true;
+            viewYearOverride = toNum(snap.data.dataYear) || null; // ✨ [v21.0] 그 기록의 학년도 설정으로 계산
+            updateDataYearBadge(); checkNewYearBanner();
+            document.getElementById('ttOverwriteBtn').style.display = '';
             document.getElementById('timeTravelBanner').style.display = 'flex';
             document.getElementById('timeTravelText').innerText = `⏳ [${snap.date}] 시점의 과거 기록을 보고 있습니다. (이 상태에서 수정된 내용은 저장되지 않습니다)`;
 
@@ -14752,6 +15042,8 @@ function updateG3LimitTotal() {
             }
 
             isTimeTravelMode = false;
+            viewYearOverride = null; // ✨ [v21.0]
+            updateDataYearBadge(); checkNewYearBanner();
             document.getElementById('timeTravelBanner').style.display = 'none';
 
             applyQuarterSystem(maxQuarter);
@@ -16038,10 +16330,11 @@ function updateG3LimitTotal() {
        function initYearSettingsPanel() {
             let sel = document.getElementById('ys_year');
             let curYear = getCurrentAcademicYear();
+            let pick = ysPreferYear || curYear; // ✨ [v21.0] 새 학년도 따라하기 중이면 새 학년도를 먼저 골라 둠
             let years = new Set(Object.keys(yearlySettings).map(Number));
             for (let y = curYear - 2; y <= curYear + 3; y++) years.add(y);
             let sortedYears = Array.from(years).sort((a,b) => a-b);
-            sel.innerHTML = sortedYears.map(y => `<option value="${y}" ${y === curYear ? 'selected' : ''}>${y}학년도${y === curYear ? ' (현재)' : ''}</option>`).join('');
+            sel.innerHTML = sortedYears.map(y => `<option value="${y}" ${y === pick ? 'selected' : ''}>${y}학년도${y === curYear ? ' (지금 명단)' : ''}${!yearlySettings[y] ? ' · 미설정' : ''}</option>`).join('');
             loadYearSetting();
         }
 
@@ -16071,11 +16364,15 @@ function updateG3LimitTotal() {
             
            let curYear = getCurrentAcademicYear();
             let notice = document.getElementById('ys_currentNotice');
+            let unsetNote = !yearlySettings[toNum(year)] ? '<br>⚠️ 아직 저장하지 않은 학년도예요. 지난 학년도 금액을 미리 채워 두었으니 확인 후 <b>저장</b>해 주세요.' : '';
             if (Number(year) === curYear) {
-                notice.innerHTML = `✅ 현재 계산에 실제로 적용되는 연도입니다. (${curYear}년 3월 ~ ${curYear+1}년 2월)`;
+                notice.innerHTML = `✅ 지금 명단(${curYear}학년도)의 금액 계산에 쓰이는 설정입니다. (${curYear}년 3월 ~ ${curYear+1}년 2월)${unsetNote}`;
                 notice.style.color = '#16a34a';
+            } else if (Number(year) > curYear) {
+                notice.innerHTML = `📋 다음 학년도 설정입니다. 왼쪽 <b>🎓 새 학년도 시작</b>을 마치면 이 설정으로 계산돼요. (${year}년 3월 ~ ${Number(year)+1}년 2월)${unsetNote}`;
+                notice.style.color = '#2563eb';
             } else {
-                notice.innerHTML = `📋 조회/기록용입니다. 실제 계산에는 적용되지 않습니다. (${year}년 3월 ~ ${Number(year)+1}년 2월)`;
+                notice.innerHTML = `📋 지난 학년도 기록용입니다. 지금 명단 계산에는 적용되지 않습니다. (${year}년 3월 ~ ${Number(year)+1}년 2월)`;
                 notice.style.color = '#9ca3af';
             }
         }
@@ -16106,6 +16403,13 @@ function updateG3LimitTotal() {
             renderGrid();
             updateGlobalStats();
             alert(`${year}학년도 지원금, 분기제가 저장되었습니다.`);
+            // ✨ [v21.0] 새 학년도 따라하기 중이었으면 다음 단계로
+            if (ny && ny.waiting === 'setting' && Number(year) === ny.to) {
+                ny.waiting = null; ysPreferYear = null;
+                let pw = document.getElementById('yearSettingsPanelWrap'); if (pw) pw.classList.remove('open');
+                if (window.dbGuideEnd) window.dbGuideEnd(true);
+                setTimeout(renderNewYearWizard, 200);
+            }
         }
 
         
@@ -18262,7 +18566,9 @@ function runCalcChangeCheckOnStart() {
     var rows = diffCalcSnapshots(prev, cur);
     if (!rows.length) return;
     try { localStorage.setItem(CALC_DIFF_KEY, JSON.stringify({ at: Date.now(), fromAt: prev.at, fromVer: prev.ver, toVer: cur.ver, rows: rows })); } catch (e) {}
-    openCalcChangeModal('start', { rows: rows, fromAt: prev.at, fromVer: prev.ver, toVer: cur.ver });
+    // ✨ [v21.1] V20.9·V21.0에서 마감된 분기 금액이 새 규칙으로 바뀌어 보였던 것을 예전 금액으로 되돌린 경우 안내
+    var restored = /V20\.9|V21\.0/.test(String(prev.ver || '')) && /V21\.1/.test(String(cur.ver || ''));
+    openCalcChangeModal('start', { rows: rows, fromAt: prev.at, fromVer: prev.ver, toVer: cur.ver, restored: restored });
 }
 function fmtCalcTime(t) { if (!t) return '-'; var d = new Date(t), p = function (v) { return String(v).padStart(2, '0'); }; return d.getFullYear() + '.' + p(d.getMonth() + 1) + '.' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes()); }
 function calcChangeTableHtml(rows) {
@@ -18293,6 +18599,10 @@ function openCalcChangeModal(mode, info) {
         var nStu = Object.keys(info.rows.reduce(function (m, x) { m[x.id] = 1; return m; }, {})).length;
         title = '💡 지난번과 금액이 달라진 학생이 ' + nStu + '명 있어요';
         sub = '프로그램을 새 버전으로 바꾸거나 데이터가 자동 정리되면서 계산 결과가 달라진 학생이에요. 지난번 사용(' + fmtCalcTime(info.fromAt) + ') 때 금액과 비교했어요.';
+        if (info.restored) {
+            title = '✅ 지난 버전에서 금액이 바뀌어 보였던 학생 ' + nStu + '명을 예전(마감 때) 금액으로 되돌렸어요';
+            sub = '지난 버전(V20.9·V21.0)은 이미 입력해 둔 환불·차시까지 새 계산 규칙으로 다시 계산해서 금액이 달라 보였어요. V21.1부터는 <b>예전에 입력한 항목은 예전 금액 그대로</b> 두고, <b>새로 입력하는 항목에만</b> 새 규칙을 써요. 아래는 지난 버전에서 보였던 금액 → 원래 금액으로 돌아온 차이예요. 데이터는 지운 것도 고친 것도 없어요.';
+        }
         body = calcChangeTableHtml(info.rows);
     } else {
         title = '🔍 금액 변동 확인 (백업과 비교)';
@@ -18848,10 +19158,233 @@ function showBackupNudge() {
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && G.steps) endGuide(); });
     window.dbGuideStart = startGuide;
     window.dbGuideEnd = endGuide;
+    window.dbGuideSet = function (id, steps) { GUIDES[id] = steps; }; // ✨ [v21.0] 그때그때 내용이 바뀌는 따라하기 (새 학년도 시작용)
 
     $('dbChatFace').innerHTML = AVATAR;
     $('dbChatHeadAv').innerHTML = AVATAR;
 })();
+</script>
+<script>
+// ===================== ✨ [v21.0] 새 학년도 시작 · 학년도 꼬리표 · 육아기 한도 도우미 =====================
+var ny = null;            // 새 학년도 시작 창 상태 { from, to, waiting, opts }
+var ysPreferYear = null;  // 학년도 설정 창을 열 때 먼저 골라 둘 학년도
+
+// ---------- 백업 파일의 학년도 정보 읽기 ----------
+function readBackupMeta(wb) {
+    try {
+        let ws = wb.getWorksheet('_meta');
+        if (!ws) return null;
+        let v = ws.getCell('B1').value;
+        if (v && typeof v === 'object' && v.result !== undefined) v = v.result;
+        let m = JSON.parse(String(v || ''));
+        return (m && m.dataYear) ? m : null;
+    } catch (e) { return null; }
+}
+
+// ---------- 지난 학년도 백업을 '보기 전용'으로 열기 (지금 명단은 그대로) ----------
+function openBackupReadOnly(wb, meta) {
+    if (isTimeTravelMode) { alert('지금은 과거 기록을 보는 중이에요. 먼저 [최신(오늘) 상태로 돌아가기]를 눌러 주세요.'); return; }
+    let by = toNum(meta.dataYear);
+    localStorage.setItem('edusync_live_backup', JSON.stringify({
+        db: db, savedSubjects: savedSubjects, neisList: neisList, specialList: specialList, maxQuarter: maxQuarter
+    }));
+    if (meta.yearly && !yearlySettings[by]) { yearlySettings[by] = meta.yearly; persistYearlySettings(); }
+    const keepSnaps = snapshots;
+    isTimeTravelMode = true;          // 이 상태에서는 아무것도 저장되지 않음
+    viewYearOverride = by;
+    maxQuarter = toNum(meta.maxQuarter) || toNum(getYearSetting(by).quarterSystem) || 4;
+    db = []; savedSubjects = []; specialList = []; neisList = [];
+    try { runExcelImport(wb, true); } catch (e) { console.error(e); } finally { snapshots = keepSnaps; }
+    savedSubjects.forEach(ensureSubjectFees);
+    document.getElementById('ttOverwriteBtn').style.display = 'none';
+    document.getElementById('timeTravelBanner').style.display = 'flex';
+    document.getElementById('timeTravelText').innerText = `📂 [${by}학년도 백업 파일]을 보기 전용으로 보고 있습니다. (${by}학년도 기준으로 계산 · 수정한 내용은 저장되지 않아요)`;
+    applyQuarterSystem(maxQuarter);
+    renderSubjectList(); updateGlobalStats(); renderGrid();
+    updateDataYearBadge(); checkNewYearBanner();
+    alert(`${by}학년도 백업을 보기 전용으로 열었어요.\n다 보셨으면 맨 위의 [최신(오늘) 상태로 돌아가기]를 눌러 주세요.`);
+}
+
+// ---------- 새 학년도 알림 띠: 2월 15일부터 ----------
+function checkNewYearBanner() {
+    let el = document.getElementById('newYearBanner');
+    if (!el) return;
+    if (isTimeTravelMode) { el.style.display = 'none'; return; }
+    let dy = getDataYear() || getDateAcademicYear();
+    let now = new Date();
+    let soon = new Date(dy + 1, 1, 15), start = new Date(dy + 1, 2, 1);
+    if (now < soon || localStorage.getItem('edusync_newyear_banner_hide') === todayLocal()) { el.style.display = 'none'; return; }
+    let backed = localStorage.getItem('edusync_backup_done_' + dy);
+    let txt = now < start
+        ? `🎓 곧 ${dy + 1}학년도가 시작돼요. 지금 명단(${dy}학년도)을 백업하고 새 학년도를 준비해 주세요.${backed ? ` (백업: ${backed})` : ' (아직 백업 안 함)'}`
+        : `📌 지금 명단은 ${dy}학년도 자료예요. 금액도 ${dy}학년도 기준으로 계산돼요. ${dy + 1}학년도를 시작하려면 버튼을 눌러 주세요.`;
+    document.getElementById('newYearBannerText').textContent = txt;
+    el.style.display = 'flex';
+}
+function hideNewYearBannerToday() {
+    localStorage.setItem('edusync_newyear_banner_hide', todayLocal());
+    checkNewYearBanner();
+}
+
+// ---------- 새 학년도 시작 창 ----------
+function openNewYearWizard() {
+    if (isTimeTravelMode) { alert('지금은 과거 기록을 보는 중이에요. 먼저 [최신(오늘) 상태로 돌아가기]를 눌러 주세요.'); return; }
+    let from = getDataYear() || getDateAcademicYear();
+    if (!ny || ny.from !== from) ny = { from: from, to: from + 1, waiting: null, opts: { students: 'clear', subjects: 'clearFees', neis: 'clear', special: 'clear' } };
+    renderNewYearWizard();
+}
+function closeNewYearWizard() {
+    let el = document.getElementById('newYearModal'); if (el) el.style.display = 'none';
+}
+function nyBackupDone() { return !db.length || !!localStorage.getItem('edusync_backup_done_' + ny.from); }
+function nySettingDone() { return !!yearlySettings[ny.to]; }
+function nySetOpt(k, v) { ny.opts[k] = v; }
+function renderNewYearWizard() {
+    if (!ny) return;
+    let el = document.getElementById('newYearModal');
+    if (!el) {
+        el = document.createElement('div'); el.id = 'newYearModal';
+        el.style.cssText = 'position:fixed; inset:0; background:rgba(15,23,42,0.75); z-index:99990; display:flex; align-items:center; justify-content:center; backdrop-filter:blur(2px);';
+        el.addEventListener('click', e => { if (e.target === el) closeNewYearWizard(); });
+        document.body.appendChild(el);
+    }
+    let f = ny.from, t = ny.to, o = ny.opts;
+    let bDone = nyBackupDone(), sDone = nySettingDone();
+    let bDate = localStorage.getItem('edusync_backup_done_' + f);
+    let st = sDone ? yearlySettings[t] : null;
+    const badge = ok => ok ? '<span style="background:#dcfce7; color:#166534; padding:2px 8px; border-radius:999px; font-size:12px; font-weight:800;">✅ 완료</span>' : '<span style="background:#fef3c7; color:#92400e; padding:2px 8px; border-radius:999px; font-size:12px; font-weight:800;">해야 할 일</span>';
+    const card = (n, title, ok, body) => `<div style="border:1px solid ${ok ? '#bbf7d0' : '#e2e8f0'}; background:${ok ? '#f0fdf4' : 'white'}; border-radius:12px; padding:14px 16px; margin-bottom:10px;">
+        <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px;"><b style="font-size:15px; color:#1e3a5f;">${n} ${title}</b><span style="margin-left:auto;">${badge(ok)}</span></div>${body}</div>`;
+    const btn = (label, fn, main) => `<button type="button" onclick="${fn}" style="padding:8px 14px; border-radius:8px; border:${main ? 'none' : '1px solid #cbd5e1'}; background:${main ? '#1e3a5f' : 'white'}; color:${main ? 'white' : '#334155'}; font-weight:800; cursor:pointer; font-size:13.5px;">${label}</button>`;
+    const radio = (k, v, label, note) => `<label style="display:flex; gap:6px; align-items:flex-start; margin:3px 0; cursor:pointer; font-size:13.5px;"><input type="radio" name="ny_${k}" ${o[k] === v ? 'checked' : ''} onchange="nySetOpt('${k}','${v}')" style="margin-top:3px;"><span>${label}${note ? `<span style="color:#64748b; font-size:12px;"> ${note}</span>` : ''}</span></label>`;
+    const grp = (title, inner) => `<div style="margin-top:8px;"><div style="font-weight:800; font-size:13px; color:#334155; margin-bottom:2px;">${title}</div>${inner}</div>`;
+
+    let s1 = card('①', `지금 명단(${f}학년도) 백업하기`, bDone,
+        `<div style="font-size:13px; color:#475569; line-height:1.6; margin-bottom:8px;">${!db.length ? '명단이 비어 있어서 백업할 것이 없어요.' : `왼쪽 <b>6. 전체 명단 백업 (엑셀)</b>으로 ${f}학년도 명단을 엑셀 파일로 저장해 두세요. 파일 이름에 '${f}학년도'가 붙어요.${bDate ? `<br>마지막 백업: <b>${bDate}</b>` : ''}`}</div>`
+        + (db.length ? btn(bDone ? '👆 한 번 더 백업하기' : '👆 따라하기로 백업하기', 'nyGuideBackup()', !bDone) : ''));
+    let s2 = card('②', `${t}학년도 지원금·분기제 설정하기`, sDone,
+        `<div style="font-size:13px; color:#475569; line-height:1.6; margin-bottom:8px;">왼쪽 <b>1. 학년도 지원금·분기제 설정</b>에서 <b>${t}학년도</b>를 골라 저장해요. ${f}학년도 금액이 미리 채워져 있으니 교육청 공문과 다른 것만 고치면 돼요.`
+        + (st ? `<br>저장된 설정: 초3 ${toNum(st.g3).toLocaleString()}원(상반기 ${toNum(st.g3H1 !== undefined ? st.g3H1 : Math.round(st.g3 / 2)).toLocaleString()}원) · 자유수강 ${toNum(st.free).toLocaleString()}원 · ${st.quarterSystem || 4}분기제` : '') + `</div>`
+        + btn(sDone ? '👆 설정 다시 보기' : '👆 따라하기로 설정하기', 'nyGuideSetting()', !sDone));
+    let s3 = card('③', '지난 학년도 명단 정리하기', true,
+        `<div style="font-size:12.5px; color:#475569;">새 학년도에 무엇을 지우고 무엇을 남길지 골라 주세요. (지우기 전에 <b>7. 날짜별 과거 기록</b>에 자동으로 보관돼요)</div>`
+        + grp('학생 명단 (수강·환불 내역 포함)', radio('students', 'clear', '지우기', '(추천)') + radio('students', 'keep', '남기기', '— 지난 학년도 금액이 새 학년도 기준으로 다시 계산되니 주의'))
+        + grp('과목 목록', radio('subjects', 'clearFees', '과목 이름만 남기고 수강료·차시 비우기', '(추천)') + radio('subjects', 'keep', '그대로 남기기') + radio('subjects', 'clear', '모두 지우기'))
+        + grp('NEIS 자유수강자 명단', radio('neis', 'clear', '지우기', '(추천 — 학년·반이 바뀌어 새로 받아야 해요)') + radio('neis', 'keep', '남기기'))
+        + grp('특수학급 명단', radio('special', 'clear', '지우기', '(추천)') + radio('special', 'keep', '남기기')));
+    let canStart = sDone;
+    let s4 = `<div style="display:flex; gap:8px; margin-top:6px;">
+        <button type="button" onclick="closeNewYearWizard()" style="flex:1; padding:12px; border-radius:8px; border:1px solid #cbd5e1; background:white; color:#475569; font-weight:700; cursor:pointer; font-size:14px;">닫기</button>
+        <button type="button" onclick="nyExecute()" ${canStart ? '' : 'disabled'} style="flex:2; padding:12px; border-radius:8px; border:none; background:${canStart ? '#b45309' : '#cbd5e1'}; color:white; font-weight:900; cursor:${canStart ? 'pointer' : 'not-allowed'}; font-size:15px;">④ 🎓 ${t}학년도 시작하기</button></div>
+        ${canStart ? '' : `<div style="font-size:12px; color:#b45309; margin-top:6px; text-align:center;">② ${t}학년도 설정을 저장하면 시작할 수 있어요.</div>`}`;
+    el.innerHTML = `<div style="background:#f8fafc; border-radius:14px; width:94%; max-width:560px; max-height:92vh; overflow-y:auto; box-shadow:0 25px 50px -12px rgba(0,0,0,0.5); word-break:keep-all;">
+        <div style="background:linear-gradient(135deg,#1e3a5f,#0f172a); padding:20px 24px; color:white;">
+            <div style="font-size:19px; font-weight:900;">🎓 새 학년도 시작 (${f} → ${t}학년도)</div>
+            <div style="font-size:13px; color:#cbd5e1; margin-top:4px;">지금 명단은 <b style="color:#fde68a;">${f}학년도</b> 자료예요. 아래 순서대로 하면 ${t}학년도를 깨끗하게 시작할 수 있어요.</div>
+        </div>
+        <div style="padding:16px 18px 18px;">${s1}${s2}${s3}${s4}</div></div>`;
+    el.style.display = 'flex';
+}
+// ① 따라하기: 6번 백업 버튼 안내
+function nyGuideBackup() {
+    closeNewYearWizard();
+    ny.waiting = 'backup';
+    if (window.dbGuideSet && window.dbGuideStart) {
+        window.dbGuideSet('nyBackup', [{ sel: '#btn-excel-export', text: `여기 <b>6. 전체 명단 백업 (엑셀)</b>을 눌러 주세요.<br><b>${ny.from}학년도</b> 명단이 엑셀 파일로 저장돼요. 저장된 파일은 잘 보관해 주세요.` }]);
+        window.dbGuideStart('nyBackup');
+    }
+}
+function onNewYearBackupSaved() {
+    if (ny && ny.waiting === 'backup') { ny.waiting = null; setTimeout(renderNewYearWizard, 600); }
+    checkNewYearBanner();
+}
+// ② 따라하기: 1번 학년도 설정에서 새 학년도 고르고 저장
+function nyGuideSetting() {
+    closeNewYearWizard();
+    ny.waiting = 'setting';
+    ysPreferYear = ny.to;
+    let panelOpen = () => { let p = document.getElementById('yearSettingsPanelWrap'); return !!(p && p.classList.contains('open')); };
+    if (panelOpen()) initYearSettingsPanel();
+    let t = ny.to, f = ny.from;
+    if (window.dbGuideSet && window.dbGuideStart) {
+        window.dbGuideSet('nyYearSet', [
+            { sel: '#btnYearSettings', text: `여기 <b>1. 학년도 지원금·분기제 설정</b>을 눌러 주세요.`, skipIf: panelOpen },
+            { sel: '#ys_year', pos: ['left'], text: `<b>${t}학년도</b>가 골라져 있어요. ${f}학년도 금액이 미리 채워져 있어요.<br>확인했으면 이 칸을 눌러 주세요.` },
+            { sel: '#ys_quarterSystem', pos: ['left'], text: `${t}학년도 <b>분기제(4분기/6분기)</b>를 확인해 주세요.` },
+            { sel: '#ys_g3', pos: ['left'], text: `<b>${getG3Label()}</b> 연간 금액, 상반기 금액, 상반기 잔액 이월 여부를 교육청 공문대로 확인·수정해 주세요.` },
+            { sel: '#ys_free', pos: ['left'], text: `<b>자유수강권</b> 금액도 확인해 주세요.` },
+            { sel: '#ysSaveBtn', pos: ['left', 'bottom'], text: `다 확인했으면 <b>💾 저장</b>을 눌러 주세요.<br>저장하면 새 학년도 시작 창으로 돌아가요.` }
+        ]);
+        window.dbGuideStart('nyYearSet');
+    }
+}
+// ④ 새 학년도 시작
+function nyExecute() {
+    if (!ny) return;
+    let f = ny.from, t = ny.to, o = ny.opts;
+    if (!nySettingDone()) { alert(`먼저 ② ${t}학년도 지원금·분기제 설정을 저장해 주세요.`); return; }
+    if (!nyBackupDone() && !confirm(`아직 ${f}학년도 명단을 백업(6번)하지 않았어요.\n백업하지 않고 진행할까요? (과거 기록에는 자동 보관돼요)`)) return;
+    let lines = [];
+    lines.push(`· 학생 명단: ${o.students === 'clear' ? '지우기' : '남기기'}`);
+    lines.push(`· 과목 목록: ${o.subjects === 'clearFees' ? '이름만 남기고 수강료·차시 비우기' : (o.subjects === 'clear' ? '모두 지우기' : '그대로 남기기')}`);
+    lines.push(`· NEIS 자유수강자 명단: ${o.neis === 'clear' ? '지우기' : '남기기'}`);
+    lines.push(`· 특수학급 명단: ${o.special === 'clear' ? '지우기' : '남기기'}`);
+    if (!confirm(`${t}학년도를 시작할까요?\n\n${lines.join('\n')}\n\n지우기 전에 지금 상태를 '7. 날짜별 과거 기록'에 [${f}학년도 마감]으로 보관합니다.`)) return;
+
+    saveCurrentStateAsSnapshot(todayLocal(), `[${f}학년도 마감] 새 학년도 시작 전 자동 보관`, false);
+    if (o.students === 'clear') db = [];
+    if (o.subjects === 'clear') savedSubjects = [];
+    else if (o.subjects === 'clearFees') savedSubjects.forEach(s => {
+        s.fees = {}; s.sessions = {};
+        for (let q = 1; q <= 6; q++) { s.fees[q] = { g: 0, s: 0, su: 0, gy: 0, j: 0, stdSessions: 0 }; s.sessions[q] = {}; }
+        ensureSubjectFees(s);
+    });
+    if (o.neis === 'clear') neisList = [];
+    if (o.special === 'clear') specialList = [];
+    setDataYear(t);
+    persistData(); persistSubjects(); persistNeisList(); persistSpecialList();
+    localStorage.removeItem('yuka_expiry_popup_shown_date');
+    localStorage.removeItem('edusync_newyear_banner_hide');
+    applyQuarterSystem(toNum(getYearSetting(t).quarterSystem) || 4);
+    renderSubjectList(); updateGlobalStats(); renderGrid();
+    updateDataYearBadge(); checkNewYearBanner();
+    closeNewYearWizard();
+    ny = null;
+    alert(`🎓 ${t}학년도를 시작했어요!\n\n이제 금액은 ${t}학년도 설정으로 계산돼요.\n${f}학년도 자료는 '7. 날짜별 과거 기록'의 [${f}학년도 마감] 기록이나, 백업 엑셀을 '4. 단체 명단 엑셀 업로드'로 올려 보기 전용으로 볼 수 있어요.`);
+}
+
+// ---------- 육아기근로단축 지원 종료 → 한도 도우미 ----------
+function yukaExpiredInfo(r, c) {
+    if (!(r && r.hasFree && r.freeTier === '육아기근로단축' && r.freeEndDate)) return null;
+    let today = new Date(); today.setHours(0, 0, 0, 0);
+    let end = new Date(r.freeEndDate); end.setHours(0, 0, 0, 0);
+    if (Math.round((end - today) / 86400000) > 0) return null;
+    c = c || calcStudent(r);
+    let limit = getFreeLimitFor(r), used = c.total.usedFree;
+    let perQ = [];
+    for (let q = 1; q <= maxQuarter; q++) { let u = c['q' + q] ? toNum(c['q' + q].usedFree) : 0; if (u > 0) perQ.push(`${q}분기 ${formatMoney(u)}`); }
+    return { limit, used, perQ, needAdjust: limit > used };
+}
+function yukaLimitBannerHtml(r, c) {
+    let info = yukaExpiredInfo(r, c);
+    if (!info || !info.needAdjust) return '';
+    return `<div class="no-print" style="margin:0 0 12px; padding:12px 14px; border:2px solid #fca5a5; background:#fff7f7; border-radius:10px; font-size:13.5px; line-height:1.6; color:#7f1d1d; word-break:keep-all;">
+        <b>🍼 육아기근로단축 지원 종료 (마감일 ${r.freeEndDate}) — 자유수강권 한도 조정 필요</b><br>
+        마감일 이후에 수강한 과목은 모두 <b>수익자</b>로 들어가야 해요. 아래 분기별 자유수강 사용액을 보고, 마감일 이후 금액이 남아 있으면 그 과목의 자유수강 칸을 0원으로 고치거나 '지원 시작 시점(차시)'을 정리해 주세요.<br>
+        <span style="color:#475569;">분기별 자유수강 사용: ${info.perQ.length ? info.perQ.join(' · ') : '없음'}</span><br>
+        <button type="button" onclick="applyYukaLimitOne('${r.id}')" style="margin-top:6px; padding:7px 14px; border-radius:8px; border:none; background:#b91c1c; color:white; font-weight:800; cursor:pointer;">확인을 마쳤어요 → 자유수강권 한도를 ${formatMoney(info.used)}(사용액)으로 맞추기</button>
+        <span style="font-size:12px; color:#64748b;">(지금 한도 ${formatMoney(info.limit)})</span></div>`;
+}
+function applyYukaLimitOne(id) {
+    let r = db.find(x => x.id == id); if (!r) return;
+    let info = yukaExpiredInfo(r); if (!info || !info.needAdjust) return;
+    if (!confirm(`${r.name} 학생의 자유수강권 총 한도를 ${formatMoney(info.limit)} → ${formatMoney(info.used)}(지금까지 사용액)으로 줄일까요?`)) return;
+    r.freeLimit = info.used;
+    let nt = neisList.find(s => String(s.grade) === String(r.grade) && String(s.classNum) === String(r.classNum) && String(s.studentNum) === String(r.studentNum));
+    if (nt) nt.freeLimit = info.used;
+    persistData(); persistNeisList();
+    showDetailModal(id); renderGrid();
+}
 </script>
 </body>
 </html>
