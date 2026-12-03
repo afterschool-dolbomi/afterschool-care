@@ -831,7 +831,60 @@
         .rf-results div { font-size: 12px !important; padding: 9px 12px !important; }
         .rf-prev { margin-top: 10px; font-size: 11.5px; line-height: 1.6; font-weight: 700; }
         .rf-prev:empty { display: none; }
-        .rf-mf { width: 100%; margin-top: 10px; height: 36px; border-radius: 8px; border: 1px solid #cbd5e1; background: #fff; color: #475569; font-weight: 700; font-size: 11.5px; cursor: pointer; }
+        /* ✨ [v21.1] '선택한 차에서 우선 환불'을 버튼 대신 켜고 끄는 스위치로 */
+        .rf-mf { display: flex; align-items: center; gap: 8px; width: 100%; margin-top: 12px; padding: 4px 2px; border: 0; background: transparent; color: #334155; font-weight: 700; font-size: 12.5px; cursor: pointer; text-align: left; font-family: inherit; }
+        .rf-mf .sw { position: relative; width: 38px; height: 22px; border-radius: 11px; background: #cbd5e1; flex-shrink: 0; transition: background 0.15s; }
+        .rf-mf .sw i { position: absolute; left: 3px; top: 3px; width: 16px; height: 16px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(15,23,42,0.3); transition: left 0.15s; }
+        .rf-mf.on .sw { background: #b45309; }
+        .rf-mf.on .sw i { left: 19px; }
+        .rf-mf .st { color: #94a3b8; font-size: 11.5px; font-weight: 600; white-space: nowrap; }
+        .rf-mf.on .tx { color: #92400e; font-weight: 800; }
+        .rf-mf.on .st { color: #b45309; }
+        .rf-mf .q { margin-left: auto; color: #94a3b8; font-size: 14px; padding: 0 2px; }
+        .rf-mf .q:hover { color: #1e3a5f; }
+        .rf-mf:focus-visible .sw { outline: 2px solid #93c5fd; outline-offset: 2px; }
+        .rf-mat-hint { margin-top: 6px; font-size: 11.5px; line-height: 1.55; color: #92400e; background: #fffbeb; border: 1px solid #fde68a; border-radius: 7px; padding: 5px 8px; font-weight: 700; }
+        .rf-mat-hint:empty { display: none; }
+        /* ✨ [v21.1] 담은 환불 목록 / 적용된 환불 내역 - 카드 두 개 */
+        .rf-grid { background: #f1f5f9; padding: 12px 14px 16px; box-sizing: border-box; }
+        .rf-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; width: max-content; min-width: 100%; box-sizing: border-box; margin-bottom: 14px; box-shadow: 0 1px 2px rgba(15,23,42,0.05); }
+        .rf-card .rf-tbl th { top: 0; }
+        .rf-card-h { display: flex; align-items: center; gap: 8px; padding: 12px 14px; border-bottom: 1px solid #e2e8f0; position: sticky; left: 0; width: max-content; max-width: 100%; box-sizing: border-box; }
+        .rf-card-h .t { font-size: 15px; font-weight: 800; color: #0f172a; white-space: nowrap; }
+        .rf-card-sub { font-size: 12px; color: #94a3b8; font-weight: 600; white-space: nowrap; margin-left: 4px; }
+        .rf-cnt { font-size: 12px; font-weight: 800; padding: 2px 9px; border-radius: 999px; white-space: nowrap; }
+        .rf-cnt.wait { background: #fde68a; color: #92400e; }
+        .rf-cnt.done { background: #dcfce7; color: #15803d; }
+        .rf-card-wait { border: 2px solid #fcd34d; width: 100%; min-width: 0; position: sticky; left: 0; }
+        .rf-wscroll { overflow-x: auto; }
+        .rf-card-wait .rf-card-h { background: #fffbeb; border-radius: 10px 10px 0 0; width: 100%; max-width: none; position: static; }
+        .rf-card-wait .rf-tbl th { position: static; background: #fef9c3; }
+        .rf-card-wait .rf-tbl tr.tot td { position: static; }
+        .rf-card-wait .rf-tbl tr.wait td { background: #fff; }
+        .rf-card-wait .rf-tbl tr.wait td.rfc { background: #fff5f5; }
+        .rf-card-wait.empty { border-style: dashed; border-width: 1.5px; box-shadow: none; }
+        .rf-card-wait.empty .rf-card-h { border-bottom: 0; border-radius: 10px; }
+        .rf-card-wait .rf-sp2 { flex: 1; }
+        .rf-wclear { height: 32px; padding: 0 12px; border-radius: 8px; border: 1px solid #cbd5e1; background: #fff; color: #475569; font-size: 13px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+        .rf-wclear:hover { background: #fee2e2; border-color: #fca5a5; color: #b91c1c; }
+        .rf-wfoot { display: flex; align-items: center; gap: 14px; padding: 10px 14px; border-top: 1px solid #fde68a; background: #fffbeb; border-radius: 0 0 10px 10px; font-size: 14px; color: #475569; }
+        .rf-wfoot b { color: #b91c1c; font-weight: 800; }
+        .rf-card-wait .rf-apply { margin-left: auto; }
+        .rf-card-done .rf-tbl tr.tot td { bottom: 0; }
+        body.dark-mode .rf-grid { background: #111827 !important; }
+        body.dark-mode .rf-card { background: #1f2937; border-color: #374151; }
+        body.dark-mode .rf-card-h { border-bottom-color: #374151; }
+        body.dark-mode .rf-card-h .t { color: #f9fafb; }
+        body.dark-mode .rf-card-wait { border-color: #a16207; }
+        body.dark-mode .rf-card-wait .rf-card-h, body.dark-mode .rf-wfoot { background: #3a3118; border-color: #a16207; color: #e5e7eb; }
+        body.dark-mode .rf-card-wait .rf-tbl th { background: #4a3a12 !important; }
+        body.dark-mode .rf-card-wait .rf-tbl tr.wait td { background: #1f2937; }
+        body.dark-mode .rf-wclear { background: #374151; border-color: #4b5563; color: #e5e7eb; }
+        body.dark-mode .rf-mf { color: #e5e7eb; }
+        body.dark-mode .rf-mf .sw { background: #4b5563; }
+        body.dark-mode .rf-mf.on .sw { background: #d97706; }
+        body.dark-mode .rf-mf.on .tx { color: #fcd34d; }
+        body.dark-mode .rf-mat-hint { background: #3a3118; border-color: #a16207; color: #fde68a; }
         .rf-add { width: 100%; margin-top: 10px; height: 46px; border: 0; border-radius: 8px; background: #1e3a5f; color: #fff; font-weight: 800; font-size: 14px; cursor: pointer; }
         .rf-add:hover { background: #0f172a; }
         .rf-help { margin: 12px 16px 0; font-size: 12px; color: #64748b; line-height: 1.6; }
@@ -1613,14 +1666,18 @@
             <input type="text" id="rfSearch" class="rf-search" placeholder="🔍 학생 이름·학번·과목 검색" oninput="rfRender()">
             <span class="rf-bardiv"></span>
             <div class="rf-chagrp" id="rfChaBar" style="display:none;"></div>
-            <span class="rf-barlb">상태</span>
-            <div class="rf-chips" id="rfStatChips"></div>
-            <span class="rf-bardiv"></span>
             <span class="rf-barlb">돌려받는 곳</span>
             <div class="rf-chips" id="rfFundChips"></div>
         </div>
         <div class="rf-split">
-            <div class="rf-grid"><table class="rf-tbl" id="rfTbl"></table></div>
+            <div class="rf-grid">
+                <!-- ✨ [v21.1] 담은 환불(적용 전)과 적용된 환불을 표 두 개로 나눔 -->
+                <section class="rf-card rf-card-wait" id="rfWaitCard"></section>
+                <section class="rf-card rf-card-done">
+                    <div class="rf-card-h"><span class="t">✅ 적용된 환불 내역</span><span class="rf-cnt done" id="rfDoneCnt"></span><span class="rf-card-sub">위쪽 분기 탭·검색·돌려받는 곳 필터는 이 표에 적용돼요</span></div>
+                    <table class="rf-tbl" id="rfTbl"></table>
+                </section>
+            </div>
             <aside class="rf-side" id="rfSide">
                 <div class="rf-side-h">↩ 환불 담기</div>
                 <div class="rf-mode" id="rfModeTabs">
@@ -1653,11 +1710,12 @@
                         <div><div class="rf-lb">사유</div><input type="text" id="rqaReason" class="rf-in" placeholder="선택 입력"></div>
                     </div>
                     <div class="rf-g2">
-                        <div><div class="rf-lb">교재비 환불</div><input type="number" id="rqaGy" class="rf-in" placeholder="0"></div>
-                        <div><div class="rf-lb">재료비 환불</div><input type="number" id="rqaJ" class="rf-in" placeholder="0"></div>
+                        <div><div class="rf-lb">교재비 환불</div><input type="number" id="rqaGy" class="rf-in" placeholder="0" oninput="this.dataset.auto=''"></div>
+                        <div><div class="rf-lb">재료비 환불</div><input type="number" id="rqaJ" class="rf-in" placeholder="0" oninput="this.dataset.auto=''"></div>
                     </div>
+                    <div id="rqaMatHint" class="rf-mat-hint"></div>
                     <div id="rqaAutoPreview" class="rf-prev"></div>
-                    <button type="button" id="rqaMonthFirstBtn" class="rf-mf" onclick="toggleMonthFirst('rqa')">⬜ 선택한 차에서 우선 환불 (꺼짐)</button>
+                    <button type="button" id="rqaMonthFirstBtn" class="rf-mf" role="switch" aria-checked="false" onclick="toggleMonthFirst('rqa')"><span class="sw"><i></i></span><span class="tx">선택한 차에서 우선 환불</span><span class="st">꺼짐 = 중도환불</span><span class="q" title="설명 보기" onclick="event.stopPropagation(); rfOpenMfHelp()">ⓘ</span></button>
                     <button type="button" class="rf-add" onclick="addRqaToCart()">담기 ←</button>
                 </div>
 
@@ -1681,17 +1739,18 @@
                         <div><div class="rf-lb">사유</div><input type="text" id="riaReason" class="rf-in" placeholder="선택 입력"></div>
                     </div>
                     <div class="rf-g2">
-                        <div><div class="rf-lb">교재비 환불</div><input type="number" id="riaGy" class="rf-in" placeholder="0"></div>
-                        <div><div class="rf-lb">재료비 환불</div><input type="number" id="riaJ" class="rf-in" placeholder="0"></div>
+                        <div><div class="rf-lb">교재비 환불</div><input type="number" id="riaGy" class="rf-in" placeholder="0" oninput="this.dataset.auto=''"></div>
+                        <div><div class="rf-lb">재료비 환불</div><input type="number" id="riaJ" class="rf-in" placeholder="0" oninput="this.dataset.auto=''"></div>
                     </div>
+                    <div id="riaMatHint" class="rf-mat-hint"></div>
                     <div id="riaAutoPreview" class="rf-prev"></div>
-                    <button type="button" id="riaMonthFirstBtn" class="rf-mf" onclick="toggleMonthFirst('ria')">⬜ 선택한 차에서 우선 환불 (꺼짐)</button>
+                    <button type="button" id="riaMonthFirstBtn" class="rf-mf" role="switch" aria-checked="false" onclick="toggleMonthFirst('ria')"><span class="sw"><i></i></span><span class="tx">선택한 차에서 우선 환불</span><span class="st">꺼짐 = 중도환불</span><span class="q" title="설명 보기" onclick="event.stopPropagation(); rfOpenMfHelp()">ⓘ</span></button>
                     <button type="button" class="rf-add" onclick="addRiaToCart()">담기 ←</button>
                 </div>
 
                 <div class="rf-help">
-                    담은 항목은 왼쪽 표 맨 위에 <b>'적용 전'</b>으로 쌓이고, 아래 <b>[전체 적용]</b>을 눌러야 반영돼요.
-                    <details>
+                    담은 항목은 왼쪽 <b>'담은 환불 목록'</b>에 쌓이고, 그 표의 <b>[전체 적용]</b>을 눌러야 반영돼요.
+                    <details id="rfMfHelp">
                         <summary>'선택한 차에서 우선 환불'이 뭔가요?</summary>
                         <b>꺼짐(기본·중도환불)</b>: 환불이 그 차 금액을 넘으면 뒤 차는 전부 환불하고, 그 차는 <b>다닌 만큼만 청구</b>합니다.<br>
                         <b>켜짐(우선 환불)</b>: 선택한 차에서 먼저 환불하고, 남은 금액은 다음 차에서 환불합니다. (예: 입원했다가 3차에 다시 다니는 경우)<br>
@@ -10178,14 +10237,16 @@ function updateG3LimitTotal() {
             // 분기 탭
             let tabs = [['all', '전체 분기']];
             for (let q = 1; q <= maxQuarter; q++) tabs.push([q, q + '분기']);
+            // ✨ [v21.1] 담은 환불(적용 전)은 위쪽 '담은 환불 목록' 표에 필터 없이 모두, 적용된 환불은 아래 표에 (분기 탭·차·돌려받는 곳·검색 필터 적용)
+            let waits = rfRows.filter(x => x.st === 'wait'), doneAll = rfRows.filter(x => x.st !== 'wait');
             document.getElementById('rfTabs').innerHTML = tabs.map(([k, label]) => {
-                let n = rfRows.filter(x => k === 'all' || x.q === k).length; // 환불 건수
+                let n = doneAll.filter(x => k === 'all' || x.q === k).length; // 적용된 환불 건수
                 return `<button type="button" class="rf-tab${S.q === k ? ' on' : ''}" onclick="rfPickQ(${k === 'all' ? "'all'" : k})">${label}${n ? `<span class="n">${n}건</span>` : ''}</button>`;
             }).join('');
 
-            // 상태·지원금 필터
+            // 차·지원금 필터 (적용된 환불 표에만)
             // ✨ 분기 탭을 고르면 바로 아래 줄에서 수강전취소·1차·2차·3차로 나눠 볼 수 있음 (전체 분기에서는 숨김)
-            let inQ = rfRows.filter(x => S.q === 'all' || x.q === S.q);
+            let inQ = doneAll.filter(x => S.q === 'all' || x.q === S.q);
             const chaKey = x => (x.st === 'conv' && x.month === 'pre') ? 'none' : (x.month === 'pre' ? 'pre' : ((x.month === undefined || x.month === null || x.month === '') ? 'none' : Number(x.month)));
             let chaBar = document.getElementById('rfChaBar');
             if (S.q === 'all') { S.cha = []; chaBar.style.display = 'none'; }
@@ -10203,29 +10264,21 @@ function updateG3LimitTotal() {
                 chaBar.style.display = 'flex';
             }
             let byQ = inQ.filter(x => !S.cha.length || S.cha.includes(chaKey(x)));
-            const stOk = (x, st) => st === 'all' || (st === 'wait' ? x.st === 'wait' : x.st !== 'wait');
-            document.getElementById('rfStatChips').innerHTML = [['all', '전체'], ['wait', '적용 전'], ['done', '적용됨']].map(([k, label]) =>
-                `<button type="button" class="rf-chip${S.st === k ? ' on' : ''}" onclick="rfPick('st','${k}')">${label}<b>${byQ.filter(x => stOk(x, k)).length}</b></button>`).join('');
-            let bySt = byQ.filter(x => stOk(x, S.st));
-            document.getElementById('rfFundChips').innerHTML = `<button type="button" class="rf-chip${S.fund === 'all' ? ' on' : ''}" onclick="rfPick('fund','all')">전체<b>${bySt.length}</b></button>`
-                + defs.map(d => `<button type="button" class="rf-chip f-${d.k}${S.fund === d.k ? ' on' : ''}" onclick="rfPick('fund','${d.k}')">${d.chip} 환불<b>${bySt.filter(x => rfFundAmt(x, d.k) > 0).length}</b></button>`).join('');
-            let rows = bySt.filter(x => S.fund === 'all' || rfFundAmt(x, S.fund) > 0);
+            document.getElementById('rfFundChips').innerHTML = `<button type="button" class="rf-chip${S.fund === 'all' ? ' on' : ''}" onclick="rfPick('fund','all')">전체<b>${byQ.length}</b></button>`
+                + defs.map(d => `<button type="button" class="rf-chip f-${d.k}${S.fund === d.k ? ' on' : ''}" onclick="rfPick('fund','${d.k}')">${d.chip} 환불<b>${byQ.filter(x => rfFundAmt(x, d.k) > 0).length}</b></button>`).join('');
+            let rows = byQ.filter(x => S.fund === 'all' || rfFundAmt(x, S.fund) > 0);
             let kw = (document.getElementById('rfSearch').value || '').trim();
             if (kw) rows = rows.filter(x => {
                 let r = x.r;
                 return String(r.name || '').includes(kw) || `${r.grade}-${r.classNum}-${r.studentNum}`.includes(kw) || `${r.grade}${r.classNum}${r.studentNum}`.includes(kw) || String(x.sub.name || '').includes(kw);
             });
 
-            // 표
-            let h = '<thead><tr><th class="rn"></th><th class="st">상태</th><th>학번</th><th>이름</th><th>과목</th><th>' + (S.q === 'all' ? '분기·차' : '차') + '</th><th>환불 차시</th><th>강사료</th><th>수용비</th><th>수강료</th><th>교재비</th><th>재료비</th><th class="rfh">환불 합계</th><th>돌려받는 곳</th><th>사유</th><th>적용일</th><th>관리</th></tr></thead><tbody>';
-            let T = { fg: 0, fs: 0, su: 0, gy: 0, j: 0 };
-            rows.forEach((x, i) => {
-                let r = x.r, v = rfView(x, S.fund), total = v.su + v.gy + v.j, wait = x.st === 'wait';
-                T.fg += v.fg; T.fs += v.fs; T.su += v.su; T.gy += v.gy; T.j += v.j;
-                let stat = wait ? '<span class="rf-stat rf-st-wait">담음 · 적용 전</span>' : (x.st === 'conv' ? '<span class="rf-stat rf-st-conv">지원금 전환</span>' : '<span class="rf-stat rf-st-done">적용됨</span>');
-                let notes = x.notes.map(n => `<div class="rf-note ${n[0]}">${n[1]}</div>`).join('');
+            // 한 줄 그리기 (두 표 공용)
+            const rowHtml = (x, i, fund, showQ) => {
+                let r = x.r, v = rfView(x, fund), total = v.su + v.gy + v.j, wait = x.st === 'wait';
+                let notes = x.notes.map(n => `<div class="rf-note ${n[0]}">${n[1]}</div>`).join('') + (x.st === 'conv' ? '<div class="rf-note o">🔄 지원금 전환</div>' : '');
                 let split = (v.fg + v.fs > 0);
-                let srcList = defs.filter(d => rfFundAmt(x, d.k) > 0 && (S.fund === 'all' || S.fund === d.k));
+                let srcList = defs.filter(d => rfFundAmt(x, d.k) > 0 && (fund === 'all' || fund === d.k));
                 let src = srcList.map(d => `<span class="rf-src s-${d.k}">${wait ? '예상 · ' : ''}${d.label}${srcList.length > 1 ? ' ' + rfFundAmt(x, d.k).toLocaleString() : ''}</span>`).join('');
                 if (!src) src = wait ? '<span class="rf-src s-none">적용하면 정해져요</span>' : '<span class="zero">—</span>';
                 // ✨ [v20.8] 지원금이 2개 이상(수익자 + 자유수강/초3)인 학생은 '돌려받는 곳'을 눌러 다른 지원금으로 바꿀 수 있음
@@ -10240,30 +10293,53 @@ function updateG3LimitTotal() {
                 let act = wait ? `<button type="button" class="rf-act" onclick="removeRefundCartItem(${x.idx})">✕ 빼기</button>`
                     : (x.st === 'done' && x.li >= 0 ? `<button type="button" class="rf-act" onclick="rfUndo('${r.id}', ${x.q}, ${x.sIdx}, ${x.li})">↩ 되돌리기</button>`
                         : `<button type="button" class="rf-act" onclick="showDetailModal('${r.id}')">상세창에서</button>`);
-                h += `<tr class="${wait ? 'wait' : (x.st === 'conv' ? 'conv' : '')}"><td class="rn">${i + 1}</td><td class="c st">${stat}</td><td class="c">${r.grade}-${r.classNum}-${r.studentNum}</td>`
+                return `<tr class="${wait ? 'wait' : (x.st === 'conv' ? 'conv' : '')}"><td class="rn">${i + 1}</td><td class="c">${r.grade}-${r.classNum}-${r.studentNum}</td>`
                     + `<td><a class="rf-name" onclick="showDetailModal('${r.id}')" title="학생 상세창 열기">${rfEsc(r.name)}</a></td>`
                     + `<td>${rfEsc(x.sub.name)}${notes}</td>`
-                    + `<td class="c">${S.q === 'all' ? x.q + '분기 ' : ''}${rfMonthLabel(x)}${x.monthFirst ? '<div class="rf-note o">차 우선환불</div>' : ''}</td>`
+                    + `<td class="c">${showQ ? x.q + '분기 ' : ''}${rfMonthLabel(x)}${x.monthFirst ? '<div class="rf-note o">차 우선환불</div>' : ''}</td>`
                     + `<td class="num">${sess}</td>`
                     + `<td class="num">${split ? num(v.fg) : '<span class="zero">—</span>'}</td><td class="num">${split ? num(v.fs) : '<span class="zero">—</span>'}</td><td class="num">${num(v.su)}</td>`
                     + `<td class="num">${gyCell}</td><td class="num">${jCell}</td><td class="num rfc">${total.toLocaleString()}</td>`
-                    + `<td>${src}</td><td>${reason}</td><td class="c" style="color:#64748b;">${rfEsc(x.date) || '—'}</td><td class="c">${act}</td></tr>`;
-            });
-            if (!rows.length) {
-                h += `<tr><td colspan="17" class="rf-empty">${rfRows.length ? '이 조건에 맞는 환불이 없어요.<br>위쪽 분기 탭이나 필터를 바꿔 보세요.' : '아직 환불 내역이 없어요.<br>오른쪽 <b>환불 담기</b>에서 분기·차·과목을 골라 담아 보세요.'}</td></tr>`;
+                    + `<td>${src}</td><td>${reason}</td>` + (wait ? '' : `<td class="c" style="color:#64748b;">${rfEsc(x.date) || '—'}</td>`) + `<td class="c">${act}</td></tr>`;
+            };
+            const head = (wait, showQ) => '<thead><tr><th class="rn"></th><th>학번</th><th>이름</th><th>과목</th><th>' + (showQ ? '분기·차' : '차') + '</th><th>환불 차시</th><th>강사료</th><th>수용비</th><th>수강료</th><th>교재비</th><th>재료비</th><th class="rfh">환불 합계</th><th>돌려받는 곳</th><th>사유</th>' + (wait ? '' : '<th>적용일</th>') + '<th>관리</th></tr></thead><tbody>';
+            const sumRow = (arr, fund, wait) => {
+                let T = { fg: 0, fs: 0, su: 0, gy: 0, j: 0 };
+                arr.forEach(x => { let v = rfView(x, fund); T.fg += v.fg; T.fs += v.fs; T.su += v.su; T.gy += v.gy; T.j += v.j; });
+                let nStu = new Set(arr.map(x => x.r.id)).size;
+                return `<tr class="tot"><td class="rn">Σ</td><td colspan="5" class="c">합계 ${arr.length}건${wait ? ` (학생 ${nStu}명)` : ''}</td><td class="num">${num(T.fg)}</td><td class="num">${num(T.fs)}</td><td class="num">${num(T.su)}</td><td class="num">${num(T.gy)}</td><td class="num">${num(T.j)}</td><td class="num rfc">${(T.su + T.gy + T.j).toLocaleString()}</td><td colspan="${wait ? 3 : 4}"></td></tr>`;
+            };
+            const sumOf = arr => arr.reduce((t, x) => t + x.su + x.gy + x.j, 0);
+
+            // ① 담은 환불 목록 (적용 전)
+            let wc = document.getElementById('rfWaitCard');
+            if (!waits.length) {
+                wc.className = 'rf-card rf-card-wait empty';
+                wc.innerHTML = `<div class="rf-card-h"><span class="t">📥 담은 환불 목록</span><span class="rf-card-sub">비어 있어요. 오른쪽 <b>환불 담기</b>에서 담으면 여기에 쌓이고, <b>[전체 적용]</b>을 눌러야 반영돼요.</span></div>`;
             } else {
-                h += `<tr class="tot"><td class="rn">Σ</td><td colspan="6" class="c">합계 ${rows.length}건</td><td class="num">${num(T.fg)}</td><td class="num">${num(T.fs)}</td><td class="num">${num(T.su)}</td><td class="num">${num(T.gy)}</td><td class="num">${num(T.j)}</td><td class="num rfc">${(T.su + T.gy + T.j).toLocaleString()}</td><td colspan="4"></td></tr>`;
+                wc.className = 'rf-card rf-card-wait';
+                let wh = head(true, true);
+                waits.forEach((x, i) => { wh += rowHtml(x, i, 'all', true); });
+                wh += sumRow(waits, 'all', true) + '</tbody>';
+                wc.innerHTML = `<div class="rf-card-h"><span class="t">📥 담은 환불 목록</span><span class="rf-cnt wait">적용 전 ${waits.length}건</span><span class="rf-card-sub">아직 반영되지 않았어요. 금액·사유를 확인하고 [전체 적용]을 눌러 주세요</span><span class="rf-sp2"></span><button type="button" class="rf-wclear" onclick="clearRefundCart()">🧹 비우기</button></div>`
+                    + `<div class="rf-wscroll"><table class="rf-tbl" id="rfWaitTbl">${wh}</table></div>`
+                    + `<div class="rf-wfoot"><span>담은 환불 <b>${waits.length}</b>건 · 합계 <b>${sumOf(waits).toLocaleString()}</b>원</span><button type="button" class="rf-apply" id="rfApplyBtn" onclick="applyRefundCart()">전체 적용</button></div>`;
             }
+
+            // ② 적용된 환불 내역
+            let h = head(false, S.q === 'all');
+            rows.forEach((x, i) => { h += rowHtml(x, i, S.fund, S.q === 'all'); });
+            if (!rows.length) {
+                h += `<tr><td colspan="16" class="rf-empty">${doneAll.length ? '이 조건에 맞는 적용된 환불이 없어요.<br>위쪽 분기 탭이나 필터를 바꿔 보세요.' : '아직 적용된 환불이 없어요.<br>오른쪽 <b>환불 담기</b>에서 담고, 위쪽 담은 환불 목록에서 <b>[전체 적용]</b>을 누르면 여기에 쌓여요.'}</td></tr>`;
+            } else h += sumRow(rows, S.fund, false);
             document.getElementById('rfTbl').innerHTML = h + '</tbody>';
+            document.getElementById('rfDoneCnt').textContent = `${rows.length}건`;
 
             // 아래 상태 줄
-            let waits = rfRows.filter(x => x.st === 'wait'), dones = byQ.filter(x => x.st !== 'wait');
-            const sumOf = arr => arr.reduce((t, x) => t + x.su + x.gy + x.j, 0);
+            let dones = byQ;
             let fundSum = defs.map(d => `<span class="fs-${d.k}">${d.sum} <b>${dones.reduce((t, x) => t + rfFundAmt(x, d.k), 0).toLocaleString()}</b></span>`).join(' · ');
             document.getElementById('rfStatus').innerHTML =
-                `<span>적용 전 <b>${waits.length}</b>건 · <b>${sumOf(waits).toLocaleString()}</b>원</span>`
-                + `<button type="button" class="rf-apply" id="rfApplyBtn" onclick="applyRefundCart()"${refundCart.length ? '' : ' disabled'}>전체 적용</button>`
-                + (refundCart.length ? '<button type="button" class="rf-clear" onclick="clearRefundCart()">🧹 담은 것 비우기</button>' : '')
+                `<span>담은 환불(적용 전) <b>${waits.length}</b>건 · <b>${sumOf(waits).toLocaleString()}</b>원</span>`
                 + `<span class="sep"></span><span>${S.q === 'all' ? '전체 분기' : S.q + '분기' + (S.cha.length ? ' ' + S.cha.slice().sort((a, b) => String(a === 'pre' ? 0 : (a === 'none' ? 9 : a)).localeCompare(String(b === 'pre' ? 0 : (b === 'none' ? 9 : b)))).map(k => k === 'pre' ? '수강전취소' : (k === 'none' ? '차 미지정' : k + '차')).join('·') : '')} 적용됨 <b>${dones.length}</b>건 · <b>${sumOf(dones).toLocaleString()}</b>원</span>`
                 + `<span>${fundSum}</span><div class="rf-sp"></div><span class="ok">● 자동 저장됨</span>`;
         }
@@ -11368,7 +11444,7 @@ function updateG3LimitTotal() {
                function showRefundToast(count) {
             let el = document.getElementById('refundToast');
             if (!el) return;
-            el.innerText = `학생 ${count}명을 담았어요.\n왼쪽 표의 '적용 전' 줄을 확인하고 [전체 적용]을 눌러 주세요`;
+            el.innerText = `학생 ${count}명을 담았어요.\n왼쪽 '담은 환불 목록'을 확인하고 [전체 적용]을 눌러 주세요`;
             el.style.transition = '';
             el.style.display = 'block';
             el.style.opacity = '1';
@@ -11414,6 +11490,7 @@ function updateG3LimitTotal() {
         }
         // ✨ '수강전 취소' 선택 시, 과목목록관리에 등록된 이 분기 총 차시를 환불 차시 수에 자동 입력
         function autoFillRqaPreCancelSessions() {
+            rfAutoMatRqa(); // ✨ [v21.1] 수강전취소면 교재비·재료비도 자동으로
             if (rqaState.month !== 'pre' || !rqaState.subject) return;
             let sub = savedSubjects.find(x => x.name === rqaState.subject);
             let total = sub ? getSubjectTotalSessions(sub, rqaState.q) : 0;
@@ -11494,6 +11571,12 @@ function updateG3LimitTotal() {
                 let btn = document.getElementById(key + 'MonthFirstBtn');
                 if (!btn) return;
                 let on = !!monthFirstState[key];
+                if (btn.querySelector('.sw')) { // ✨ [v21.1] 스위치 모양 (환불 관리 화면)
+                    btn.classList.toggle('on', on);
+                    btn.setAttribute('aria-checked', on ? 'true' : 'false');
+                    let st = btn.querySelector('.st'); if (st) st.textContent = on ? '켜짐 = 이 차부터 먼저 환불' : '꺼짐 = 중도환불';
+                    return;
+                }
                 btn.innerHTML = on ? '✅ 선택한 차에서 우선 환불 (켜짐)' : '⬜ 선택한 차에서 우선 환불 (꺼짐)';
                 btn.style.background = on ? '#92400e' : 'white';
                 btn.style.color = on ? 'white' : '#475569';
@@ -11501,6 +11584,53 @@ function updateG3LimitTotal() {
             }
             function toggleMonthFirst(key) { monthFirstState[key] = !monthFirstState[key]; renderMonthFirstBtn(key); }
             function resetMonthFirst(key) { monthFirstState[key] = false; renderMonthFirstBtn(key); }
+            function rfOpenMfHelp() { let d = document.getElementById('rfMfHelp'); if (!d) return; d.open = true; d.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
+
+            // ✨ [v21.1] 수강전취소 = 모든 금액 취소 → 과목 목록 관리의 이 분기 교재비·재료비를 자동으로 적어 줌
+            //   · 한 명씩: 그 학생이 실제로 낸 금액(이미 환불한 몫 제외)보다 많이 적히지 않게 맞춤 (교재 미신청 학생은 0원)
+            //   · 여러 명: 칸에는 과목 목록 금액이 적히고, 담을 때 학생마다 실제로 낸 금액까지만 담음
+            //   · 다른 차를 고르면, 자동으로 적은 값(직접 고치지 않은 값)은 다시 비움
+            function rfMasterMat(name, q) {
+                let sub = savedSubjects.find(x => x.name === name);
+                let f = sub && sub.fees && sub.fees[q];
+                return { gy: f ? toNum(f.gy) : 0, j: f ? toNum(f.j) : 0 };
+            }
+            function rfSetMatInputs(prefix, gy, j, hint) {
+                let gEl = document.getElementById(prefix + 'Gy'), jEl = document.getElementById(prefix + 'J'), hEl = document.getElementById(prefix + 'MatHint');
+                if (!gEl || !jEl) return;
+                if (gy === null) { // 자동으로 적었던 값만 비움
+                    if (gEl.dataset.auto === '1') { gEl.value = ''; gEl.dataset.auto = ''; }
+                    if (jEl.dataset.auto === '1') { jEl.value = ''; jEl.dataset.auto = ''; }
+                    if (hEl) hEl.innerHTML = '';
+                    return;
+                }
+                if (gEl.value === '' || gEl.dataset.auto === '1') { gEl.value = gy > 0 ? gy : ''; gEl.dataset.auto = '1'; }
+                if (jEl.value === '' || jEl.dataset.auto === '1') { jEl.value = j > 0 ? j : ''; jEl.dataset.auto = '1'; }
+                if (hEl) hEl.innerHTML = hint || '';
+            }
+            function rfAutoMatRqa() {
+                if (rqaState.month !== 'pre' || !rqaState.subject || !rqaState.q) { rfSetMatInputs('rqa', null); return; }
+                let m = rfMasterMat(rqaState.subject, rqaState.q);
+                rfSetMatInputs('rqa', m.gy, m.j, (m.gy + m.j > 0)
+                    ? `📘 수강전취소라 과목 목록의 ${rqaState.q}분기 금액을 적었어요 (교재비 ${m.gy.toLocaleString()}원 · 재료비 ${m.j.toLocaleString()}원).<br>학생마다 실제로 낸 금액까지만 담겨요. (교재 미신청 학생은 0원)`
+                    : `📘 과목 목록에 ${rqaState.q}분기 교재비·재료비가 없어요. 받은 금액이 있으면 직접 적어 주세요.`);
+            }
+            function rfAutoMatRia() {
+                let sIdxVal = (document.getElementById('riaSubjectSelect') || {}).value;
+                if (riaState.month !== 'pre' || !riaState.studentId || !riaState.q || sIdxVal === '' || sIdxVal == null) { rfSetMatInputs('ria', null); return; }
+                let r = db.find(x => x.id == riaState.studentId);
+                let s = r && r[`q${riaState.q}`] && r[`q${riaState.q}`].subs[Number(sIdxVal)];
+                if (!s) { rfSetMatInputs('ria', null); return; }
+                let m = rfMasterMat(s.name, riaState.q);
+                let leftGy = Math.max(0, toNum(s.gy) - toNum(s.rGy)), leftJ = Math.max(0, toNum(s.j) - toNum(s.rJ));
+                let gy = Math.min(m.gy, leftGy), j = Math.min(m.j, leftJ);
+                let note = [];
+                if (m.gy > 0 && gy < m.gy) note.push(leftGy > 0 ? `교재비는 이 학생이 낸 ${leftGy.toLocaleString()}원까지만` : '교재비는 이 학생이 내지 않아 0원');
+                if (m.j > 0 && j < m.j) note.push(leftJ > 0 ? `재료비는 이 학생이 낸 ${leftJ.toLocaleString()}원까지만` : '재료비는 이 학생이 내지 않아 0원');
+                rfSetMatInputs('ria', gy, j, (m.gy + m.j > 0)
+                    ? `📘 수강전취소라 과목 목록의 ${riaState.q}분기 금액을 적었어요 (교재비 ${m.gy.toLocaleString()}원 · 재료비 ${m.j.toLocaleString()}원).` + (note.length ? `<br>${note.join(', ')} 적었어요.` : '')
+                    : `📘 과목 목록에 ${riaState.q}분기 교재비·재료비가 없어요. 받은 금액이 있으면 직접 적어 주세요.`);
+            }
 
             function addRqaToCart() {
             if (!rqaState.q) return alert('분기를 선택해주세요.');
@@ -11518,7 +11648,12 @@ function updateG3LimitTotal() {
                 let sIdx = Number(sIdxStr);
                 let r = db.find(x => x.id == rid);
                 if (!r) return;
-            refundCart.push({ studentId: rid, studentLabel: `${r.grade}-${r.classNum}-${r.studentNum} ${r.name}`, q: rqaState.q, month: rqaState.month, sIdx, subjectName: rqaState.subject, sessionCount, gy, j, reason, monthFirst: monthFirstState.rqa });
+                let gyI = gy, jI = j;
+                if (rqaState.month === 'pre') { // ✨ [v21.1] 수강전취소: 학생마다 실제로 낸 교재비·재료비까지만 (교재 미신청 학생은 0원)
+                    let s0 = r[`q${rqaState.q}`] && r[`q${rqaState.q}`].subs[sIdx];
+                    if (s0) { gyI = Math.min(gy, Math.max(0, toNum(s0.gy) - toNum(s0.rGy))); jI = Math.min(j, Math.max(0, toNum(s0.j) - toNum(s0.rJ))); }
+                }
+            refundCart.push({ studentId: rid, studentLabel: `${r.grade}-${r.classNum}-${r.studentNum} ${r.name}`, q: rqaState.q, month: rqaState.month, sIdx, subjectName: rqaState.subject, sessionCount, gy: gyI, j: jI, reason, monthFirst: monthFirstState.rqa });
             });
             rfShowPending(rqaState.q);
             renderRefundCartTable();
@@ -11564,6 +11699,7 @@ function updateG3LimitTotal() {
         }
         // ✨ '수강전 취소' 선택(또는 이미 선택된 상태에서 과목 변경) 시, 과목목록관리의 이 분기 총 차시를 자동 입력
             function onRiaSubjectChange() {
+            rfAutoMatRia(); // ✨ [v21.1] 수강전취소면 교재비·재료비도 자동으로
             if (riaState.month === 'pre') {
                 let sIdxVal = document.getElementById('riaSubjectSelect').value;
                 if (sIdxVal !== '') {
@@ -11620,6 +11756,7 @@ function updateG3LimitTotal() {
             riaState.q = q;
             renderRiaQuarterBtns();
             renderRiaSubjectSelect();
+            rfAutoMatRia();
         }
         function renderRiaSubjectSelect() {
             let sel = document.getElementById('riaSubjectSelect');
@@ -11650,6 +11787,8 @@ function updateG3LimitTotal() {
             document.getElementById('riaSessionCount').value = '';
             document.getElementById('riaGy').value = '';
             document.getElementById('riaJ').value = '';
+            document.getElementById('riaGy').dataset.auto = ''; document.getElementById('riaJ').dataset.auto = '';
+            document.getElementById('riaMatHint').innerHTML = '';
             document.getElementById('riaReason').value = '';
             document.getElementById('riaAutoPreview').innerText = '';
             showRefundToast(1);
