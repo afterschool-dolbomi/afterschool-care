@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>방과후 지원금 돌보미 V22.3</title>
+    <title>방과후 지원금 돌보미 V22.4</title>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap">
    <script src="https://unpkg.com/lucide@1.67.0/dist/umd/lucide.js"></script>
     <script defer src="https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.3.0/exceljs.min.js"></script>
@@ -1901,6 +1901,65 @@ body.dark-mode .qc-row-lk td { background: #2b2410; }
 #qcToast { position: fixed; left: 50%; top: 150px; transform: translate(-50%, -10px); background: rgba(15,23,42,.92); color: #fff; padding: 11px 20px; border-radius: 10px; font-size: 13.5px; font-weight: 700; z-index: 100035; opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; }
 #qcToast.show { opacity: 1; transform: translate(-50%, 0); }
 
+/* ===== [v22.4] 상세 필터 ===== */
+#filterPanelWrap.fp { position: fixed; top: 0; right: 0; height: 100%; width: 360px; max-width: 100vw; z-index: 500; display: flex; flex-direction: column; background: #f8fafc; color: #1e293b; box-shadow: -12px 0 30px rgba(15,23,42,.22); transform: translateX(100%); opacity: 0; pointer-events: none; transition: transform .25s ease, opacity .2s ease; font-family: inherit; }
+#filterPanelWrap.fp.open { transform: translateX(0); opacity: 1; pointer-events: auto; }
+.fp svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.fp-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; padding: 18px 20px 14px; background: #1e3a5f; color: #fff; border-bottom: 3px solid #d4af37; flex: none; }
+.fp-title { font-size: 17px; font-weight: 800; letter-spacing: -.2px; }
+.fp-sub { font-size: 12px; color: #cbd5e1; margin-top: 3px; }
+.fp-x { width: 32px; height: 32px; border-radius: 8px; border: 1px solid rgba(255,255,255,.3); background: transparent; color: #fff; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; flex: none; }
+.fp-x:hover { background: rgba(255,255,255,.12); }
+.fp-x svg { width: 16px; height: 16px; }
+.fp-body { flex: 1; overflow-y: auto; padding: 14px 16px 18px; }
+.fp-sec { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 12px 12px 12px; margin-bottom: 12px; }
+.fp-h { display: flex; align-items: center; gap: 7px; font-size: 13.5px; font-weight: 800; color: #1e3a5f; margin-bottom: 10px; }
+.fp-h svg { width: 16px; height: 16px; color: #64748b; flex: none; }
+.fp-h small { margin-left: auto; font-size: 11px; font-weight: 600; color: #94a3b8; }
+.fp-grid { display: grid; gap: 6px; }
+.fp-grid.g6 { grid-template-columns: repeat(3, 1fr); }
+.fp-grid.g2 { grid-template-columns: 1fr 1fr; }
+.fp-chip { position: relative; display: flex; align-items: center; min-height: 34px; cursor: pointer; margin: 0; }
+.fp-chip.wide { grid-column: 1 / -1; }
+.fp-chip input { position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none; }
+.fp-chip > span { flex: 1; display: flex; align-items: center; justify-content: center; text-align: center; padding: 7px 8px; border: 1.5px solid #e2e8f0; border-radius: 9px; background: #fff; font-size: 12.5px; font-weight: 700; color: #475569; line-height: 1.3; transition: border-color .12s, background .12s, color .12s; word-break: keep-all; }
+.fp-chip:hover > span { border-color: #94a3b8; }
+.fp-chip input:focus-visible + span { outline: 2px solid #2563eb; outline-offset: 1px; }
+.fp-chip input:checked + span { border-color: var(--fc, #1e3a5f); background: var(--fb, #1e3a5f); color: var(--ft, #fff); }
+.fp-chip input:checked + span::before { content: '✓'; margin-right: 5px; font-weight: 900; }
+.fp-chip.g3 { --fc: #0284c7; --fb: #e0f2fe; --ft: #075985; }
+.fp-chip.fr { --fc: #7c3aed; --fb: #ede9fe; --ft: #5b21b6; }
+.fp-chip.du { --fc: #6366f1; --fb: #e0e7ff; --ft: #3730a3; }
+.fp-chip.sk { --fc: #dc2626; --fb: #fee2e2; --ft: #991b1b; }
+.fp-chip.st0 { --fc: #64748b; --fb: #f1f5f9; --ft: #334155; }
+.fp-chip.st1 { --fc: #b45309; --fb: #fef3c7; --ft: #92400e; }
+.fp-chip.st2 { --fc: #dc2626; --fb: #fee2e2; --ft: #991b1b; }
+.fp-chip.rf { --fc: #e11d48; --fb: #ffe4e6; --ft: #9f1239; }
+.fp-chip.bg, .fp-chip.ra, .fp-chip.mn, .fp-chip.tr, .fp-chip.yk { --fc: #1e3a5f; --fb: #e8eef6; --ft: #1e3a5f; }
+.fp-note { font-size: 11.5px; color: #94a3b8; margin-top: 8px; }
+.fp-sel { width: 100%; padding: 8px 10px; border-radius: 9px; border: 1.5px solid #cbd5e1; background: #fff; color: #1e293b; font-size: 13px; font-family: inherit; }
+.fp-sel:focus { outline: none; border-color: #1e3a5f; }
+.fp-foot { flex: none; display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-top: 1px solid #e2e8f0; background: #fff; }
+#fpCount { flex: 1; font-size: 12.5px; font-weight: 700; color: #64748b; }
+#fpCount b { color: #1e3a5f; }
+.fp-reset { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 9px; border: 1px solid #cbd5e1; background: #fff; color: #334155; font-weight: 700; font-size: 12.5px; cursor: pointer; }
+.fp-reset:hover { background: #f1f5f9; }
+.fp-reset svg { width: 14px; height: 14px; }
+.fp-badge { display: inline-flex; align-items: center; justify-content: center; min-width: 17px; height: 17px; padding: 0 5px; margin-left: 5px; border-radius: 999px; background: #d4af37; color: #1e293b; font-size: 11px; font-weight: 800; line-height: 1; }
+body.dark-mode #filterPanelWrap.fp { background: #0f172a; color: #e2e8f0; }
+body.dark-mode .fp-sec { background: #1e293b; border-color: #334155; }
+body.dark-mode .fp-h { color: #e2e8f0; }
+body.dark-mode .fp-chip > span { background: #0f172a; border-color: #334155; color: #cbd5e1; }
+body.dark-mode .fp-chip:hover > span { border-color: #64748b; }
+body.dark-mode .fp-chip input:checked + span { background: var(--fc); border-color: var(--fc); color: #fff; }
+body.dark-mode .fp-chip.st0 { --fc: #64748b; }
+body.dark-mode .fp-chip.bg, body.dark-mode .fp-chip.ra, body.dark-mode .fp-chip.mn, body.dark-mode .fp-chip.tr, body.dark-mode .fp-chip.yk { --fc: #2563eb; }
+body.dark-mode .fp-sel, body.dark-mode .fp-reset { background: #0f172a; border-color: #475569; color: #e2e8f0; }
+body.dark-mode .fp-foot { background: #1e293b; border-color: #334155; }
+body.dark-mode #fpCount b { color: #93c5fd; }
+/* 필터 창이 열려 있을 때는 챗봇 버튼이 창을 가리지 않게 숨김 */
+body:has(#filterPanelWrap.open) #dbChatFab { opacity: 0; pointer-events: none; }
+
 </style>
 </head>
 <body>
@@ -2535,7 +2594,7 @@ body.dark-mode .qc-row-lk td { background: #2b2410; }
     <!-- ✨ [v21.3] 위쪽 남색 메뉴 : 예전 왼쪽 메뉴의 버튼을 모두 여기로 옮김 (버튼 이름·기능 그대로) -->
     <div class="tm-bar">
         <div class="brand tm-brand">
-            <div class="brand-top"><span class="brand-version">V22.3</span><span id="dataYearBadge" title="지금 명단이 몇 학년도 자료인지 표시합니다. 금액은 이 학년도 설정으로 계산돼요."></span></div>
+            <div class="brand-top"><span class="brand-version">V22.4</span><span id="dataYearBadge" title="지금 명단이 몇 학년도 자료인지 표시합니다. 금액은 이 학년도 설정으로 계산돼요."></span></div>
             <div class="brand-title">방과후 지원금 돌보미</div>
         </div>
         <nav class="tm-menu tabs">
@@ -2866,74 +2925,7 @@ body.dark-mode .qc-row-lk td { background: #2b2410; }
 
 		
        <!-- 🎯 상세 필터창 (오른쪽 스르륵 패널) -->
-<div id="filterPanelWrap" style="position:fixed; top:0; right:0; height:100%; width:320px; background:var(--sidebar-bg); padding:0; z-index:500; box-shadow:-10px 0 25px rgba(0,0,0,0.25); transform:translateX(100%); opacity:0; pointer-events:none; transition:transform 0.35s ease, opacity 0.35s ease; overflow-y:auto; color: white;">
-    <div style="background:linear-gradient(135deg, #1e3a5f, #0f172a); padding:22px 24px 18px; position:sticky; top:0; z-index:2; border-bottom:2px solid #d4af37;">
-                <button onclick="resetAllFilters()"
-            onmouseover="this.querySelector('span').style.opacity='1'; this.querySelector('span').style.visibility='visible';"
-            onmouseout="this.querySelector('span').style.opacity='0'; this.querySelector('span').style.visibility='hidden';"
-            style="position:absolute; top:14px; right:48px; background:none; border:none; color:#94a3b8; cursor:pointer; padding:4px; display:flex; align-items:center;">
-            <i data-lucide="filter-x" style="width:18px; height:18px;"></i>
-            <span style="visibility:hidden; opacity:0; position:absolute; top:28px; right:0; background:#111827; color:#fff; font-size:11px; font-weight:400; padding:5px 9px; border-radius:5px; white-space:nowrap; transition:opacity 0.15s; pointer-events:none;">필터 초기화</span>
-        </button>
-        <button onclick="toggleFilterPanel()" style="position:absolute; top:16px; right:16px; background:none; border:none; color:#94a3b8; font-size:20px; cursor:pointer;">✕</button>
-        <div style="font-size:17px; font-weight:800; color:white;">🎯 상세 필터 설정</div>
-        <div style="font-size:11px; color:#94a3b8; margin-top:4px;">원하는 조건으로 학생 명단을 좁혀보세요</div>
-    </div>
-    <div style="padding:20px 24px;">
-
-    <!-- 과목 필터 (과목별 보기에서만 실제로 적용됨) - 가장 많이 쓰는 필터라 맨 위로 배치 -->
-    <div class="stat-section" id="fltSubjSec">
-        <div class="stat-title" style="color: #60a5fa;">📚 과목 필터 (과목별 보기 전용)</div>
-        <div style="background: rgba(255, 255, 255, 0.05); padding: 14px; border-radius: 8px;">
-            <select id="filterSubject" onchange="onFilterSubjectChange()" style="width:100%; padding:8px; border-radius:6px; border:2px solid #d4af37; background:#1f2937; color:white; font-size:13px;">
-                <option value="">모든 과목</option>
-            </select>
-        </div>
-    </div>
-    
-   <!-- 학년 필터 -->
-    <div class="stat-section">
-        <div class="stat-title" style="color: #60a5fa;">📌 학년 필터 (복수 선택 가능)</div>
-        <div style="display: flex; flex-direction: column; gap: 10px; font-size: 14px; background: rgba(255, 255, 255, 0.05); padding: 14px; border-radius: 8px;">
-            <label style="cursor: pointer;"><input type="checkbox" name="fltGrade" value="1" onchange="renderGrid()"> 1학년</label>
-            <label style="cursor: pointer;"><input type="checkbox" name="fltGrade" value="2" onchange="renderGrid()"> 2학년</label>
-            <label style="cursor: pointer;"><input type="checkbox" name="fltGrade" value="3" onchange="renderGrid()"> 3학년</label>
-            <label style="cursor: pointer;"><input type="checkbox" name="fltGrade" value="4" onchange="renderGrid()"> 4학년</label>
-            <label style="cursor: pointer;"><input type="checkbox" name="fltGrade" value="5" onchange="renderGrid()"> 5학년</label>
-            <label style="cursor: pointer;"><input type="checkbox" name="fltGrade" value="6" onchange="renderGrid()"> 6학년</label>
-        </div>
-    </div>
-
-    <!-- 지원금 상태 필터 -->
-    <div class="stat-section">
-        <div class="stat-title" style="color: #60a5fa;">💡 지원금 상태 필터</div>
-        <div style="display: flex; flex-direction: column; gap: 10px; font-size: 14px; background: rgba(255, 255, 255, 0.05); padding: 14px; border-radius: 8px;">
-          <div style="font-size:11px; color:#94a3b8; margin-bottom:6px;">✔️ 여러개 동시 선택 가능 (예: 수익자 + 지원금 소진 → 이번 분기 전액 수익자로 낸 학생 전부 보기)</div>
-            <label style="cursor: pointer;"><input type="checkbox" name="fltStatus" value="지원금 미사용" onchange="renderGrid()"> 지원금 미사용</label>
-<label style="cursor: pointer;"><input type="checkbox" name="fltStatus" value="지원금 소진" onchange="renderGrid()"> 지원금 소진(전체 수익자변환)</label>
-            <label style="cursor: pointer; margin-left:16px; font-size:12.5px;"><input type="checkbox" name="fltStatus" value="초3지원금 소진" onchange="renderGrid()"> ㄴ <span id="fltG3ShortLabel">초3지원금</span>만 소진(수익자)</label>
-            <label style="cursor: pointer; margin-left:16px; font-size:12.5px;"><input type="checkbox" name="fltStatus" value="자유수강 소진" onchange="renderGrid()"> ㄴ 자유수강만 소진(수익자)</label>
-            <label style="cursor: pointer;"><input type="checkbox" name="fltStatus" value="지원금 초과" onchange="renderGrid()"> 지원금 초과</label>
-            <label style="cursor: pointer;"><input type="checkbox" name="fltStatus" value="일부 수익자" onchange="renderGrid()"> 일부 수익자(지원금 남았지만 구조상 일부 수익자)</label>
-            <label style="cursor: pointer;"><input type="checkbox" name="fltStatus" value="수익자" onchange="renderGrid()"> 수익자</label>
-            <label style="cursor: pointer;"><input type="checkbox" name="fltStatus" value="환불발생" onchange="renderGrid()"> 환불발생</label>
-        </div>
-    </div>
-
-   <!-- 수강권 종류 필터 -->
-    <div class="stat-section">
-        <div class="stat-title" style="color: #60a5fa;">🎟️ 수강권 필터</div>
-        <div style="display: flex; flex-direction: column; gap: 10px; font-size: 14px; background: rgba(255, 255, 255, 0.05); padding: 14px; border-radius: 8px;">
-          <label style="cursor: pointer;"><input type="radio" name="fltFund" value="" checked onchange="renderGrid()"> 전체 보기</label>
-            <label style="cursor: pointer;"><input type="radio" name="fltFund" value="free" onchange="renderGrid()"> 자유수강권 (중복포함)</label>
-            <label style="cursor: pointer;"><input type="radio" name="fltFund" value="g3" onchange="renderGrid()"> <span id="fltG3Label">초3지원금</span> (중복포함)</label>
-            <label style="cursor: pointer;"><input type="radio" name="fltFund" value="dual" onchange="renderGrid()"> 자유 + <span id="fltG3Label2">초3</span> 중복</label>
-            <label style="cursor: pointer;"><input type="radio" name="fltFund" value="beneficiary" onchange="renderGrid()"> 수익자만 보기</label>
-        </div>
-    </div>
-
-</div>
-</div>
+<div id="filterPanelWrap" class="fp" role="dialog" aria-label="상세 필터"><div class="fp-head"><div><div class="fp-title">상세 필터</div><div class="fp-sub">조건에 맞는 학생만 표에 보여요</div></div><button type="button" class="fp-x" onclick="toggleFilterPanel()" title="닫기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div class="fp-body"><section class="fp-sec" id="fltSubjSec"><div class="fp-h"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>과목 <small>과목별 보기에서만</small></div><select id="filterSubject" class="fp-sel" onchange="onFilterSubjectChange(); fpBadge();"><option value="">모든 과목</option></select></section><section class="fp-sec"><div class="fp-h"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg>학년 <small>여러 개 고를 수 있어요</small></div><div class="fp-grid g6"><label class="fp-chip "><input type="checkbox" name="fltGrade" value="1" onchange="fpChanged()"><span>1학년</span></label><label class="fp-chip "><input type="checkbox" name="fltGrade" value="2" onchange="fpChanged()"><span>2학년</span></label><label class="fp-chip "><input type="checkbox" name="fltGrade" value="3" onchange="fpChanged()"><span>3학년</span></label><label class="fp-chip "><input type="checkbox" name="fltGrade" value="4" onchange="fpChanged()"><span>4학년</span></label><label class="fp-chip "><input type="checkbox" name="fltGrade" value="5" onchange="fpChanged()"><span>5학년</span></label><label class="fp-chip "><input type="checkbox" name="fltGrade" value="6" onchange="fpChanged()"><span>6학년</span></label></div></section><section class="fp-sec"><div class="fp-h"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h3"/></svg>지원금 종류</div><div class="fp-grid g2"><label class="fp-chip all"><input type="radio" name="fltFund" value="" checked onchange="fpChanged()"><span>전체</span></label><label class="fp-chip g3"><input type="radio" name="fltFund" value="g3" onchange="fpChanged()"><span><span id="fltG3Label">초3지원금</span></span></label><label class="fp-chip fr"><input type="radio" name="fltFund" value="free" onchange="fpChanged()"><span>자유수강권</span></label><label class="fp-chip du"><input type="radio" name="fltFund" value="dual" onchange="fpChanged()"><span>자유수강 + <span id="fltG3Label2">초3</span></span></label><label class="fp-chip sk wide"><input type="radio" name="fltFund" value="beneficiary" onchange="fpChanged()"><span>수익자 (지원금 없음)</span></label></div><div class="fp-note">초3·자유수강은 둘 다 받는 학생도 함께 보여요</div></section><section class="fp-sec"><div class="fp-h"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>지원금 쓰는 상태 <small>여러 개 = 하나라도 맞으면</small></div><div class="fp-grid g2"><label class="fp-chip st0"><input type="checkbox" name="fltStatus" value="지원금 미사용" onchange="fpChanged()"><span>아직 안 씀</span></label><label class="fp-chip st1"><input type="checkbox" name="fltStatus" value="지원금 소진" onchange="fpChanged()"><span>다 씀 (소진)</span></label><label class="fp-chip st2"><input type="checkbox" name="fltStatus" value="지원금 초과" onchange="fpChanged()"><span>넘침 (초과)</span></label><label class="fp-chip sk"><input type="checkbox" name="fltStatus" value="일부 수익자" onchange="fpChanged()"><span>일부 수익자</span></label><label class="fp-chip g3 wide"><input type="checkbox" name="fltStatus" value="초3지원금 소진" onchange="fpChanged()"><span><span id="fltG3ShortLabel">초3지원금</span>만 받는데 전액 수익자</span></label><label class="fp-chip fr wide"><input type="checkbox" name="fltStatus" value="자유수강 소진" onchange="fpChanged()"><span>자유수강만 받는데 전액 수익자</span></label></div><div class="fp-note">분기를 고르면 그 분기 상태, 1년 전체면 1년 상태로 골라요</div></section><section class="fp-sec"><div class="fp-h"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>수강 특징 <small>여러 개 = 하나라도 맞으면</small></div><div class="fp-grid g2"><label class="fp-chip rf"><input type="checkbox" name="fltFeat" value="refund" onchange="fpChanged()"><span>환불 있음</span></label><label class="fp-chip bg"><input type="checkbox" name="fltFeat" value="bogang" onchange="fpChanged()"><span>보강 있음</span></label><label class="fp-chip ra"><input type="checkbox" name="fltFeat" value="ratio" onchange="fpChanged()"><span>중간부터 지원</span></label><label class="fp-chip mn"><input type="checkbox" name="fltFeat" value="manual" onchange="fpChanged()"><span>금액 직접 입력</span></label><label class="fp-chip tr"><input type="checkbox" name="fltFeat" value="transfer" onchange="fpChanged()"><span>전입 · 전출</span></label><label class="fp-chip yk"><input type="checkbox" name="fltFeat" value="yuka" onchange="fpChanged()"><span>육아기 근로단축</span></label></div></section></div><div class="fp-foot"><span id="fpCount">필터 없음</span><button type="button" class="fp-reset" onclick="resetAllFilters()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>모두 풀기</button></div></div>
 		   
 		   
 		   
@@ -8326,6 +8318,7 @@ function toggleStatusPanel() {
                 if(fFund === 'g3' && !r.hasG3) return false;
                 if(fFund === 'dual' && !(r.hasG3 && r.hasFree)) return false;
                 if(fFund === 'beneficiary' && (r.hasG3 || r.hasFree)) return false;
+                if (typeof fpFeatMatch === 'function' && !fpFeatMatch(r, c)) return false; // ✨ [v22.4] 수강 특징
                 
                 return true;
             });
@@ -14007,7 +14000,7 @@ function updateG3LimitTotal() {
                         const metaWs = wb.addWorksheet('_meta');
                         metaWs.state = 'veryHidden';
                         metaWs.getCell('A1').value = 'edusync_meta';
-                        metaWs.getCell('B1').value = JSON.stringify({ dataYear: bkYear, maxQuarter: maxQuarter, yearly: yearlySettings[bkYear] || getYearSetting(bkYear), version: 'V22.3', qclose: (typeof qcExport === 'function') ? qcExport(bkYear) : null });
+                        metaWs.getCell('B1').value = JSON.stringify({ dataYear: bkYear, maxQuarter: maxQuarter, yearly: yearlySettings[bkYear] || getYearSetting(bkYear), version: 'V22.4', qclose: (typeof qcExport === 'function') ? qcExport(bkYear) : null });
                     } catch (e) {}
                     const buffer = await wb.xlsx.writeBuffer();
                     saveAs(new Blob([buffer]), `방과후세로형정산백업_${bkYear}학년도_${todayLocal()}.xlsx`);
@@ -17042,7 +17035,7 @@ function resetAllFilters() {
     document.getElementById('filterSubject').value = '';
     subjChipSel.clear(); // ✨ [v20.4] 과목 버튼 선택도 함께 해제
     document.querySelectorAll('input[name="fltGrade"]').forEach(el => el.checked = false);
-    document.querySelectorAll('input[name="fltStatus"]').forEach(el => el.checked = false);
+    document.querySelectorAll('input[name="fltStatus"], input[name="fltFeat"]').forEach(el => el.checked = false);
     let fundAll = document.querySelector('input[name="fltFund"][value=""]');
     if (fundAll) fundAll.checked = true;
     renderGrid();
@@ -21803,6 +21796,52 @@ function qcTodo() {
     var last = need[need.length - 1];
     return { t: need.join('·') + '분기 마감이 아직이에요', d: '마감하면 금액이 꽉 잠겨서 바뀌지 않아요', go: 'qcAskLock(' + last + ')' };
 }
+
+// ===================== ✨ [v22.4] 상세 필터 =====================
+// 수강 특징 필터 (환불·보강·중간부터 지원·직접 입력·전입전출·육아기) - 고른 것 중 하나라도 맞으면 보임
+function fpQList() { var all = ['q1', 'q2', 'q3', 'q4', 'q5', 'q6'].slice(0, maxQuarter); return (typeof currentTab !== 'undefined' && currentTab !== 'all') ? [currentTab] : all; }
+function fpSubs(r) { var out = []; fpQList().forEach(function (q) { ((r[q] && r[q].subs) || []).forEach(function (s) { if (s) out.push(s); }); }); return out; }
+var FP_FEAT = {
+    refund: function (r) { return fpSubs(r).some(function (s) { return toNum(s.rSu) > 0 || toNum(s.rGy) > 0 || toNum(s.rJ) > 0 || toNum(s.rG) > 0 || toNum(s.rS) > 0; }); },
+    bogang: function (r) { return fpSubs(r).some(function (s) { return Array.isArray(s.bogangLog) && s.bogangLog.length > 0; }); },
+    ratio: function (r) { return fpSubs(r).some(function (s) { return s.sessionRatioEnabled && toNum(s.totalSessions) > 0 && (s.name || toNum(s.su)); }); },
+    manual: function (r) { return fpSubs(r).some(function (s) { return ['mG3Su', 'mG3Gy', 'mG3J', 'mFreeSu', 'mFreeGy', 'mFreeJ', 'mSuikSu', 'mSuikGy', 'mSuikJ'].some(function (k) { return s[k] !== undefined; }); }); },
+    transfer: function (r) { return !!(r.transferIn || r.transferOut); },
+    yuka: function (r) { return !!(r.hasFree && r.freeTier === '육아기근로단축'); }
+};
+function fpFeatMatch(r, c) {
+    var on = Array.from(document.querySelectorAll('input[name="fltFeat"]:checked')).map(function (e) { return e.value; });
+    if (!on.length) return true;
+    return on.some(function (k) { return FP_FEAT[k] && FP_FEAT[k](r, c); });
+}
+// 켜진 필터 수 · 보이는 학생 수
+function fpActiveN() {
+    var n = document.querySelectorAll('#filterPanelWrap input[name="fltGrade"]:checked, #filterPanelWrap input[name="fltStatus"]:checked, #filterPanelWrap input[name="fltFeat"]:checked').length;
+    var f = document.querySelector('input[name="fltFund"]:checked'); if (f && f.value) n++;
+    var sj = document.getElementById('filterSubject'); if (sj && sj.value && typeof viewMode !== 'undefined' && viewMode === 'subject') n++;
+    return n;
+}
+function fpBadge() {
+    var n = fpActiveN();
+    document.querySelectorAll('#btnFilterView, .tm-filter-btn').forEach(function (b) {
+        var bd = b.querySelector('.fp-badge');
+        if (n && !bd) { b.insertAdjacentHTML('beforeend', '<span class="fp-badge"></span>'); bd = b.querySelector('.fp-badge'); }
+        if (bd) { if (n) bd.textContent = n; else bd.remove(); }
+    });
+    var c = document.getElementById('fpCount');
+    if (c) {
+        var rows = document.querySelectorAll('#tBody tr[data-id], #tBody tr.data-row').length;
+        c.innerHTML = n ? '필터 <b>' + n + '개</b> 켜짐' : '필터 없음 · 모든 학생';
+    }
+}
+function fpChanged() { renderGrid(); }
+(function () {
+    var o = window.renderGrid;
+    if (o) window.renderGrid = function () { var r = o.apply(this, arguments); try { fpBadge(); } catch (e) {} return r; };
+    var oR = window.resetAllFilters;
+    if (oR) window.resetAllFilters = function () { var r = oR.apply(this, arguments); try { fpBadge(); } catch (e) {} return r; };
+})();
+setTimeout(fpBadge, 400);
 
 </script>
 </body>
