@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>방과후 지원금 돌보미 V22</title>
+    <title>방과후 지원금 돌보미 V22.1</title>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap">
    <script src="https://unpkg.com/lucide@1.67.0/dist/umd/lucide.js"></script>
     <script defer src="https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.3.0/exceljs.min.js"></script>
@@ -1570,6 +1570,104 @@ body.dark-mode .bg-help { background: #0f2a2a; border-color: #115e59; color: #cb
 body.dark-mode .bg-help b, body.dark-mode .bg-help-t, body.dark-mode .bg-h4s { color: #5eead4; }
 body.dark-mode .bg-help .ex { background: #0f172a; color: #cbd5e1; border-color: #115e59; }
 body.dark-mode .bg-help-n { color: #94a3b8; }
+/* ✨ [v22.1] 현재화면 저장·인쇄 */
+#pvPrintHead { display: none; }
+.pv-box { border: 1px solid #a7f3d0; background: #f0fdf4; border-radius: 10px; padding: 10px; display: flex; flex-direction: column; gap: 8px; }
+.pv-box .pv-h { font-size: 12.5px; font-weight: 700; color: #065f46; text-align: left; line-height: 1.5; }
+.pv-box .pv-h b { color: #047857; }
+.pv-box .pv-row { display: flex; gap: 8px; }
+.pv-box .pv-row button { flex: 1; height: 42px; font-size: 14px; border-radius: 6px; font-weight: 800; cursor: pointer; font-family: inherit; }
+.pv-box .pv-x { background: #10b981; color: #fff; border: none; }
+.pv-box .pv-p { background: #fff; color: #334155; border: 1px solid #cbd5e1; }
+.pv-box .pv-s { font-size: 11.5px; color: #64748b; text-align: left; }
+body.dark-mode .pv-box { background: #052e25; border-color: #065f46; } body.dark-mode .pv-box .pv-h { color: #a7f3d0; } body.dark-mode .pv-box .pv-h b { color: #6ee7b7; }
+body.dark-mode .pv-box .pv-p { background: #1f2937; color: #e5e7eb; border-color: #4b5563; } body.dark-mode .pv-box .pv-s { color: #94a3b8; }
+body.pv-measure #dataTable th, body.pv-measure #dataTable td { font-size: 10px !important; padding: 4px 6px !important; white-space: normal !important; word-break: keep-all !important; position: static !important; }
+body.pv-measure #dataTable .no-print { display: none !important; }
+body.pv-measure .table-wrapper { overflow: visible !important; }
+body.pv-measure #dataTable { width: max-content !important; min-width: 0 !important; }
+@media print {
+    @page { size: landscape; margin: 8mm; }
+    #pvPrintHead { display: flex !important; gap: 10px; align-items: baseline; font-size: 12px; color: #000; border-bottom: 2px solid #1e3a5f; padding-bottom: 4px; margin-bottom: 6px; }
+    #pvPrintHead span { margin-left: auto; font-size: 10.5px; color: #475569; }
+    .tm-bar, .tm-sub, #tmDD, #tvTourPop, .hd-wrap, #homeDash, #ttWrap, .sp-ticker, #sponsorTicker { display: none !important; }
+    .table-wrapper { zoom: var(--pv-zoom, 1); }
+    #tabBanner { padding-bottom: 6px !important; }
+    #tabBanner .no-print, #tabBanner button, #tabBanner .grade-chips, #tabBanner .subj-chips { display: none !important; }
+    #dataTable .sf-bar, #dataTable .hp-bar, #dataTable [class*="bar-track"] { display: none !important; }
+}
+body.pv-measure #dataTable col { width: auto !important; }
+body.pv-measure #dataTable th, body.pv-measure #dataTable td { min-width: 0 !important; width: auto !important; max-width: none !important; }
+@media print {
+    #dataTable col { width: auto !important; }
+    #dataTable th, #dataTable td { min-width: 0 !important; width: auto !important; max-width: none !important; }
+}
+/* ✨ [v22.1] 1·2·3차 버튼 자리 */
+.tm-chaslot { display: inline-flex; align-items: center; margin-left: 8px; }
+.tm-chaslot .cha-filter button { font-size: 13px; padding: 6px 12px; }
+/* ✨ [v22.1] 둘째 줄이 좁은 화면(1700px 아래)에서도 한 줄에 들어가게 */
+@media (max-width: 1700px) {
+    .tm-sub { gap: 12px !important; padding-left: 20px !important; padding-right: 16px !important; }
+    .tm-sub #tmWhere, .tm-sub #tmArrow { display: none !important; }
+    .tm-sub .tm-period .tab-btn { padding-left: 10px !important; padding-right: 10px !important; }
+    .tm-feeseg { margin-left: 4px !important; }
+    .tm-feeseg button { padding: 6px 9px !important; }
+    .tm-chaslot { margin-left: 4px !important; }
+    .tm-chaslot .cha-filter button { padding: 6px 9px !important; }
+    .tm-sub .tm-search { width: 100px !important; padding: 0 10px !important; }
+    .tm-sub .header-tools .upd-btn { padding-left: 10px !important; padding-right: 10px !important; }
+    .tm-sub .header-tools .toolbar-divider { margin-left: 6px !important; margin-right: 6px !important; }
+    .tm-sub .header-tools > button:not(.upd-btn) { padding-left: 8px !important; padding-right: 8px !important; }
+    .tm-sub .header-tools { gap: 4px !important; }
+}
+@media (max-width: 1320px) {
+    .tm-sub .tm-period .tab-btn { padding-left: 7px !important; padding-right: 7px !important; }
+    .tm-sub .tm-search { width: 84px !important; }
+    .tm-feeseg button, .tm-chaslot .cha-filter button { padding: 6px 7px !important; }
+}
+/* ✨ [v22.1] 둘째 줄 '학생별 보기 · 과목별 보기' 앞 아이콘 : 위 메뉴와 같은 선 아이콘 */
+.tm-where { display: inline-flex; align-items: center; gap: 6px; }
+.tm-where .tm-ic { width: 17px; height: 17px; margin: 0; vertical-align: 0; color: #1e3a5f; stroke-width: 2; }
+body.dark-mode .tm-where .tm-ic { color: #93c5fd; }
+.tm-homehint .tm-ic { width: 13px; height: 13px; margin: 0 2px 0 3px; vertical-align: -2px; }
+/* ✨ [v22.1] 제목 줄 아이콘 · 아이콘만 있는 버튼 */
+#tabBanner .tb-ic { width: 18px; height: 18px; margin: 0 6px 0 0; vertical-align: -3px; color: currentColor; stroke-width: 2.2; }
+.tm-iconly #darkModeLabel { display: none !important; }
+.tm-sub .header-tools > button.tm-iconly, .header-tools > button.tm-iconly { width: 34px; min-width: 34px; height: 32px; padding: 0 !important; display: inline-flex; align-items: center; justify-content: center; }
+.tm-iconly svg, .tm-iconly i { width: 18px !important; height: 18px !important; margin: 0 !important; }
+/* ✨ [v22.1] 확인할 일 명단 창 */
+#hdListModal { display: none; position: fixed; inset: 0; z-index: 1990; background: rgba(15, 23, 42, .55); align-items: center; justify-content: center; }
+#hdListModal .hdl-win { width: 640px; max-width: calc(100vw - 32px); max-height: 82vh; display: flex; flex-direction: column; background: var(--card-bg, #fff); border-radius: 14px; box-shadow: 0 25px 50px -12px rgba(0,0,0,.5); overflow: hidden; }
+#hdListModal .hdl-head { display: flex; align-items: center; padding: 14px 18px; background: #1e3a5f; color: #fff; font-size: 16px; }
+#hdListModal .hdl-x { margin-left: auto; background: none; border: none; color: #fff; font-size: 18px; cursor: pointer; }
+#hdListModal .hdl-note { padding: 10px 18px; font-size: 12.5px; color: var(--text-gray, #64748b); line-height: 1.6; border-bottom: 1px solid var(--border-color, #e2e8f0); }
+#hdListModal .hdl-body { overflow: auto; }
+#hdListModal .hdl-t { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+#hdListModal .hdl-t th { position: sticky; top: 0; background: var(--th-stick-bg, #f3f4f6); color: var(--text-dark); font-weight: 800; padding: 8px 6px; font-size: 12.5px; }
+#hdListModal .hdl-t td { padding: 8px 6px; text-align: center; border-bottom: 1px solid var(--border-color, #eef2f7); color: var(--text-dark); }
+#hdListModal .hdl-t .n { text-align: right; } #hdListModal .hdl-t .b { font-weight: 800; color: #b91c1c; }
+#hdListModal .hdl-t .nm { font-weight: 800; color: #1d4ed8; text-decoration: underline; }
+#hdListModal .hdl-t tbody tr { cursor: pointer; } #hdListModal .hdl-t tbody tr:hover td { background: rgba(59,130,246,.08); }
+#hdListModal .hdl-t tr.seen td { color: var(--text-gray, #94a3b8); } #hdListModal .hdl-t tr.seen .nm { color: #64748b; }
+#hdListModal .hdl-t .go { font-size: 12px; font-weight: 800; color: #2563eb; white-space: nowrap; } #hdListModal .hdl-t tr.seen .go { color: #16a34a; }
+#hdListModal .hdl-chip { font-size: 11.5px; font-weight: 800; padding: 2px 8px; border-radius: 999px; }
+#hdListModal .hdl-chip.g3 { background: #e0f2fe; color: #0369a1; } #hdListModal .hdl-chip.fr { background: #f3e8ff; color: #7e22ce; }
+#hdListModal .hdl-pct { font-weight: 800; color: #b91c1c; background: #fee2e2; border-radius: 6px; padding: 2px 6px; font-size: 12px; white-space: nowrap; }
+#hdListModal .hdl-foot { padding: 10px 18px; text-align: right; border-top: 1px solid var(--border-color, #e2e8f0); }
+#hdListModal .hdl-foot button { padding: 8px 20px; border-radius: 8px; border: 1px solid #cbd5e1; background: var(--card-bg, #fff); color: var(--text-dark); font-weight: 800; cursor: pointer; font-family: inherit; font-size: 13.5px; }
+body.dark-mode #hdListModal .hdl-t tbody tr:hover td { background: rgba(147,197,253,.1); } body.dark-mode #hdListModal .hdl-t .nm { color: #93c5fd; }
+/* ✨ [v22.1] 업무 흐름 : 차별 단계 */
+.hd-fs.cha .lb { letter-spacing: -0.3px; }
+.hd-fs.cha.now .tag { color: var(--sidebar-accent); opacity: 1; }
+.hd-fs-wait { color: var(--text-gray); opacity: 0.75; font-size: 11.5px; }
+.hd-fs-wait i { border-style: dashed !important; }
+/* ✨ [v22.1] 업무 흐름 : 긴 이름은 잘리지 않고 두 줄로 */
+#homeDash .hd-fs .lb { white-space: normal; overflow: visible; text-overflow: clip; line-height: 1.3; padding: 2px 0; word-break: keep-all; }
+/* ✨ [v22.1] 왼쪽 위 이름표 : 버전 옆에 학년도 (흰 글씨) */
+.brand-top { display: flex; align-items: baseline; gap: 14px; margin-bottom: 2px; white-space: nowrap; }
+.brand-top .brand-version { margin: 0 !important; }
+.tm-bar .tm-brand #dataYearBadge { margin: 0 !important; font-size: 11px; font-weight: 700; color: #fff; background: none; border: none; padding: 0; white-space: nowrap; }
+.tm-bar .tm-brand #dataYearBadge.peek { color: #fde68a; }
 
 </style>
 </head>
@@ -2205,9 +2303,8 @@ body.dark-mode .bg-help-n { color: #94a3b8; }
     <!-- ✨ [v21.3] 위쪽 남색 메뉴 : 예전 왼쪽 메뉴의 버튼을 모두 여기로 옮김 (버튼 이름·기능 그대로) -->
     <div class="tm-bar">
         <div class="brand tm-brand">
-            <span class="brand-version">V22</span>
+            <div class="brand-top"><span class="brand-version">V22.1</span><span id="dataYearBadge" title="지금 명단이 몇 학년도 자료인지 표시합니다. 금액은 이 학년도 설정으로 계산돼요."></span></div>
             <div class="brand-title">방과후 지원금 돌보미</div>
-            <div id="dataYearBadge" title="지금 명단이 몇 학년도 자료인지 표시합니다. 금액은 이 학년도 설정으로 계산돼요." style="margin-top:6px; font-size:12px; font-weight:800; color:#fde68a; background:rgba(253,230,138,0.12); border:1px solid rgba(253,230,138,0.35); padding:2px 8px; border-radius:999px; white-space:nowrap;"></div>
         </div>
         <nav class="tm-menu tabs">
             <button type="button" class="tm-nb on" id="tm-nav-home" data-nav="home" onclick="tmNav('home')" title="한눈에 보는 홈 (업무 흐름 · 확인할 일 · 최근 작업)"><svg class="tm-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg>홈</button>
@@ -2246,6 +2343,7 @@ body.dark-mode .bg-help-n { color: #94a3b8; }
                 <button type="button" data-f="0" class="on" onclick="setFeeView(false)">수강료 보기</button>
                 <button type="button" data-f="1" onclick="setFeeView(true)">강사료·수용비 보기</button>
             </div>
+            <span id="tmChaSlot" class="tm-chaslot" style="display:none;"></span>
             <span class="tm-homehint" id="tmHomeHint">학생 관리는 위 메뉴의 <b>👤 학생별</b> · <b>📚 과목별</b>에서 해요</span>
         </div>
         <div class="header-tools">
@@ -2255,8 +2353,8 @@ body.dark-mode .bg-help-n { color: #94a3b8; }
             <button class="btn-tool" onclick="toggleFilterPanel()" id="btnFilterView" title="상세 필터"><i data-lucide="filter"></i> 필터</button>
             <button class="btn-tool" onclick="toggleStatusPanel()" id="btnStatusView" title="현황 보기"><i data-lucide="layout-grid"></i> 현황</button>
             <div class="toolbar-divider"></div>
-            <button class="btn-tool" onclick="toggleDarkMode()" id="btnDarkMode" title="다크 모드"><i data-lucide="moon" id="iconMoon"></i><i data-lucide="sun" id="iconSun" style="display:none;"></i> <span id="darkModeLabel">다크모드</span></button>
-            <button class="btn-tool" onclick="toggleFundPopup()" id="btnFundInfo"><i data-lucide="info"></i> 지원금 안내</button>
+            <button class="btn-tool tm-iconly" onclick="toggleDarkMode()" id="btnDarkMode" title="다크모드 (어두운 화면)" aria-label="다크모드"><i data-lucide="moon" id="iconMoon"></i><i data-lucide="sun" id="iconSun" style="display:none;"></i> <span id="darkModeLabel">다크모드</span></button>
+            <button class="btn-tool tm-iconly" onclick="toggleFundPopup()" id="btnFundInfo" title="지원금 안내" aria-label="지원금 안내"><i data-lucide="info"></i></button>
         </div>
     </div>
 </header>
@@ -3021,8 +3119,11 @@ body.dark-mode .bg-help-n { color: #94a3b8; }
                 <button class="btn-save" style="background: white; width: 100%; height: 45px; font-size: 14px; border-radius: 6px; border: 2px solid #1e3a5f; color:#1e3a5f; font-weight:800;" onclick="closePrintExportModal(); openCalcChangeModal('backup');">🔍 금액 변동확인 (날짜별 과거 기록과 비교)</button>
                 <button class="btn-save" style="background: #b91c1c; width: 100%; height: 45px; font-size: 14px; border-radius: 6px;" onclick="closePrintExportModal(); openRefundRosterModal();">🧾 환불 내역 행정실 제출 명단</button>
                 <button class="btn-save" style="background: #0f766e; width: 100%; height: 45px; font-size: 14px; border-radius: 6px; border: 1px solid #d4af37;" onclick="closePrintExportModal(); openTuitionStatementModal();">📋 방과후 정산파일(N월 교육비) 저장</button>
-                <button class="btn-save" style="background: #10b981; width: 100%; height: 45px; font-size: 14px; border-radius: 6px;" onclick="closePrintExportModal(); exportCurrentViewExcel();">📥 현재화면 엑셀저장</button>
-                <button class="btn-tool" style="width: 100%; height: 45px; font-size: 14px; border-radius: 6px; border: 1px solid #d1d5db; background: #ffffff; display: flex; justify-content: center; align-items: center;" onclick="closePrintExportModal(); window.print();">🖨️ 종이 인쇄</button>
+                <div class="pv-box">
+                    <div class="pv-h">지금 보이는 표 그대로 저장·인쇄해요<br>지금 화면: <b id="pvNow"></b></div>
+                    <div class="pv-row"><button type="button" class="pv-x" onclick="closePrintExportModal(); exportCurrentViewExcel();">📥 현재화면 엑셀저장</button><button type="button" class="pv-p" onclick="printCurrentView();">🖨️ 종이 인쇄</button></div>
+                    <div class="pv-s">※ 보는 용도예요. 명단 백업은 ⚙ 설정·명단·백업의 6번으로 해 주세요.</div>
+                </div>
             </div>
         </div>
     </div>
@@ -7454,7 +7555,7 @@ function toggleStatusPanel() {
             let el = document.getElementById('dataYearBadge');
             if (!el) return;
             let y = getCurrentAcademicYear();
-            el.textContent = viewYearOverride ? `👀 ${y}학년도 자료 보는 중` : `📅 ${y}학년도 명단`;
+            el.textContent = viewYearOverride ? `${y}학년도 자료 보는 중` : `${y}학년도 명단`; el.classList.toggle('peek', !!viewYearOverride);
         }
 
         function getG3MaxGrade() {
@@ -8234,7 +8335,7 @@ function toggleStatusPanel() {
                document.getElementById('tabBanner').innerHTML = `
                     <div style="position:relative; display: flex; justify-content: space-between; align-items: center; gap: 12px; width: 100%; margin-bottom: -11px;">
                         <div style="display: flex; align-items: flex-start; flex-wrap: nowrap; gap: 8px; flex: 1; min-width: 0;">
-                            <span style="font-weight:700; font-size:16px; color:#8b5cf6; white-space:nowrap; flex-shrink:0; line-height:30px;">📋 ${currentTab === 'all' ? '전체 분기' : currentTab.replace('q','')+'분기'} 과목별 상세 현황${chaViewFilter !== 'all' ? ` <span style="color:#7c3aed;">· ${chaViewFilter}차 차시금액</span>` : ''}</span>
+                            <span style="font-weight:700; font-size:16px; color:var(--text-dark); white-space:nowrap; flex-shrink:0; line-height:30px;">📋 ${currentTab === 'all' ? '전체 분기' : currentTab.replace('q','')+'분기'} 과목별 상세 현황${chaViewFilter !== 'all' ? ` <span style="color:#7c3aed;">· ${chaViewFilter}차 차시금액</span>` : ''}</span>
                             ${chaViewFilter !== 'all' && chaMissingCount ? `<span class="cha-badge miss" title="과목 목록 관리에 이 분기 차시가 입력되지 않은 과목은 차별로 나눌 수 없어 '전체'에서만 보입니다.">⚠️차시 미입력 ${chaMissingCount}건 제외</span>` : ''}${chaViewFilter !== 'all' && chaEvenCount ? `<span class="cha-badge miss" title="과목 목록 관리에 이 분기 차시가 입력되지 않은 과목은 분기 수강료를 차마다 똑같이 나눠(10원 단위) 보여줘요. 이 과목들은 청구서에는 나오지 않아요. 차시를 입력하면 청구서와 같은 금액으로 바뀌어요.">⚠️차시 미입력 ${chaEvenCount}건: 똑같이 나눠 표시</span>` : ''}
                             ${subjChipHtml}
                         </div>
@@ -8308,7 +8409,6 @@ function toggleStatusPanel() {
                         ${isG3RefundOn ? `<th colspan="${isFeeViewOn ? 6 : 4}" class="text-center" style="${br} color:#dc2626; font-size:14px; background:#fef2f2;">${getG3LabelShort()} 환불내역</th>` : ''}
                         <th colspan="${isFeeViewOn ? 6 : 4}" class="text-center" style="${br} color:var(--color-free); font-size:14px;">자유수강 <button onclick="toggleFreeRefund()" class="no-print" style="font-size:11px; padding:3px 8px; border-radius:10px; border:1px solid var(--color-free); background:white; color:var(--color-free); cursor:pointer; margin-left:4px; vertical-align:middle;">${isFreeRefundOn ? '◀닫기' : '환불보기▶'}</button></th>
                         ${isFreeRefundOn ? `<th colspan="${isFeeViewOn ? 6 : 4}" class="text-center" style="${br} color:#dc2626; font-size:14px; background:#fef2f2;">자유수강 환불내역</th>` : ''}
-                        <th colspan="${isFeeViewOn ? 6 : 4}" class="text-center" style="${br} color:#10b981; font-size:14px;">총 지원금</th>
                         ${suikH1}
                         <th rowspan="2" class="text-center no-print" style="vertical-align:middle;" id="th-manage">관리</th>
                     </tr>
@@ -8317,7 +8417,6 @@ function toggleStatusPanel() {
                         ${isG3RefundOn ? `${isFeeViewOn ? `<th class="text-center" style="top:39px; padding:10px 4px; background:#fef2f2; color:#dc2626;">강사료</th><th class="text-center" style="top:39px; padding:10px 4px; background:#fef2f2; color:#dc2626;">수용비</th><th class="text-center" style="top:39px; padding:10px 4px; background:#fef2f2; color:#dc2626;">수강료</th>` : `<th class="text-center" style="top:39px; padding:10px 4px; background:#fef2f2; color:#dc2626;">수강료</th>`}<th class="text-center" style="top:39px; padding:10px 4px; background:#fef2f2; color:#dc2626;">교재비</th><th class="text-center" style="top:39px; padding:10px 4px; background:#fef2f2; color:#dc2626;">재료비</th><th class="text-center" style="${br} top:39px; font-weight:800; background:#fde8e8; color:#dc2626;">합계</th>` : ''}
                         ${isFeeViewOn ? `<th class="text-center" style="top:39px; padding:10px 4px;">강사료</th><th class="text-center" style="top:39px; padding:10px 4px;">수용비</th><th class="text-center" style="top:39px; padding:10px 4px;">수강료</th>` : `<th class="text-center" style="top:39px; padding:10px 4px;">수강료</th>`}<th class="text-center" style="top:39px; padding:10px 4px;">교재비</th><th class="text-center" style="top:39px; padding:10px 4px;">재료비</th><th class="text-center" style="${br} top:39px; font-weight:800;">합계</th>
                         ${isFreeRefundOn ? `${isFeeViewOn ? `<th class="text-center" style="top:39px; padding:10px 4px; background:#fef2f2; color:#dc2626;">강사료</th><th class="text-center" style="top:39px; padding:10px 4px; background:#fef2f2; color:#dc2626;">수용비</th><th class="text-center" style="top:39px; padding:10px 4px; background:#fef2f2; color:#dc2626;">수강료</th>` : `<th class="text-center" style="top:39px; padding:10px 4px; background:#fef2f2; color:#dc2626;">수강료</th>`}<th class="text-center" style="top:39px; padding:10px 4px; background:#fef2f2; color:#dc2626;">교재비</th><th class="text-center" style="top:39px; padding:10px 4px; background:#fef2f2; color:#dc2626;">재료비</th><th class="text-center" style="${br} top:39px; font-weight:800; background:#fde8e8; color:#dc2626;">합계</th>` : ''}
-                        ${isFeeViewOn ? `<th class="text-center" style="top:39px; padding:10px 4px;">강사료</th><th class="text-center" style="top:39px; padding:10px 4px;">수용비</th><th class="text-center" style="top:39px; padding:10px 4px;">수강료</th>` : `<th class="text-center" style="top:39px; padding:10px 4px;">수강료</th>`}<th class="text-center" style="top:39px; padding:10px 4px;">교재비</th><th class="text-center" style="top:39px; padding:10px 4px;">재료비</th><th class="text-center" style="${br} top:39px; font-weight:800;">총합계</th>
                         ${suikH2}
                     </tr>
                 `;
@@ -8405,12 +8504,6 @@ function toggleStatusPanel() {
                                 <td class="text-right" style="${br} color:var(--color-free); font-weight:800;">${sfM(row.freeTot)}</td>
                                 ${isFreeRefundOn ? `${isFeeViewOn ? `<td class="text-right" style="color:#dc2626; padding:8px 4px; background:#fef2f2;">${row.freeRefundFeeG > 0 ? sfM(row.freeRefundFeeG) : '-'}</td><td class="text-right" style="color:#dc2626; padding:8px 4px; background:#fef2f2;">${row.freeRefundFeeS > 0 ? sfM(row.freeRefundFeeS) : '-'}</td><td class="text-right" style="color:#dc2626; padding:8px 4px; background:#fef2f2;">${row.freeRefundSu > 0 ? sfM(row.freeRefundSu) : '-'}</td>` : `<td class="text-right" style="color:#dc2626; padding:8px 4px; background:#fef2f2;">${row.freeRefundSu > 0 ? sfM(row.freeRefundSu) : '-'}</td>`}<td class="text-right" style="color:#dc2626; padding:8px 4px; background:#fef2f2;">${row.freeRefundGy > 0 ? sfM(row.freeRefundGy) : '-'}</td><td class="text-right" style="color:#dc2626; padding:8px 4px; background:#fef2f2;">${row.freeRefundJ > 0 ? sfM(row.freeRefundJ) : '-'}</td><td class="text-right" style="${br} color:#dc2626; font-weight:800; background:#fde8e8;">${row.freeRefundTot > 0 ? sfM(row.freeRefundTot) : '-'}</td>` : ''}
 
-                            ${isFeeViewOn
-                                ? `<td class="text-right" style="color:#10b981; padding:8px 4px;">${sfM(row.netFeeG)}</td><td class="text-right" style="color:#10b981; padding:8px 4px;">${sfM(row.netFeeS)}</td><td class="text-right" style="color:#10b981; padding:8px 4px;">${sfM(row.netSu)}</td>`
-                                : `<td class="text-right" style="color:#10b981; padding:8px 4px;">${sfM(row.netSu)}</td>`}
-                            <td class="text-right" style="color:#10b981; padding:8px 4px;">${sfM(row.netGy)}</td>
-                            <td class="text-right" style="color:#10b981; padding:8px 4px;">${sfM(row.netJ)}</td>
-                            <td class="text-right" style="${br} color:#10b981; font-weight:800; background:rgba(16,185,129,0.05); padding:8px 6px;">${sfM(row.netTot)}</td>
                             
                             ${suikTds}
 
@@ -8463,12 +8556,6 @@ function toggleStatusPanel() {
                             <td class="text-right" style="color:var(--color-free); padding:8px 4px;">${sfM(sum_frJ)}</td>
                             <td class="text-right" style="${br} color:var(--color-free); padding:8px 6px;">${sfM(sum_frTot)}</td>
                             ${isFreeRefundOn ? `${isFeeViewOn ? `<td class="text-right" style="color:#dc2626; padding:8px 4px; background:#fef2f2;">${sfM(sum_frRFeeG)}</td><td class="text-right" style="color:#dc2626; padding:8px 4px; background:#fef2f2;">${sfM(sum_frRFeeS)}</td><td class="text-right" style="color:#dc2626; padding:8px 4px; background:#fef2f2;">${sfM(sum_frRSu)}</td>` : `<td class="text-right" style="color:#dc2626; padding:8px 4px; background:#fef2f2;">${sfM(sum_frRSu)}</td>`}<td class="text-right" style="color:#dc2626; padding:8px 4px; background:#fef2f2;">${sfM(sum_frRGy)}</td><td class="text-right" style="color:#dc2626; padding:8px 4px; background:#fef2f2;">${sfM(sum_frRJ)}</td><td class="text-right" style="${br} color:#dc2626; font-weight:800; padding:8px 6px; background:#fde8e8;">${sfM(sum_frRTot)}</td>` : ''}
-                            ${isFeeViewOn
-                                ? `<td class="text-right" style="color:#10b981; padding:8px 4px;">${sfM(sum_nFeeG)}</td><td class="text-right" style="color:#10b981; padding:8px 4px;">${sfM(sum_nFeeS)}</td><td class="text-right" style="color:#10b981; padding:8px 4px;">${sfM(sum_nSu)}</td>`
-                                : `<td class="text-right" style="color:#10b981; padding:8px 4px;">${sfM(sum_nSu)}</td>`}
-                            <td class="text-right" style="color:#10b981; padding:8px 4px;">${sfM(sum_nGy)}</td>
-                            <td class="text-right" style="color:#10b981; padding:8px 4px;">${sfM(sum_nJ)}</td>
-                            <td class="text-right" style="${br} color:#10b981; padding:8px 6px;">${sfM(sum_nTot)}</td>
                           ${suikTotTds}
                             <td class="no-print"></td>
                         </tr>
@@ -8477,7 +8564,7 @@ function toggleStatusPanel() {
 
                 if(subjectRows.length === 0) {
                      let fc = isFeeViewOn ? 6 : 4;
-                     let colCount = (currentTab==='all'?6:5) + fc*3 + (isG3RefundOn?fc:0) + (isFreeRefundOn?fc:0) + (isSuikViewOn ? fc*2 + (isSkRefundOn?fc:0) : 0) + 1;
+                     let colCount = (currentTab==='all'?6:5) + fc*2 + (isG3RefundOn?fc:0) + (isFreeRefundOn?fc:0) + (isSuikViewOn ? fc*2 + (isSkRefundOn?fc:0) : 0) + 1;
                     tBody.innerHTML = `<tr><td colspan="${colCount}" style="text-align:center; padding:40px; color:#9ca3af;">조건에 맞는 데이터가 없습니다.</td></tr>`;
                 }
 				
@@ -10858,16 +10945,16 @@ function updateG3LimitTotal() {
                     <div class="bg-help-t">📅 이런 때 써요</div>
                     <div>현장체험학습 등으로 <b>일부 학생이 수업을 못 해서</b> 그 수업을 <b>다음 차(달)에 보강</b>했다면, 그 학생들의 차시를 뒤 차로 옮겨 주세요.<br>
                     <span class="ex">예) 1차(3월)에 못 한 2차시를 2차(4월)에 보강 → 보내는 차 <b>1차</b> · 받는 차 <b>2차</b> · <b>2차시</b></span></div>
-                    <div class="bg-help-n">· 분기 수강료와 지원금은 그대로이고, <b>차별(1·2·3차) 청구 금액만</b> 바뀌어요.<br>· 부서 학생 <b>모두</b>의 차시가 바뀌었으면 여기 말고 <b>⚙ 4. 과목 목록 관리</b>에서 차시를 고치세요.<br>· 순서: ① 분기·과목·차 고르기 → ② 학생 고르기 → <b>담기</b> → <b>전체 적용</b></div>
+                    <div class="bg-help-n">· 분기 수강료와 지원금은 그대로이고, <b>차별(1·2·3차) 청구 금액만</b> 바뀌어요.<br>· 부서 학생 <b>모두</b>의 차시가 바뀌었으면 여기 말고 <b>⚙ 4. 과목 목록 관리</b>에서 차시를 고치세요.<br>· 순서: ① 분기·과목·차 고르기 → ② 학생 고르기 → <b>담기</b> → <b>전체 적용</b><br>· 적용한 뒤에는 <b>📚 과목별 → 분기 → 1·2·3차</b> 버튼이나, 학생 이름을 눌러 상세창에서 확인할 수 있어요.</div>
                 </div>
                 <div class="bg-two">
                     <div class="bg-pane"><h4>1. 어느 차시를 옮길까요? <span class="bg-h4s">(보강수업을 한 분기와 부서를 골라주세요)</span></h4>
-                        <div class="bg-lab">분기</div><div class="bg-seg">${quarterBtns}</div>
-                        <div class="bg-lab">과목</div>
+                        <div class="bg-lab">분기</div><div class="bg-seg" id="bgQSeg">${quarterBtns}</div>
+                        <div class="bg-lab">과목 (부서)</div>
                         <select class="bg-inp" id="bgSubject" onchange="bgSetSubject(this.value)"><option value="">과목을 선택하세요</option>${names.map(n => `<option value="${escHtmlAttr(n)}" ${n === st.subject ? 'selected' : ''}>${escHtmlAttr(n)}</option>`).join('')}</select>
-                        ${st.subject && !hasSess ? `<div class="bg-warn">이 과목은 ${st.q}분기 차시가 입력되어 있지 않거나 뒤로 옮길 차가 없습니다. 과목 목록 관리에서 차시를 먼저 입력하세요.</div>` : ''}
-                        <div class="bg-lab">보내는 차</div><div class="bg-seg">${fromBtns}</div>
-                        <div class="bg-lab">받는 차 (보강하는 차)</div><div class="bg-seg">${toBtns}</div>
+                        ${st.subject && !hasSess ? `<div class="bg-warn">이 과목은 ${st.q}분기 차시가 입력되어 있지 않거나 뒤로 옮길 차가 없습니다. <b>⚙ 4. 과목 목록 관리</b>에서 차시를 먼저 입력하세요.</div>` : ''}
+                        <div class="bg-lab">보내는 차 (수업을 못 한 차)</div><div class="bg-seg" id="bgFromSeg">${fromBtns}</div>
+                        <div class="bg-lab">받는 차 (보강하는 차)</div><div class="bg-seg" id="bgToSeg">${toBtns}</div>
                         <div class="bg-lab">옮길 차시 수</div>
                         <div class="bg-step"><button type="button" aria-label="한 차시 줄이기" ${st.n <= 1 ? 'disabled' : ''} onclick="bgStep(-1)">−</button><div class="v">${st.n}차시</div><button type="button" aria-label="한 차시 늘리기" ${hasSess ? '' : 'disabled'} onclick="bgStep(1)">+</button><span class="max">최대 ${mx}차시</span></div>
                         ${st.warn ? `<div class="bg-warn">${st.warn}</div>` : ''}
@@ -10876,14 +10963,14 @@ function updateG3LimitTotal() {
                     </div>
                     <div class="bg-pane"><h4>2. 어느 학생인가요?</h4>
                         <div class="bg-chips"><button type="button" class="${st.grade === 'all' ? 'on' : ''}" onclick="bgPickGrade('')">전체</button>${grades.map(g => `<button type="button" class="${st.grade === g ? 'on' : ''}" onclick="bgPickGrade('${g}')">${g}학년만</button>`).join('')}<button type="button" onclick="bgClearPick()">선택 해제</button></div>
-                        <div class="bg-stu">${stuList}</div>
+                        <div class="bg-stu" id="bgStuBox">${stuList}</div>
                         <div class="bg-note">${st.picked.size}명 선택 · 오른쪽 숫자는 적용 후 ${ms.map(m => m + '차').join('·')} 차시</div>
                     </div>
                 </div>
                 ${preview}
-                <button type="button" class="bg-btn navy" ${bgCanAdd() ? '' : 'disabled'} onclick="bgAddCart()">담기</button>
+                <button type="button" class="bg-btn navy" id="bgAddBtn" ${bgCanAdd() ? '' : 'disabled'} onclick="bgAddCart()">담기</button>
                 ${bgListHtml(`담은 보강 목록 <span>${st.cart.length}건</span>`, cartRows, '담은 항목이 없습니다. 위에서 고른 뒤 담기를 눌러 주세요.')}
-                <div class="bg-acts"><button type="button" class="bg-btn" onclick="closeBogangModal()">닫기</button><button type="button" class="bg-btn main" ${st.cart.length ? '' : 'disabled'} onclick="bgApplyCart()">전체 적용</button></div>
+                <div class="bg-acts"><button type="button" class="bg-btn" onclick="closeBogangModal()">닫기</button><button type="button" class="bg-btn main" id="bgApplyBtn" ${st.cart.length ? '' : 'disabled'} onclick="bgApplyCart()">전체 적용</button></div>
                 ${bgListHtml(`적용된 보강 (${st.q}분기) <span>${applied.length}건</span>`, appliedRows, '적용된 보강이 없습니다.')}`;
             body.scrollTop = keepScroll;
             let stuBoxNew = body.querySelector('.bg-stu');
@@ -13749,7 +13836,7 @@ function updateG3LimitTotal() {
                         const metaWs = wb.addWorksheet('_meta');
                         metaWs.state = 'veryHidden';
                         metaWs.getCell('A1').value = 'edusync_meta';
-                        metaWs.getCell('B1').value = JSON.stringify({ dataYear: bkYear, maxQuarter: maxQuarter, yearly: yearlySettings[bkYear] || getYearSetting(bkYear), version: 'V22' });
+                        metaWs.getCell('B1').value = JSON.stringify({ dataYear: bkYear, maxQuarter: maxQuarter, yearly: yearlySettings[bkYear] || getYearSetting(bkYear), version: 'V22.1' });
                     } catch (e) {}
                     const buffer = await wb.xlsx.writeBuffer();
                     saveAs(new Blob([buffer]), `방과후세로형정산백업_${bkYear}학년도_${todayLocal()}.xlsx`);
@@ -19191,7 +19278,18 @@ function showBackupNudge() {
             // ✨ [v20.3] 환불 관리 화면이 뜨면 오른쪽 '환불 담기'의 두 가지 방법(여러 명 / 한 명씩)을 알려 줌
             { sel: '#rfModeTabs', text: '오른쪽 <b>환불 담기</b>에서 방법을 골라 주세요.<br>· <b>같은 과목 여러 명</b>: 분기·차·과목을 고르면 그 과목 수강생이 모두 나와요.<br>· <b>한 명씩 환불</b>: 학생 이름을 적어서 찾아요.<br>담은 뒤 맨 아래 빨간 <b>전체 적용</b>을 눌러야 반영돼요.' }
         ],
-        bogang: [{ sel: '#btn-bogang-manage', text: '여기 <b>보강관리</b>를 눌러 과목·차·학생을 골라 주세요.' }],
+        bogang: [
+            { sel: '#btn-bogang-manage', pos: 'bottom', text: '여기 <b>보강관리</b>를 눌러 주세요.<br>보강수업을 해서 <b>일부 학생</b>의 차시를 뒤 차로 미룰 때 써요.' },
+            { sel: '#bgQSeg', text: '보강수업을 한 <b>분기</b>를 골라 주세요.' },
+            { sel: '#bgSubject', text: '보강수업을 한 <b>과목(부서)</b>을 골라 주세요.' },
+            { sel: '#bgFromSeg', text: '<b>보내는 차</b>: 수업을 못 한 차를 골라 주세요.<br>예) 3월에 못 했으면 1차' },
+            { sel: '#bgToSeg', text: '<b>받는 차</b>: 보강수업을 한 차를 골라 주세요.<br>그 아래 <b>옮길 차시 수</b>도 확인해 주세요.' },
+            { sel: '#bgStuBox', text: '보강한 <b>학생</b>을 체크해 주세요.<br>오른쪽 숫자는 옮긴 뒤 차별 차시예요.' },
+            { sel: '#bgAddBtn', text: '보강한 학생을 <b>모두 체크</b>했으면 <b>담기</b>를 눌러 주세요.<br>다른 부서도 같은 방법으로 더 담을 수 있어요.' },
+            { sel: '#bgApplyBtn', text: '마지막으로 <b>전체 적용</b>을 누르면 반영돼요.<br>분기 수강료·지원금은 그대로이고 <b>1·2·3차 청구 금액만</b> 바뀌어요.' }
+        ],
+        menuWhere: [{ sel: '#tmSetBtn', pos: 'bottom', text: '예전 왼쪽 메뉴는 모두 여기 <b>⚙ 설정·명단·백업</b> 안에 있어요. 눌러 보세요!' }],
+        printPaper: [PE_FIRST, { sel: PE('printCurrentView'), text: '<b>종이 인쇄</b>를 누르면 지금 보이는 표를 종이 너비에 맞게 줄여서 가로로 인쇄해요.' }],
         backup: [{ sel: '#btn-excel-export', text: '여기 <b>6. 전체 명단 백업 (엑셀)</b>을 누르면 지금까지 입력한 내용이 엑셀 파일로 저장돼요.' }],
         restore: [{ sel: '#btn-excel-upload', text: '여기 <b>5. 단체 명단 엑셀 업로드</b>를 누르고, 전에 받아 둔 <b>백업 엑셀</b>을 올려 주세요. 백업 파일인 것을 알아보고 복원해 줘요.' }],
         snapshot: [{ sel: '#btn-snapshot-manage', text: '여기 <b>7. 날짜별 과거 기록</b>을 눌러 주세요.' }],
@@ -19203,20 +19301,20 @@ function showBackupNudge() {
         calcChange: [PE_FIRST, { sel: PE('openCalcChangeModal'), text: '<b>금액 변동확인</b>을 눌러 주세요.' }],
         refundRoster: [PE_FIRST, { sel: PE('openRefundRosterModal'), text: '<b>환불 내역 행정실 제출 명단</b>을 눌러 주세요.' }],
         statement: [PE_FIRST, { sel: PE('openTuitionStatementModal'), text: '<b>방과후 정산파일(N월 교육비) 저장</b>을 눌러 주세요.' }],
-        viewExcel: [PE_FIRST, { sel: PE('exportCurrentViewExcel'), text: '<b>현재화면 엑셀저장</b>을 누르면 지금 보이는 표가 그대로 엑셀로 저장돼요.<br>종이로 뽑으려면 맨 아래 <b>종이 인쇄</b>를 누르세요.' }],
+        viewExcel: [PE_FIRST, { sel: PE('exportCurrentViewExcel'), text: '<b>현재화면 엑셀저장</b>을 누르면 지금 보이는 표가 그대로 엑셀로 저장돼요.<br>(보고 있는 화면 · 분기 · 금액 칸 · 환불 펼침 그대로)<br>종이로 뽑으려면 바로 옆 <b>종이 인쇄</b>를 누르세요.' }],
         nameCol: [{ sel: '#th-name', col: true, text: '이 칸에서 <b>학생 이름</b>을 눌러 보세요.<br>분기별 수강 과목과 환불 내용을 보고 고칠 수 있는 상세창이 열려요.' }],
         editCol: [{ sel: '#th-manage', col: true, text: '이 칸의 <b>수정</b> 버튼을 누르면 그 학생의 정보와 지원금·수강 내용을 고칠 수 있어요.' }],
         // ✨ [v20.2] 1차·2차·3차로 나눠 보기: 분기 탭 → (과목별 보기) → 전체·1차·2차·3차 버튼
         chaView: [
             { sel: '#tm-nav-subject', pos: 'bottom', text: '먼저 위쪽 <b>📚 과목별</b>을 눌러 주세요.<br>1차·2차·3차 버튼은 과목별 화면에 있어요.', skipIf: function () { return window.isRealHome === false && viewMode === 'subject'; } },
             { sel: function () { return QTABS; }, pos: 'bottom', text: '이번에는 보고 싶은 <b>분기</b>를 눌러 주세요.<br>(1년 전체에서는 1차·2차·3차가 잠겨 있어요)', skipIf: function () { return currentTab !== 'all'; } },
-            { sel: '#tabBanner .cha-filter', pos: ['bottom', 'left'], text: '여기 <b>전체 · 1차 · 2차 · 3차</b> 버튼을 눌러 보세요.<br>누른 차의 금액만 나눠서 보여 줘요. <b>전체</b>를 누르면 분기 금액으로 돌아와요.' }
+            { sel: '#tmChaSlot .cha-filter', pos: ['bottom', 'left'], text: '여기 <b>전체 · 1차 · 2차 · 3차</b> 버튼을 눌러 보세요.<br>누른 차의 금액만 나눠서 보여 줘요. <b>전체</b>를 누르면 분기 금액으로 돌아와요.' }
         ],
         viewMode: [{ sel: '#btnViewMode', pos: 'bottom', text: '위쪽 메뉴에서 <b>👤 학생별</b>과 <b>📚 과목별</b>을 골라요.<br>과목별을 누르면 학생마다 수강 과목이 한 줄씩 펼쳐져요.' }],
         filter: [{ sel: '#btnFilterView', pos: 'bottom', text: '여기 <b>필터</b>를 누르면 학년·지원금 종류 같은 조건으로 골라 볼 수 있어요.' }],
         status: [{ sel: '#btnStatusView', pos: 'bottom', text: '여기 <b>현황</b>을 누르면 지원금 사용 현황을 한눈에 볼 수 있어요.' }],
-        dark: [{ sel: '#btnDarkMode', pos: 'bottom', text: '여기를 누르면 화면이 어둡게 / 밝게 바뀌어요.' }],
-        fundInfo: [{ sel: '#btnFundInfo', pos: 'bottom', text: '여기 <b>지원금 안내</b>를 누르면 지원금 설명을 볼 수 있어요.' }],
+        dark: [{ sel: '#btnDarkMode', pos: 'bottom', text: '이 <b>달 모양 아이콘</b>을 누르면 화면이 어둡게 / 밝게 바뀌어요.' }],
+        fundInfo: [{ sel: '#btnFundInfo', pos: 'bottom', text: '이 <b>ⓘ 아이콘(지원금 안내)</b>을 누르면 지원금 설명을 볼 수 있어요.' }],
         search: [{ sel: '#filterName', pos: 'bottom', text: '여기에 <b>학생 이름</b>을 적으면 그 학생만 바로 보여요.' }],
         tutorial: [{ sel: 'button[onclick="startTutorial()"]', text: '여기 <b>튜토리얼</b>을 누르면 처음에 본 화면 안내를 다시 볼 수 있어요.' }],
         updates: [{ sel: '.upd-btn', pos: 'bottom', text: '여기 <b>업데이트 보기</b>를 누르면 새로 생긴 기능을 볼 수 있어요.' }]
@@ -19247,8 +19345,12 @@ function showBackupNudge() {
         { id: 'refund', q: '환불은 어떻게 처리해?', kw: ['환불', '반환', '돌려', '중도포기', '취소', '그만'],
           a: '위쪽 <b>환불관리</b>에서 환불을 기록해요.<br>화면 가득 환불 관리 창이 열리면 오른쪽 <b>환불 담기</b>를 써요.<br>· <b>여러 명을 단체로</b> 환불: <b>같은 과목 여러 명</b>에서 분기·차·과목을 골라요.<br>· <b>한 명씩 개별로</b> 환불: <b>한 명씩 환불</b>을 누르고 학생 이름을 적어요.<br>담으면 왼쪽 표에 <b>적용 전</b>으로 쌓이고, 맨 아래 <b>전체 적용</b>을 눌러야 반영돼요.<br>위쪽 <b>분기 탭</b>과 <b>자유수강·초3·수익자 환불</b> 버튼으로 환불한 학생을 골라 볼 수 있어요.<br>환불한 학생 명단은 <b>업무,저장,인쇄 → 환불 내역 행정실 제출 명단</b>으로 받을 수 있어요.',
           opts: [{ label: '🧭 환불하는 방법 따라하기', guide: 'refund' }, { label: '🧾 환불 내역 행정실 제출 명단 받기', guide: 'refundRoster' }] },
-        { id: 'bogang', q: '일부 학생만 수업이 빠졌어. 보강은 어떻게 해?', kw: ['보강', '차시', '옮기', '현장체험', '빠졌', '결강', '휴강'],
-          a: '위쪽 <b>보강관리</b>에서 과목·차·학생을 고르면, 그 학생들의 차시만 뒤 차로 옮겨요. 분기 수강료와 지원금은 그대로이고 차별 청구 금액만 바뀌어요.', opts: [{ label: '👉 어디 있는지 알려줘', guide: 'bogang' }] },
+        { id: 'bogang', q: '보강수업을 했어. 차시를 뒤로 미루려면? (보강관리)', kw: ['보강', '보강수업', '보강관리', '차시', '옮기', '미루', '뒤로', '현장체험', '빠졌', '결강', '휴강'],
+          a: '<b>보강관리</b>는 현장체험학습 등으로 <b>일부 학생이 수업을 못 해서</b> 그 수업을 <b>다음 차(달)에 보강</b>했을 때, 그 학생들의 차시를 뒤 차로 옮기는 곳이에요.<br>예) 1차(3월)에 못 한 2차시를 2차(4월)에 보강 → 보내는 차 1차 · 받는 차 2차 · 2차시<br><br>위쪽 <b>보강관리</b> → ① 분기·과목(부서)·차 고르기 → ② 학생 고르기 → <b>담기</b> → <b>전체 적용</b><br>분기 수강료와 지원금은 그대로이고 <b>1·2·3차 청구 금액만</b> 바뀌어요.<br>※ 부서 학생 <b>모두</b>의 차시가 바뀌었으면 <b>⚙ 4. 과목 목록 관리</b>에서 차시를 고치세요.',
+          opts: [{ label: '🧭 보강관리 따라하기', guide: 'bogang' }, { label: '🔎 적용한 금액 확인 (1·2·3차)', guide: 'chaView' }, { label: '📚 과목 목록 관리', faq: 'subject' }] },
+        { id: 'menuWhere', q: '메뉴가 다 어디 갔어? (예전 왼쪽 메뉴)', kw: ['메뉴', '왼쪽', '왼쪽메뉴', '사라', '없어졌', '어디갔', '어디있', '숨은', '바뀐화면', '화면이바뀌', '설정메뉴', '못찾'],
+          a: '예전 왼쪽에 있던 메뉴(학년도 설정 · 특수학급 · NEIS · 과목 목록 · 명단 업로드 · 백업 · 과거 기록 · 초기화)는 모두 위쪽 <b>⚙ 설정·명단·백업</b> 안에 모아 두었어요.<br>학생 명단은 위쪽 <b>👤 학생별</b> · <b>📚 과목별</b>, 저장·인쇄는 <b>업무,저장,인쇄</b>에 있어요.',
+          opts: [{ label: '👉 어디 있는지 알려줘', guide: 'menuWhere' }, { label: '👤 학생별·과목별 보기', faq: 'viewMode' }] },
         { id: 'backup', q: '백업(저장)은 어떻게 해?', kw: ['백업', '저장', '보관', '날아', '사라', '안전'],
           a: '위쪽 <b>⚙ 설정·명단·백업</b>의 <b>6. 전체 명단 백업 (엑셀)</b>을 누르면 환불·메모까지 모두 엑셀 한 파일로 저장돼요. 컴퓨터를 바꾸거나 문제가 생길 때를 대비해 <b>자주</b> 눌러 주세요.<br>프로그램 안에 날짜별로 남겨 두려면 <b>7. 날짜별 과거 기록</b>을 쓰세요.',
           opts: [{ label: '👉 6번 백업 어디 있어?', guide: 'backup' }, { label: '👉 7번 날짜별 과거 기록', guide: 'snapshot' }] },
@@ -19265,7 +19367,7 @@ function showBackupNudge() {
           a: '표에서 <b>학생 이름</b>을 누르면 분기별 수강 과목·환불을 보는 상세창이 열려요.<br>학생 정보나 지원금을 고치려면 그 줄의 <b>수정</b> 버튼을 누르세요.',
           opts: [{ label: '👉 이름 누르는 곳 알려줘', guide: 'nameCol' }, { label: '👉 수정 버튼 알려줘', guide: 'editCol' }] },
         { id: 'search', q: '학생을 빨리 찾으려면?', kw: ['검색', '찾기', '찾으', '이름검색', '필터', '골라', '학년별'],
-          a: '위쪽 <b>이름 검색</b> 칸에 이름을 적으면 바로 찾을 수 있어요. 조건으로 골라 보려면 <b>필터</b>를 쓰세요.',
+          a: '위쪽 <b>이름 검색</b> 칸에 이름을 적으면 바로 찾을 수 있어요. 조건으로 골라 보려면 <b>필터</b>를 쓰세요.<br>※ 필터의 <b>과목 필터</b>는 <b>📚 과목별</b> 화면에서만 보여요.',
           opts: [{ label: '👉 이름 검색 칸', guide: 'search' }, { label: '👉 필터 버튼', guide: 'filter' }] },
         { id: 'chaView', q: '1차·2차·3차로 나누어 보고 싶어', kw: ['1차', '2차', '3차', '차별', '월별', '차시금액', '차수', '나누어', '나눠', '나누', '차로', '차만', '차금액', '차별금액', '차별로', '차시별'],
           a: '1차·2차·3차 금액은 위쪽 <b>📚 과목별 → 둘째 줄에서 분기(1분기~4분기) → 전체·1차·2차·3차 버튼</b> 순서로 볼 수 있어요.<br><b>1년 전체</b>에서는 잠겨 있으니 <b>분기를 먼저</b> 골라 주세요.<br>아래 버튼을 누르면 누를 곳을 차례로 알려 드려요.', opts: [{ label: '🧭 따라하며 눌러 보기', guide: 'chaView' }] },
@@ -19292,13 +19394,13 @@ function showBackupNudge() {
         { id: 'opsReport', q: '운영보고서는 어떻게 만들어?', kw: ['운영보고서', '보고서', '결재', 'pdf'],
           a: '<b>업무,저장,인쇄 → 운영보고서 만들기</b>에서 입력한 내용으로 보고서가 자동으로 완성돼요. A4 인쇄나 PDF 저장도 돼요.', opts: [{ label: '🧭 따라하기', guide: 'opsReport' }] },
         { id: 'print', q: '지금 화면을 엑셀로 저장하거나 인쇄하려면?', kw: ['인쇄', '프린트', '출력', '엑셀저장', '현재화면', '화면저장', '뽑'],
-          a: '<b>업무,저장,인쇄</b>에서 <b>현재화면 엑셀저장</b> 또는 <b>종이 인쇄</b>를 누르세요.<br>※ 이 엑셀 저장은 보는 용도예요. 명단 백업은 위쪽 ⚙ 설정·명단·백업의 6번으로 해 주세요.', opts: [{ label: '🧭 따라하기', guide: 'viewExcel' }] },
+          a: '<b>업무,저장,인쇄</b> 맨 아래 초록 칸의 <b>현재화면 엑셀저장</b> 또는 <b>종이 인쇄</b>를 누르세요.<br>지금 보고 있는 표(🏠 홈 · 👤 학생별 · 📚 과목별, 분기, 수강료/강사료·수용비 보기, 펼친 환불까지) <b>그대로</b> 저장·인쇄돼요. 종이 인쇄는 표가 넓으면 종이 너비에 맞게 줄여서 가로로 뽑아요.<br>※ 이 엑셀 저장은 보는 용도예요. 명단 백업은 위쪽 ⚙ 설정·명단·백업의 6번으로 해 주세요.', opts: [{ label: '🧭 엑셀저장 따라하기', guide: 'viewExcel' }, { label: '🧭 종이 인쇄 따라하기', guide: 'printPaper' }] },
         { id: 'calcChange', q: '금액이 왜 바뀌었는지 확인하고 싶어', kw: ['금액변동', '변동', '달라', '바뀌었', '차이', '비교', '이상해'],
           a: '<b>업무,저장,인쇄 → 금액 변동확인</b>에서 날짜별 과거 기록(백업)과 지금 금액을 비교해 누가 얼마나 바뀌었는지 볼 수 있어요.', opts: [{ label: '🧭 따라하기', guide: 'calcChange' }] },
         { id: 'fundInfo', q: '지원금 종류가 헷갈려. 설명을 보고 싶어', kw: ['지원금안내', '지원금종류', '안내', '설명', '헷갈', '뭐야', '뜻'],
-          a: '위쪽 <b>지원금 안내</b>를 누르면 지원금 설명을 볼 수 있어요.', opts: [{ label: '👉 어디 있는지 알려줘', guide: 'fundInfo' }] },
+          a: '위쪽 오른쪽 끝 <b>ⓘ 동그라미 i 아이콘(지원금 안내)</b>을 누르면 지원금 설명을 볼 수 있어요.', opts: [{ label: '👉 어디 있는지 알려줘', guide: 'fundInfo' }] },
         { id: 'dark', q: '화면을 어둡게(다크모드) 하려면?', kw: ['다크', '다크모드', '어둡', '밝게', '눈부', '화면색'],
-          a: '위쪽 <b>다크모드</b> 버튼으로 어둡게 / 밝게 바꿀 수 있어요.', opts: [{ label: '👉 어디 있는지 알려줘', guide: 'dark' }] },
+          a: '위쪽 오른쪽 <b>달 모양 아이콘(다크모드)</b>을 누르면 어둡게, 다시 누르면(해 모양) 밝게 바뀌어요.', opts: [{ label: '👉 어디 있는지 알려줘', guide: 'dark' }] },
         { id: 'tutorial', q: '처음 쓰는데 사용법을 처음부터 배우고 싶어', kw: ['처음', '사용법', '튜토리얼', '배우', '시작', '설명서', '영상', '실습', '어떻게써'],
           a: '위쪽 <b>⚙ 설정·명단·백업</b>의 <b>튜토리얼</b>을 누르면 화면 안내를 차례로 볼 수 있어요. 사용 방법을 설명하는 유튜브 영상은 <b>문의 · 실습 영상</b>을 누르면 볼 수 있어요.',
           opts: [{ label: '👉 튜토리얼 어디 있어?', guide: 'tutorial' }, { label: '🎬 사용 방법 영상 보기 (새 창)', url: 'https://youtu.be/tHAhCjcMA2s' }] },
@@ -19307,7 +19409,7 @@ function showBackupNudge() {
         { id: 'contact', q: '문의는 어디로 해?', kw: ['문의', '연락', '오류', '에러', '버그', '고장', '안돼', '안되', '전화', '질문'],
           a: '위쪽 <b>⚙ 설정·명단·백업</b>의 <b>문의 · 실습 영상</b>을 누르면 돌보미 사용 방법을 설명하는 유튜브 영상이 열려요.<br>궁금한 점은 그 영상에 <b>댓글</b>로 남겨 주세요. 개발자가 답글을 달아 드려요.<br><span style="color:#b91c1c;">※ 댓글은 누구나 볼 수 있으니 학생 이름 같은 개인정보는 적지 마세요.</span>', opts: [{ label: '🎬 영상 보고 댓글로 문의하기 (새 창)', url: 'https://youtu.be/tHAhCjcMA2s' }] }
     ];
-    var POPULAR = ['enroll', 'subject', 'refund', 'backup', 'statement'];
+    var POPULAR = ['menuWhere', 'enroll', 'subject', 'refund', 'bogang', 'backup', 'statement']; // ✨ [v22.1]
     function faqById(id) { for (var i = 0; i < FAQ.length; i++) if (FAQ[i].id === id) return FAQ[i]; return null; }
 
     // ---------- 비슷한 질문 찾기 (낱말 일치 + 글자 2개씩 겹치는 정도) ----------
@@ -19979,7 +20081,7 @@ function hdAutoQ() {
     return mq || 1;
 }
 function hdWfGet() { try { return JSON.parse(localStorage.getItem('edusync_workflow_v1') || '{}') || {}; } catch (e) { return {}; } }
-function hdWfToggle(k) { var o = hdWfGet(), key = hdYear() + '-' + hdCurQ(); o[key] = o[key] || {}; o[key][k] = !o[key][k]; try { localStorage.setItem('edusync_workflow_v1', JSON.stringify(o)); } catch (e) {} renderHomeDash(); }
+function hdWfToggle(k) { var o = hdWfGet(), key = hdYear() + '-' + hdCurQ(); o[key] = o[key] || {}; if (k === 'cms' && o[key].cms === undefined && o[key].s4) o[key].cms = true; /* ✨ [v22.1] 예전 체크 이어 받기 */ o[key][k] = !o[key][k]; try { localStorage.setItem('edusync_workflow_v1', JSON.stringify(o)); } catch (e) {} renderHomeDash(); }
 function hdCurQ() { var q = hdQSel || hdAutoQ(); return Math.min(Math.max(1, q), maxQuarter); }
 function hdShiftQ(d) { hdQSel = Math.min(Math.max(1, hdCurQ() + d), maxQuarter); renderHomeDash(); }
 function hdMissingSess(q) {
@@ -20010,16 +20112,16 @@ function renderHomeDash() {
     if (cart) todos.push(['#fef3c7', '↩', `담은 환불 ${cart}건이 아직 적용 전이에요`, '[전체 적용]을 눌러야 반영돼요', 'openRefundManagerModal()', '환불관리']);
     var today = new Date(); today.setHours(0, 0, 0, 0);
     var yuka = db.filter(function (r) { if (!(r.hasFree && r.freeTier === '육아기근로단축' && r.freeEndDate)) return false; var e = new Date(r.freeEndDate); e.setHours(0, 0, 0, 0); return Math.round((e - today) / 864e5) <= 7; });
-    if (yuka.length) todos.push(['#fce7f3', '🍼', `육아기 단축 종료 임박·만료 ${yuka.length}명`, yuka.slice(0, 3).map(function (r) { return r.name; }).join(', ') + (yuka.length > 3 ? ' 외' : ''), `showDetailModal('${yuka[0].id}')`, '학생 보기']);
+    if (yuka.length) todos.push(['#fce7f3', '🍼', `육아기 단축 종료 임박·만료 ${yuka.length}명`, yuka.slice(0, 3).map(function (r) { return r.name; }).join(', ') + (yuka.length > 3 ? ' 외' : ''), (window.__hdL = window.__hdL || {}, window.__hdL.yuka = yuka.map(function (r) { return { r: r }; }), yuka.length > 1 ? `hdListOpen('yuka')` : `showDetailModal('${yuka[0].id}')`), yuka.length > 1 ? `${yuka.length}명 보기` : '학생 보기']);
     var low = cache.filter(function (x) {
         var c = x.c, r = x.r, lowG3 = r.hasG3 && (c.total.usedG3 + c.remG3) > 0 && c.remG3 > 0 && c.remG3 / (c.total.usedG3 + c.remG3) < 0.15;
         var lowF = r.hasFree && (c.total.usedFree + c.remFree) > 0 && c.remFree > 0 && c.remFree / (c.total.usedFree + c.remFree) < 0.15;
         return lowG3 || lowF;
     });
-    if (low.length) todos.push(['#fee2e2', '⚠️', `지원금 잔액 15% 밑 ${low.length}명`, low.slice(0, 3).map(function (x) { return x.r.name; }).join(', ') + (low.length > 3 ? ' 외' : ''), `showDetailModal('${low[0].r.id}')`, '학생 보기']);
+    if (low.length) todos.push(['#fee2e2', '⚠️', `지원금 잔액 15% 밑 ${low.length}명`, low.slice(0, 3).map(function (x) { return x.r.name; }).join(', ') + (low.length > 3 ? ' 외' : ''), (window.__hdL = window.__hdL || {}, window.__hdL.low = low, low.length > 1 ? `hdListOpen('low')` : `showDetailModal('${low[0].r.id}')`), low.length > 1 ? `${low.length}명 보기` : '학생 보기']);
     var zero = [];
     db.forEach(function (r) { for (var qq = 1; qq <= maxQuarter; qq++) alSubsOf(r, qq).forEach(function (x) { if (alSubAmt(x) === 0) zero.push({ r: r, n: x.name, q: qq }); }); });
-    if (zero.length) todos.push(['#ffedd5', '0', `금액이 0원인 과목 ${zero.length}건`, zero.slice(0, 2).map(function (z) { return z.r.name + ' ' + z.n + ' ' + z.q + '분기'; }).join(', ') + (zero.length > 2 ? ' 외' : ''), `showDetailModal('${zero[0].r.id}')`, '확인하기']);
+    if (zero.length) todos.push(['#ffedd5', '0', `금액이 0원인 과목 ${zero.length}건`, zero.slice(0, 2).map(function (z) { return z.r.name + ' ' + z.n + ' ' + z.q + '분기'; }).join(', ') + (zero.length > 2 ? ' 외' : ''), (window.__hdL = window.__hdL || {}, window.__hdL.zero = zero, zero.length > 1 ? `hdListOpen('zero')` : `showDetailModal('${zero[0].r.id}')`), zero.length > 1 ? `${zero.length}건 보기` : '확인하기']);
     var miss = hdMissingSess(q);
     if (miss.length) todos.push(['#e0f2fe', '📚', `${q}분기 차시 미입력 과목 ${miss.length}개`, miss.slice(0, 3).join(', ') + (miss.length > 3 ? ' 외' : ''), 'openSubjectManager()', '과목 목록']);
     var nyT = nyTodo(); if (nyT) todos.unshift(['#fef9c3', '🎓', nyT.t, nyT.d, 'openNewYearWizard()', '시작하기']); // ✨ [v21.4]
@@ -20029,19 +20131,36 @@ function renderHomeDash() {
     // 업무 흐름
     var log = alLoad(), lastChange = log.length ? hdDayStr(log.find(function (e) { return !(e.lines[0] && /백업/.test(e.lines[0].txt)); }) ? log.find(function (e) { return !(e.lines[0] && /백업/.test(e.lines[0].txt)); }).t : 0) : '';
     var hasQ = db.some(function (r) { return alSubsOf(r, q).length; });
+    // ✨ [v22.1] 예전 'CMS · 강사 청구서 출력'(s4) 체크는 'CMS 수납명단 출력'으로 이어 받음
+    if (wf.cms === undefined && wf.s4) wf.cms = true;
+    var MQ = (typeof getMonthsPerQuarter === 'function' ? getMonthsPerQuarter() : 3) || 3;
     var steps = [
-        ['명단 · 수강료 입력', hasQ, 'auto', hasQ ? '' : '아직 없음'],
-        ['과목 차시 입력', hasQ && !miss.length, 'auto', miss.length ? `${miss.length}과목 남음` : ''],
-        ['지원유형 · 지원 시작 확인', !!wf.s3, 'man', ''],
-        ['CMS · 강사 청구서 출력', !!wf.s4, 'man', ''],
-        ['담은 환불 모두 적용', hasQ && !cart, 'auto', cart ? `${cart}건 남음` : ''],
-        ['전체 명단 백업', !!bk && (!lastChange || bk >= lastChange), 'auto', bk ? '' : '안 함']
+        [hdCurQ() + '분기 명단 업로드', hasQ, 'auto', hasQ ? '' : '아직 없음', '', '이번 분기 학생 명단을 프로그램에 올리면 저절로 체크돼요'],
+        [hdCurQ() + '분기 과목 차시, 수강료 확인', !!wf.cf, 'man', miss.length ? `차시 ${miss.length}과목 남음` : '', 'cf', '과목마다 차시 수와 수강료가 맞는지 확인'],
+        ['지원유형 · 지원 시작 확인', !!wf.s3, 'man', '', 's3'],
+        ['CMS 수납명단 출력', !!wf.cms, 'man', '분기 초 1번', 'cms', '행정실 CMS 수납명단 출력 (분기 초에 한 번)'],
+        ['담은 환불 모두 적용', hasQ && !cart, 'auto', cart ? `${cart}건 남음` : '']
     ];
-    var doneN = steps.filter(function (x) { return x[1]; }).length, nowSet = false;
-    var flow = steps.map(function (x, i) {
+    var chaHidden = 0, chaOpen = true;
+    for (var cc = 1; cc <= MQ; cc++) {
+        var open = cc === 1 || (chaOpen && !!wf['p' + (cc - 1)]); chaOpen = open;
+        var rs = [cc + '차 환불명단 제출', !!wf['r' + cc], 'man', '', 'r' + cc, cc + '차 환불 내역 행정실 제출 명단'];
+        var ps = [cc + '차 방과후 정산 파일 제출', !!wf['p' + cc], 'man', '', 'p' + cc, cc + '차 방과후 정산파일(교육비 청구서) 제출 · 체크하면 ' + (cc < MQ ? (cc + 1) + '차가 나와요' : '이번 분기 정산 끝')];
+        if (open) { steps.push(rs, ps); } else { rs.hide = ps.hide = true; steps.push(rs, ps); chaHidden++; }
+    }
+    steps.push(['전체 명단 백업', !!bk && (!lastChange || bk >= lastChange), 'auto', bk ? '' : '안 함']);
+    var doneN = steps.filter(function (x) { return x[1]; }).length, nowSet = false, no = 0, hintDone = false;
+    var flow = steps.map(function (x) {
+        if (x.hide) {
+            if (hintDone) return ''; hintDone = true;
+            var fc = parseInt(x[4].slice(1), 10) - 1;
+            return `<div class="hd-fs hd-fs-wait"><i>⋯</i><span class="lb" title="${fc}차 방과후 정산 파일 제출을 체크하면 다음 차가 나와요">${fc + 1}차${chaHidden > 1 ? '~' + MQ + '차' : ''}: ${fc}차 정산 체크 후 열림</span></div>`;
+        }
+        no++;
         var cls = x[1] ? 'done' : (!nowSet ? (nowSet = true, 'now') : '');
-        var man = x[2] === 'man', key = 's' + (i + 1);
-        return `<div class="hd-fs ${cls} ${man ? 'man' : ''}" ${man ? `onclick="hdWfToggle('${key}')" title="눌러서 했어요 / 안 했어요 표시"` : 'title="프로그램이 자동으로 확인해요"'}><i>${x[1] ? '✓' : i + 1}</i><span class="lb" title="${x[0]}">${x[0]}</span><span class="tag">${x[3] || (man ? (x[1] ? '' : '눌러서 체크') : '')}</span></div>`;
+        var man = x[2] === 'man', key = x[4] || ('s' + no), cha = /^\d차/.test(x[0]);
+        var tag = x[3] || (man && !x[1] && cls === 'now' ? '눌러서 체크' : '');
+        return `<div class="hd-fs ${cls} ${man ? 'man' : ''} ${cha ? 'cha' : ''}" ${man ? `onclick="hdWfToggle('${key}')" title="${x[5] ? x[5] + ' · ' : ''}눌러서 했어요 / 안 했어요 표시"` : `title="${x[5] ? x[5] + ' · ' : ''}프로그램이 자동으로 확인해요"`}><i>${x[1] ? '✓' : no}</i><span class="lb">${x[0]}</span><span class="tag">${tag}</span></div>`;
     }).join('');
 
     // 분기별 집행액 (상세창·CMS 청구서와 같은 계산 결과)
@@ -20082,7 +20201,7 @@ function renderHomeDash() {
     function syncSub() {
         var w = document.getElementById('tmWhere');
         var home = window.isRealHome !== false && currentTab === 'all' && viewMode === 'summary'; // ✨ [v21.4]
-        if (w) w.textContent = home ? '🏠 홈' : (viewMode === 'subject' ? '📚 과목별 보기' : '👤 학생별 보기');
+        if (w) { var wl = home ? '홈' : (viewMode === 'subject' ? '과목별 보기' : '학생별 보기'), wsrc = document.getElementById(home ? 'tm-nav-home' : (viewMode === 'subject' ? 'tm-nav-subject' : 'tm-nav-student')), wic = wsrc && wsrc.querySelector('svg'); w.innerHTML = (wic ? wic.outerHTML : '') + '<span>' + wl + '</span>'; } // ✨ [v22.1] 위 메뉴와 같은 선 아이콘
         var pd = document.getElementById('tmPeriod'), ar = document.getElementById('tmArrow'), hh = document.getElementById('tmHomeHint');
         if (pd) pd.style.display = home ? 'none' : 'inline-flex';
         var fs = document.getElementById('tmFeeSeg');
@@ -20483,6 +20602,255 @@ function fltSubjSync() { var el = document.getElementById('fltSubjSec'); if (el)
     var oT = window.toggleFilterPanel; if (typeof oT === 'function') window.toggleFilterPanel = function () { fltSubjSync(); return oT.apply(this, arguments); };
     var oR = window.renderGrid; if (typeof oR === 'function') window.renderGrid = function () { var r = oR.apply(this, arguments); fltSubjSync(); return r; };
     fltSubjSync();
+})();
+
+// ✨ [v22.1] 현재화면 엑셀저장 · 종이 인쇄 : 지금 화면에 보이는 표 그대로
+function pvInfo() {
+    var home = window.isRealHome !== false && currentTab === 'all' && viewMode === 'summary';
+    var where = home ? '홈' : (viewMode === 'subject' ? '과목별' : '학생별');
+    var period = currentTab === 'all' ? '1년 전체' : (currentTab.replace('q', '') + '분기');
+    var parts = [period];
+    if (!home) parts.push(isFeeViewOn ? '강사료·수용비 보기' : '수강료 보기');
+    if (viewMode === 'subject' && currentTab !== 'all' && typeof chaViewFilter !== 'undefined' && chaViewFilter !== 'all') parts.push(chaViewFilter + '차 금액');
+    var rf = []; if (typeof isG3RefundOn !== 'undefined' && isG3RefundOn) rf.push('초3'); if (typeof isFreeRefundOn !== 'undefined' && isFreeRefundOn) rf.push('자유수강'); if (typeof isSkRefundOn !== 'undefined' && isSkRefundOn) rf.push('수익자');
+    if (!home && rf.length) parts.push(rf.join('·') + ' 환불 펼침');
+    var ic = home ? '🏠' : (viewMode === 'subject' ? '📚' : '👤');
+    return { home: home, where: where, period: period, label: ic + ' ' + where + ' · ' + parts.join(' · '), file: where + '_' + period.replace(/\s/g, '') };
+}
+function pvCellText(el) { // 칸 안의 글자 조각들 (버튼·숨은 글자 빼고)
+    var out = [], w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null), n;
+    while ((n = w.nextNode())) {
+        var t = n.nodeValue.replace(/\s+/g, ' ').trim(); if (!t) continue;
+        var pe = n.parentElement; if (pe.closest('.no-print, button, select, input, script, style')) continue;
+        if (!pe.getClientRects().length) continue;
+        t = t.replace(/[▼▲↑↓⇅]/g, '').trim(); if (!t) continue;
+        if (/^원$/.test(t) && out.length) { out[out.length - 1] += t; continue; }
+        out.push(t);
+    }
+    return out;
+}
+function pvNum(s) { s = String(s).replace(/\s/g, ''); return /^-?[\d,]+원?$/.test(s) && /\d/.test(s) ? Number(s.replace(/[,원]/g, '')) : null; }
+var PV_PK = { '사용': '사용', '사용액': '사용', '총지원액': '총지원액', '총': '총지원액', '잔액': '잔액' }, PV_PO = ['사용', '총지원액', '잔액'];
+function pvUse(lines) { // '사용 250,000 / 잔액 250,000' 같은 칸 → {사용:250000, 잔액:250000}
+    var j = lines.join(' '), re = /(사용액|사용|총지원액|잔액|총)\s*:?\s*([\d,]+)\s*원?/g, m, o = {}, k = 0;
+    while ((m = re.exec(j))) { o[PV_PK[m[1]]] = Number(m[2].replace(/,/g, '')); k++; }
+    return k >= 2 ? o : null;
+}
+function pvGrid(rows) { // rowspan·colspan을 펼쳐 칸 위치를 맞춤
+    var g = [];
+    Array.prototype.forEach.call(rows, function (tr, r) {
+        if (getComputedStyle(tr).display === 'none') return;
+        g[r] = g[r] || []; var c = 0;
+        Array.prototype.forEach.call(tr.cells, function (td) {
+            if (getComputedStyle(td).display === 'none') return;
+            while (g[r][c]) c++;
+            for (var i = 0; i < td.rowSpan; i++) for (var j = 0; j < td.colSpan; j++) { g[r + i] = g[r + i] || []; g[r + i][c + j] = td; }
+            c += td.colSpan;
+        });
+    });
+    return g.filter(Boolean);
+}
+function pvArgb(css, fb) { var m = String(css).match(/rgba?\(([\d.]+),\s*([\d.]+),\s*([\d.]+)(?:,\s*([\d.]+))?/); if (!m || (m[4] !== undefined && +m[4] < 0.05)) return fb; return 'FF' + [m[1], m[2], m[3]].map(function (v) { return ('0' + Math.round(+v).toString(16)).slice(-2); }).join('').toUpperCase(); }
+async function exportCurrentViewExcel() {
+    var tbl = document.getElementById('dataTable'), info = pvInfo();
+    if (typeof ExcelJS === 'undefined') { alert('엑셀 기능을 아직 불러오지 못했어요. 인터넷 연결을 확인하고 잠시 뒤 다시 눌러 주세요.'); return; }
+    var H = pvGrid(tbl.tHead.rows), B = pvGrid(tbl.tBodies[0].rows);
+    B = B.filter(function (row) { return !(row.length === 1 || (row[0] && row[0].colSpan >= row.length && /없습니다|없어요/.test(row[0].innerText))); });
+    if (!H.length || !B.length) { alert('출력할 데이터가 없습니다.'); return; }
+    var dark = document.body.classList.contains('dark-mode'), nCol = H[0].length, last = H[H.length - 1];
+    // 1) 열 고르기 : 관리 칸·숨은 칸 빼기, '사용·잔액' 칸은 두 칸으로 나눔
+    var cols = [];
+    for (var c = 0; c < nCol; c++) {
+        var top = H[0][c], leaf = last[c]; if (!leaf) continue;
+        if (leaf.classList.contains('no-print') || leaf.id === 'th-manage' || /^관리$/.test(pvCellText(leaf).join(''))) continue;
+        var keys = {}; B.forEach(function (row) { var td = row[c]; if (td && td.colSpan === 1) { var u = pvUse(pvCellText(td)); if (u) Object.keys(u).forEach(function (x) { keys[x] = 1; }); } });
+        var split = PV_PO.filter(function (x) { return keys[x]; });
+        var lt = pvCellText(leaf), group = top !== leaf ? pvCellText(top).join(' ') : null;
+        if (split.length) { var nm = lt.filter(function (x) { return !/^사용/.test(x); }).join(' ') || lt[0]; split.forEach(function (key) { cols.push({ c: c, part: key, A: nm, aEl: leaf, aId: 'S' + c, B: key, bEl: leaf }); }); }
+        else if (group) cols.push({ c: c, A: group, aEl: top, aId: top, B: lt.join(' '), bEl: leaf });
+        else cols.push({ c: c, A: lt.join(' '), aEl: leaf, aId: leaf, B: null, bEl: leaf });
+    }
+    var two = cols.some(function (k) { return k.B !== null; });
+    var wb = new ExcelJS.Workbook(), ws = wb.addWorksheet((info.where + ' ' + info.period).slice(0, 30));
+    var N = cols.length, thin = { style: 'thin', color: { argb: 'FFBDBDBD' } }, box = { top: thin, left: thin, bottom: thin, right: thin };
+    ws.addRow(['방과후 지원금 돌보미 · ' + info.label.replace(/^\S+\s/, '')]); ws.mergeCells(1, 1, 1, N);
+    ws.getCell(1, 1).font = { size: 15, bold: true }; ws.getRow(1).height = 28;
+    var stu = new Set(); B.forEach(function (row) { var nm = row.find(function (td, i) { return last[i] && /이름/.test(last[i].innerText); }); if (nm && nm.colSpan === 1 && nm.innerText.trim()) stu.add(nm.innerText.trim()); });
+    ws.addRow(['저장한 날: ' + todayLocal() + (stu.size ? '  ·  학생 ' + stu.size + '명' : '') + '  ·  화면에 보이는 표 그대로 저장했어요']); ws.mergeCells(2, 1, 2, N);
+    ws.getCell(2, 1).font = { size: 10, color: { argb: 'FF64748B' } };
+    var hr = 3, rA = ws.getRow(hr), rB = two ? ws.getRow(hr + 1) : null;
+    cols.forEach(function (k, i) {
+        var a = rA.getCell(i + 1); a.value = k.A;
+        if (rB) rB.getCell(i + 1).value = k.B !== null ? k.B : k.A;
+    });
+    // 머리칸 합치기
+    var hs = function (el, cell) {
+        var bg = dark ? 'FFF3F4F6' : pvArgb(getComputedStyle(el).backgroundColor, 'FFF3F4F6'), fg = dark ? 'FF111827' : pvArgb(getComputedStyle(el).color, 'FF111827');
+        if (bg === 'FFFFFFFF') bg = 'FFF3F4F6';
+        cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: bg } }; cell.font = { bold: true, color: { argb: fg } };
+        cell.alignment = { horizontal: 'center', vertical: 'middle', wrapText: true }; cell.border = box;
+    };
+    for (var i = 0; i < N; ) { var j = i; while (j + 1 < N && cols[j + 1].aId === cols[i].aId) j++; hs(cols[i].aEl, rA.getCell(i + 1)); if (j > i) ws.mergeCells(hr, i + 1, hr, j + 1); i = j + 1; }
+    if (rB) cols.forEach(function (k, i) { var cl = rB.getCell(i + 1); hs(k.bEl, cl); if (k.B === null) ws.mergeCells(hr, i + 1, hr + 1, i + 1); });
+    var bodyStart = hr + (two ? 2 : 1);
+    // 2) 학생 줄
+    B.forEach(function (row) {
+        var tot = /총합|합계/.test((row[0] && row[0].parentElement.innerText || '').slice(0, 60)) && row[0].parentElement.classList.contains('total-row') || /전체 총합|분기 총합|^총합/.test(pvCellText(row.find(function (x) { return x && x.innerText.trim(); }) || row[0]).join(''));
+        var vals = [], notes = [], styl = [];
+        cols.forEach(function (k) {
+            var td = row[k.c]; if (!td) { vals.push(''); notes.push(null); styl.push(null); return; }
+            var L = pvCellText(td), v = '', note = null;
+            if (k.part !== undefined) { var u = pvUse(L); v = u ? (u[k.part] !== undefined ? u[k.part] : '') : (k.part === PV_PO.filter(function (x) { return cols.some(function (q) { return q.c === k.c && q.part === x; }); })[0] && L.join(' ').replace(/[—–-]/g, '').trim() ? L.join(' ') : ''); }
+            else if (!L.length || /^[—–-]$/.test(L.join(''))) v = '';
+            else { var n0 = pvNum(L[0]); if (n0 !== null) { v = n0; if (L.length > 1) note = L.slice(1).join('\n'); } else v = L.join(' · '); }
+            vals.push(v); notes.push(note); styl.push(td);
+        });
+        var er = ws.addRow(vals);
+        // 같은 칸(colspan)은 합침
+        for (var i = 0; i < N; ) { var j = i; while (j + 1 < N && row[cols[j + 1].c] === row[cols[i].c] && cols[j + 1].part === undefined && row[cols[i].c] && row[cols[i].c].colSpan > 1) j++; if (j > i) { for (var q = i + 1; q <= j; q++) er.getCell(q + 1).value = null; ws.mergeCells(er.number, i + 1, er.number, j + 1); } i = j + 1; }
+        cols.forEach(function (k, i) {
+            var cell = er.getCell(i + 1), td = styl[i]; cell.border = { top: { style: 'thin', color: { argb: 'FFE5E7EB' } }, left: { style: 'thin', color: { argb: 'FFE5E7EB' } }, bottom: { style: 'thin', color: { argb: 'FFE5E7EB' } }, right: { style: 'thin', color: { argb: 'FFE5E7EB' } } };
+            if (typeof cell.value === 'number') { cell.numFmt = '#,##0'; cell.alignment = { horizontal: 'right', vertical: 'middle' }; }
+            else cell.alignment = { horizontal: 'center', vertical: 'middle', wrapText: true };
+            if (notes[i]) cell.note = notes[i];
+            var f = {};
+            if (td && !dark) { var cs = getComputedStyle(td); var fg = pvArgb(cs.color, null); if (fg && !/^FF(0|1|2|3)[0-9A-F]\1/.test(fg) && fg !== 'FF000000') { var r = parseInt(fg.substr(2, 2), 16), g = parseInt(fg.substr(4, 2), 16), b2 = parseInt(fg.substr(6, 2), 16); if (Math.max(r, g, b2) - Math.min(r, g, b2) > 40) f.color = { argb: fg }; } if (+cs.fontWeight >= 700) f.bold = true; }
+            if (tot) { f.bold = true; cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFF3F4F6' } }; }
+            if (Object.keys(f).length) cell.font = f;
+        });
+    });
+    // 3) 열 너비 · 틀 고정
+    var nameIdx = cols.findIndex(function (k) { return /이름/.test(k.A || ''); });
+    ws.views = [{ state: 'frozen', xSplit: nameIdx >= 0 ? nameIdx + 1 : 0, ySplit: bodyStart - 1 }];
+    cols.forEach(function (k, i) {
+        var mx = 0; ws.getColumn(i + 1).eachCell({ includeEmpty: false }, function (cell, rn) {
+            if (rn < hr) return; var v = cell.value == null ? '' : (typeof cell.value === 'number' ? cell.value.toLocaleString() : String(cell.value));
+            v.split('\n').forEach(function (ln) { var ko = (ln.match(/[가-힣]/g) || []).length; mx = Math.max(mx, ko * 1.9 + (ln.length - ko) * 1.15); });
+        });
+        ws.getColumn(i + 1).width = Math.min(34, Math.max(/^No/.test(k.A) ? 5 : 8, mx + 2));
+    });
+    ws.pageSetup = { orientation: 'landscape', fitToPage: true, fitToWidth: 1, fitToHeight: 0, paperSize: 9, margins: { left: 0.3, right: 0.3, top: 0.4, bottom: 0.4, header: 0.2, footer: 0.2 }, printTitlesRow: hr + ':' + (bodyStart - 1) };
+    var buf = await wb.xlsx.writeBuffer();
+    saveAs(new Blob([buf]), '방과후_' + info.file + '_' + todayLocal() + '.xlsx');
+}
+// 종이 인쇄 : 맨 위에 화면 이름 · 날짜를 넣고, 표가 넓으면 종이 너비에 맞게 줄여서 인쇄
+function pvPrepPrint() {
+    var info = pvInfo(), h = document.getElementById('pvPrintHead');
+    if (!h) { h = document.createElement('div'); h.id = 'pvPrintHead'; var tb = document.getElementById('tabBanner'); tb.parentNode.insertBefore(h, tb); }
+    h.innerHTML = '<b>방과후 지원금 돌보미</b><em style="font-style:normal">' + info.label + '</em><span>인쇄한 날: ' + todayLocal() + '</span>';
+    var wrap = document.querySelector('.table-wrapper'), tbl = document.getElementById('dataTable'); if (!wrap || !tbl) return;
+    document.body.classList.add('pv-measure');
+    var w = tbl.scrollWidth; document.body.classList.remove('pv-measure');
+    var z = Math.max(0.45, Math.min(1, 1030 / Math.max(1, w)));
+    document.documentElement.style.setProperty('--pv-zoom', z.toFixed(3));
+}
+function printCurrentView() { if (typeof closePrintExportModal === 'function') closePrintExportModal(); setTimeout(function () { pvPrepPrint(); window.print(); }, 120); }
+window.addEventListener('beforeprint', pvPrepPrint);
+// 업무,저장,인쇄 창 : 두 버튼에 지금 화면 이름 표시
+(function () {
+    var o = window.openPrintExportModal;
+    window.openPrintExportModal = function () { var r = o.apply(this, arguments); var e = document.getElementById('pvNow'); if (e) e.textContent = pvInfo().label; return r; };
+})();
+
+// ✨ [v22.1] 📚 과목별 '전체·1차·2차·3차' 버튼을 둘째 줄 금액 칸 버튼 옆으로 옮김
+function chaSlotSync() {
+    var slot = document.getElementById('tmChaSlot'); if (!slot) return;
+    var on = typeof viewMode !== 'undefined' && viewMode === 'subject' && window.isRealHome === false;
+    var f = on ? document.querySelector('#tabBanner .cha-filter') : null;
+    slot.innerHTML = ''; if (f) slot.appendChild(f);
+    slot.style.display = f ? '' : 'none';
+}
+(function () { var o = renderGrid; renderGrid = function () { var r = o.apply(this, arguments); try { chaSlotSync(); } catch (e) { console.warn(e); } return r; }; })();
+
+// ✨ [v22.1] 홈 안내 줄의 👤·📚 그림 글자도 위 메뉴와 같은 선 아이콘으로
+(function () {
+    var h = document.getElementById('tmHomeHint'); if (!h) return;
+    var ic = function (id) { var b = document.getElementById(id), s = b && b.querySelector('svg'); return s ? s.outerHTML : ''; };
+    h.innerHTML = '학생 관리는 위 메뉴의 <b>' + ic('tm-nav-student') + '학생별</b> · <b>' + ic('tm-nav-subject') + '과목별</b>에서 해요';
+})();
+
+// ✨ [v22.1] 표 위 제목 줄 : 그림 글자(📊·📋·👤) 대신 위 메뉴와 같은 선 아이콘
+function tbIconSync() {
+    var tb = document.getElementById('tabBanner'); if (!tb || tb.querySelector('.tb-ic')) return;
+    var home = window.isRealHome !== false && currentTab === 'all' && viewMode === 'summary';
+    var src = document.getElementById(home ? 'tm-nav-home' : (viewMode === 'subject' ? 'tm-nav-subject' : 'tm-nav-student'));
+    var svg = src && src.querySelector('svg'); if (!svg) return;
+    var w = document.createTreeWalker(tb, NodeFilter.SHOW_TEXT, null), n, hit = null;
+    while ((n = w.nextNode())) {
+        var t = n.nodeValue; if (!t.trim()) continue;
+        if (/^\s*(📊|📋|👤|📚)️?\s*/.test(t)) { n.nodeValue = t.replace(/^\s*(📊|📋|👤|📚)️?\s*/, ''); hit = n; break; }
+        if (/상세 현황|보기|메인 홈/.test(t)) { hit = n; break; }
+        break; // 제목은 맨 처음 글자에 있음
+    }
+    if (!hit) return;
+    var ic = svg.cloneNode(true); ic.setAttribute('class', 'tm-ic tb-ic');
+    hit.parentNode.insertBefore(ic, hit);
+}
+(function () { var o = renderGrid; renderGrid = function () { var r = o.apply(this, arguments); try { tbIconSync(); } catch (e) { console.warn(e); } return r; }; })();
+// 다크모드 버튼 : 지금 상태에 맞는 설명
+(function () {
+    var o = window.toggleDarkMode; if (typeof o !== 'function') return;
+    var sync = function () { var b = document.getElementById('btnDarkMode'); if (!b) return; var d = document.body.classList.contains('dark-mode'); b.title = d ? '밝은 화면으로 바꾸기' : '다크모드 (어두운 화면)'; b.setAttribute('aria-label', b.title); };
+    window.toggleDarkMode = function () { var r = o.apply(this, arguments); sync(); return r; };
+    sync();
+})();
+
+// ✨ [v22.1] 홈 '확인할 일' 명단 창 : 해당 학생을 모두 보여 주고, 누르면 상세창 (상세창을 닫으면 명단으로 돌아옴)
+function hdListOpen(kind) {
+    var L = (window.__hdL || {})[kind] || []; if (!L.length) return;
+    var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+    var won = function (v) { return Math.round(v || 0).toLocaleString() + '원'; };
+    var g3L = typeof getG3LabelShort === 'function' ? getG3LabelShort() : '초3';
+    var title = '', note = '', head = '', rows = [];
+    var sid = function (r) { return r.grade + '-' + r.classNum + '-' + r.studentNum; };
+    if (kind === 'low') {
+        title = '⚠️ 지원금 잔액 15% 밑 학생 ' + L.length + '명';
+        note = '1년 지원금 중 남은 돈이 15%보다 적은 학생이에요. 남은 비율이 적은 순서예요.';
+        head = '<th>학번</th><th>이름</th><th>지원금</th><th class="n">사용</th><th class="n">잔액</th><th class="n">남은 비율</th>';
+        L.forEach(function (x) {
+            var c = x.c, r = x.r;
+            if (r.hasG3) { var t = c.total.usedG3 + c.remG3; if (t > 0 && c.remG3 > 0 && c.remG3 / t < 0.15) rows.push({ r: r, k: c.remG3 / t, cells: [g3L, 'g3', c.total.usedG3, c.remG3, c.remG3 / t] }); }
+            if (r.hasFree) { var t2 = c.total.usedFree + c.remFree; if (t2 > 0 && c.remFree > 0 && c.remFree / t2 < 0.15) rows.push({ r: r, k: c.remFree / t2, cells: ['자유수강', 'fr', c.total.usedFree, c.remFree, c.remFree / t2] }); }
+        });
+        rows.sort(function (a, b) { return a.k - b.k; });
+        rows = rows.map(function (o) { var v = o.cells; return { r: o.r, html: '<td>' + sid(o.r) + '</td><td class="nm">' + esc(o.r.name) + '</td><td><span class="hdl-chip ' + v[1] + '">' + esc(v[0]) + '</span></td><td class="n">' + won(v[2]) + '</td><td class="n b">' + won(v[3]) + '</td><td class="n"><span class="hdl-pct">' + (v[4] * 100).toFixed(1) + '%</span></td>' }; });
+    } else if (kind === 'yuka') {
+        title = '🍼 육아기 단축 종료 임박·만료 ' + L.length + '명';
+        note = '자유수강(육아기근로단축) 지원 종료일이 7일 안에 오거나 이미 지난 학생이에요.';
+        head = '<th>학번</th><th>이름</th><th>종료일</th><th>남은 날</th>';
+        var today = new Date(); today.setHours(0, 0, 0, 0);
+        rows = L.map(function (x) { var r = x.r, e = new Date(r.freeEndDate); e.setHours(0, 0, 0, 0); var d = Math.round((e - today) / 864e5); return { r: r, k: d, html: '<td>' + sid(r) + '</td><td class="nm">' + esc(r.name) + '</td><td>' + esc(r.freeEndDate) + '</td><td><span class="hdl-pct">' + (d < 0 ? '만료 (' + (-d) + '일 지남)' : d === 0 ? '오늘 종료' : 'D-' + d) + '</span></td>' }; }).sort(function (a, b) { return a.k - b.k; });
+    } else if (kind === 'zero') {
+        title = '0 금액이 0원인 과목 ' + L.length + '건';
+        note = '수강료·교재비·재료비가 모두 0원인 과목이에요. 일부러 0원이 아니면 금액을 확인해 주세요.';
+        head = '<th>학번</th><th>이름</th><th>분기</th><th>과목</th>';
+        rows = L.map(function (z) { return { r: z.r, html: '<td>' + sid(z.r) + '</td><td class="nm">' + esc(z.r.name) + '</td><td>' + z.q + '분기</td><td>' + esc(z.n) + '</td>' }; });
+    }
+    var el = document.getElementById('hdListModal');
+    if (!el) { el = document.createElement('div'); el.id = 'hdListModal'; el.addEventListener('click', function (e) { if (e.target === el) hdListClose(); }); document.body.appendChild(el); }
+    window.__hdLSeen = window.__hdLSeen || {};
+    el.innerHTML = '<div class="hdl-win"><div class="hdl-head"><b>' + title + '</b><button type="button" class="hdl-x" onclick="hdListClose()" aria-label="닫기">✕</button></div>'
+        + '<div class="hdl-note">' + note + '<br>줄을 누르면 그 학생의 상세창이 열려요. 상세창을 닫으면 이 명단으로 돌아와요.</div>'
+        + '<div class="hdl-body"><table class="hdl-t"><thead><tr><th>No.</th>' + head + '<th></th></tr></thead><tbody>'
+        + rows.map(function (o, i) { return '<tr data-id="' + esc(o.r.id) + '" class="' + (window.__hdLSeen[o.r.id] ? 'seen' : '') + '" onclick="hdListPick(this)"><td>' + (i + 1) + '</td>' + o.html + '<td class="go">' + (window.__hdLSeen[o.r.id] ? '✓ 봤어요' : '열기 →') + '</td></tr>'; }).join('')
+        + '</tbody></table></div><div class="hdl-foot"><button type="button" onclick="hdListClose()">닫기</button></div></div>';
+    el.style.display = 'flex';
+}
+function hdListPick(tr) {
+    var id = tr.getAttribute('data-id'); (window.__hdLSeen = window.__hdLSeen || {})[id] = 1;
+    tr.classList.add('seen'); var g = tr.querySelector('.go'); if (g) g.textContent = '✓ 봤어요';
+    showDetailModal(id);
+}
+function hdListClose() { var el = document.getElementById('hdListModal'); if (el) el.style.display = 'none'; }
+
+// ✨ [v22.1] 업무 흐름 : 지금 할 단계가 보이게 목록을 맞춰 내림
+(function () {
+    var o = window.renderHomeDash; if (typeof o !== 'function') return;
+    window.renderHomeDash = function () {
+        var r = o.apply(this, arguments);
+        try { var now = document.querySelector('#homeDash .hd-fs.now'), b = now && now.closest('.hd-b'); if (b) { var t = now.offsetTop - b.offsetTop - b.clientHeight / 2 + now.offsetHeight / 2; b.scrollTop = Math.max(0, t); } } catch (e) {}
+        return r;
+    };
 })();
 
 </script>
