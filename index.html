@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>방과후 지원금 돌보미 V22.2</title>
+    <title>방과후 지원금 돌보미 V22.3</title>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap">
    <script src="https://unpkg.com/lucide@1.67.0/dist/umd/lucide.js"></script>
     <script defer src="https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.3.0/exceljs.min.js"></script>
@@ -1807,6 +1807,100 @@ body.dark-mode .stl-ln.g3 { --vc: #38bdf8; } body.dark-mode .stl-ln.fr { --vc: #
 .stl-q .stv-qc { border-radius: 4px; }
 .stl-q .stv-seg, .stl-q .stv-btn { border-radius: 5px; }
 
+/* ===== [v22.3] 분기 마감 ===== */
+#qcOverlay { position: fixed; inset: 0; background: rgba(15, 23, 42, .55); display: none; align-items: center; justify-content: center; z-index: 100030; padding: 16px; }
+#qcOverlay .qc-box { background: #fff; color: #1e293b; border-radius: 14px; width: 520px; max-width: 100%; max-height: calc(100vh - 32px); display: flex; flex-direction: column; box-shadow: 0 20px 50px rgba(0,0,0,.3); overflow: hidden; }
+#qcOverlay .qc-box.wide { width: 760px; }
+#qcOverlay .qc-hd { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 16px 20px 12px; background: #1e3a5f; color: #fff; border-bottom: 3px solid #d4af37; }
+#qcOverlay .qc-t { font-size: 17px; font-weight: 800; }
+#qcOverlay .qc-s { font-size: 12.5px; color: #cbd5e1; margin-top: 3px; }
+#qcOverlay .qc-x { background: transparent; border: 1px solid rgba(255,255,255,.35); color: #fff; border-radius: 8px; width: 30px; height: 30px; cursor: pointer; font-size: 14px; flex: none; }
+#qcOverlay .qc-bd { padding: 16px 20px; overflow: auto; font-size: 13.5px; line-height: 1.6; }
+#qcOverlay .qc-ft { display: flex; justify-content: flex-end; gap: 8px; padding: 12px 20px; border-top: 1px solid #e2e8f0; background: #f8fafc; }
+#qcOverlay .qc-b { padding: 8px 14px; border-radius: 8px; border: 1px solid #cbd5e1; background: #fff; color: #334155; font-weight: 700; font-size: 13px; cursor: pointer; white-space: nowrap; }
+#qcOverlay .qc-b:hover { background: #f1f5f9; }
+#qcOverlay .qc-b.pri { background: #1e3a5f; border-color: #1e3a5f; color: #fff; }
+#qcOverlay .qc-b.pri:hover { background: #274b78; }
+#qcOverlay .qc-b.warn { background: #fff7ed; border-color: #f59e0b; color: #b45309; }
+#qcOverlay .qc-b.warn:hover { background: #ffedd5; }
+#qcOverlay .qc-b.mute { color: #94a3b8; border-style: dashed; }
+#qcOverlay .qc-b.big { padding: 9px 18px; font-size: 13.5px; }
+#qcOverlay .qc-guide { background: #f8fafc; border: 1px solid #e2e8f0; border-left: 4px solid #d4af37; border-radius: 8px; padding: 10px 12px; margin-bottom: 12px; }
+#qcOverlay .qc-msg { background: #ecfdf5; border: 1px solid #6ee7b7; color: #065f46; border-radius: 8px; padding: 9px 12px; margin-bottom: 12px; font-weight: 600; }
+#qcOverlay .qc-small { font-size: 12.5px; color: #64748b; margin-top: 10px; }
+#qcOverlay .qc-red { color: #b91c1c; }
+#qcOverlay .qc-list { border: 1px solid #e2e8f0; border-radius: 10px; overflow: hidden; }
+#qcOverlay .qc-row { display: grid; grid-template-columns: 62px 150px 1fr auto; align-items: center; gap: 10px; padding: 10px 12px; border-top: 1px solid #eef2f6; }
+#qcOverlay .qc-row:first-child { border-top: none; }
+#qcOverlay .qc-row.lk { background: #fffbeb; }
+#qcOverlay .qc-row.focus { box-shadow: inset 4px 0 0 #2563eb; }
+#qcOverlay .qc-q { font-weight: 800; font-size: 14.5px; color: #1e3a5f; }
+#qcOverlay .qc-st { display: flex; flex-direction: column; gap: 2px; }
+#qcOverlay .qc-chip { display: inline-block; width: max-content; padding: 1px 9px; border-radius: 999px; font-size: 12px; font-weight: 800; }
+#qcOverlay .qc-chip.lk { background: #fde68a; color: #92400e; }
+#qcOverlay .qc-chip.op { background: #e0f2fe; color: #0369a1; }
+#qcOverlay .qc-chip.no { background: #f1f5f9; color: #94a3b8; }
+#qcOverlay .qc-at { font-size: 11.5px; color: #64748b; }
+#qcOverlay .qc-sum, #qcOverlay .qc-pv { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 12.5px; font-variant-numeric: tabular-nums; }
+#qcOverlay .qc-pv { padding: 8px 12px; border: 1px solid #e2e8f0; border-radius: 8px; margin-top: 6px; align-items: center; }
+#qcOverlay .qc-pv b { color: #1e3a5f; min-width: 44px; }
+#qcOverlay .g3 { color: #0369a1; font-weight: 700; }
+#qcOverlay .fr { color: #7c3aed; font-weight: 700; }
+#qcOverlay .sk { color: #dc2626; font-weight: 700; }
+#qcOverlay .qc-none { color: #94a3b8; font-size: 12px; }
+#qcOverlay .qc-note { flex-basis: 100%; font-size: 11.5px; font-weight: 600; }
+#qcOverlay .qc-note.ok { color: #15803d; }
+#qcOverlay .qc-note.warn { color: #b45309; }
+#qcOverlay .qc-log { margin-top: 14px; }
+#qcOverlay .qc-lh { font-weight: 800; font-size: 13px; color: #475569; margin-bottom: 4px; }
+#qcOverlay .qc-log ul, #qcOverlay .qc-ul { margin: 0; padding-left: 18px; font-size: 12.5px; color: #475569; }
+#qcOverlay .qc-ul { font-size: 13.5px; color: #1e293b; }
+#qcOverlay .qc-now { font-size: 13.5px; margin: 4px 0 10px; }
+#qcOverlay .qc-steps { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+#qcOverlay .qc-ord { padding: 6px 12px; border-radius: 8px; background: #f1f5f9; border: 1px solid #cbd5e1; font-weight: 800; color: #475569; }
+#qcOverlay .qc-ord.now { background: #fff7ed; border-color: #f59e0b; color: #b45309; }
+#qcOverlay .qc-arr { color: #94a3b8; font-weight: 800; }
+#qcOverlay .qc-lbl { display: block; font-weight: 700; margin: 6px 0 4px; }
+#qcOverlay .qc-in { width: 100%; box-sizing: border-box; padding: 9px 11px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 13.5px; }
+#qcOverlay .qc-in.need { border-color: #ef4444; box-shadow: 0 0 0 3px rgba(239,68,68,.15); }
+.qc-tb { margin-left: 3px; font-size: 11px; }
+.qc-banner { background: #fffbeb; border: 1px solid #fcd34d; color: #92400e; border-radius: 8px; padding: 7px 12px; margin-bottom: 8px; font-size: 13px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.qc-banner button { margin-left: auto; padding: 3px 10px; border-radius: 6px; border: 1px solid #f59e0b; background: #fff; color: #b45309; font-weight: 700; font-size: 12px; cursor: pointer; }
+.q-section.qc-locked { opacity: .8; }
+.q-section.qc-locked .subject-table input { background: #f8fafc; }
+.qc-secnote { background: #fffbeb; border: 1px solid #fcd34d; color: #92400e; border-radius: 6px; padding: 5px 10px; margin: 6px 0; font-size: 12px; font-weight: 600; }
+.hd-fs.qc-fs.done i { background: #fde68a; color: #92400e; }
+body.dark-mode #qcOverlay .qc-box { background: #1e293b; color: #e2e8f0; }
+body.dark-mode #qcOverlay .qc-ft { background: #0f172a; border-color: #334155; }
+body.dark-mode #qcOverlay .qc-guide, body.dark-mode #qcOverlay .qc-pv, body.dark-mode #qcOverlay .qc-list { background: #0f172a; border-color: #334155; }
+body.dark-mode #qcOverlay .qc-row { border-color: #334155; }
+body.dark-mode #qcOverlay .qc-row.lk { background: #2b2410; }
+body.dark-mode #qcOverlay .qc-q, body.dark-mode #qcOverlay .qc-pv b { color: #93c5fd; }
+body.dark-mode #qcOverlay .qc-b { background: #334155; border-color: #475569; color: #e2e8f0; }
+body.dark-mode #qcOverlay .qc-b.pri { background: #2563eb; border-color: #2563eb; }
+body.dark-mode #qcOverlay .qc-b.warn { background: #3b2a12; border-color: #f59e0b; color: #fcd34d; }
+body.dark-mode #qcOverlay .qc-in { background: #0f172a; color: #e2e8f0; border-color: #475569; }
+body.dark-mode #qcOverlay .qc-ul, body.dark-mode #qcOverlay .qc-log ul { color: #cbd5e1; }
+body.dark-mode #qcOverlay .g3 { color: #7dd3fc; } body.dark-mode #qcOverlay .fr { color: #c4b5fd; } body.dark-mode #qcOverlay .sk { color: #fca5a5; }
+body.dark-mode .qc-banner, body.dark-mode .qc-secnote { background: #2b2410; border-color: #a16207; color: #fcd34d; }
+body.dark-mode .qc-banner button { background: #1e293b; color: #fcd34d; }
+@media (max-width: 720px) { #qcOverlay .qc-row { grid-template-columns: 56px 1fr; } #qcOverlay .qc-sum, #qcOverlay .qc-act { grid-column: 1 / -1; } }
+.qc-qlk { opacity: .45 !important; cursor: not-allowed !important; }
+.qc-dis { opacity: .4 !important; pointer-events: none !important; cursor: not-allowed !important; }
+button.qc-ro:disabled, input.qc-ro:disabled, select.qc-ro:disabled { opacity: .45; cursor: not-allowed; }
+.qc-ro-in { background: #f1f5f9 !important; color: #64748b !important; cursor: not-allowed; }
+.qc-row-lk td { background: #fffbeb; }
+.sd-acc.qc-acc { border-color: #fcd34d; }
+body.dark-mode .qc-ro-in { background: #1e293b !important; color: #94a3b8 !important; }
+body.dark-mode .qc-row-lk td { background: #2b2410; }
+.tab-btn .qc-lk-ic { display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; margin: -2px -4px -2px 4px; vertical-align: -3px; border-radius: 5px; color: inherit; opacity: .55; cursor: pointer; }
+.tab-btn .qc-lk-ic svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.tab-btn .qc-lk-ic.on { opacity: 1; }
+.tab-btn .qc-lk-ic:hover { opacity: 1; background: rgba(148,163,184,.3); }
+.tab-btn .qc-lk-ic:focus-visible { outline: 2px solid currentColor; }
+#qcToast { position: fixed; left: 50%; top: 150px; transform: translate(-50%, -10px); background: rgba(15,23,42,.92); color: #fff; padding: 11px 20px; border-radius: 10px; font-size: 13.5px; font-weight: 700; z-index: 100035; opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; }
+#qcToast.show { opacity: 1; transform: translate(-50%, 0); }
+
 </style>
 </head>
 <body>
@@ -2441,7 +2535,7 @@ body.dark-mode .stl-ln.g3 { --vc: #38bdf8; } body.dark-mode .stl-ln.fr { --vc: #
     <!-- ✨ [v21.3] 위쪽 남색 메뉴 : 예전 왼쪽 메뉴의 버튼을 모두 여기로 옮김 (버튼 이름·기능 그대로) -->
     <div class="tm-bar">
         <div class="brand tm-brand">
-            <div class="brand-top"><span class="brand-version">V22.2</span><span id="dataYearBadge" title="지금 명단이 몇 학년도 자료인지 표시합니다. 금액은 이 학년도 설정으로 계산돼요."></span></div>
+            <div class="brand-top"><span class="brand-version">V22.3</span><span id="dataYearBadge" title="지금 명단이 몇 학년도 자료인지 표시합니다. 금액은 이 학년도 설정으로 계산돼요."></span></div>
             <div class="brand-title">방과후 지원금 돌보미</div>
         </div>
         <nav class="tm-menu tabs">
@@ -2696,7 +2790,7 @@ body.dark-mode .stl-ln.g3 { --vc: #38bdf8; } body.dark-mode .stl-ln.fr { --vc: #
                         <div style="font-weight:800; font-size:16px; color:white;">⚙️ 학년도 지원금, 분기제 설정</div>
         </div>
         <div style="padding:8px 24px 24px;">
-            <button type="button" id="btnNewYearPanel" onclick="nyOpenFromPanel()" title="1년에 한 번: 지난 학년도 백업 → 새 학년도 설정 → 명단 정리"><span class="a">🎓 새 학년도 시작</span><span class="b">학년 올리기 · 명단 정리 (1년에 한 번)</span></button>
+            <button type="button" id="btnNewYearPanel" onclick="nyOpenFromPanel()" title="1년에 한 번: 지난 학년도 백업 → 새 학년도 설정 → 명단 정리"><span class="a">🎓 새 학년도 시작</span><span class="b">명단정리 마법사 따라하기 (1년에 한 번)</span></button>
             <button id="ysSaveBtn" onclick="saveYearSetting()" style="width:100%; padding:10px; border-radius:8px; border:none; background:#2563eb; color:white; font-weight:700; cursor:pointer; font-size:14px; margin-bottom:16px;">💾 저장</button>
             <div style="margin-bottom:16px;">
                 <label style="font-size:12px; font-weight:700; color:#374151; display:block; margin-bottom:6px;">학년도 선택</label>
@@ -7763,6 +7857,17 @@ function toggleStatusPanel() {
                 // ✨ [v16.7] 상반기 잔액 이월 안 함: 하반기 첫 분기에 남은 한도를 하반기 금액까지만 인정 (상반기 남은 돈은 소멸)
                 if (idx === h1CutoffIndex + 1 && r.hasG3 && !isG3CarryOver()) remG3_Total = Math.min(remG3_Total, getG3H2LimitFor(r));
                 let availableG3ForQ = (idx <= h1CutoffIndex) ? remG3_H1 : remG3_Total;
+                // ✨ [v22.3] 분기 마감: 마감된 분기는 계산하지 않고 마감 때 저장한 금액을 그대로 씀 (프로그램이 바뀌어도 금액 고정)
+                //    뒤 분기는 마감 금액만큼 한도를 쓴 것으로 보고 이어서 계산
+                let qcFz = (typeof qcFrozen === 'function') ? qcFrozen(r, idx + 1) : null;
+                if (qcFz) {
+                    let fzG3 = toNum(qcFz.res.usedG3), fzFr = toNum(qcFz.res.usedFree), fzExp = toNum(qcFz.res.exp), fzOver = toNum(qcFz.res.over);
+                    remG3_Total -= fzG3; if (idx <= h1CutoffIndex) remG3_H1 -= fzG3; remFree -= fzFr;
+                    accExp += fzExp; accOver += fzOver;
+                    res[q] = qcFz.res; res.allocs[q] = qcFz.al;
+                    res.total.usedG3 += fzG3; res.total.usedFree += fzFr; res.total.over += fzOver; res.total.exp += fzExp;
+                    return;
+                }
 
                if(r[q] && r[q].subs) {
                    r[q].subs.forEach((s, sIdx) => {
@@ -9525,6 +9630,7 @@ function updateG3LimitTotal() {
             let subjectsUpdated = false;
 
             for(let q=1; q<=6; q++) { // ✨ 6분기 데이터 뼈대는 항상 생성해두어 튕김 방지
+                if (oldR && oldR[`q${q}`] && typeof qcIsLocked === 'function' && qcIsLocked(q)) { rec[`q${q}`] = oldR[`q${q}`]; continue; } // ✨ [v22.3] 마감된 분기는 그대로
                 let subs = [];
                 let sumG=0, sumS=0, sumSu=0, sumGy=0, sumJ=0;
                 
@@ -13901,7 +14007,7 @@ function updateG3LimitTotal() {
                         const metaWs = wb.addWorksheet('_meta');
                         metaWs.state = 'veryHidden';
                         metaWs.getCell('A1').value = 'edusync_meta';
-                        metaWs.getCell('B1').value = JSON.stringify({ dataYear: bkYear, maxQuarter: maxQuarter, yearly: yearlySettings[bkYear] || getYearSetting(bkYear), version: 'V22.2' });
+                        metaWs.getCell('B1').value = JSON.stringify({ dataYear: bkYear, maxQuarter: maxQuarter, yearly: yearlySettings[bkYear] || getYearSetting(bkYear), version: 'V22.3', qclose: (typeof qcExport === 'function') ? qcExport(bkYear) : null });
                     } catch (e) {}
                     const buffer = await wb.xlsx.writeBuffer();
                     saveAs(new Blob([buffer]), `방과후세로형정산백업_${bkYear}학년도_${todayLocal()}.xlsx`);
@@ -15447,7 +15553,8 @@ function updateG3LimitTotal() {
                     neisList: JSON.parse(JSON.stringify(neisList)),
                     specialList: JSON.parse(JSON.stringify(specialList)),
                     maxQuarter: maxQuarter,
-                    dataYear: getCurrentAcademicYear() // ✨ [v21.0] 몇 학년도 자료인지 함께 보관
+                    dataYear: getCurrentAcademicYear(), // ✨ [v21.0] 몇 학년도 자료인지 함께 보관
+                    qclose: (typeof qcExport === 'function') ? qcExport() : null // ✨ [v22.3] 분기 마감 기록
                 }
             };
             snapshots.push(snap);
@@ -19365,6 +19472,7 @@ function showBackupNudge() {
         opsReport: [PE_FIRST, { sel: PE('openOpsReport'), text: '<b>서류</b> 칸의 <b>운영보고서</b>를 눌러 주세요.' }],
         calcChange: [{ sel: '#btn-snapshot-manage', text: '백업과 지금 금액을 비교하려면 <b>7. 날짜별 과거 기록</b>을 누르고, 목록에서 그날 기록의 <b>[비교]</b>를 눌러 주세요.' }],
         refundRoster: [PE_FIRST, { sel: PE('openRefundRosterModal'), text: '<b>행정실 제출</b> 칸의 <b>환불 내역 명단</b>을 눌러 주세요.' }],
+        qclose: [{ sel: '.tm-nb[data-m="summary"]', text: '먼저 위쪽의 <b>학생별</b>을 눌러 주세요. (과목별도 같아요)' }, { sel: '#tmPeriod .qc-lk-ic', text: '분기 글씨 옆 <b>자물쇠</b>를 누르면 그 분기를 마감해요. 닫힌 자물쇠를 누르면 마감을 풀어요. (뒤 분기부터)' }],
         statement: [PE_FIRST, { sel: PE('openTuitionStatementModal'), text: '<b>행정실 제출</b> 칸의 <b>방과후 정산파일 (교육비)</b>을 눌러 주세요.' }],
         viewExcel: [PE_FIRST, { sel: PE('exportCurrentViewExcel'), text: '<b>화면저장</b> 칸의 <b>현재 화면 엑셀저장</b>을 누르면 지금 보이는 표가 그대로 엑셀로 저장돼요.<br>(보고 있는 화면 · 분기 · 금액 칸 · 환불 펼침 그대로)<br>종이로 뽑으려면 바로 아래 <b>현재 화면 종이 인쇄</b>를 누르세요.' }],
         nameCol: [{ sel: '#th-name', col: true, text: '이 칸에서 <b>학생 이름</b>을 눌러 보세요.<br>분기별 수강 과목과 환불 내용을 보고 고칠 수 있는 상세창이 열려요.' }],
@@ -19401,7 +19509,7 @@ function showBackupNudge() {
           a: '위쪽 <b>⚙ 설정·명단·백업</b>의 <b>4. 과목 목록 관리</b>에서 우리 학교 방과후 과목 이름과 수강료(강사료·수용비)를 적어요. 신청 안내장에 나간 과목 이름과 금액 그대로 적어 주세요.', opts: [{ label: '👉 어디 있는지 알려줘', guide: 'subject' }] },
         { id: 'year', q: '지원금 금액이나 분기 수는 어디서 바꿔?', kw: ['학년도', '분기제', '분기설정', '6분기', '4분기', '지원금금액', '지원금설정', '한도', '설정', '초3'],
           a: '위쪽 <b>⚙ 설정·명단·백업</b>의 <b>1. 학년도 지원금·분기제 설정</b>에서 학년도 지원금과 분기제를 정해요. 처음 쓸 때 가장 먼저 확인해 주세요.', opts: [{ label: '👉 어디 있는지 알려줘', guide: 'yearSet' }] },
-        { id: 'newYear', q: '새 학년도는 어떻게 시작해? (학년 올리기)', kw: ['새학년도', '새 학년도', '학년도시작', '학년올리', '진급', '새해', '내년', '2월', '3월', '학년말', '마감'],
+        { id: 'newYear', q: '새 학년도는 어떻게 시작해? (명단정리 마법사)', kw: ['새학년도', '새 학년도', '학년도시작', '학년올리', '진급', '새해', '내년', '2월', '3월', '학년말', '마감'],
           a: '<b>🎓 새 학년도 시작</b>은 위쪽 <b>⚙ 설정·명단·백업 → 1. 학년도 지원금·분기제 설정</b> 창 <b>맨 위</b>에 있어요.<br>2~3월에는 ⚙ 메뉴와 홈의 <b>확인할 일</b>에도 보여요.<br>창이 열리면 ① 지난 학년도 백업 → ② 새 학년도 지원금·분기제 설정 → ③ 명단 정리 → ④ 시작하기 순서로 하면 돼요. ①·②는 <b>따라하기</b> 버튼으로 누를 곳을 알려 드려요.',
           opts: [{ label: '👉 어디 있는지 알려줘', guide: 'newYear' }] },
         { id: 'convRefund', q: '분기 중간에 자유수강자가 된 학생은 어떻게 해?', kw: ['중간', '중간에', '분기중간', '도중', '뒤늦게', '나중에', '중간선정', '추가선정', '선정', '발표', '자유수강자추가', '자유수강추가', '자유수강자가추가', '추가되', '추가됐', '추가된', '추가로', '자유수강자가되', '자유수강자가됐', '자유수강자로', '자유수강으로', '수익자였', '수익자에서', '지원시작', '시작시점', '전환', '전환환불', '수익자환불', '자유수강전환', '지우기', '되돌리'],
@@ -19452,6 +19560,8 @@ function showBackupNudge() {
           a: '<b>업무,저장,인쇄 → 서류 → 교육청) 학생별 지원 내역 관리 서식</b>에서 자동으로 만들어 줘요.', opts: [{ label: '🧭 따라하기', guide: 'eduOffice' }] },
         { id: 'adminRoster', q: '행정실에 줄 수납 명단(CMS)은 어떻게 만들어?', kw: ['행정실', '수납', 'cms', '수익자', '징수', '스쿨뱅킹', '수납명단'],
           a: '<b>업무,저장,인쇄 → 행정실 제출 → CMS 엑셀 수납 명단</b>에서 수익자·초3·자유수강으로 나눈 명단을 만들어요.', opts: [{ label: '🧭 따라하기', guide: 'adminRoster' }] },
+        { id: 'qclose', q: '분기 마감은 어떻게 해? 마감을 풀려면?', kw: ['마감', '잠금', '잠가', '잠김', '마감풀기', '마감해제', '풀기', '확정', '고정'],
+          a: '<b>N차(마지막 차) 방과후 정산파일</b>을 저장하면 그 분기를 마감할지 물어봐요. 마감한 분기는 금액이 <b>꽉 잠겨서</b> 프로그램이 업데이트되어 계산 방식이 바뀌어도 그대로예요.<br>마감은 <b>학생별·과목별</b> 화면의 <b>1분기 · 2분기 …</b> 버튼 옆 <b>자물쇠</b>를 눌러도 돼요. 열린 자물쇠를 누르면 마감, 닫힌 자물쇠를 누르면 마감 풀기예요. (학생별과 과목별은 같은 마감이에요)<br><br>지난 분기를 고쳐야 하면 마감을 풀어야 하는데, <b>뒤 분기부터 차례대로</b> 풀어야 해요. (예: 1·2·3분기가 마감됐는데 2분기를 고치려면 3분기 → 2분기 순서로 풀기) 앞 분기가 바뀌면 뒤 분기 금액도 같이 바뀌기 때문이에요.', opts: [{ label: '👉 어디 있는지 알려줘', guide: 'qclose' }] },
         { id: 'statement', q: '강사료 정산파일(청구서)은 어떻게 만들어?', kw: ['정산', '정산파일', '정산서', '청구서', '청구', '교육비', '강사료지급', '강사료', '수용비', '품의'],
           a: '<b>업무,저장,인쇄 → 행정실 제출 → 방과후 정산파일 (교육비)</b>에서 차별 강사료·수용비 정산파일을 만들어요.', opts: [{ label: '🧭 따라하기', guide: 'statement' }] },
         { id: 'attendance', q: '출석부는 어떻게 만들어?', kw: ['출석부', '출석', '출결', '똑똑한'],
@@ -20178,6 +20288,8 @@ function renderHomeDash() {
     var cart = (typeof refundCart !== 'undefined' && refundCart) ? refundCart.length : 0;
     var cdf = (typeof hdCalcDiffInfo === 'function') ? hdCalcDiffInfo() : null; // ✨ [v22.2] 지난번과 금액이 달라진 학생
     if (cdf) todos.push(['#ede9fe', '₩', `지난번과 금액이 달라진 학생 ${cdf.n}명`, cdf.names + ' · ' + cdf.when, 'hdCalcDiffOpen()', `${cdf.n}명 보기`]);
+    var qcT = (typeof qcTodo === 'function') ? qcTodo() : null; // ✨ [v22.3] 마감할 분기
+    if (qcT) todos.unshift(['#fde68a', '🔒', qcT.t, qcT.d, qcT.go, '마감하기']);
     if (cart) todos.push(['#fef3c7', '↩', `담은 환불 ${cart}건이 아직 적용 전이에요`, '[전체 적용]을 눌러야 반영돼요', 'openRefundManagerModal()', '환불관리']);
     var today = new Date(); today.setHours(0, 0, 0, 0);
     var yuka = db.filter(function (r) { if (!(r.hasFree && r.freeTier === '육아기근로단축' && r.freeEndDate)) return false; var e = new Date(r.freeEndDate); e.setHours(0, 0, 0, 0); return Math.round((e - today) / 864e5) <= 7; });
@@ -20217,6 +20329,7 @@ function renderHomeDash() {
         var ps = [cc + '차 방과후 정산 파일 제출', !!wf['p' + cc], 'man', '', 'p' + cc, cc + '차 방과후 정산파일(교육비 청구서) 제출 · 체크하면 ' + (cc < MQ ? (cc + 1) + '차가 나와요' : '이번 분기 정산 끝')];
         if (open) { steps.push(rs, ps); } else { rs.hide = ps.hide = true; steps.push(rs, ps); chaHidden++; }
     }
+    if (wf['p' + MQ] || (typeof qcIsLocked === 'function' && qcIsLocked(hdCurQ()))) steps.push([hdCurQ() + '분기 마감', typeof qcIsLocked === 'function' && qcIsLocked(hdCurQ()), 'lock', '', '', MQ + '차 정산 파일 제출 뒤 마감 · 분기 버튼 옆 자물쇠로도 마감할 수 있어요']); // ✨ [v22.3]
     steps.push(['전체 명단 백업', !!bk && (!lastChange || bk >= lastChange), 'auto', bk ? '' : '안 함']);
     var doneN = steps.filter(function (x) { return x[1]; }).length, nowSet = false, no = 0, hintDone = false;
     var flow = steps.map(function (x) {
@@ -20229,6 +20342,7 @@ function renderHomeDash() {
         var cls = x[1] ? 'done' : (!nowSet ? (nowSet = true, 'now') : '');
         var man = x[2] === 'man', key = x[4] || ('s' + no), cha = /^\d차/.test(x[0]);
         var tag = x[3] || (man && !x[1] && cls === 'now' ? '눌러서 체크' : '');
+        if (x[2] === 'lock') return `<div class="hd-fs ${cls} man qc-fs" onclick="${x[1] ? 'qcOpen(' + hdCurQ() + ')' : 'qcAskLock(' + hdCurQ() + ')'}" title="${x[5]}"><i>${x[1] ? '🔒' : no}</i><span class="lb">${x[0]}</span><span class="tag">${x[1] ? '마감됨' : (cls === 'now' ? '눌러서 마감' : '')}</span></div>`; // ✨ [v22.3]
         return `<div class="hd-fs ${cls} ${man ? 'man' : ''} ${cha ? 'cha' : ''}" ${man ? `onclick="hdWfToggle('${key}')" title="${x[5] ? x[5] + ' · ' : ''}눌러서 했어요 / 안 했어요 표시"` : `title="${x[5] ? x[5] + ' · ' : ''}프로그램이 자동으로 확인해요"`}><i>${x[1] ? '✓' : no}</i><span class="lb">${x[0]}</span><span class="tag">${tag}</span></div>`;
     }).join('');
 
@@ -21082,6 +21196,613 @@ window.renderStatusTierSection = function () {
     if (!r.hasFreeStudents) html = '<div class="stv-none" style="padding:10px 18px 0">지금 자유수강 지원금을 쓰고 있는 학생이 없어요.</div>' + html;
     box.innerHTML = html;
 };
+
+// ===================== ✨ [v22.3] 분기 마감 =====================
+// 마감한 분기는 학생마다 그 분기 계산 결과(초3·자유수강·수익자 배분)를 저장해 두고, 계산할 때 그 금액을 그대로 씀.
+//  · 프로그램이 업데이트되어 계산식이 바뀌어도 마감 금액은 그대로
+//  · 마감된 분기 자료(수강 과목·금액·환불 등)를 고치면 저장할 때 원래대로 되돌림
+//  · 마감은 앞 분기부터, 마감 풀기는 뒤 분기부터 차례대로 (앞 분기가 바뀌면 뒤 분기 금액도 바뀌니까)
+var QC_KEY = 'edusync_qclose_v1';
+function qcLiveYear() { return String((typeof getDataYear === 'function' && getDataYear()) || (typeof getDateAcademicYear === 'function' ? getDateAcademicYear() : new Date().getFullYear())); }
+function qcAll() { try { return JSON.parse(localStorage.getItem(QC_KEY) || '{}') || {}; } catch (e) { return {}; } }
+var __qcCache = null;
+function qcLiveRec() { if (!__qcCache) __qcCache = qcAll(); return __qcCache[qcLiveYear()] || null; }
+function qcSaveRec(rec) {
+    var all = qcAll(), y = qcLiveYear();
+    if (rec && (Object.keys(rec.q || {}).length || (rec.log || []).length)) all[y] = rec; else delete all[y];
+    try { localStorage.setItem(QC_KEY, JSON.stringify(all)); __qcCache = all; return true; }
+    catch (e) { __qcCache = null; alert('저장 공간이 모자라 마감 기록을 저장하지 못했어요.\n⚙ 7번 날짜별 과거 기록에서 오래된 기록을 지운 뒤 다시 해 주세요.'); return false; }
+}
+// 지금 계산에 쓰는 마감 기록 (과거 기록·백업 보기 중이면 그 기록에 들어 있던 마감)
+function qcActive() {
+    if (window.__qcOff) return null;
+    if (typeof isTimeTravelMode !== 'undefined' && isTimeTravelMode) return window.__qcView || null;
+    return qcLiveRec();
+}
+function qcExport(year) { var all = __qcCache || qcAll(), r = all[String(year || qcLiveYear())]; return r ? JSON.parse(JSON.stringify(r)) : null; }
+function qcIsLocked(q) { if (typeof isTimeTravelMode !== 'undefined' && isTimeTravelMode) return false; var L = qcLiveRec(); return !!(L && L.q && L.q[q]); }
+function qcLockedList(L) { L = L || qcLiveRec(); return L && L.q ? Object.keys(L.q).map(Number).sort(function (a, b) { return a - b; }) : []; }
+
+// ---------- 자료 지문 (고쳤는지 알아보기) ----------
+function qcCanon(v) {
+    if (v === null || v === undefined || v === '' || v === 0 || v === false) return '';
+    if (Array.isArray(v)) { var a = v.map(qcCanon); while (a.length && (a[a.length - 1] === '' || a[a.length - 1] === '{}')) a.pop(); return a.length ? '[' + a.join(',') + ']' : ''; }
+    if (typeof v === 'object') {
+        var ks = Object.keys(v).filter(function (k) { return k !== 'isNew' && k.charAt(0) !== '_'; }).sort(), o = [];
+        ks.forEach(function (k) { var c = qcCanon(v[k]); if (c !== '') o.push(JSON.stringify(k) + ':' + c); });
+        return o.length ? '{' + o.join(',') + '}' : '';
+    }
+    if (typeof v === 'number') return isFinite(v) ? String(v) : '';
+    if (typeof v === 'function') return '';
+    return JSON.stringify(v);
+}
+function qcHash(v) { var s = qcCanon(v), h = 0x811c9dc5; for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0).toString(36) + '.' + s.length.toString(36); }
+function qcSubPart(sub, q) {
+    if (!sub) return null;
+    return { f: sub.fees ? sub.fees[q] : null, s: sub.sessions ? sub.sessions[q] : null };
+}
+function qcHasData(qo) {
+    if (!qo) return false;
+    if ((qo.subs || []).some(function (s) { return s && (((s.name || '') + '').trim() || toNum(s.su) || toNum(s.g) || toNum(s.s) || toNum(s.gy) || toNum(s.j)); })) return true;
+    return !!(toNum(qo.su) || toNum(qo.g) || toNum(qo.s) || toNum(qo.gy) || toNum(qo.j));
+}
+
+// ---------- 계산 결과 저장 · 꺼내기 ----------
+var QC_RES = ['exp', 'usedG3', 'usedFree', 'over', 'status', 'hasManual', 'hasManualSu', 'hasManualGy', 'hasManualJ'];
+var QC_AL0 = { g3Su: 0, g3Gy: 0, g3J: 0, frSu: 0, frGy: 0, frJ: 0, skSu: 0, skGy: 0, skJ: 0,
+    mg3Su: false, mg3Gy: false, mg3J: false, mfrSu: false, mfrGy: false, mfrJ: false, mskSu: false, mskGy: false, mskJ: false,
+    netSu: 0, netGy: 0, netJ: 0, sIdx: 0, hasMats: 0, exclSu: 0, exclGy: 0, exclJ: 0, isRatioSub: false, newMan: false, rSu: 0, rGy: 0, rJ: 0,
+    refG3Su: 0, refFrSu: 0, refSkSu: 0, refG3Gy: 0, refFrGy: 0, refSkGy: 0, refG3J: 0, refFrJ: 0, refSkJ: 0, refEntries: null }; // 계산 엔진과 같은 순서
+function qcEncAl(a) {
+    if (!a) return null;
+    var o = {}, n = 0;
+    Object.keys(a).forEach(function (k) {
+        var v = a[k];
+        if (k === 'sIdx') return;
+        if (k === 'refEntries') { if (v && Object.keys(v).length) { o[k] = v; n++; } return; }
+        if (k in QC_AL0 && v === QC_AL0[k]) return;
+        if (v === undefined || typeof v === 'function') return;
+        o[k] = v; n++;
+    });
+    return n ? o : 0;
+}
+function qcDecAl(o, i) {
+    if (o === null) return undefined;
+    var a = Object.assign({}, QC_AL0); a.sIdx = i; a.refEntries = {};
+    if (o) Object.keys(o).forEach(function (k) { a[k] = (k === 'refEntries') ? JSON.parse(JSON.stringify(o[k])) : o[k]; });
+    return a;
+}
+function qcEncStudent(c, q) {
+    var R = c['q' + q] || {}, out = { r: QC_RES.map(function (k) { return R[k] === undefined ? 0 : R[k]; }) };
+    var x = {}; Object.keys(R).forEach(function (k) { if (QC_RES.indexOf(k) < 0) x[k] = R[k]; }); if (Object.keys(x).length) out.x = x;
+    var al = (c.allocs && c.allocs['q' + q]) || [], arr = [];
+    for (var i = 0; i < al.length; i++) arr.push(qcEncAl(al[i]));
+    while (arr.length && arr[arr.length - 1] === null) arr.pop();
+    if (arr.length) out.a = arr;
+    return out;
+}
+function qcFrozen(r, qn) {
+    var L = qcActive(); if (!L || !L.q || !L.q[qn] || (L.mq && L.mq !== maxQuarter)) return null;
+    var o = L.q[qn].o && L.q[qn].o[r.id]; if (!o) return null;
+    var res = {}; QC_RES.forEach(function (k, i) { res[k] = o.r[i]; }); if (o.x) Object.assign(res, JSON.parse(JSON.stringify(o.x)));
+    var al = []; (o.a || []).forEach(function (e, i) { var d = qcDecAl(e, i); if (d) al[i] = d; });
+    return { res: res, al: al };
+}
+
+// ---------- 마감하기 · 풀기 ----------
+function qcNow() { var d = new Date(), p = function (n) { return (n < 10 ? '0' : '') + n; }; return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes()); }
+function qcQuarterHasData(q) { return db.some(function (r) { return qcHasData(r['q' + q]); }); }
+function qcDoLock(qs, why) {
+    if (isTimeTravelMode) { alert('과거 기록을 보는 중에는 마감할 수 없어요.'); return false; }
+    var L = JSON.parse(JSON.stringify(qcLiveRec() || { q: {}, log: [] })); L.q = L.q || {}; L.log = L.log || []; L.mq = maxQuarter;
+    var at = qcNow();
+    qs.sort(function (a, b) { return a - b; }).forEach(function (q) {
+        // 앞 분기를 먼저 잠근 상태에서 계산 (지금 화면 금액과 같음)
+        __qcCache = null; var all = qcAll(); all[qcLiveYear()] = L; __qcCache = all;
+        var rec = { at: at, h: {}, o: {}, sh: {} };
+        db.forEach(function (r) { var c = calcStudent(r); rec.h[r.id] = qcHash(r['q' + q]); rec.o[r.id] = qcEncStudent(c, q); });
+        savedSubjects.forEach(function (s) { if (s && s.name) rec.sh[s.name] = qcHash(qcSubPart(s, q)); });
+        L.q[q] = rec;
+    });
+    L.log.unshift({ t: at, a: 'lock', q: qs.slice(), why: why || '' }); L.log = L.log.slice(0, 40);
+    __qcCache = null;
+    if (!qcSaveRec(L)) return false;
+    try { localStorage.setItem('edusync_db_v3', JSON.stringify(db)); localStorage.setItem('edusync_subjects_v4', JSON.stringify(savedSubjects)); } catch (e) {}
+    try { if (typeof saveCurrentStateAsSnapshot === 'function') saveCurrentStateAsSnapshot(todayLocal(), '🔒 ' + qs.join('·') + '분기 마감', false); } catch (e) {}
+    qcAfterChange();
+    return true;
+}
+function qcDoUnlock(q, why) {
+    var L = JSON.parse(JSON.stringify(qcLiveRec() || { q: {}, log: [] }));
+    if (!L.q || !L.q[q]) return false;
+    try { if (typeof saveCurrentStateAsSnapshot === 'function') saveCurrentStateAsSnapshot(todayLocal(), '[' + q + '분기 마감 풀기 전 자동 보관] ' + (why || ''), false); } catch (e) {}
+    delete L.q[q];
+    L.log = L.log || []; L.log.unshift({ t: qcNow(), a: 'unlock', q: [q], why: why || '' }); L.log = L.log.slice(0, 40);
+    if (!qcSaveRec(L)) return false;
+    qcAfterChange();
+    return true;
+}
+function qcAfterChange() {
+    __qcCache = null;
+    try { stmtFeeCache = {}; } catch (e) {}
+    try { updateGlobalStats(); } catch (e) {}
+    try { renderGrid(); } catch (e) {}
+    try { if (typeof renderHomeDash === 'function' && document.getElementById('homeDash') && homeDash.style.display !== 'none') renderHomeDash(); } catch (e) {}
+    qcTabs();
+}
+
+// ---------- 저장할 때 마감된 분기 지키기 ----------
+var __qcNote = null;
+function qcNotify(line) {
+    if (!__qcNote) { __qcNote = []; setTimeout(function () { var n = __qcNote; __qcNote = null; qcShowReverted(n); }, 30); }
+    if (__qcNote.indexOf(line) < 0) __qcNote.push(line);
+}
+function qcGuard() {
+    if (typeof isTimeTravelMode !== 'undefined' && isTimeTravelMode) return;
+    var L = qcLiveRec(); if (!L || !L.q) return;
+    var qs = qcLockedList(L); if (!qs.length) return;
+    var prev = null, prevById = null;
+    var P = function (id) {
+        if (!prevById) { prevById = {}; try { prev = JSON.parse(localStorage.getItem('edusync_db_v3') || '[]') || []; } catch (e) { prev = []; } prev.forEach(function (x) { prevById[String(x.id)] = x; }); }
+        return prevById[String(id)];
+    };
+    var ids = {}, cnt = {};
+    var mark = function (q, nm) { (cnt[q] = cnt[q] || []).push(nm); };
+    db.forEach(function (r) {
+        ids[String(r.id)] = 1;
+        qs.forEach(function (q) {
+            var rec = L.q[q], h = rec.h ? rec.h[r.id] : undefined, key = 'q' + q;
+            if (h === undefined) { // 마감 뒤에 새로 들어온 학생
+                if (qcHasData(r[key])) { r[key] = { subs: [], g: 0, s: 0, su: 0, gy: 0, j: 0 }; mark(q, r.name); }
+                return;
+            }
+            if (qcHash(r[key]) === h) return;
+            var p = P(r.id);
+            if (p && qcHash(p[key]) === h) { r[key] = p[key]; mark(q, r.name); }
+        });
+    });
+    // 마감된 분기에 금액이 있는 학생은 지우지 않음
+    var back = [];
+    qs.forEach(function (q) {
+        Object.keys(L.q[q].o || {}).forEach(function (id) {
+            if (ids[id]) return;
+            var o = L.q[q].o[id]; if (!o || !(toNum(o.r[0]) > 0 || (o.a || []).some(function (e) { return e; }))) return;
+            var p = P(id); if (p) { db.push(p); ids[id] = 1; back.push(p.name); }
+        });
+    });
+    Object.keys(cnt).forEach(function (q) { var n = cnt[q]; qcNotify(q + '분기: ' + n.slice(0, 4).join(', ') + (n.length > 4 ? ' 외 ' + (n.length - 4) + '명' : '') + ' — 고친 내용을 되돌렸어요'); });
+    if (back.length) qcNotify('마감된 분기에 금액이 있는 학생은 지울 수 없어요: ' + back.slice(0, 4).join(', ') + (back.length > 4 ? ' 외 ' + (back.length - 4) + '명' : '') + ' (다시 넣어 두었어요)');
+}
+function qcGuardSubj() {
+    if (typeof isTimeTravelMode !== 'undefined' && isTimeTravelMode) return;
+    var L = qcLiveRec(); if (!L || !L.q) return;
+    var qs = qcLockedList(L); if (!qs.length) return;
+    var prev = null; try { prev = JSON.parse(localStorage.getItem('edusync_subjects_v4') || '[]') || []; } catch (e) { prev = []; }
+    var bad = {};
+    savedSubjects.forEach(function (s) {
+        if (!s || !s.name) return;
+        qs.forEach(function (q) {
+            var h = L.q[q].sh ? L.q[q].sh[s.name] : undefined; if (h === undefined) return;
+            if (qcHash(qcSubPart(s, q)) === h) return;
+            var p = prev.find(function (x) { return x && x.name === s.name; });
+            if (p && qcHash(qcSubPart(p, q)) === h) {
+                s.fees = s.fees || {}; s.sessions = s.sessions || {};
+                if (p.fees && p.fees[q] !== undefined) s.fees[q] = JSON.parse(JSON.stringify(p.fees[q])); else delete s.fees[q];
+                if (p.sessions && p.sessions[q] !== undefined) s.sessions[q] = JSON.parse(JSON.stringify(p.sessions[q])); else delete s.sessions[q];
+                (bad[q] = bad[q] || []).push(s.name);
+            }
+        });
+    });
+    Object.keys(bad).forEach(function (q) { qcNotify(q + '분기 과목 수강료·차시: ' + bad[q].slice(0, 4).join(', ') + (bad[q].length > 4 ? ' 외' : '') + ' — 고친 내용을 되돌렸어요'); });
+}
+(function () {
+    var oP = window.persistData;
+    if (oP) window.persistData = function () { try { qcGuard(); } catch (e) { console.error(e); } return oP.apply(this, arguments); };
+    var oS = window.persistSubjects;
+    if (oS) window.persistSubjects = function () { try { qcGuardSubj(); } catch (e) { console.error(e); } return oS.apply(this, arguments); };
+})();
+
+// ---------- 창 ----------
+function qcEsc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+function qcWon(n) { return (Math.round(toNum(n)) || 0).toLocaleString() + '원'; }
+function qcModal(html, wide) {
+    var ov = document.getElementById('qcOverlay');
+    if (!ov) {
+        ov = document.createElement('div'); ov.id = 'qcOverlay';
+        ov.addEventListener('mousedown', function (e) { if (e.target === ov) qcClose(); });
+        document.body.appendChild(ov);
+    }
+    ov.innerHTML = '<div class="qc-box' + (wide ? ' wide' : '') + '" role="dialog" aria-modal="true">' + html + '</div>';
+    ov.style.display = 'flex';
+}
+function qcClose() { var ov = document.getElementById('qcOverlay'); if (ov) ov.style.display = 'none'; }
+document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { var ov = document.getElementById('qcOverlay'); if (ov && ov.style.display === 'flex') qcClose(); } });
+function qcHead(t, s) { return '<div class="qc-hd"><div><div class="qc-t">' + t + '</div>' + (s ? '<div class="qc-s">' + s + '</div>' : '') + '</div><button type="button" class="qc-x" onclick="qcClose()" title="닫기">✕</button></div>'; }
+function qcSums() {
+    var out = {}; for (var q = 1; q <= maxQuarter; q++) out[q] = { g: 0, f: 0, k: 0, e: 0 };
+    db.forEach(function (r) { var c = calcStudent(r); for (var q = 1; q <= maxQuarter; q++) { var Q = c['q' + q] || {}; out[q].g += toNum(Q.usedG3); out[q].f += toNum(Q.usedFree); out[q].k += toNum(Q.over); out[q].e += toNum(Q.exp); } });
+    return out;
+}
+// 마감 없이 지금 계산식으로 다시 계산하면 달라지는 학생 수
+function qcDiffCount(q) {
+    var n = 0;
+    window.__qcOff = true;
+    try {
+        var L = qcLiveRec();
+        db.forEach(function (r) {
+            var o = L && L.q[q] && L.q[q].o[r.id]; if (!o) return;
+            var c = calcStudent(r), Q = c['q' + q] || {};
+            if (toNum(Q.usedG3) !== toNum(o.r[1]) || toNum(Q.usedFree) !== toNum(o.r[2]) || toNum(Q.over) !== toNum(o.r[3])) n++;
+        });
+    } finally { window.__qcOff = false; }
+    return n;
+}
+
+function qcOpen(focusQ, msg) {
+    if (typeof tmOpenWorkDD === 'function') { try { tmOpenWorkDD(false); } catch (e) {} }
+    if (isTimeTravelMode) { alert('과거 기록을 보는 중이에요. 마감 관리는 최신(오늘) 상태에서 할 수 있어요.'); return; }
+    var L = qcLiveRec(), locked = qcLockedList(L), last = locked.length ? locked[locked.length - 1] : 0;
+    var sums = qcSums(), rows = '';
+    for (var q = 1; q <= maxQuarter; q++) {
+        var lk = L && L.q && L.q[q], s = sums[q], has = qcQuarterHasData(q);
+        var btn;
+        if (lk) btn = '<button type="button" class="qc-b ' + (q === last ? 'warn' : 'mute') + '" onclick="qcAskUnlock(' + q + ')">마감 풀기</button>';
+        else if (has) btn = '<button type="button" class="qc-b pri" onclick="qcAskLock(' + q + ')">마감하기</button>';
+        else btn = '<span class="qc-none">자료 없음</span>';
+        var note = '';
+        if (lk) { var d = qcDiffCount(q); note = d ? '<div class="qc-note warn">지금 계산 방식으로 다시 계산하면 ' + d + '명이 달라져요 → 마감 금액을 그대로 쓰는 중</div>' : '<div class="qc-note ok">지금 계산과 똑같아요</div>'; }
+        rows += '<div class="qc-row' + (lk ? ' lk' : '') + (focusQ === q ? ' focus' : '') + '" id="qcRow' + q + '">'
+            + '<div class="qc-q">' + q + '분기</div>'
+            + '<div class="qc-st">' + (lk ? '<span class="qc-chip lk">🔒 마감</span><span class="qc-at">' + qcEsc(lk.at) + '</span>' : (has ? '<span class="qc-chip op">열림</span>' : '<span class="qc-chip no">—</span>')) + '</div>'
+            + '<div class="qc-sum">' + (s.e ? '<span class="g3">초3 ' + qcWon(s.g) + '</span><span class="fr">자유수강 ' + qcWon(s.f) + '</span><span class="sk">수익자 ' + qcWon(s.k) + '</span>' : '<span class="qc-none">금액 없음</span>') + note + '</div>'
+            + '<div class="qc-act">' + btn + '</div></div>';
+    }
+    var log = (L && L.log || []).slice(0, 6).map(function (g) { return '<li><b>' + qcEsc(g.t) + '</b> · ' + g.q.join('·') + '분기 ' + (g.a === 'lock' ? '🔒 마감' : '🔓 마감 풀기') + (g.why ? ' · ' + qcEsc(g.why) : '') + '</li>'; }).join('');
+    qcModal(qcHead('🔒 분기 마감', getCurrentAcademicYear() + '학년도 · 마감한 분기는 금액이 꽉 잠겨요')
+        + '<div class="qc-bd">'
+        + (msg ? '<div class="qc-msg">' + msg + '</div>' : '')
+        + '<div class="qc-guide"><b>마감하면</b> 그 분기 학생별 금액(초3·자유수강·수익자)이 그대로 고정돼요. 프로그램이 업데이트되어 계산 방식이 바뀌어도 바뀌지 않고, 그 분기 자료도 고칠 수 없어요.<br><b>마감은 앞 분기부터</b>, <b>마감 풀기는 뒤 분기부터</b> 차례대로 해요.</div>'
+        + '<div class="qc-list">' + rows + '</div>'
+        + (log ? '<div class="qc-log"><div class="qc-lh">마감 기록</div><ul>' + log + '</ul></div>' : '')
+        + '</div>', true);
+    if (focusQ) setTimeout(function () { var el = document.getElementById('qcRow' + focusQ); if (el && el.scrollIntoView) el.scrollIntoView({ block: 'nearest' }); }, 30);
+}
+
+// 마감할지 묻기 (N차 정산파일 저장 뒤, 또는 마감하기 버튼)
+function qcAskLock(q, fromStmt) {
+    if (isTimeTravelMode) return;
+    if (qcIsLocked(q)) { qcOpen(q); return; }
+    if (!qcQuarterHasData(q)) { qcOpen(q, q + '분기에는 아직 수강 자료가 없어서 마감할 수 없어요.'); return; }
+    var locked = qcLockedList(), before = [];
+    for (var i = 1; i < q; i++) if (locked.indexOf(i) < 0 && qcQuarterHasData(i)) before.push(i);
+    var later = locked.filter(function (x) { return x > q; });
+    if (later.length) { qcOpen(q, '뒤 분기(' + later.join('·') + '분기)가 이미 마감되어 있어요. 앞 분기는 뒤 분기보다 먼저 마감해야 해요.'); return; }
+    var all = before.concat([q]), s = qcSums();
+    var lines = all.map(function (x) { return '<div class="qc-pv"><b>' + x + '분기</b><span class="g3">초3 ' + qcWon(s[x].g) + '</span><span class="fr">자유수강 ' + qcWon(s[x].f) + '</span><span class="sk">수익자 ' + qcWon(s[x].k) + '</span></div>'; }).join('');
+    var MQ = (typeof getMonthsPerQuarter === 'function' ? getMonthsPerQuarter() : 3) || 3;
+    qcModal(qcHead('🔒 ' + q + '분기를 마감할까요?', fromStmt ? q + '분기 ' + MQ + '차 방과후 정산파일을 저장했어요' : '')
+        + '<div class="qc-bd">'
+        + '<div class="qc-guide">마감하면 아래 금액이 <b>꽉 잠겨요</b>. 프로그램이 업데이트되어 계산 방식이 바뀌어도 이 금액은 바뀌지 않고, ' + all.join('·') + '분기 자료(수강 과목·금액·환불)도 고칠 수 없어요.'
+        + (before.length ? '<br><b class="qc-red">앞의 ' + before.join('·') + '분기가 아직 마감 전이라 함께 마감해요.</b>' : '') + '</div>'
+        + lines
+        + '<div class="qc-small">나중에 고칠 일이 생기면 분기 버튼 옆 <b>닫힌 자물쇠</b>를 눌러 뒤 분기부터 풀 수 있어요. 마감할 때 지금 상태를 ⚙ 7번 날짜별 과거 기록에도 보관해요.</div>'
+        + '</div><div class="qc-ft"><button type="button" class="qc-b" onclick="qcClose()">나중에</button><button type="button" class="qc-b pri big" id="qcLockGo" onclick="qcLockGo(\'' + all.join(',') + '\')">🔒 ' + all.join('·') + '분기 마감하기</button></div>');
+}
+function qcLockGo(list) {
+    var qs = String(list).split(',').map(Number).filter(Boolean);
+    if (qcDoLock(qs)) { qcClose(); qcToast('🔒 ' + qs.join('·') + '분기를 마감했어요 · 금액이 꽉 잠겼어요'); }
+}
+
+// 마감 풀기: 뒤 분기부터 차례대로만
+function qcAskUnlock(q) {
+    var locked = qcLockedList(), later = locked.filter(function (x) { return x > q; });
+    if (later.length) {
+        var order = later.slice().reverse().concat([q]);
+        var steps = order.map(function (x, i) { return '<span class="qc-ord' + (i === 0 ? ' now' : '') + '">' + (i + 1) + '. ' + x + '분기</span>'; }).join('<span class="qc-arr">→</span>');
+        qcModal(qcHead('🔓 ' + q + '분기 마감을 바로 풀 수 없어요')
+            + '<div class="qc-bd">'
+            + '<div class="qc-guide">' + q + '분기 금액이 바뀌면 그 뒤 분기 금액도 같이 바뀌어요. 그래서 마감은 <b>뒤 분기부터 차례대로</b> 풀어야 해요.</div>'
+            + '<div class="qc-now">지금 마감된 분기: <b>' + locked.join('·') + '분기</b></div>'
+            + '<div class="qc-steps">' + steps + '</div>'
+            + '<div class="qc-small"><b>' + order[0] + '분기</b>부터 마감을 풀어 주세요.</div>'
+            + '</div><div class="qc-ft"><button type="button" class="qc-b" onclick="qcClose()">닫기</button><button type="button" class="qc-b warn big" onclick="qcAskUnlock(' + order[0] + ')">' + order[0] + '분기부터 풀기</button></div>');
+        return;
+    }
+    qcModal(qcHead('🔓 ' + q + '분기 마감을 풀까요?')
+        + '<div class="qc-bd">'
+        + '<div class="qc-guide">마감을 풀면 ' + q + '분기 자료를 다시 고칠 수 있고, 금액은 <b>지금 프로그램의 계산 방식으로 다시 계산</b>돼요. 이미 행정실에 낸 서류와 금액이 달라질 수 있어요.</div>'
+        + '<label class="qc-lbl" for="qcWhy">왜 푸나요? (마감 기록에 남아요)</label>'
+        + '<input id="qcWhy" class="qc-in" type="text" maxlength="60" placeholder="예) 수익자였던 학생이 2분기부터 자유수강자로 바뀜">'
+        + '<div class="qc-small">풀기 전 지금 상태를 ⚙ 7번 날짜별 과거 기록에 자동으로 보관해요. 다 고친 뒤에는 앞 분기부터 다시 마감해 주세요.</div>'
+        + '</div><div class="qc-ft"><button type="button" class="qc-b" onclick="qcClose()">그만두기</button><button type="button" class="qc-b warn big" onclick="qcUnlockGo(' + q + ')">🔓 ' + q + '분기 마감 풀기</button></div>');
+    setTimeout(function () { var i = document.getElementById('qcWhy'); if (i) i.focus(); }, 30);
+}
+function qcUnlockGo(q) {
+    var el = document.getElementById('qcWhy'), why = el ? el.value.trim() : '';
+    if (!why) { if (el) { el.classList.add('need'); el.placeholder = '이유를 짧게 적어 주세요 (예: 자유수강 전환)'; el.focus(); } return; }
+    if (qcDoUnlock(q, why)) {
+        var rest = qcLockedList();
+        qcClose(); qcToast('🔓 ' + q + '분기 마감을 풀었어요' + (rest.length ? ' · 더 앞을 고치려면 ' + rest[rest.length - 1] + '분기도 풀어 주세요' : ''));
+    }
+}
+function qcShowReverted(lines) {
+    if (!lines || !lines.length) return;
+    try { renderGrid(); } catch (e) {}
+    try { if (document.getElementById('homeDash') && homeDash.style.display !== 'none' && typeof renderHomeDash === 'function') renderHomeDash(); } catch (e) {}
+    var locked = qcLockedList();
+    qcModal(qcHead('🔒 마감된 분기라서 고칠 수 없어요', '지금 마감된 분기: ' + locked.join('·') + '분기')
+        + '<div class="qc-bd"><ul class="qc-ul">' + lines.map(function (l) { return '<li>' + qcEsc(l) + '</li>'; }).join('') + '</ul>'
+        + '<div class="qc-small">마감된 분기를 고쳐야 하면 <b>분기 버튼 옆 닫힌 자물쇠</b>에서 <b>뒤 분기부터</b> 마감을 풀어 주세요. 마감 안 된 분기에서 고친 내용은 그대로 저장됐어요.</div></div>'
+        + '<div class="qc-ft"><button type="button" class="qc-b" onclick="qcClose()">확인</button><button type="button" class="qc-b pri" onclick="qcOpen()">마감 관리 열기</button></div>');
+}
+
+// ---------- 화면 표시 ----------
+var QC_IC_OPEN = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.75-1.4"/></svg>';
+var QC_IC_SHUT = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
+// 학생별·과목별 분기 버튼 옆 자물쇠 (두 화면이 같은 분기 버튼을 쓰므로 마감도 늘 같음)
+function qcTabs() {
+    var tt = typeof isTimeTravelMode !== 'undefined' && isTimeTravelMode;
+    document.querySelectorAll('.tab-btn').forEach(function (b) {
+        var m = (b.getAttribute('onclick') || '').match(/switchTab\('q(\d)'\)/); if (!m) return;
+        var q = Number(m[1]), on = qcIsLocked(q), ic = b.querySelector('.qc-lk-ic'), old = b.querySelector('.qc-tb'); if (old) old.remove();
+        if (tt) { if (ic) ic.remove(); return; }
+        if (!ic) { b.insertAdjacentHTML('beforeend', '<span class="qc-lk-ic" role="button" tabindex="0" onclick="event.stopPropagation(); qcIconClick(' + q + ')" onkeydown="if(event.key===\'Enter\'){event.stopPropagation(); event.preventDefault(); qcIconClick(' + q + ')}"></span>'); ic = b.querySelector('.qc-lk-ic'); }
+        if (ic.getAttribute('data-on') !== String(on)) { ic.innerHTML = on ? QC_IC_SHUT : QC_IC_OPEN; ic.setAttribute('data-on', String(on)); }
+        ic.classList.toggle('on', on);
+        ic.title = on ? q + '분기 마감됨 · 누르면 마감 풀기' : q + '분기 마감 전 · 누르면 마감하기';
+    });
+}
+function qcIconClick(q) { if (qcIsLocked(q)) qcAskUnlock(q); else qcAskLock(q); }
+function qcToast(msg) {
+    var t = document.getElementById('qcToast');
+    if (!t) { t = document.createElement('div'); t.id = 'qcToast'; document.body.appendChild(t); }
+    t.innerHTML = msg; t.classList.add('show'); clearTimeout(t._h); t._h = setTimeout(function () { t.classList.remove('show'); }, 2600);
+}
+(function () {
+    // N차(마지막 차) 정산파일을 저장하면 마감할지 물어봄
+    var oG = window.generateTuitionStatementExcel;
+    if (oG) window.generateTuitionStatementExcel = async function () {
+        var q = (typeof tsState !== 'undefined' && tsState) ? tsState.q : 0, m = (typeof tsState !== 'undefined' && tsState) ? tsState.month : 0, saved = false, oSave = window.saveAs;
+        window.saveAs = function () { saved = true; return oSave.apply(this, arguments); };
+        try { await oG.apply(this, arguments); } finally { window.saveAs = oSave; }
+        var MQ = (typeof getMonthsPerQuarter === 'function' ? getMonthsPerQuarter() : 3) || 3;
+        if (saved && q && m === MQ && !qcIsLocked(q) && !isTimeTravelMode) setTimeout(function () { qcAskLock(q, true); }, 600);
+    };
+    // 학생 정보 수정창: 마감된 분기 칸 잠그기
+    var oPanel = window.openPanel;
+    if (oPanel) window.openPanel = function (mode, id) {
+        var ret = oPanel.apply(this, arguments);
+        try {
+            document.querySelectorAll('.q-section').forEach(function (sec) {
+                sec.classList.remove('qc-locked'); var n = sec.querySelector('.qc-secnote'); if (n) n.remove();
+                sec.querySelectorAll('[data-qcdis]').forEach(function (el) { el.disabled = false; el.removeAttribute('data-qcdis'); });
+            });
+            if (mode !== 'add') for (var q = 1; q <= maxQuarter; q++) {
+                if (!qcIsLocked(q)) continue;
+                var lab = document.getElementById('fq' + q + '_tot_label'), sec = lab && lab.closest('.q-section'); if (!sec) continue;
+                sec.classList.add('qc-locked');
+                sec.querySelectorAll('input, button').forEach(function (el) { if (!el.disabled) { el.disabled = true; el.setAttribute('data-qcdis', '1'); } });
+                sec.querySelector('.q-header').insertAdjacentHTML('afterend', '<div class="qc-secnote">🔒 ' + q + '분기는 마감되어 고칠 수 없어요 · 고치려면 분기 버튼 옆 닫힌 자물쇠 (뒤 분기부터)</div>');
+            }
+        } catch (e) { console.error(e); }
+        return ret;
+    };
+    // 학생 지우기: 마감된 분기에 금액이 있으면 막음
+    var oDel = window.deleteRecord;
+    if (oDel) window.deleteRecord = function (id) {
+        var r = db.find(function (x) { return x.id == id; });
+        var qs = r ? qcLockedList().filter(function (q) { return qcHasData(r['q' + q]); }) : [];
+        if (qs.length) { qcModal(qcHead('🔒 이 학생은 지울 수 없어요') + '<div class="qc-bd"><div class="qc-guide"><b>' + qcEsc(r.name) + '</b> 학생은 마감된 ' + qs.join('·') + '분기에 수강 자료가 있어요. 지우면 마감 금액이 달라지기 때문에 지울 수 없어요.</div><div class="qc-small">꼭 지워야 하면 뒤 분기부터 마감을 풀어 주세요.</div></div><div class="qc-ft"><button type="button" class="qc-b" onclick="qcClose()">확인</button><button type="button" class="qc-b pri" onclick="qcOpen()">마감 관리 열기</button></div>'); return; }
+        return oDel.apply(this, arguments);
+    };
+    // 초기화: 마감된 분기는 못 지움
+    var oReset = window.executeReset;
+    if (oReset) window.executeReset = function (type, q) {
+        var locked = qcLockedList();
+        if (locked.length && (type === 'all' || locked.indexOf(Number(q)) >= 0)) {
+            alert((type === 'all' ? '마감된 분기(' + locked.join('·') + '분기)가 있어서 전체 초기화를 할 수 없어요.' : q + '분기는 마감되어 있어서 초기화할 수 없어요.') + '\n\n먼저 분기 버튼 옆 닫힌 자물쇠에서 뒤 분기부터 마감을 풀어 주세요.');
+            return;
+        }
+        return oReset.apply(this, arguments);
+    };
+    // 과거 기록 보기: 그 기록에 들어 있던 마감으로 계산
+    var oLoad = window.loadSnapshot;
+    if (oLoad) window.loadSnapshot = function (id) {
+        var sn = (typeof snapshots !== 'undefined' ? snapshots : []).find(function (x) { return x.id === id; });
+        if (!isTimeTravelMode) window.__qcView = (sn && sn.data && sn.data.qclose) || null;
+        return oLoad.apply(this, arguments);
+    };
+    var oBack = window.returnToLive;
+    if (oBack) window.returnToLive = function () { window.__qcView = null; var r = oBack.apply(this, arguments); qcAfterChange(); return r; };
+    var oRo = window.openBackupReadOnly;
+    if (oRo) window.openBackupReadOnly = function (wb, meta) { if (!isTimeTravelMode) window.__qcView = (meta && meta.qclose) || null; return oRo.apply(this, arguments); };
+    var oOver = window.overwriteWithSnapshot;
+    if (oOver) window.overwriteWithSnapshot = function () {
+        var liveL = qcAll()[qcLiveYear()], lk = liveL && liveL.q ? Object.keys(liveL.q) : [];
+        if (lk.length) { alert('마감된 분기(' + lk.sort().join('·') + '분기)가 있어서 과거 기록으로 덮어쓸 수 없어요.\n\n덮어쓰려면 [최신(오늘) 상태로 돌아가기]를 누른 뒤, 분기 버튼 옆 닫힌 자물쇠에서 뒤 분기부터 마감을 모두 풀어 주세요.'); return; }
+        var view = window.__qcView;
+        var ok = oOver.apply(this, arguments);
+        if (!isTimeTravelMode) { if (view && Object.keys(view.q || {}).length) qcSaveRec(JSON.parse(JSON.stringify(view))); window.__qcView = null; qcAfterChange(); }
+        return ok;
+    };
+    // 명단 백업 복원: 빈 프로그램에 복원할 때는 백업 속 마감 기록도 같이
+    var oUw = window.uwApply;
+    if (oUw) window.uwApply = function () {
+        var meta = null; try { meta = (typeof uwState !== 'undefined' && uwState.wb) ? readBackupMeta(uwState.wb) : null; } catch (e) {}
+        var wasEmpty = !db.length, y0 = qcLiveYear();
+        var ret = oUw.apply(this, arguments);
+        try {
+            if (wasEmpty && meta && meta.qclose && !isTimeTravelMode && db.length && String(meta.dataYear) === qcLiveYear() && !(qcLiveRec() && qcLockedList().length)) {
+                qcSaveRec(JSON.parse(JSON.stringify(meta.qclose)));
+                qcAfterChange();
+            }
+        } catch (e) { console.error(e); }
+        return ret;
+    };
+    // 분기 화면 위에 마감 안내
+    var oGrid = window.renderGrid;
+    if (oGrid) window.renderGrid = function () {
+        var ret = oGrid.apply(this, arguments);
+        try {
+            var tb = document.getElementById('tabBanner'), old = document.getElementById('qcBanner'); if (old) old.remove();
+            var m = String(typeof currentTab !== 'undefined' ? currentTab : '').match(/^q(\d)$/);
+            if (tb && m && qcIsLocked(Number(m[1]))) {
+                var L = qcLiveRec(), at = L.q[m[1]].at;
+                tb.insertAdjacentHTML('afterbegin', '<div id="qcBanner" class="qc-banner no-print">🔒 <b>' + m[1] + '분기는 마감됐어요</b> (' + qcEsc(at) + ') · 금액이 잠겨 있어 고칠 수 없어요 <button type="button" onclick="qcOpen(' + m[1] + ')">마감 관리</button></div>');
+            }
+            qcTabs();
+        } catch (e) { console.error(e); }
+        return ret;
+    };
+})();
+setTimeout(qcTabs, 300);
+
+// ===================== ✨ [v22.3] 마감된 분기는 처음부터 읽기 모드 =====================
+// 자주 쓰는 입력 화면(학생 상세창 · 환불관리 · 보강관리 · 과목 목록 관리 · 코디마스터 업로드)에서
+// 마감된 분기는 칸·버튼을 잠그고 🔒 표시. 눌러도 "마감되어 읽기만 할 수 있어요" 안내만 뜸.
+// (저장할 때 되돌리는 장치 qcGuard는 빠뜨린 곳을 위한 안전장치로 그대로 둠)
+function qcFirstOpenQ() { for (var q = 1; q <= maxQuarter; q++) if (!qcIsLocked(q)) return q; return 0; }
+function qcLockedMsg(q, what) {
+    qcModal(qcHead('🔒 ' + q + '분기는 마감되어 읽기만 할 수 있어요')
+        + '<div class="qc-bd"><div class="qc-guide">' + (what ? qcEsc(what) + '은(는) ' : '') + '마감된 분기라서 고칠 수 없어요. 마감한 금액이 바뀌지 않도록 잠가 두었어요.</div>'
+        + '<div class="qc-small">꼭 고쳐야 하면 <b>분기 버튼 옆 닫힌 자물쇠</b>에서 <b>뒤 분기부터</b> 차례대로 마감을 풀어 주세요.</div></div>'
+        + '<div class="qc-ft"><button type="button" class="qc-b" onclick="qcClose()">확인</button><button type="button" class="qc-b pri" onclick="qcOpen(' + q + ')">마감 관리 열기</button></div>');
+}
+var QC_ACT = { updateManualAlloc: 1, setSessionRatio: 1, openRefundLogMonthPicker: 1, rfSetFund: 1, rfUndo: 1, openManualRefundModal: 1, openConvRefund: 1, sdResetManualAlloc: 1,
+    deleteRefundLogEntry: 1, setRefundLogFund: 1, updateRefundLogReason: 1, deleteBogangLogEntry: 1, setBogangLogFund: 1, updateBogangLogReason: 1, syncRefundToLog: 1, offerEarlierQuarterSuik: 1, rfFundMenu: 2,
+    clearStudentQuarterFees: 1, clearStudentQuarterRefunds: 1, updateLiveFee: 1, moveSubjectOrder: 1, openSubSelectionSubPopup: 1 };
+var QC_ACT_RE = new RegExp('\\b(' + Object.keys(QC_ACT).join('|') + ')\\(([^)]*)\\)');
+function qcActQ(attr) {
+    var m = String(attr || '').match(QC_ACT_RE); if (!m) return 0;
+    var args = m[2].split(','), a = args[QC_ACT[m[1]]];
+    var q = a ? Number(String(a).replace(/['"\s]/g, '')) : 0;
+    return q >= 1 && q <= 6 ? q : 0;
+}
+function qcRefreshOpen() {
+    try { if (typeof sdCurrentId !== 'undefined' && sdCurrentId && document.getElementById('detailModal').style.display === 'flex') showDetailModal(sdCurrentId); } catch (e) {}
+    try { if (typeof rfIsOpen === 'function' && rfIsOpen()) rfRefresh(); } catch (e) {}
+}
+// 칸·버튼 잠그기
+function qcDecorate(root) {
+    if (!root || typeof isTimeTravelMode !== 'undefined' && isTimeTravelMode) return;
+    if (!qcLockedList().length) return;
+    root.querySelectorAll('[onclick],[onchange],[oninput]').forEach(function (el) {
+        var q = qcActQ((el.getAttribute('onclick') || '') + ' ' + (el.getAttribute('onchange') || '') + ' ' + (el.getAttribute('oninput') || ''));
+        if (!q || !qcIsLocked(q)) return;
+        if (/^(BUTTON|INPUT|SELECT|TEXTAREA)$/.test(el.tagName)) el.disabled = true; else el.classList.add('qc-dis');
+        el.classList.add('qc-ro'); el.title = '🔒 ' + q + '분기는 마감되어 고칠 수 없어요';
+    });
+}
+function qcDecorQBtns(id, fn) {
+    var wrap = document.getElementById(id); if (!wrap || isTimeTravelMode) return;
+    wrap.querySelectorAll('button[onclick*="' + fn + '("]').forEach(function (b) {
+        var m = (b.getAttribute('onclick') || '').match(new RegExp(fn + '\\((\\d)')); if (!m) return;
+        var q = Number(m[1]), on = qcIsLocked(q);
+        b.classList.toggle('qc-qlk', on);
+        if (on) { b.title = q + '분기는 마감되어 고를 수 없어요'; if (!b.querySelector('.qc-tb')) b.insertAdjacentHTML('beforeend', '<span class="qc-tb">🔒</span>'); }
+    });
+}
+(function () {
+    // 1) 바꾸는 동작은 마감 분기면 막고 안내
+    Object.keys(QC_ACT).forEach(function (fn) {
+        var o = window[fn]; if (typeof o !== 'function') return;
+        window[fn] = function () {
+            var q = Number(String(arguments[QC_ACT[fn]]).replace(/['"\s]/g, ''));
+            if (q && qcIsLocked(q)) {
+                if (fn === 'rfFundMenu' && arguments[0] && arguments[0].stopPropagation) arguments[0].stopPropagation();
+                qcLockedMsg(q); setTimeout(qcRefreshOpen, 0); return;
+            }
+            return o.apply(this, arguments);
+        };
+    });
+    // 2) 분기 고르는 버튼: 마감 분기는 못 고름
+    [['selectRqaQuarter', 0, '환불 입력'], ['selectRiaQuarter', 0, '환불 입력'], ['bgSetQuarter', 0, '보강'], ['selectCodimasterQuarter', 0, '코디마스터 수강료 업로드']].forEach(function (x) {
+        var o = window[x[0]]; if (typeof o !== 'function') return;
+        window[x[0]] = function (q) { if (qcIsLocked(Number(q))) { qcLockedMsg(Number(q), x[2]); return; } return o.apply(this, arguments); };
+    });
+    var wrapAfter = function (fn, after) { var o = window[fn]; if (typeof o !== 'function') return; window[fn] = function () { var r = o.apply(this, arguments); try { after.apply(this, arguments); } catch (e) { console.error(e); } return r; }; };
+    wrapAfter('renderRqaQuarterBtns', function () { qcDecorQBtns('rqaQuarterBtns', 'selectRqaQuarter'); });
+    wrapAfter('renderRiaQuarterBtns', function () { qcDecorQBtns('riaQuarterBtns', 'selectRiaQuarter'); });
+    wrapAfter('openCodimasterQuarterModal', function () { qcDecorQBtns('codimasterQuarterBtns', 'selectCodimasterQuarter'); });
+    wrapAfter('renderBogang', function () { qcDecorQBtns('bgQSeg', 'bgSetQuarter'); qcDecorate(document.getElementById('bogangModal')); });
+    wrapAfter('rfRender', function () { qcDecorate(document.getElementById('refundManagerModal')); });
+    // 3) 처음 열 때 지금 분기가 마감이면 마감 안 된 첫 분기로
+    wrapAfter('openRefundManagerModal', function () {
+        var f = qcFirstOpenQ();
+        if (typeof rqaState !== 'undefined' && qcIsLocked(rqaState.q) && f) selectRqaQuarter(f);
+        if (typeof riaState !== 'undefined' && qcIsLocked(riaState.q) && f) selectRiaQuarter(f);
+    });
+    wrapAfter('openBogangModal', function () { if (typeof bgState !== 'undefined' && qcIsLocked(bgState.q) && qcFirstOpenQ()) bgSetQuarter(qcFirstOpenQ()); });
+    // 4) 담기·적용: 마감 분기 환불·보강은 안 됨
+    ['addRqaToCart', 'addRiaToCart'].forEach(function (fn) {
+        var o = window[fn]; if (typeof o !== 'function') return;
+        window[fn] = function () { var st = fn === 'addRqaToCart' ? rqaState : riaState; if (st && qcIsLocked(Number(st.q))) { qcLockedMsg(Number(st.q), '환불'); return; } return o.apply(this, arguments); };
+    });
+    ['bgAddCart', 'bgApplyCart', 'bgDeleteGroup'].forEach(function (fn) {
+        var o = window[fn]; if (typeof o !== 'function') return;
+        window[fn] = function () { if (typeof bgState !== 'undefined' && qcIsLocked(Number(bgState.q))) { qcLockedMsg(Number(bgState.q), '보강'); return; }
+            if (fn === 'bgApplyCart' && bgState.cart.some(function (c) { return qcIsLocked(Number(c.q)); })) { qcLockedMsg(bgState.cart.find(function (c) { return qcIsLocked(Number(c.q)); }).q, '담아 둔 보강'); return; }
+            return o.apply(this, arguments); };
+    });
+    var oApply = window.applyRefundCart;
+    if (oApply) window.applyRefundCart = function () {
+        var lk = refundCart.filter(function (it) { return qcIsLocked(Number(it.q)); });
+        if (!lk.length) return oApply.apply(this, arguments);
+        var qs = lk.map(function (it) { return it.q; }).filter(function (v, i, a) { return a.indexOf(v) === i; });
+        if (lk.length === refundCart.length) { qcLockedMsg(qs[0], '담아 둔 환불'); return; }
+        if (!confirm('담아 둔 환불 중 ' + lk.length + '건은 마감된 ' + qs.join('·') + '분기라서 적용할 수 없어요.\n나머지 ' + (refundCart.length - lk.length) + '건만 적용할까요? (마감 분기 건은 목록에 남겨 둬요)')) return;
+        refundCart = refundCart.filter(function (it) { return !qcIsLocked(Number(it.q)); });
+        var ret; try { ret = oApply.apply(this, arguments); } finally { refundCart = lk.concat(refundCart); try { rfRefresh(); } catch (e) {} }
+        return ret;
+    };
+    // 5) 학생 상세창: 마감 분기 칸 잠그고 안내 줄
+    wrapAfter('showDetailModal', function (id) {
+        var body = document.getElementById('detailBody'); if (!body || isTimeTravelMode || !qcLockedList().length) return;
+        body.querySelectorAll('.sd-acc-h[onclick*="sdToggleQ("]').forEach(function (h) {
+            var m = (h.getAttribute('onclick') || '').match(/sdToggleQ\('[^']*',\s*(\d)/); if (!m || !qcIsLocked(Number(m[1]))) return;
+            var acc = h.closest('.sd-acc'); if (!acc || acc.querySelector('.qc-secnote')) return;
+            acc.classList.add('qc-acc');
+            h.insertAdjacentHTML('afterend', '<div class="qc-secnote">🔒 ' + m[1] + '분기는 마감되어 읽기만 할 수 있어요 · 환불·결제 출처·차시 비율을 고치려면 뒤 분기부터 마감을 풀어 주세요</div>');
+            var ttl = h.querySelector('.sd-acc-ttl'); if (ttl && !ttl.querySelector('.qc-tb')) ttl.insertAdjacentHTML('beforeend', '<span class="qc-tb" title="마감된 분기">🔒</span>');
+        });
+        qcDecorate(body);
+    });
+    // 6) 과목 목록 관리: 마감 분기 수강료·차시 칸 잠금, 마감 분기에 쓰인 과목은 이름도 잠금
+    wrapAfter('editSubjectForm', function () {
+        if (isTimeTravelMode) return;
+        var locked = qcLockedList(); if (!locked.length) return;
+        locked.forEach(function (q) {
+            var any = false;
+            document.querySelectorAll('[id^="es_q' + q + '_"]').forEach(function (el) { if (!el.readOnly) { el.readOnly = true; el.classList.add('qc-ro-in'); el.title = q + '분기는 마감되어 고칠 수 없어요'; any = true; } });
+            var first = document.getElementById('es_q' + q + '_g'); var tr = first && first.closest('tr'); var qc = tr && tr.querySelector('td.q');
+            if (qc && !qc.querySelector('.qc-tb')) qc.insertAdjacentHTML('beforeend', '<span class="qc-tb" title="마감된 분기">🔒</span>');
+            if (tr) tr.classList.add('qc-row-lk');
+        });
+        var nm = document.getElementById('es_name'), idxEl = document.getElementById('es_idx');
+        var sub = idxEl && savedSubjects[Number(idxEl.value)];
+        if (nm && sub && sub.name && db.some(function (r) { return locked.some(function (q) { return (r['q' + q] && r['q' + q].subs || []).some(function (s) { return s && s.name === sub.name; }); }); })) {
+            nm.readOnly = true; nm.classList.add('qc-ro-in'); nm.title = '마감된 분기에서 쓴 과목이라 이름을 바꿀 수 없어요';
+            if (!document.getElementById('qcEsNote')) nm.insertAdjacentHTML('afterend', '<div id="qcEsNote" class="qc-secnote">🔒 마감된 ' + locked.join('·') + '분기 칸과, 마감 분기에서 쓴 과목 이름은 고칠 수 없어요</div>');
+        } else if (nm && !document.getElementById('qcEsNote')) nm.insertAdjacentHTML('afterend', '<div id="qcEsNote" class="qc-secnote">🔒 마감된 ' + locked.join('·') + '분기 칸은 고칠 수 없어요</div>');
+    });
+})();
+
+// ---------- 홈 '확인할 일': 마감할 분기 ----------
+// 지난 분기(날짜로 지난 분기) 또는 마지막 차 정산 파일 제출을 체크한 분기인데 아직 마감 전이면 알려 줌
+function qcTodo() {
+    if (isTimeTravelMode || !db.length) return null;
+    var MQ = (typeof getMonthsPerQuarter === 'function' ? getMonthsPerQuarter() : 3) || 3;
+    var nowQ = (typeof hdAutoQ === 'function') ? hdAutoQ() : 0, wfAll = (typeof hdWfGet === 'function') ? hdWfGet() : {}, y = (typeof hdYear === 'function') ? hdYear() : '';
+    var need = [];
+    for (var q = 1; q <= maxQuarter; q++) {
+        if (qcIsLocked(q) || !qcQuarterHasData(q)) continue;
+        var wf = wfAll[y + '-' + q] || {};
+        if (q < nowQ || wf['p' + MQ]) need.push(q);
+    }
+    if (!need.length) return null;
+    var last = need[need.length - 1];
+    return { t: need.join('·') + '분기 마감이 아직이에요', d: '마감하면 금액이 꽉 잠겨서 바뀌지 않아요', go: 'qcAskLock(' + last + ')' };
+}
 
 </script>
 </body>
