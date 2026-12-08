@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>방과후 지원금 돌보미 V22.7</title>
+    <title>방과후 지원금 돌보미 V22.8</title>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap">
    <script>/* 아이콘 도구 lucide 1.67.0 (파일 안에 포함) */
 /**
@@ -2755,7 +2755,7 @@ body.dark-mode #wsOverlay .ws-tbl .tel { color: #e2e8f0; }
     <!-- ✨ [v21.3] 위쪽 남색 메뉴 : 예전 왼쪽 메뉴의 버튼을 모두 여기로 옮김 (버튼 이름·기능 그대로) -->
     <div class="tm-bar">
         <div class="brand tm-brand">
-            <div class="brand-top"><span class="brand-version">V22.7</span><span id="dataYearBadge" title="지금 명단이 몇 학년도 자료인지 표시합니다. 금액은 이 학년도 설정으로 계산돼요."></span></div>
+            <div class="brand-top"><span class="brand-version">V22.8</span><span id="dataYearBadge" title="지금 명단이 몇 학년도 자료인지 표시합니다. 금액은 이 학년도 설정으로 계산돼요."></span></div>
             <div class="brand-title">방과후 지원금 돌보미</div>
         </div>
         <nav class="tm-menu tabs">
@@ -14280,7 +14280,7 @@ function updateG3LimitTotal() {
                         const metaWs = wb.addWorksheet('_meta');
                         metaWs.state = 'veryHidden';
                         metaWs.getCell('A1').value = 'edusync_meta';
-                        metaWs.getCell('B1').value = JSON.stringify({ dataYear: bkYear, maxQuarter: maxQuarter, yearly: yearlySettings[bkYear] || getYearSetting(bkYear), version: 'V22.7', qclose: (typeof qcExport === 'function') ? qcExport(bkYear) : null });
+                        metaWs.getCell('B1').value = JSON.stringify({ dataYear: bkYear, maxQuarter: maxQuarter, yearly: yearlySettings[bkYear] || getYearSetting(bkYear), version: 'V22.8', qclose: (typeof qcExport === 'function') ? qcExport(bkYear) : null });
                     } catch (e) {}
                     const buffer = await wb.xlsx.writeBuffer();
                     saveAs(new Blob([buffer]), `방과후세로형정산백업_${bkYear}학년도_${todayLocal()}.xlsx`);
@@ -17932,7 +17932,7 @@ async function buildSmartAttendanceWorkbook(ExcelJS, tplBuffer, job) {
             saState.subjects = all.map(s => Object.assign({}, s, { students: s.allStudents.filter(st => st.lastMonth >= c) })).filter(s => s.students.length > 0);
             saState.droppedCount = all.reduce((a, s) => a + (s.allStudents.length - s.allStudents.filter(st => st.lastMonth >= c).length), 0);
         }
-        const RPT_PAPER_CSS = "        * { margin:0; padding:0; box-sizing:border-box; }\n        body { font-family:'Pretendard','맑은 고딕','Malgun Gothic',sans-serif; background:white; }\n        .rpt-paper { padding:16mm 15mm 18mm; box-sizing:border-box; color:#111827; font-size:12.5px; }\n        .rpt-head { display:flex; align-items:flex-start; justify-content:space-between; gap:16px; }\n        .rpt-head-left { flex:1; min-width:0; }\n        .rpt-org { font-size:12px; color:#1e3a5f; font-weight:800; letter-spacing:1px; }\n        .rpt-doc-title { font-size:22px; font-weight:900; letter-spacing:-0.5px; word-break:keep-all; line-height:1.3; margin:6px 0 4px; color:#0f172a; }\n        .rpt-doc-sub { font-size:11.5px; color:#475569; }\n        .rpt-approval { border-collapse:collapse; font-size:11px; flex-shrink:0; }\n        .rpt-approval th { background:#f1f5f9; border:1px solid #64748b; padding:3px 6px; font-weight:800; color:#1e293b; min-width:58px; white-space:nowrap; }\n        .rpt-approval td { border:1px solid #64748b; height:46px; text-align:center; vertical-align:middle; }\n        .rpt-approval td img { max-width:42px; max-height:40px; }\n        .rpt-approval .side { writing-mode:vertical-rl; width:18px; background:#1e3a5f; color:white; font-weight:800; letter-spacing:4px; border:1px solid #1e3a5f; padding:4px 2px; }\n        .rpt-rule { height:4px; background:linear-gradient(90deg, #1e3a5f 0 70%, #d4af37 70% 100%); margin:12px 0 6px; }\n        .rpt-meta { display:grid; grid-template-columns:repeat(4, 1fr); border:1px solid #cbd5e1; margin-bottom:6px; }\n        .rpt-meta div { padding:6px 8px; border-right:1px solid #e2e8f0; font-size:11.5px; }\n        .rpt-meta div:last-child { border-right:none; }\n        .rpt-meta b { display:block; font-size:10.5px; color:#64748b; font-weight:700; margin-bottom:2px; }\n\n        .rpt-kpis { display:grid; grid-template-columns:repeat(5, 1fr); gap:8px; margin:14px 0 4px; }\n        .rpt-kpi { border:1px solid #dbe3ee; border-top:3px solid #1e3a5f; padding:8px 10px; background:#f8fafc; }\n        .rpt-kpi.g3 { border-top-color:#0284c7; } .rpt-kpi.free { border-top-color:#9333ea; } .rpt-kpi.sk { border-top-color:#b91c1c; }\n        .rpt-kpi .k { font-size:10.5px; color:#64748b; font-weight:700; }\n        .rpt-kpi .v { font-size:17px; font-weight:900; color:#0f172a; margin-top:2px; }\n        .rpt-kpi .s { font-size:10px; color:#94a3b8; margin-top:1px; }\n\n        .rpt-sec { margin-top:20px; }\n        .rpt-sec.keep { break-inside:avoid; page-break-inside:avoid; }\n        table.rpt-t tr { break-inside:avoid; }\n        .rpt-sec-h { display:flex; align-items:baseline; gap:8px; border-bottom:2px solid #1e3a5f; padding-bottom:5px; margin-bottom:6px; }\n        .rpt-sec-no { background:#1e3a5f; color:#fde68a; font-weight:900; font-size:12px; width:22px; height:22px; display:inline-flex; align-items:center; justify-content:center; border-radius:4px; flex-shrink:0; align-self:center; }\n        .rpt-sec-t { font-size:15px; font-weight:900; color:#0f172a; }\n        .rpt-sec-r { margin-left:auto; font-size:11px; color:#64748b; }\n        .rpt-note { font-size:11px; color:#64748b; margin:2px 0 6px; line-height:1.5; }\n        table.rpt-t { width:100%; border-collapse:collapse; font-size:11.5px; }\n        table.rpt-t th { background:#eef2f7; color:#1e293b; font-weight:800; border:1px solid #c8d2df; padding:6px 6px; text-align:center; }\n        table.rpt-t thead th { border-top:2px solid #1e3a5f; }\n        table.rpt-t td { border:1px solid #dde4ed; padding:5px 7px; }\n        table.rpt-t td.n { text-align:right; font-variant-numeric:tabular-nums; }\n        table.rpt-t td.c { text-align:center; white-space:nowrap; }\n        table.rpt-t th { word-break:keep-all; }\n        table.rpt-t.compact { font-size:10.5px; }\n        table.rpt-t.compact th, table.rpt-t.compact td { padding:5px 4px; }\n        table.rpt-t tbody tr:nth-child(even) td { background:#fafbfd; }\n        table.rpt-t tfoot td { background:#1e3a5f; color:white; font-weight:800; border-color:#1e3a5f; }\n        .c-g3 { color:#0369a1; } .c-free { color:#7e22ce; } .c-sk { color:#b91c1c; } .c-ok { color:#15803d; } .c-mute { color:#94a3b8; }\n        .rpt-trend { display:grid; grid-template-columns:1fr 280px; gap:14px; align-items:start; }\n        .rpt-bar-row { display:flex; align-items:center; gap:8px; margin:5px 0; font-size:11.5px; }\n        .rpt-bar-row .lbl { width:44px; font-weight:800; color:#334155; }\n        .rpt-bar-row .track { flex:1; height:16px; background:#eef2f7; border-radius:3px; overflow:hidden; }\n        .rpt-bar-row .fill { height:100%; background:linear-gradient(90deg, #1e3a5f, #3b82f6); }\n        .rpt-bar-row .val { width:52px; text-align:right; font-weight:800; }\n        .rpt-usage { border:1px solid #c8d2df; border-left:4px solid #d4af37; background:#fffdf5; padding:9px 12px; margin-bottom:10px; font-size:12px; line-height:1.6; }\n        .rpt-usage .row { display:flex; gap:8px; align-items:baseline; margin:2px 0; }\n        .rpt-usage .tag { flex-shrink:0; font-size:10.5px; font-weight:800; color:white; padding:1px 7px; border-radius:3px; }\n        .rpt-usage .tag.free { background:#7e22ce; } .rpt-usage .tag.g3 { background:#0369a1; }\n        .rpt-usage .src { font-size:10.5px; color:#64748b; margin-top:4px; }\n        .rpt-gauge { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:8px; }\n        .rpt-gauge-box { border:1px solid #dbe3ee; padding:10px 12px; }\n        .rpt-gauge-box .t { font-size:11px; font-weight:800; color:#475569; display:flex; justify-content:space-between; }\n        .rpt-gauge-box .pct { font-size:20px; font-weight:900; }\n        .rpt-gauge-box .track { height:9px; background:#eef2f7; border-radius:5px; overflow:hidden; margin-top:5px; }\n        .rpt-gauge-box .fill { height:100%; }\n        .rpt-gauge-box .s { font-size:10.5px; color:#64748b; margin-top:4px; }\n        .rpt-check { display:flex; align-items:flex-start; gap:8px; padding:6px 4px; border-bottom:1px dashed #e2e8f0; font-size:11.5px; }\n        .rpt-check .ic { width:18px; height:18px; border-radius:50%; display:inline-flex; align-items:center; justify-content:center; font-weight:900; font-size:11px; flex-shrink:0; }\n        .rpt-check .ok { background:#dcfce7; color:#15803d; } .rpt-check .warn { background:#fef3c7; color:#b45309; } .rpt-check .bad { background:#fee2e2; color:#b91c1c; }\n        .rpt-check .d { color:#64748b; font-size:10.5px; margin-top:1px; }\n        .rpt-foot { margin-top:22px; padding-top:8px; border-top:1px solid #cbd5e1; display:flex; justify-content:space-between; font-size:10.5px; color:#94a3b8; }\n        .rpt-empty { text-align:center; color:#94a3b8; padding:10px !important; }\n        .rpt-toggle-inline { font-size:11px; color:#1e3a5f; font-weight:700; cursor:pointer; display:inline-flex; align-items:center; gap:4px; }\n\n        @page { size: A4 portrait; margin: 12mm 11mm; }\n        @media print { .rpt-paper { padding:0 !important; } .rpt-sec-h, table.rpt-t thead { break-after:avoid; } * { -webkit-print-color-adjust:exact; print-color-adjust:exact; } }\n";
+        const RPT_PAPER_CSS = "        * { margin:0; padding:0; box-sizing:border-box; }\n        body { font-family:'Pretendard','맑은 고딕','Malgun Gothic',sans-serif; background:white; }\n        .rpt-paper { padding:16mm 15mm 18mm; box-sizing:border-box; color:#111827; font-size:12.5px; }\n        .rpt-head { display:flex; align-items:flex-start; justify-content:space-between; gap:16px; }\n        .rpt-head-left { flex:1; min-width:0; }\n        .rpt-org { font-size:12px; color:#1e3a5f; font-weight:800; letter-spacing:1px; }\n        .rpt-doc-title { font-size:22px; font-weight:900; letter-spacing:-0.5px; word-break:keep-all; line-height:1.3; margin:6px 0 4px; color:#0f172a; }\n        .rpt-doc-sub { font-size:11.5px; color:#475569; }\n        .rpt-approval { border-collapse:collapse; font-size:11px; flex-shrink:0; }\n        .rpt-approval th { background:#f1f5f9; border:1px solid #64748b; padding:3px 6px; font-weight:800; color:#1e293b; min-width:58px; white-space:nowrap; }\n        .rpt-approval td { border:1px solid #64748b; height:46px; text-align:center; vertical-align:middle; }\n        .rpt-approval td img { max-width:42px; max-height:40px; }\n        .rpt-approval .side { writing-mode:vertical-rl; width:18px; background:#1e3a5f; color:white; font-weight:800; letter-spacing:4px; border:1px solid #1e3a5f; padding:4px 2px; }\n        .rpt-rule { height:4px; background:linear-gradient(90deg, #1e3a5f 0 70%, #d4af37 70% 100%); margin:12px 0 6px; }\n        .rpt-meta { display:grid; grid-template-columns:repeat(4, 1fr); border:1px solid #cbd5e1; margin-bottom:6px; }\n        .rpt-meta div { padding:6px 8px; border-right:1px solid #e2e8f0; font-size:11.5px; }\n        .rpt-meta div:last-child { border-right:none; }\n        .rpt-meta b { display:block; font-size:10.5px; color:#64748b; font-weight:700; margin-bottom:2px; }\n\n        .rpt-kpis { display:grid; grid-template-columns:repeat(5, 1fr); gap:8px; margin:14px 0 4px; }\n        .rpt-kpi { border:1px solid #dbe3ee; border-top:3px solid #1e3a5f; padding:8px 10px; background:#f8fafc; }\n        .rpt-kpi.g3 { border-top-color:#0284c7; } .rpt-kpi.free { border-top-color:#9333ea; } .rpt-kpi.sk { border-top-color:#b91c1c; }\n        .rpt-kpi .k { font-size:10.5px; color:#64748b; font-weight:700; }\n        .rpt-kpi .v { font-size:17px; font-weight:900; color:#0f172a; margin-top:2px; }\n        .rpt-kpi .s { font-size:10px; color:#94a3b8; margin-top:1px; }\n\n        .rpt-sec { margin-top:20px; }\n        .rpt-sec.keep { break-inside:avoid; page-break-inside:avoid; }\n        table.rpt-t tr { break-inside:avoid; }\n        .rpt-sec-h { display:flex; align-items:baseline; gap:8px; border-bottom:2px solid #1e3a5f; padding-bottom:5px; margin-bottom:6px; }\n        .rpt-sec-no { background:#1e3a5f; color:#fde68a; font-weight:900; font-size:12px; width:22px; height:22px; display:inline-flex; align-items:center; justify-content:center; border-radius:4px; flex-shrink:0; align-self:center; }\n        .rpt-sec-t { font-size:15px; font-weight:900; color:#0f172a; }\n        .rpt-sec-r { margin-left:auto; font-size:11px; color:#64748b; }\n        .rpt-note { font-size:11px; color:#64748b; margin:2px 0 6px; line-height:1.5; }\n        table.rpt-t { width:100%; border-collapse:collapse; font-size:11.5px; }\n        table.rpt-t th { background:#eef2f7; color:#1e293b; font-weight:800; border:1px solid #c8d2df; padding:6px 6px; text-align:center; }\n        table.rpt-t thead th { border-top:2px solid #1e3a5f; }\n        table.rpt-t td { border:1px solid #dde4ed; padding:5px 7px; }\n        table.rpt-t td.n { text-align:right; font-variant-numeric:tabular-nums; }\n        table.rpt-t td.c { text-align:center; white-space:nowrap; }\n        table.rpt-t th { word-break:keep-all; }\n        table.rpt-t.compact { font-size:10.5px; }\n        table.rpt-t.compact th, table.rpt-t.compact td { padding:5px 4px; }\n        table.rpt-t tbody tr:nth-child(even) td { background:#fafbfd; }\n        table.rpt-t tfoot td { background:#1e3a5f; color:white; font-weight:800; border-color:#1e3a5f; }\n        .c-g3 { color:#0369a1; } .c-free { color:#7e22ce; } .c-sk { color:#b91c1c; } .c-ok { color:#15803d; } .c-mute { color:#94a3b8; }\n        .rpt-trend { display:grid; grid-template-columns:1fr 280px; gap:14px; align-items:start; }\n        .rpt-bar-row { display:flex; align-items:center; gap:8px; margin:5px 0; font-size:11.5px; }\n        .rpt-bar-row .lbl { width:44px; font-weight:800; color:#334155; }\n        .rpt-bar-row .track { flex:1; height:16px; background:#eef2f7; border-radius:3px; overflow:hidden; }\n        .rpt-bar-row .fill { height:100%; background:linear-gradient(90deg, #1e3a5f, #3b82f6); }\n        .rpt-bar-row .val { width:52px; text-align:right; font-weight:800; }\n        .rpt-usage { border:1px solid #c8d2df; border-left:4px solid #d4af37; background:#fffdf5; padding:9px 12px; margin-bottom:10px; font-size:12px; line-height:1.6; }\n        .rpt-usage .row { display:flex; gap:8px; align-items:baseline; margin:2px 0; }\n        .rpt-usage .tag { flex-shrink:0; font-size:10.5px; font-weight:800; color:white; padding:1px 7px; border-radius:3px; }\n        .rpt-usage .tag.free { background:#7e22ce; } .rpt-usage .tag.g3 { background:#0369a1; }\n        .rpt-usage .src { font-size:10.5px; color:#64748b; margin-top:4px; }\n        .rpt-gauge { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:8px; }\n        .rpt-gauge-box { border:1px solid #dbe3ee; padding:10px 12px; }\n        .rpt-gauge-box .t { font-size:11px; font-weight:800; color:#475569; display:flex; justify-content:space-between; }\n        .rpt-gauge-box .pct { font-size:20px; font-weight:900; }\n        .rpt-gauge-box .track { height:9px; background:#eef2f7; border-radius:5px; overflow:hidden; margin-top:5px; }\n        .rpt-gauge-box .fill { height:100%; }\n        .rpt-gauge-box .s { font-size:10.5px; color:#64748b; margin-top:4px; }\n        .rpt-check { display:flex; align-items:flex-start; gap:8px; padding:6px 4px; border-bottom:1px dashed #e2e8f0; font-size:11.5px; }\n        .rpt-check .ic { width:18px; height:18px; border-radius:50%; display:inline-flex; align-items:center; justify-content:center; font-weight:900; font-size:11px; flex-shrink:0; }\n        .rpt-check .ok { background:#dcfce7; color:#15803d; } .rpt-check .warn { background:#fef3c7; color:#b45309; } .rpt-check .bad { background:#fee2e2; color:#b91c1c; }\n        .rpt-check .d { color:#64748b; font-size:10.5px; margin-top:1px; }\n        .rpt-foot { margin-top:22px; padding-top:8px; border-top:1px solid #cbd5e1; display:flex; justify-content:space-between; font-size:10.5px; color:#94a3b8; }\n        .rpt-nw { white-space:nowrap; }\n        table.rpt-t td.rpt-one { white-space:nowrap; letter-spacing:-0.4px; }\n        table.rpt-t td.rpt-wrap { white-space:normal; word-break:keep-all; line-height:1.35; }\n        .rpt-empty { text-align:center; color:#94a3b8; padding:10px !important; }\n        .rpt-toggle-inline { font-size:11px; color:#1e3a5f; font-weight:700; cursor:pointer; display:inline-flex; align-items:center; gap:4px; }\n\n        @page { size: A4 portrait; margin: 12mm 11mm; }\n        @media print { .rpt-paper { padding:0 !important; } .rpt-sec-h, table.rpt-t thead { break-after:avoid; } * { -webkit-print-color-adjust:exact; print-color-adjust:exact; } }\n";
         // ===== ✨ [v17.9] 운영보고서 만들기 =====
         const RPT_KEY = 'edusync_report_v1';
         const RPT_SECTIONS = [
@@ -18301,10 +18301,10 @@ async function buildSmartAttendanceWorkbook(ExcelJS, tplBuffer, job) {
                 </div>
                 <div class="rpt-kpis">
                     <div class="rpt-kpi"><div class="k">수강 학생 (실인원)</div><div class="v">${D.totalStudents.toLocaleString()}명</div><div class="s">분기 연인원 ${T.enrollSum.toLocaleString()}명 · 수강인원 ${D.qs.reduce((s, q) => s + D.q[q].enroll, 0).toLocaleString()}명</div></div>
-                    <div class="rpt-kpi g3"><div class="k">${rptEsc(g3L)} 집행</div><div class="v">${rptWon(T.g3)}원</div><div class="s">집행률 ${rptPct(D.g3.used, D.g3.allowance)}</div></div>
-                    <div class="rpt-kpi free"><div class="k">자유수강권 집행</div><div class="v">${rptWon(T.free)}원</div><div class="s">집행률 ${rptPct(D.free.used, D.free.allowance)}</div></div>
-                    <div class="rpt-kpi sk"><div class="k">수익자부담</div><div class="v">${rptWon(T.sk)}원</div><div class="s">일반 ${D.genStudents}명 · 초과 ${D.supportedOverStudents}명</div></div>
-                    <div class="rpt-kpi"><div class="k">총 청구액</div><div class="v">${rptWon(T.bill)}원</div><div class="s">지원율 ${rptPct(T.g3 + T.free, T.bill)}</div></div>
+                    <div class="rpt-kpi g3"><div class="k">${rptEsc(g3L)} 집행</div><div class="v"><span class="rpt-nw">${rptWon(T.g3)}원</span></div><div class="s">집행률 ${rptPct(D.g3.used, D.g3.allowance)}</div></div>
+                    <div class="rpt-kpi free"><div class="k">자유수강권 집행</div><div class="v"><span class="rpt-nw">${rptWon(T.free)}원</span></div><div class="s">집행률 ${rptPct(D.free.used, D.free.allowance)}</div></div>
+                    <div class="rpt-kpi sk"><div class="k">수익자부담</div><div class="v"><span class="rpt-nw">${rptWon(T.sk)}원</span></div><div class="s">일반 ${D.genStudents}명 · 초과 ${D.supportedOverStudents}명</div></div>
+                    <div class="rpt-kpi"><div class="k">총 청구액</div><div class="v"><span class="rpt-nw">${rptWon(T.bill)}원</span></div><div class="s">지원율 ${rptPct(T.g3 + T.free, T.bill)}</div></div>
                 </div>`;
 
             // ✨ [v18.0] 지원금 제도 안내 + 중복 지원 현황 (관리자·감사자용)
@@ -18319,8 +18319,8 @@ async function buildSmartAttendanceWorkbook(ExcelJS, tplBuffer, job) {
                 parts.push(sec('지원금 제도 및 중복 지원 현황', `${y}학년도 설정 기준`, `
                     <table class="rpt-t"><thead><tr><th style="width:110px;">구분</th><th>지원 대상</th><th style="width:150px;">1인당 연간 지원액</th><th>사용 기준</th></tr></thead>
                     <tbody>
-                        <tr><td class="c c-g3"><b>${rptEsc(g3L)}</b></td><td>${gradeTxt} (학년도 설정)</td><td class="n"><b>${rptWon(g3Year)}원</b><div class="c-mute" style="font-size:10.5px;">상반기 ${rptWon(g3H1)}원 · 하반기 ${rptWon(g3H2)}원</div></td><td>상반기 잔액은 하반기로 <b>${carry ? '이월됨' : '이월되지 않음(소멸)'}</b></td></tr>
-                        <tr><td class="c c-free"><b>자유수강권</b></td><td>교육급여 수급자·법정차상위·한부모가족 등 NEIS 자유수강권 선정 학생</td><td class="n"><b>${rptWon(freeYear)}원</b><div class="c-mute" style="font-size:10.5px;">전입·전출 등은 학생별 조정</div></td><td>선정일이 속한 달 <b>1일부터</b> 수강분에 사용 (예: 5월 15일 선정 → 5월 1일 수강분부터)</td></tr>
+                        <tr><td class="c c-g3"><b>${rptEsc(g3L)}</b></td><td>${gradeTxt} (학년도 설정)</td><td class="n"><b><span class="rpt-nw">${rptWon(g3Year)}원</span></b><div class="c-mute" style="font-size:10.5px;">상반기 <span class="rpt-nw">${rptWon(g3H1)}원</span> · 하반기 <span class="rpt-nw">${rptWon(g3H2)}원</span></div></td><td>상반기 잔액은 하반기로 <b>${carry ? '이월됨' : '이월되지 않음(소멸)'}</b></td></tr>
+                        <tr><td class="c c-free"><b>자유수강권</b></td><td>교육급여 수급자·법정차상위·한부모가족 등 NEIS 자유수강권 선정 학생</td><td class="n"><b><span class="rpt-nw">${rptWon(freeYear)}원</span></b><div class="c-mute" style="font-size:10.5px;">전입·전출 등은 학생별 조정</div></td><td>선정일이 속한 달 <b>1일부터</b> 수강분에 사용 (예: 5월 15일 선정 → 5월 1일 수강분부터)</td></tr>
                         <tr><td class="c c-sk"><b>수익자부담</b></td><td>지원 대상이 아닌 일반 학생, 지원 대상자의 한도 초과분</td><td class="n">-</td><td>보호자 부담 (행정실 CMS 수납)</td></tr>
                     </tbody></table>
                     <div class="rpt-usage" style="margin-top:8px;">
@@ -18330,12 +18330,12 @@ async function buildSmartAttendanceWorkbook(ExcelJS, tplBuffer, job) {
                             <tr><td>육아기근로단축 + 자유수강권</td><td class="c">${no}</td><td>특수지원금 + 자유수강권</td><td class="c">${no}</td><td colspan="2"></td></tr>
                         </tbody></table>
                         <div>· 두 지원금을 함께 받는 학생은 <b>${rptEsc(g3L)} → 자유수강권 → 수익자부담</b> 순서로 결제됩니다. (육아기근로단축 대상은 자유수강 몫을 먼저 사용)</div>
-                        <div>· 1인당 최대 지원액: ${rptEsc(g3L)} ${rptWon(g3Year)}원 + 자유수강권 ${rptWon(freeYear)}원 = <b>연간 ${rptWon(g3Year + freeYear)}원</b></div>
+                        <div>· 1인당 최대 지원액: ${rptEsc(g3L)} ${rptWon(g3Year)}원 + 자유수강권 <span class="rpt-nw">${rptWon(freeYear)}원</span> = <b>연간 <span class="rpt-nw">${rptWon(g3Year + freeYear)}원</span></b></div>
                     </div>
                     <table class="rpt-t" style="margin-top:4px;"><thead><tr><th colspan="6" style="text-align:left;">👥 ${rptEsc(g3L)}·자유수강권 중복 지원 학생 현황</th></tr>
                         <tr><th>중복 대상 학생</th><th>수강 학생</th><th>두 지원금 모두 사용</th><th>${rptEsc(getG3LabelShort())}만 사용</th><th>자유수강만 사용</th><th>미사용</th></tr></thead>
                     <tbody><tr><td class="n"><b>${du.students}명</b></td><td class="n">${du.enrolled}명</td><td class="n c-ok"><b>${du.both}명</b></td><td class="n c-g3">${du.onlyG3}명</td><td class="n c-free">${du.onlyFree}명</td><td class="n c-sk">${du.none}명</td></tr></tbody>
-                    <tfoot><tr><td class="c" colspan="2">중복 대상 학생 지원액 (${scopeLabel})</td><td class="n" colspan="2">${rptEsc(getG3LabelShort())} ${rptWon(du.g3)}원 + 자유 ${rptWon(du.free)}원</td><td class="n" colspan="2">합계 ${rptWon(du.g3 + du.free)}원 · 수익자부담 ${rptWon(du.sk)}원</td></tr></tfoot></table>
+                    <tfoot><tr><td class="c rpt-wrap" colspan="2">중복 대상 학생 지원액<br><span style="font-weight:600; font-size:10.5px;">(${scopeLabel})</span></td><td class="n rpt-one" colspan="2"><span class="rpt-nw">${rptEsc(getG3LabelShort())} ${rptWon(du.g3)}원</span> + <span class="rpt-nw">자유 <span class="rpt-nw">${rptWon(du.free)}원</span></span></td><td class="n rpt-one" colspan="2"><span class="rpt-nw">합계 <span class="rpt-nw">${rptWon(du.g3 + du.free)}원</span></span> · <span class="rpt-nw">수익자부담 <span class="rpt-nw">${rptWon(du.sk)}원</span></span></td></tr></tfoot></table>
                     <div class="rpt-note">※ 중복 대상 학생 = 프로그램에 ${rptEsc(g3L)}과 자유수강권이 함께 등록된 학생${du.yuka ? ` (육아기근로단축 ${du.yuka}명 포함)` : ''}. '${rptEsc(getG3LabelShort())}만 사용'은 ${rptEsc(g3L)} 안에서 수강료가 모두 해결되어 자유수강권을 아직 쓰지 않은 학생입니다.</div>`, true));
             }
 
@@ -18474,7 +18474,7 @@ async function buildSmartAttendanceWorkbook(ExcelJS, tplBuffer, job) {
                 }).join('') || `<tr><td class="rpt-empty" colspan="9">교재비·재료비가 있는 강좌가 없습니다</td></tr>`;
                 let matTot = t.gy + t.j, matSup = t.gyG3 + t.gyFr + t.jG3 + t.jFr, matSk = t.gySk + t.jSk;
                 parts.push(sec('교재비·재료비 집계', '단위: 건, 원', `
-                    <div class="rpt-usage"><div class="row"><span class="tag" style="background:#1e3a5f;">총괄</span><span>교재비·재료비 총 <b>${rptWon(matTot)}원</b> (교재비 ${rptWon(t.gy)}원 · 재료비 ${rptWon(t.j)}원) 중 지원금 <b class="c-ok">${rptWon(matSup)}원(${rptPct(matSup, matTot)})</b>, 수익자부담 <b class="c-sk">${rptWon(matSk)}원(${rptPct(matSk, matTot)})</b>입니다.${(t.rGy + t.rJ) ? ` 환불 ${rptWon(t.rGy + t.rJ)}원은 제외한 금액입니다.` : ''}</span></div></div>
+                    <div class="rpt-usage"><div class="row"><span class="tag" style="background:#1e3a5f;">총괄</span><span>교재비·재료비 총 <b><span class="rpt-nw">${rptWon(matTot)}원</span></b> (교재비 <span class="rpt-nw">${rptWon(t.gy)}원</span> · 재료비 <span class="rpt-nw">${rptWon(t.j)}원</span>) 중 지원금 <b class="c-ok"><span class="rpt-nw">${rptWon(matSup)}원</span>(${rptPct(matSup, matTot)})</b>, 수익자부담 <b class="c-sk"><span class="rpt-nw">${rptWon(matSk)}원</span>(${rptPct(matSk, matTot)})</b>입니다.${(t.rGy + t.rJ) ? ` 환불 <span class="rpt-nw">${rptWon(t.rGy + t.rJ)}원</span>은 제외한 금액입니다.` : ''}</span></div></div>
                     <table class="rpt-t compact"><thead>
                         <tr><th rowspan="2">분기</th><th colspan="5">교재비</th><th colspan="5">재료비</th><th rowspan="2" style="background:#fef3c7; border-left:2px solid #d4af37;">교재비+재료비<br>합계</th></tr>
                         <tr><th>건수</th><th>순액</th><th>${rptEsc(getG3LabelShort())}</th><th>자유</th><th>수익자</th><th>건수</th><th>순액</th><th>${rptEsc(getG3LabelShort())}</th><th>자유</th><th>수익자</th></tr></thead>
@@ -18493,7 +18493,7 @@ async function buildSmartAttendanceWorkbook(ExcelJS, tplBuffer, job) {
                     return `<div class="rpt-gauge-box"><div class="t"><span>${label}</span><span>${o.inputTotal === 0 ? '등록' : '대상'} ${o.students}명 · 이용 ${o.usedStudents}명</span></div>
                         <div class="pct" style="color:${color}">${rptPct(o.used, o.allowance)}</div>
                         <div class="track"><div class="fill" style="width:${p.toFixed(1)}%; background:${color}"></div></div>
-                        <div class="s">집행 ${rptWon(o.used)}원 / 배정 ${rptWon(o.allowance)}원 · 잔액 ${rptWon(Math.max(0, o.allowance - o.used))}원</div></div>`;
+                        <div class="s">집행 <span class="rpt-nw">${rptWon(o.used)}원</span> / 배정 <span class="rpt-nw">${rptWon(o.allowance)}원</span> · 잔액 <span class="rpt-nw">${rptWon(Math.max(0, o.allowance - o.used))}원</span></div></div>`;
                 };
                 let F = D.free, G = D.g3;
                 let freeSrc = F.source === 'neis'
@@ -18516,7 +18516,7 @@ async function buildSmartAttendanceWorkbook(ExcelJS, tplBuffer, job) {
                         <tr><td class="c">50% 미만</td><td class="n">${D.g3.blow}명</td><td class="n">${D.free.blow}명</td><td class="c">사용 독려 필요</td></tr>
                         <tr><td class="c">미이용 (0원)</td><td class="n">${D.g3.none}명</td><td class="n">${D.free.none}명</td><td class="c">수강 안내 필요</td></tr>
                     </tbody>
-                    <tfoot><tr><td class="c">지원 대상자 중 한도 초과(수익자부담) 발생</td><td class="n" colspan="2">${D.supportedOverStudents}명 · ${rptWon(D.supportedOverTotal)}원</td><td class="c">전체 수익자부담 ${rptWon(D.overTotal)}원</td></tr></tfoot></table>
+                    <tfoot><tr><td class="c">지원 대상자 중 한도 초과(수익자부담) 발생</td><td class="n" colspan="2">${D.supportedOverStudents}명 · <span class="rpt-nw">${rptWon(D.supportedOverTotal)}원</span></td><td class="c">전체 수익자부담 <span class="rpt-nw">${rptWon(D.overTotal)}원</span></td></tr></tfoot></table>
                     <div class="rpt-note">※ 배정액은 학생별 한도(전입·전출 조정 한도 포함)의 합계입니다. 프로그램에 등록되지 않은 대상자(자유수강권 NEIS 명단, 입력한 ${rptEsc(getG3LabelShort())} 전체 인원)는 기본 한도로 계산합니다.</div>`, true));
             }
 
@@ -18545,10 +18545,10 @@ async function buildSmartAttendanceWorkbook(ExcelJS, tplBuffer, job) {
             // 8. 환불·조정 이력
             if (st.on.refund) {
                 let tc = 0, ta = 0;
-                let rows = D.qs.map(q => { let o = D.refunds[q]; tc += o.cnt; ta += o.amt; return `<tr><td class="c">${q}분기</td><td class="n">${o.cnt}건</td><td class="n">${rptWon(o.amt)}원</td><td class="n">${o.cnt ? rptWon(o.amt / o.cnt) + '원' : '-'}</td></tr>`; }).join('');
+                let rows = D.qs.map(q => { let o = D.refunds[q]; tc += o.cnt; ta += o.amt; return `<tr><td class="c">${q}분기</td><td class="n">${o.cnt}건</td><td class="n"><span class="rpt-nw">${rptWon(o.amt)}원</span></td><td class="n">${o.cnt ? rptWon(o.amt / o.cnt) + '원' : '-'}</td></tr>`; }).join('');
                 parts.push(sec('환불·조정 이력 요약', '', `
                     <table class="rpt-t"><thead><tr><th>분기</th><th>환불 건수</th><th>환불 총액</th><th>건당 평균</th></tr></thead><tbody>${rows}</tbody>
-                    <tfoot><tr><td class="c">연간 합계</td><td class="n">${tc}건</td><td class="n">${rptWon(ta)}원</td><td class="n">${tc ? rptWon(ta / tc) + '원' : '-'}</td></tr></tfoot></table>
+                    <tfoot><tr><td class="c">연간 합계</td><td class="n">${tc}건</td><td class="n"><span class="rpt-nw">${rptWon(ta)}원</span></td><td class="n">${tc ? rptWon(ta / tc) + '원' : '-'}</td></tr></tfoot></table>
                     <div class="rpt-note">※ 환불 총액은 수강료·교재비·재료비 환불액의 합계입니다.</div>`, true));
             }
 
@@ -18580,7 +18580,7 @@ async function buildSmartAttendanceWorkbook(ExcelJS, tplBuffer, job) {
                 items.push(D.missingInfo.length ? item('warn', `학년·반·이름 누락 학생 ${D.missingInfo.length}명`, D.missingInfo.slice(0, 10).map(r => rptEsc(r.name || '(이름 없음)')).join(', ')) : item('ok', '모든 학생의 학년·반·이름이 입력되어 있습니다'));
                 items.push(D.refundNoReason ? item('warn', `환불 사유가 비어 있는 과목 ${D.refundNoReason}건`, (D.refundNoReasonList || []).slice(0, 15).map(rptEsc).join(', ') + ((D.refundNoReasonList || []).length > 15 ? ` 외 ${D.refundNoReasonList.length - 15}건` : '') + '<br>→ 분기 탭에서 이름 아래 <b>⚠️ 환불사유 미입력</b> 표시를 누르면 바로 입력할 수 있어요. 정산파일 비고·환불 명단에 사유가 표시되도록 입력을 권장합니다.') : item('ok', '환불 건에 사유가 모두 입력되어 있습니다'));
                 items.push(D.unusedTargets.length ? item('warn', `지원금을 한 번도 사용하지 않은 대상자 ${D.unusedTargets.length}명`, D.unusedTargets.slice(0, 12).map(r => `${toNum(r.grade)}-${toNum(r.classNum)} ${rptEsc(r.name)}`).join(', ') + (D.unusedTargets.length > 12 ? ` 외 ${D.unusedTargets.length - 12}명` : '') + ' → 수강 안내(독려) 대상') : item('ok', '모든 지원 대상자가 지원금을 사용했습니다'));
-                items.push(D.supportedOverStudents ? item('warn', `지원 대상자 중 한도 초과(수익자부담) ${D.supportedOverStudents}명 · ${rptWon(D.supportedOverTotal)}원`, '행정실 수납(CMS) 명단에 자부담 금액이 반영되었는지 확인하세요.') : item('ok', '지원 대상자 중 한도 초과 학생이 없습니다'));
+                items.push(D.supportedOverStudents ? item('warn', `지원 대상자 중 한도 초과(수익자부담) ${D.supportedOverStudents}명 · <span class="rpt-nw">${rptWon(D.supportedOverTotal)}원</span>`, '행정실 수납(CMS) 명단에 자부담 금액이 반영되었는지 확인하세요.') : item('ok', '지원 대상자 중 한도 초과 학생이 없습니다'));
                 parts.push(sec('마감 현황 체크리스트', '자동 점검', items.join('')));
             }
 
@@ -22420,6 +22420,45 @@ function wsRenderList() {
                 + '<td>' + (x.r ? '<span class="as">수강</span>' : '') + '</td></tr>';
         }).join('') + '</tbody></table>' + (more ? '<div class="ws-empty">앞의 ' + lim + '명만 보여요. 이름으로 검색해 주세요.</div>' : '');
 }
+// ===== V22.7 수강전취소: 한 명씩 환불할 때 그 학생이 낸 교재비·재료비를 자동으로 =====
+// 개인 환불: 그 학생이 이 분기 이 과목에 낸 교재비·재료비(이미 환불한 금액은 뺌)를 전부 적음
+window.rfAutoMatRia = function () {
+    var sel = document.getElementById('riaSubjectSelect'), sIdxVal = sel ? sel.value : '';
+    if (riaState.month !== 'pre' || !riaState.studentId || !riaState.q || sIdxVal === '' || sIdxVal == null) { rfSetMatInputs('ria', null); return; }
+    var r = db.find(function (x) { return x.id == riaState.studentId; });
+    var s = r && r['q' + riaState.q] && r['q' + riaState.q].subs[Number(sIdxVal)];
+    if (!s) { rfSetMatInputs('ria', null); return; }
+    var gy = Math.max(0, toNum(s.gy) - toNum(s.rGy)), j = Math.max(0, toNum(s.j) - toNum(s.rJ));
+    var done = toNum(s.rGy) + toNum(s.rJ) > 0 ? ' (이미 환불한 금액은 뺐어요)' : '';
+    rfSetMatInputs('ria', gy, j, (gy + j > 0)
+        ? '📘 수강전취소라 이 학생이 낸 <b>교재비 ' + gy.toLocaleString() + '원 · 재료비 ' + j.toLocaleString() + '원</b>을 모두 적었어요' + done + '.'
+        : '📘 이 학생은 ' + riaState.q + '분기 이 과목에 낸 교재비·재료비가 없어요' + done + '.');
+};
+// 과목별 환불: 학생을 한 명만 고르면 그 학생이 낸 금액을, 여러 명이면 예전처럼 과목 목록 금액(학생마다 낸 금액까지만 담김)
+(function () {
+    var orig = window.rfAutoMatRqa;
+    window.rfAutoMatRqa = function () {
+        var chk = document.querySelectorAll('.rqa-student-chk:checked');
+        if (rqaState.month === 'pre' && rqaState.q && rqaState.subject && chk.length === 1) {
+            var v = String(chk[0].value).split('|'), r = db.find(function (x) { return x.id == v[0]; });
+            var s = r && r['q' + rqaState.q] && r['q' + rqaState.q].subs[Number(v[1])];
+            if (s) {
+                var gy = Math.max(0, toNum(s.gy) - toNum(s.rGy)), j = Math.max(0, toNum(s.j) - toNum(s.rJ));
+                rfSetMatInputs('rqa', gy, j, (gy + j > 0)
+                    ? '📘 수강전취소 · 한 명만 골라서 <b>' + rfEsc(r.name) + '</b> 학생이 낸 <b>교재비 ' + gy.toLocaleString() + '원 · 재료비 ' + j.toLocaleString() + '원</b>을 모두 적었어요.'
+                    : '📘 <b>' + rfEsc(r.name) + '</b> 학생은 이 과목에 낸 교재비·재료비가 없어요.');
+                return;
+            }
+        }
+        return orig.apply(this, arguments);
+    };
+    var origCnt = window.updateRqaCheckedCount;
+    window.updateRqaCheckedCount = function () {
+        var out = origCnt.apply(this, arguments);
+        try { if (rqaState.month === 'pre') rfAutoMatRqa(); } catch (e) {}
+        return out;
+    };
+})();
 
 </script>
 </body>
