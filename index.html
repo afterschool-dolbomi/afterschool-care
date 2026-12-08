@@ -22459,6 +22459,57 @@ window.rfAutoMatRia = function () {
         return out;
     };
 })();
+// ===== V22.8 상세창 '환불 내역 추가'(수기 환불)도 수강전취소면 그 학생이 낸 교재비·재료비를 자동으로 =====
+(function () {
+    function hintEl() {
+        var h = document.getElementById('mrfMatHint');
+        if (!h) {
+            var j = document.getElementById('mrfJ'); if (!j) return null;
+            var grid = j.parentNode && j.parentNode.parentNode; if (!grid) return null;
+            h = document.createElement('div'); h.id = 'mrfMatHint';
+            h.style.cssText = 'display:none; margin-top:8px; font-size:11.5px; line-height:1.5; color:#92400e; background:#fffbeb; border:1px solid #fde68a; border-radius:6px; padding:6px 8px;';
+            grid.parentNode.insertBefore(h, grid.nextSibling);
+        }
+        return h;
+    }
+    function setHint(html) { var h = hintEl(); if (!h) return; h.innerHTML = html || ''; h.style.display = html ? 'block' : 'none'; }
+    function fillPre() {
+        var c = manualRefundCtx; if (!c) return;
+        var r = db.find(function (x) { return x.id == c.id; });
+        var s = r && r['q' + c.q] && r['q' + c.q].subs[c.sIdx];
+        if (!s) return;
+        var gy = Math.max(0, toNum(s.gy) - toNum(s.rGy)), j = Math.max(0, toNum(s.j) - toNum(s.rJ));
+        var eg = document.getElementById('mrfGy'), ej = document.getElementById('mrfJ');
+        var a = c.matAuto || {};
+        // 직접 고쳐 적은 칸은 덮어쓰지 않음
+        if (eg.value === '' || String(eg.value) === String(a.gy)) eg.value = gy > 0 ? gy : '';
+        if (ej.value === '' || String(ej.value) === String(a.j)) ej.value = j > 0 ? j : '';
+        c.matAuto = { gy: gy > 0 ? String(gy) : '', j: j > 0 ? String(j) : '' };
+        var done = toNum(s.rGy) + toNum(s.rJ) > 0 ? ' (이미 환불한 금액은 뺐어요)' : '';
+        setHint(gy + j > 0
+            ? '📘 수강전취소라 이 학생이 낸 <b>교재비 ' + gy.toLocaleString() + '원 · 재료비 ' + j.toLocaleString() + '원</b>을 모두 적었어요' + done + '.'
+            : '📘 이 학생은 ' + c.q + '분기 이 과목에 낸 교재비·재료비가 없어요' + done + '.');
+    }
+    function clearPre() {
+        var c = manualRefundCtx; if (!c || !c.matAuto) { setHint(''); return; }
+        var eg = document.getElementById('mrfGy'), ej = document.getElementById('mrfJ');
+        if (String(eg.value) === String(c.matAuto.gy)) eg.value = '';
+        if (String(ej.value) === String(c.matAuto.j)) ej.value = '';
+        c.matAuto = null; setHint('');
+    }
+    var origSel = window.selectMrfMonth;
+    window.selectMrfMonth = function (m) {
+        var out = origSel.apply(this, arguments);
+        try { if (m === 'pre') fillPre(); else clearPre(); } catch (e) {}
+        return out;
+    };
+    var origOpen = window.openManualRefundModal;
+    window.openManualRefundModal = function () {
+        var out = origOpen.apply(this, arguments);
+        try { setHint(''); if (manualRefundCtx) manualRefundCtx.matAuto = null; } catch (e) {}
+        return out;
+    };
+})();
 
 </script>
 </body>
