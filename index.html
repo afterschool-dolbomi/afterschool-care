@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>방과후 지원금 돌보미 V22.5</title>
+    <title>방과후 지원금 돌보미 V22.6</title>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap">
    <script>/* 아이콘 도구 lucide 1.67.0 (파일 안에 포함) */
 /**
@@ -2015,6 +2015,59 @@ body.dark-mode #fpCount b { color: #93c5fd; }
 /* 필터 창이 열려 있을 때는 챗봇 버튼이 창을 가리지 않게 숨김 */
 body:has(#filterPanelWrap.open) #dbChatFab { opacity: 0; pointer-events: none; }
 
+/* ===== V22.6 상계 설정 창 ===== */
+#ofsOverlay { position: fixed; inset: 0; z-index: 100035; background: rgba(15, 23, 42, .45); display: none; align-items: center; justify-content: center; padding: 20px; }
+#ofsOverlay .ofs-box { background: #fff; border-radius: 16px; width: min(620px, 100%); max-height: 90vh; display: flex; flex-direction: column; box-shadow: 0 24px 60px rgba(15, 23, 42, .35); overflow: hidden; border-top: 3px solid #d4af37; }
+#ofsOverlay .ofs-hd { display: flex; align-items: center; justify-content: space-between; padding: 14px 18px; background: #1e293b; color: #fff; }
+#ofsOverlay .ofs-t { font-size: 16px; font-weight: 800; }
+#ofsOverlay .ofs-x { background: transparent; border: 1px solid rgba(255,255,255,.35); color: #fff; border-radius: 8px; width: 30px; height: 30px; cursor: pointer; font-size: 14px; }
+#ofsOverlay .ofs-bd { padding: 14px 18px; overflow: auto; font-size: 13px; color: #334155; }
+#ofsOverlay .ofs-src { background: #f0fdfa; border: 1px solid #99f6e4; border-radius: 10px; padding: 10px 12px; line-height: 1.6; }
+#ofsOverlay .ofs-src .amt { color: #0284c7; }
+#ofsOverlay .ofs-step { margin: 14px 0 6px; font-weight: 800; color: #0f172a; font-size: 13.5px; }
+#ofsOverlay .ofs-step .req { font-size: 11px; color: #b91c1c; font-weight: 700; margin-left: 4px; }
+#ofsOverlay .ofs-list { display: flex; flex-direction: column; gap: 6px; }
+#ofsOverlay .ofs-opt { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 9px 12px; border: 1.5px solid #e2e8f0; border-radius: 10px; cursor: pointer; background: #fff; }
+#ofsOverlay .ofs-opt.on { border-color: #0d9488; background: #f0fdfa; }
+#ofsOverlay .ofs-opt.dis { opacity: .55; cursor: not-allowed; background: #f8fafc; }
+#ofsOverlay .ofs-opt .nm { font-weight: 800; color: #0f172a; }
+#ofsOverlay .ofs-opt .sk { margin-left: auto; color: #b91c1c; font-weight: 700; }
+#ofsOverlay .ofs-opt .ds { flex-basis: 100%; padding-left: 26px; font-size: 11.5px; color: #64748b; }
+#ofsOverlay .ofs-opt.ret.on { border-color: #b91c1c; background: #fef2f2; }
+#ofsOverlay .ofs-opt.less.on { border-color: #64748b; background: #f8fafc; }
+#ofsOverlay .ofs-pv { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 10px 12px; line-height: 1.8; }
+#ofsOverlay .ofs-pv .g3 { color: #0284c7; } #ofsOverlay .ofs-pv .fr { color: #9333ea; } #ofsOverlay .ofs-pv .sk { color: #b91c1c; }
+#ofsOverlay .muted { color: #64748b; font-size: 11.5px; }
+#ofsOverlay .ofs-empty { margin-top: 12px; color: #64748b; }
+#ofsOverlay .ofs-ft { display: flex; justify-content: flex-end; gap: 8px; padding: 12px 18px; border-top: 1px solid #e2e8f0; background: #f8fafc; }
+#ofsOverlay .ofs-b { border: 1px solid #cbd5e1; background: #fff; color: #334155; font-weight: 700; padding: 8px 14px; border-radius: 9px; cursor: pointer; font-size: 13px; }
+#ofsOverlay .ofs-b.pri { background: #0f766e; border-color: #0f766e; color: #fff; }
+#ofsOverlay .ofs-b:disabled { opacity: .45; cursor: not-allowed; }
+.ofs-ret { display: inline-block; background: #fee2e2; color: #b91c1c; font-weight: 800; font-size: 11px; padding: 1px 7px; border-radius: 999px; }
+.ofs-less { display: inline-block; background: #f1f5f9; color: #475569; font-weight: 800; font-size: 11px; padding: 1px 7px; border-radius: 999px; }
+select.ofs-sel { margin-top: 4px; width: 100%; font-size: 11.5px; padding: 2px 4px; border-radius: 4px; font-weight: 700; border: 1px solid #cbd5e1; background: #fff; color: #475569; }
+select.ofs-sel.on { border: 1.5px solid #0d9488; background: #f0fdfa; color: #0f766e; }
+.ofs-info { font-size: 11px; color: #0f766e; margin-top: 3px; line-height: 1.5; }
+.ofs-info .ofs-warn { color: #b45309; font-weight: 700; }
+.ofs-info .ofs-left { color: #64748b; }
+.ofs-info .ofs-edit { margin-top: 3px; font-size: 11px; font-weight: 700; border: 1px solid #99f6e4; background: #f0fdfa; color: #0f766e; border-radius: 6px; padding: 2px 8px; cursor: pointer; }
+tr.sd-ofs-row td { background: #fff7ed !important; }
+tr.sd-ofs-row .ofs-tag { font-size: 11px; color: #c2410c; font-weight: 700; }
+tr.sd-ofs-row .ofs-why { font-size: 12px; color: #334155; line-height: 1.5; }
+tr.sd-ofs-row .ofs-why span { font-size: 11px; color: #64748b; }
+body.dark-mode #ofsOverlay .ofs-box { background: #0f172a; }
+body.dark-mode #ofsOverlay .ofs-bd { color: #cbd5e1; }
+body.dark-mode #ofsOverlay .ofs-step, body.dark-mode #ofsOverlay .ofs-opt .nm { color: #f1f5f9; }
+body.dark-mode #ofsOverlay .ofs-opt, body.dark-mode #ofsOverlay .ofs-b { background: #1e293b; border-color: #334155; color: #e2e8f0; }
+body.dark-mode #ofsOverlay .ofs-opt.on { background: #134e4a; }
+body.dark-mode #ofsOverlay .ofs-src, body.dark-mode #ofsOverlay .ofs-pv, body.dark-mode #ofsOverlay .ofs-ft { background: #1e293b; border-color: #334155; }
+body.dark-mode #ofsOverlay .ofs-b.pri { background: #0f766e; color: #fff; }
+body.dark-mode tr.sd-ofs-row td { background: #3b2a1a !important; }
+body.dark-mode select.ofs-sel { background: #1e293b; color: #e2e8f0; border-color: #334155; }
+#ofsOverlay .pv-cha { margin: 2px 0 6px 12px; padding-left: 10px; border-left: 3px solid #fecaca; font-size: 12.5px; line-height: 1.7; }
+#ofsOverlay .pv-tip { margin-top: 8px; background: #fffbeb; border: 1px solid #fde68a; color: #92400e; border-radius: 8px; padding: 8px 10px; font-size: 12px; line-height: 1.6; }
+body.dark-mode #ofsOverlay .pv-tip { background: #3b2f12; border-color: #78591a; color: #fde68a; }
+
 </style>
 </head>
 <body>
@@ -2649,7 +2702,7 @@ body:has(#filterPanelWrap.open) #dbChatFab { opacity: 0; pointer-events: none; }
     <!-- ✨ [v21.3] 위쪽 남색 메뉴 : 예전 왼쪽 메뉴의 버튼을 모두 여기로 옮김 (버튼 이름·기능 그대로) -->
     <div class="tm-bar">
         <div class="brand tm-brand">
-            <div class="brand-top"><span class="brand-version">V22.5</span><span id="dataYearBadge" title="지금 명단이 몇 학년도 자료인지 표시합니다. 금액은 이 학년도 설정으로 계산돼요."></span></div>
+            <div class="brand-top"><span class="brand-version">V22.6</span><span id="dataYearBadge" title="지금 명단이 몇 학년도 자료인지 표시합니다. 금액은 이 학년도 설정으로 계산돼요."></span></div>
             <div class="brand-title">방과후 지원금 돌보미</div>
         </div>
         <nav class="tm-menu tabs">
@@ -8136,46 +8189,59 @@ function toggleStatusPanel() {
                         a.netGy = a.g3Gy + a.frGy + a.skGy;
                         a.netJ = a.g3J + a.frJ + a.skJ;
                     });
-                    // ✨ [v22.5] 상계: 환불 항목에 '이번 분기 다른 과목에 쓰기(상계)'를 고르면, 그 항목으로 돌려받은 지원금(초3·자유수강)을
-                    //    같은 분기의 수익자 금액(지원금이 모자라 낸 몫)에 다시 씀. 고르지 않은 환불은 예전처럼 다음 분기로(이월) → 예전 금액 그대로
+                    // ✨ [v22.6] 상계: 환불 항목에 상계(l.ofs = { to: [과목 이름], ret: 1 반환 | 0 덜 걷기 })를 고르면,
+                    //    그 항목으로 돌려받은 지원금(초3·자유수강)을 '고른 과목'의 같은 분기 수익자 금액(지원금이 모자라 낸 몫)에 다시 씀.
+                    //    줄어든 수익자 금액은 그 과목에 ofsIn으로 기록 → ret이면 학부모 반환(환불관리·수익자 환불 명단에 자동으로 나옴)
+                    //    상계를 고르지 않은 환불은 예전처럼 다음 분기로(이월) → 예전 금액 그대로
                     //    수강료는 나눠서, 교재비·재료비는 통째로만 메움. 직접 입력한 칸·중간부터 지원으로 빠진 몫은 건드리지 않음
+                    //    (V22.5 때 저장된 ofs: 1 은 '모든 과목 · 덜 걷기'로 보고 계산 = V22.5와 같은 금액)
                     (function () {
-                        let src = [], sumG = 0, sumF = 0;
+                        let subsQ = r[q].subs, src = [];
                         q_allocs.forEach(a => {
                             if (!a || !a.refEntries) return;
-                            let sub = r[q].subs[a.sIdx], logs = (sub && Array.isArray(sub.refundLog)) ? sub.refundLog : [];
-                            Object.keys(a.refEntries).forEach(li => {
+                            let sub = subsQ[a.sIdx], logs = (sub && Array.isArray(sub.refundLog)) ? sub.refundLog : [];
+                            Object.keys(a.refEntries).map(Number).sort((x, y) => x - y).forEach(li => {
                                 let l = logs[li]; if (!l || !l.ofs) return;
-                                let e = a.refEntries[li];
-                                let g = e.g3.Su + e.g3.Gy + e.g3.J, f = e.fr.Su + e.fr.Gy + e.fr.J;
-                                src.push({ a, li, g, f }); sumG += g; sumF += f;
+                                let e = a.refEntries[li], o = (typeof l.ofs === 'object') ? l.ofs : null;
+                                src.push({ a, li, g: e.g3.Su + e.g3.Gy + e.g3.J, f: e.fr.Su + e.fr.Gy + e.fr.J,
+                                    to: (o && Array.isArray(o.to)) ? o.to : null, ret: (o && o.ret) ? 1 : 0, month: l.month, from: String(sub.name || '').trim() });
                             });
                         });
-                        if (!src.length) return;
-                        let poolG = r.hasG3 ? Math.min(sumG, Math.max(0, availableG3ForQ)) : 0;
-                        let poolF = r.hasFree ? Math.min(sumF, Math.max(0, remFree)) : 0;
-                        let usedG = 0, usedF = 0;
-                        const cover = kind => {
-                            q_allocs.forEach(t => {
-                                if (!t) return;
-                                [['Su', false], ['Gy', true], ['J', true]].forEach(([sf, whole]) => {
-                                    let pool = kind === 'g3' ? poolG : poolF; if (pool <= 0) return;
-                                    if (t['msk' + sf] || t[(kind === 'g3' ? 'mg3' : 'mfr') + sf]) return;
-                                    if (whole && t.isRatioSub) return;
-                                    let elig = t['sk' + sf] - (sf === 'Su' ? toNum(t.exclSu) : 0);
-                                    if (!(elig > 0)) return;
-                                    let take = whole ? (pool >= elig ? elig : 0) : Math.min(elig, pool);
-                                    if (take <= 0) return;
-                                    t['sk' + sf] -= take; q_over -= take;
-                                    if (kind === 'g3') { t['g3' + sf] += take; poolG -= take; usedG += take; availableG3ForQ -= take; remG3_Total -= take; if (idx <= h1CutoffIndex) remG3_H1 -= take; q_usedG3 += take; }
-                                    else { t['fr' + sf] += take; poolF -= take; usedF += take; remFree -= take; q_usedFree += take; }
-                                });
-                            });
-                        };
-                        if (isYuka) { cover('fr'); cover('g3'); } else { cover('g3'); cover('fr'); }
+                        // V22.5 때 저장된 상계(ofs: 1)는 V22.5처럼 한 덩어리로 계산 (예전 금액 그대로)
+                        let leg = src.filter(x => !x.to);
+                        if (leg.length > 1) {
+                            let m = { a: leg[0].a, li: leg[0].li, g: 0, f: 0, to: null, ret: 0, month: leg[0].month, from: leg[0].from, parts: leg };
+                            leg.forEach(x => { m.g += x.g; m.f += x.f; });
+                            src = src.filter(x => x.to); src.unshift(m);
+                        }
                         src.forEach(x => {
-                            let ug = Math.min(x.g, usedG), uf = Math.min(x.f, usedF); usedG -= ug; usedF -= uf;
-                            (x.a.ofsUse || (x.a.ofsUse = {}))[x.li] = { used: ug + uf, all: x.g + x.f };
+                            let poolG = r.hasG3 ? Math.min(x.g, Math.max(0, availableG3ForQ)) : 0;
+                            let poolF = r.hasFree ? Math.min(x.f, Math.max(0, remFree)) : 0;
+                            let used = 0, toAmt = {};
+                            const cover = kind => {
+                                q_allocs.forEach(t => {
+                                    if (!t) return;
+                                    let tName = String((subsQ[t.sIdx] || {}).name || '').trim();
+                                    if (x.to && (t === x.a || !x.to.includes(tName))) return;
+                                    let got = { Su: 0, Gy: 0, J: 0 };
+                                    [['Su', false], ['Gy', true], ['J', true]].forEach(([sf, whole]) => {
+                                        let pool = kind === 'g3' ? poolG : poolF; if (pool <= 0) return;
+                                        if (t['msk' + sf] || t[(kind === 'g3' ? 'mg3' : 'mfr') + sf]) return;
+                                        if (whole && t.isRatioSub) return;
+                                        let elig = t['sk' + sf] - (sf === 'Su' ? toNum(t.exclSu) : 0);
+                                        if (!(elig > 0)) return;
+                                        let take = whole ? (pool >= elig ? elig : 0) : Math.min(elig, pool);
+                                        if (take <= 0) return;
+                                        t['sk' + sf] -= take; q_over -= take; got[sf] += take; used += take; toAmt[tName] = (toAmt[tName] || 0) + take;
+                                        if (kind === 'g3') { t['g3' + sf] += take; poolG -= take; availableG3ForQ -= take; remG3_Total -= take; if (idx <= h1CutoffIndex) remG3_H1 -= take; q_usedG3 += take; }
+                                        else { t['fr' + sf] += take; poolF -= take; remFree -= take; q_usedFree += take; }
+                                    });
+                                    if (got.Su + got.Gy + got.J > 0) (t.ofsIn || (t.ofsIn = [])).push({ from: x.from, fromIdx: x.a.sIdx, li: x.li, month: x.month, ret: x.ret, kind, Su: got.Su, Gy: got.Gy, J: got.J });
+                                });
+                            };
+                            if (isYuka) { cover('fr'); cover('g3'); } else { cover('g3'); cover('fr'); }
+                            if (x.parts) { let left = used; x.parts.forEach(y => { let uu = Math.min(y.g + y.f, left); left -= uu; (y.a.ofsUse || (y.a.ofsUse = {}))[y.li] = { used: uu, all: y.g + y.f, to: {}, ret: 0, legacy: 1 }; }); }
+                            else (x.a.ofsUse || (x.a.ofsUse = {}))[x.li] = { used, all: x.g + x.f, to: toAmt, ret: x.ret, legacy: x.to ? 0 : 1 };
                         });
                     })();
                 
@@ -10437,7 +10503,7 @@ function updateG3LimitTotal() {
                 <div class="sd-rlog-title">🧾 ${q}분기 환불 내역 <span style="color:#b91c1c;">(${items.length}건)</span></div>
                 <div class="sd-rlog-scroll"><table class="sd-rlog">
                     <thead><tr><th>과목</th><th>몇차</th><th class="r">강사료</th><th class="r">수용비</th><th class="r">수강료</th><th class="r">교재비</th><th class="r">재료비</th><th class="r">합계</th><th>환불지원금 구분</th><th style="width:22%;">사유</th><th>삭제</th></tr></thead>
-                    <tbody>${body}</tbody>
+                    <tbody>${body}${ofsRetRowsHtml(r, c, q, subs)}</tbody>
                 </table></div>
             </div>`;
         }
@@ -10701,7 +10767,7 @@ function updateG3LimitTotal() {
                     cs.rG = toNum(cs.rG) + p.row.fg; cs.rS = toNum(cs.rS) + p.row.fs; cs.rSu = toNum(cs.rSu) + p.row.su;
                     cs.rGy = toNum(cs.rGy) + p.row.gy; cs.rJ = toNum(cs.rJ) + p.row.j;
                     if (!Array.isArray(cs.refundLog)) cs.refundLog = [];
-                    cs.refundLog.push({ sessions: p.row.sessions, amount: p.row.su, month: it.month, g: p.row.fg, s: p.row.fs, gy: p.row.gy, j: p.row.j, source: 'cart', monthFirst: !!it.monthFirst, fund: it.fund || undefined, cv: 2, ...(it.ofs ? { ofs: 1 } : {}) });
+                    cs.refundLog.push({ sessions: p.row.sessions, amount: p.row.su, month: it.month, g: p.row.fg, s: p.row.fs, gy: p.row.gy, j: p.row.j, source: 'cart', monthFirst: !!it.monthFirst, fund: it.fund || undefined, cv: 2 });
                     cl.list.push({ p, cs, li: cs.refundLog.length - 1 });
                 } catch (e) {}
             });
@@ -10730,6 +10796,16 @@ function updateG3LimitTotal() {
                         let rSu = toNum(s.rSu), rGy = toNum(s.rGy), rJ = toNum(s.rJ);
                         let hasRef = rSu > 0 || rGy > 0 || rJ > 0 || logs.length > 0;
                         let hasConv = !!(s.convRefund && Array.isArray(s.convRefund.items) && s.convRefund.items.length);
+                        // ✨ [v22.6] 상계로 줄어든 수익자 금액 = 학부모 반환 (수강료는 그대로)
+                        if (r[qKey].subs.some(x => (x.refundLog || []).some(l => l.ofs))) {
+                            if (!c) { try { c = calcStudent(r); } catch (e) { c = {}; } }
+                            let al = c.allocs && c.allocs[qKey] && c.allocs[qKey][sIdx];
+                            ((al && al.ofsIn) || []).forEach(o => {
+                                if (!o.ret || o.Su + o.Gy + o.J <= 0) return;
+                                let parts = rfZeroParts(); parts.sk = { Su: o.Su, Gy: o.Gy, J: o.J };
+                                done.push({ st: 'conv', ofsRow: true, r, sub: s, q, sIdx, li: -1, month: o.month, monthFirst: false, sessions: 0, fg: 0, fs: 0, su: o.Su, gy: o.Gy, j: o.J, parts, reason: `${o.from} 환불 상계`, date: '', notes: [['o', '수강료 변동 없음']] });
+                            });
+                        }
                         if (!hasRef && !hasConv) return;
                         if (hasRef) {
                             if (!c) { try { c = calcStudent(r); } catch (e) { c = {}; } }
@@ -10825,7 +10901,7 @@ function updateG3LimitTotal() {
             // 한 줄 그리기 (두 표 공용)
             const rowHtml = (x, i, fund, showQ) => {
                 let r = x.r, v = rfView(x, fund), total = v.su + v.gy + v.j, wait = x.st === 'wait';
-                let notes = x.notes.map(n => `<div class="rf-note ${n[0]}">${n[1]}</div>`).join('') + (x.st === 'conv' ? '<div class="rf-note o">🔄 지원금 전환</div>' : '');
+                let notes = x.notes.map(n => `<div class="rf-note ${n[0]}">${n[1]}</div>`).join('') + (x.st === 'conv' ? (x.ofsRow ? '<div class="rf-note o">🔁 상계 · 학부모 반환</div>' : '<div class="rf-note o">🔄 지원금 전환</div>') : '');
                 let split = (v.fg + v.fs > 0);
                 let srcList = defs.filter(d => rfFundAmt(x, d.k) > 0 && (fund === 'all' || fund === d.k));
                 let src = srcList.map(d => `<span class="rf-src s-${d.k}">${wait ? '예상 · ' : ''}${d.label}${srcList.length > 1 ? ' ' + rfFundAmt(x, d.k).toLocaleString() : ''}</span>`).join('');
@@ -10835,7 +10911,7 @@ function updateG3LimitTotal() {
                     let curFund = wait ? ((refundCart[x.idx] || {}).fund || '') : (((x.sub.refundLog || [])[x.li] || {}).fund || '');
                     src = `<span class="rf-src-pick" onclick="rfFundMenu(event, '${r.id}', ${x.q}, ${x.sIdx}, ${wait ? -1 : x.li}, ${wait ? x.idx : -1})" title="눌러서 다른 지원금(예산)으로 바꾸기">${curFund ? '<span class="rf-pin">📌</span>' : ''}${src}<span class="rf-caret">▾</span></span>`;
                 }
-                { let ofsOn = wait ? !!(refundCart[x.idx] || {}).ofs : !!(((x.sub && x.sub.refundLog) || [])[x.li] || {}).ofs; if (ofsOn && (r.hasG3 || r.hasFree)) src += '<div class="rf-note o">🔁 이번 분기 상계</div>'; } // ✨ [v22.5]
+                { let ofsOn = !wait && !!(((x.sub && x.sub.refundLog) || [])[x.li] || {}).ofs; if (ofsOn && x.st === 'done' && (r.hasG3 || r.hasFree)) src += '<div class="rf-note o">🔁 이번 분기 상계</div>'; } // ✨ [v22.6]
                 let sess = wait ? `<input type="number" class="rf-cin" style="width:56px;" value="${x.sessions || ''}" onchange="updateRefundCartSessionCount(${x.idx}, this.value)" title="환불 차시 고치기"> 차시` : (x.sessions ? x.sessions + '차시' : '<span class="zero">—</span>');
                 let gyCell = wait ? `<input type="number" class="rf-cin" value="${x.gy || ''}" placeholder="0" onchange="updateRefundCartGy(${x.idx}, this.value)">` : num(v.gy);
                 let jCell = wait ? `<input type="number" class="rf-cin" value="${x.j || ''}" placeholder="0" onchange="updateRefundCartJ(${x.idx}, this.value)">` : num(v.j);
@@ -10910,11 +10986,14 @@ function updateG3LimitTotal() {
             opts.push(['', '⚙️ 자동 (앞 차부터 수익자 → 자유수강 → ' + getG3LabelShort() + ')']);
             m.innerHTML = `<div class="rfm-h">${rfEsc(r.name)} · 어디로 돌려받을까요?</div>`
                 + opts.map(o => `<button type="button" class="${o[0] ? 'm-' + o[0] : ''}${o[0] === cur ? ' on' : ''}" onclick="rfSetFund('${id}', ${q}, ${sIdx}, ${li}, ${cartIdx}, '${o[0]}')">${o[0] ? '📌 ' : ''}${rfEsc(o[1])}${o[0] === cur ? ' ✔' : ''}</button>`).join('');
-            { // ✨ [v22.5] 상계/이월
-                let ofsOn = cartIdx >= 0 ? !!(refundCart[cartIdx] || {}).ofs : !!(((r[`q${q}`] && r[`q${q}`].subs[sIdx] && r[`q${q}`].subs[sIdx].refundLog) || [])[li] || {}).ofs;
-                m.innerHTML += `<div class="rfm-h" style="margin-top:6px;">돌려받은 지원금은 언제 쓸까요?</div>`
-                    + `<button type="button" class="${ofsOn ? '' : 'on'}" onclick="rfSetOfs('${id}', ${q}, ${sIdx}, ${li}, ${cartIdx}, '')">➡️ 다음 분기로 (이월)${ofsOn ? '' : ' ✔'}</button>`
-                    + `<button type="button" class="${ofsOn ? 'on' : ''}" onclick="rfSetOfs('${id}', ${q}, ${sIdx}, ${li}, ${cartIdx}, '1')">🔁 이번 분기 다른 과목에 (상계)${ofsOn ? ' ✔' : ''}</button>`;
+            { // ✨ [v22.6] 상계/이월 (적용한 환불만)
+                if (cartIdx >= 0) m.innerHTML += `<div class="rfm-h" style="margin-top:6px;">상계(이번 분기 다른 과목에 쓰기)는 적용한 뒤에 고를 수 있어요</div>`;
+                else {
+                    let ofsOn = !!(((r[`q${q}`] && r[`q${q}`].subs[sIdx] && r[`q${q}`].subs[sIdx].refundLog) || [])[li] || {}).ofs;
+                    m.innerHTML += `<div class="rfm-h" style="margin-top:6px;">돌려받은 지원금은 언제 쓸까요?</div>`
+                        + `<button type="button" class="${ofsOn ? '' : 'on'}" onclick="rfSetOfs('${id}', ${q}, ${sIdx}, ${li}, ${cartIdx}, '')">➡️ 다음 분기로 (이월)${ofsOn ? '' : ' ✔'}</button>`
+                        + `<button type="button" class="${ofsOn ? 'on' : ''}" onclick="rfSetOfs('${id}', ${q}, ${sIdx}, ${li}, ${cartIdx}, '1')">🔁 이번 분기 다른 과목에 (상계)${ofsOn ? ' ✔ · 바꾸기' : '…'}</button>`;
+                }
             }
             m.style.display = 'block';
             let b = ev.currentTarget.getBoundingClientRect(), mw = m.offsetWidth, mh = m.offsetHeight;
@@ -11673,21 +11752,9 @@ function updateG3LimitTotal() {
         let selStyle = f ? 'border:1.5px solid #d4af37; background:#fffbeb; color:#92400e;' : 'border:1px solid #cbd5e1; background:white; color:#475569;';
         out += '<select class="no-print" title="이 환불을 어느 지원금에서 뺄지 지정 (자동: 앞 차부터 수익자 → 자유수강 → 초3 순)" onchange="setRefundLogFund(\'' + r.id + '\', ' + ctx.q + ', ' + ctx.sIdx + ', ' + ctx.li + ', this.value)" style="margin-top:4px; width:100%; font-size:11.5px; padding:2px 4px; border-radius:4px; font-weight:700; ' + selStyle + '">'
             + opts.map(o => '<option value="' + o[0] + '"' + (o[0] === f ? ' selected' : '') + '>' + (o[0] ? '📌 ' + o[1] + '에서 환불' : '⚙️ 자동') + '</option>').join('') + '</select>';
-        // ✨ [v22.5] 돌려받은 지원금을 이번 분기 다른 과목에 쓸지(상계) 다음 분기로 넘길지(이월)
+        // ✨ [v22.6] 돌려받은 지원금을 이번 분기 다른 과목에 쓸지(상계) 다음 분기로 넘길지(이월)
         let supAmt = sp.g3.Su + sp.g3.Gy + sp.g3.J + sp.fr.Su + sp.fr.Gy + sp.fr.J;
-        if (supAmt > 0 || l.ofs) {
-            let on = !!l.ofs, u = (alloc && alloc.ofsUse && alloc.ofsUse[ctx.li]) || null;
-            out += '<select class="no-print ofs-sel" title="돌려받은 지원금을 어떻게 쓸지 고르기" onchange="setRefundLogOfs(\'' + r.id + '\', ' + ctx.q + ', ' + ctx.sIdx + ', ' + ctx.li + ', this.value)" style="margin-top:4px; width:100%; font-size:11.5px; padding:2px 4px; border-radius:4px; font-weight:700; '
-                + (on ? 'border:1.5px solid #0d9488; background:#f0fdfa; color:#0f766e;' : 'border:1px solid #cbd5e1; background:white; color:#475569;') + '">'
-                + '<option value=""' + (on ? '' : ' selected') + '>➡️ 다음 분기로 (이월)</option>'
-                + '<option value="1"' + (on ? ' selected' : '') + '>🔁 이번 분기에 쓰기 (상계)</option></select>';
-            if (on && u) {
-                let left = Math.max(0, u.all - u.used);
-                out += '<div class="no-print" style="font-size:11px; color:#0f766e; margin-top:2px; line-height:1.4;">'
-                    + (u.used > 0 ? '다른 과목 수익자에 ' + formatMoney(u.used) + ' 씀' : '이번 분기에 메울 수익자 금액이 없어요')
-                    + (left > 0 ? '<br><span style="color:#64748b;">남은 ' + formatMoney(left) + '은 다음 분기로</span>' : '') + '</div>';
-            }
-        }
+        if (supAmt > 0 || l.ofs) out += ofsCellHtml(r, ctx, l, alloc);
     }
     return out;
 }
@@ -11721,6 +11788,18 @@ function updateG3LimitTotal() {
                             conv: true, checked: true
                         });
                     }
+                    // ✨ [v22.6] 상계로 줄어든 수익자 금액 = 학부모 반환 (수강료는 그대로) → 수익자 반환 명단에 '상계'로 표시
+                    let ofsAl = c.allocs && c.allocs[qKey] && c.allocs[qKey][sIdx];
+                    ((ofsAl && ofsAl.ofsIn) || []).forEach(o => {
+                        if (!o.ret || o.Su + o.Gy + o.J <= 0) return;
+                        if (month && o.month !== month) return;
+                        items.push({
+                            id: itemId++, studentId: r.id, sIdx, category: 'sk', categoryLabel: '수익자',
+                            grade: r.grade, classNum: r.classNum, studentNum: r.studentNum, name: r.name,
+                            subject: subName, su: o.Su, gy: o.Gy, j: o.J, amount: o.Su + o.Gy + o.J,
+                            note: `${o.from} 환불 상계`, conv: true, ofs: true, checked: true
+                        });
+                    });
                     let rSu = toNum(s.rSu), rGy = toNum(s.rGy), rJ = toNum(s.rJ);
                     if (rSu <= 0 && rGy <= 0 && rJ <= 0) return;
 
@@ -11811,7 +11890,7 @@ function updateG3LimitTotal() {
                     <input type="checkbox" class="rr-item-chk" data-id="${it.id}" checked onchange="onRrItemToggle(${it.id}, this.checked)">
                     <span style="width:60px; flex-shrink:0;">${it.grade}-${it.classNum}-${it.studentNum}</span>
                     <span style="width:50px; flex-shrink:0; font-weight:600;">${it.name}</span>
-                    <span style="flex:1;">${it.subject}${it.conv ? ` <span style="background:#ea580c; color:white; font-weight:800; font-size:11px; padding:1px 7px; border-radius:999px;">전환</span><br><span style="color:#ea580c; font-size:11.5px; font-weight:700;">수강료 변동 없음 · ${it.note}</span>` : ''}</span>
+                    <span style="flex:1;">${it.subject}${it.conv ? ` <span style="background:#ea580c; color:white; font-weight:800; font-size:11px; padding:1px 7px; border-radius:999px;">${it.ofs ? '상계' : '전환'}</span><br><span style="color:#ea580c; font-size:11.5px; font-weight:700;">수강료 변동 없음 · ${it.note}</span>` : ''}</span>
                     <span style="width:60px; flex-shrink:0; font-weight:700; color:${catColor[it.category]};">${it.categoryLabel}</span>
                     <span style="width:80px; flex-shrink:0; text-align:right; font-weight:700; color:#b91c1c;">${formatMoney(it.amount)}</span>
                 </label>
@@ -11900,7 +11979,7 @@ function updateG3LimitTotal() {
                 });
                 rows.sort((a,b) => (a.grade-b.grade)||(a.classNum-b.classNum)||(a.studentNum-b.studentNum));
                     rows.forEach(r => {
-                    let row = ws.addRow([r.subject, r.grade, r.classNum, r.studentNum, r.name, r.note, r.su, r.gy, r.j, r.amount, r.conv ? '수강 유지 · 지원금 전환' : '']);
+                    let row = ws.addRow([r.subject, r.grade, r.classNum, r.studentNum, r.name, r.note, r.su, r.gy, r.j, r.amount, r.conv ? (r.ofs ? '수강 유지 · 상계 반환' : '수강 유지 · 지원금 전환') : '']);
                     [7,8,9,10].forEach(c => row.getCell(c).numFmt = '#,##0');
                     row.eachCell({ includeEmpty: true }, cell => {
                         cell.font = {name:'맑은 고딕', size:12};
@@ -12497,7 +12576,7 @@ function updateG3LimitTotal() {
                 s.rJ = toNum(s.rJ) + addJ;
 
                  if (!s.refundLog) s.refundLog = [];
-                s.refundLog.push({ date: today, sessions: item.sessionCount, amount: preview.amount, month: item.month, reason: item.reason || '', g: addG, s: addS, gy: addGy, j: addJ, source: 'cart', monthFirst: !!item.monthFirst, cv: 2, ...(item.fund ? { fund: item.fund } : {}), ...(item.ofs ? { ofs: 1 } : {}) }); // ✨ [v20.8] 담을 때 정한 '돌려받는 곳' 유지
+                s.refundLog.push({ date: today, sessions: item.sessionCount, amount: preview.amount, month: item.month, reason: item.reason || '', g: addG, s: addS, gy: addGy, j: addJ, source: 'cart', monthFirst: !!item.monthFirst, cv: 2, ...(item.fund ? { fund: item.fund } : {}) }); // ✨ [v20.8] 담을 때 정한 '돌려받는 곳' 유지
 
                 appliedCount++;
             });
@@ -12696,36 +12775,34 @@ function updateG3LimitTotal() {
             }
             if (typeof renderGrid === 'function') renderGrid();
         }
-        // ✨ [v22.5] 환불 항목 상계(1)/이월(없음) 고르기
+        // ✨ [v22.6] 환불 항목 상계 저장 (val: '' = 이월 / { to: [과목], ret: 1|0 } = 상계)
         function setRefundLogOfs(id, q, sIdx, li, val) {
             let r = db.find(x => x.id == id);
             if (!r) return;
             let s = r[`q${q}`] && r[`q${q}`].subs[sIdx];
             if (!s || !s.refundLog || !s.refundLog[li]) return;
-            if (val) s.refundLog[li].ofs = 1; else delete s.refundLog[li].ofs;
+            if (val && typeof val === 'object') s.refundLog[li].ofs = { to: val.to.slice(), ret: val.ret ? 1 : 0 }; else delete s.refundLog[li].ofs;
             persistData();
             if (!window._rfNoDetail) {
                 let modal = document.getElementById('detailModal');
-                let bodyEl = modal ? modal.querySelector('.detail-body') : null;
-                let keep = bodyEl ? bodyEl.scrollTop : 0;
-                showDetailModal(id);
-                let bodyEl2 = modal ? modal.querySelector('.detail-body') : null;
-                if (bodyEl2) bodyEl2.scrollTop = keep;
+                if (modal && modal.style.display === 'flex') {
+                    let bodyEl = modal.querySelector('.detail-body');
+                    let keep = bodyEl ? bodyEl.scrollTop : 0;
+                    showDetailModal(id);
+                    let bodyEl2 = modal.querySelector('.detail-body');
+                    if (bodyEl2) bodyEl2.scrollTop = keep;
+                }
             }
             if (typeof renderGrid === 'function') renderGrid();
+            try { if (rfIsOpen()) rfRefresh(); } catch (e) {}
         }
         function rfSetOfs(id, q, sIdx, li, cartIdx, val) {
             rfCloseFundMenu();
-            if (cartIdx >= 0) {
-                let it = refundCart[cartIdx];
-                if (!it) return;
-                if (val) it.ofs = 1; else delete it.ofs;
-                rfRefresh();
-            } else {
-                window._rfNoDetail = true;
-                try { setRefundLogOfs(id, q, sIdx, li, val); } finally { window._rfNoDetail = false; }
-                if (rfIsOpen()) rfRefresh();
-            }
+            if (cartIdx >= 0) return;
+            if (val) { ofsOpen(id, q, sIdx, li); return; }
+            window._rfNoDetail = true;
+            try { setRefundLogOfs(id, q, sIdx, li, ''); } finally { window._rfNoDetail = false; }
+            if (rfIsOpen()) rfRefresh();
         }
         function updateRefundLogReason(id, q, sIdx, li, val) {
             let r = db.find(x => x.id == id);
@@ -14150,7 +14227,7 @@ function updateG3LimitTotal() {
                         const metaWs = wb.addWorksheet('_meta');
                         metaWs.state = 'veryHidden';
                         metaWs.getCell('A1').value = 'edusync_meta';
-                        metaWs.getCell('B1').value = JSON.stringify({ dataYear: bkYear, maxQuarter: maxQuarter, yearly: yearlySettings[bkYear] || getYearSetting(bkYear), version: 'V22.5', qclose: (typeof qcExport === 'function') ? qcExport(bkYear) : null });
+                        metaWs.getCell('B1').value = JSON.stringify({ dataYear: bkYear, maxQuarter: maxQuarter, yearly: yearlySettings[bkYear] || getYearSetting(bkYear), version: 'V22.6', qclose: (typeof qcExport === 'function') ? qcExport(bkYear) : null });
                     } catch (e) {}
                     const buffer = await wb.xlsx.writeBuffer();
                     saveAs(new Blob([buffer]), `방과후세로형정산백업_${bkYear}학년도_${todayLocal()}.xlsx`);
@@ -19667,8 +19744,8 @@ function showBackupNudge() {
         { id: 'menuWhere', q: '메뉴가 다 어디 갔어? (예전 왼쪽 메뉴)', kw: ['메뉴', '왼쪽', '왼쪽메뉴', '사라', '없어졌', '어디갔', '어디있', '숨은', '바뀐화면', '화면이바뀌', '설정메뉴', '못찾'],
           a: '예전 왼쪽에 있던 메뉴(학년도 설정 · 특수학급 · NEIS · 과목 목록 · 명단 업로드 · 백업 · 과거 기록 · 초기화)는 모두 위쪽 <b>⚙ 설정·명단·백업</b> 안에 모아 두었어요.<br>학생 명단은 위쪽 <b>👤 학생별</b> · <b>📚 과목별</b>, 저장·인쇄는 <b>업무,저장,인쇄</b>에 있어요.',
           opts: [{ label: '👉 어디 있는지 알려줘', guide: 'menuWhere' }, { label: '👤 학생별·과목별 보기', faq: 'viewMode' }] },
-        { id: 'offset', q: '환불한 지원금을 같은 분기 다른 과목에 쓰려면? (상계·이월)', kw: ['상계', '이월', '환불지원금', '다른과목', '남은지원금', '다음분기', '같은분기'],
-          a: '환불로 돌려받은 초3·자유수강 지원금은 기본으로 <b>다음 분기로 넘어가요 (이월)</b>.<br>같은 분기 다른 과목의 수익자 금액에 바로 쓰려면 <b>학생 상세창 → 환불 내역 → 환불지원금 구분</b> 아래 칸에서 <b>🔁 이번 분기에 쓰기 (상계)</b>를 고르세요. 환불관리 화면에서는 <b>돌려받는 곳</b>을 눌러 고를 수 있어요.<br>상계하면 같은 분기 다른 과목의 수익자 금액이 줄어드니, 이미 낸 청구서가 있으면 다시 확인해 주세요.' },
+        { id: 'offset', q: '환불한 지원금을 같은 분기 다른 과목에 쓰려면? (상계·이월)', kw: ['상계', '이월', '환불지원금', '다른과목', '남은지원금', '다음분기', '같은분기', '수익자반환'],
+          a: '환불로 돌려받은 초3·자유수강 지원금은 기본으로 <b>다음 분기로 넘어가요 (이월)</b>.<br>같은 분기 다른 과목의 수익자 금액에 쓰려면 <b>학생 상세창 → 환불 내역 → 환불지원금 구분</b> 아래 칸에서 <b>🔁 이번 분기에 쓰기 (상계)</b>를 고르세요. 작은 창에서 <b>어느 과목에 쓸지</b>와, 줄어든 수익자 금액을 <b>학부모님께 돌려드릴지(반환)</b> <b>다음 청구에서 덜 받을지</b>를 골라요.<br>반환을 고르면 그 과목 환불 내역·환불관리·수익자 환불 명단에 <b>🔁 상계 반환</b> 줄이 자동으로 생겨요. 상계를 이월로 되돌리면 같이 사라져요.' },
         { id: 'backup', q: '백업(저장)은 어떻게 해?', kw: ['백업', '저장', '보관', '날아', '사라', '안전'],
           a: '위쪽 <b>⚙ 설정·명단·백업</b>의 <b>6. 전체 명단 백업 (엑셀)</b>을 누르면 환불·메모까지 모두 엑셀 한 파일로 저장돼요. 컴퓨터를 바꾸거나 문제가 생길 때를 대비해 <b>자주</b> 눌러 주세요.<br>프로그램 안에 날짜별로 남겨 두려면 <b>7. 날짜별 과거 기록</b>을 쓰세요.',
           opts: [{ label: '👉 6번 백업 어디 있어?', guide: 'backup' }, { label: '👉 7번 날짜별 과거 기록', guide: 'snapshot' }] },
@@ -21814,7 +21891,7 @@ function qcLockedMsg(q, what) {
         + '<div class="qc-ft"><button type="button" class="qc-b" onclick="qcClose()">확인</button><button type="button" class="qc-b pri" onclick="qcOpen(' + q + ')">마감 관리 열기</button></div>');
 }
 var QC_ACT = { updateManualAlloc: 1, setSessionRatio: 1, openRefundLogMonthPicker: 1, rfSetFund: 1, rfUndo: 1, openManualRefundModal: 1, openConvRefund: 1, sdResetManualAlloc: 1,
-    deleteRefundLogEntry: 1, setRefundLogFund: 1, setRefundLogOfs: 1, rfSetOfs: 1, updateRefundLogReason: 1, deleteBogangLogEntry: 1, setBogangLogFund: 1, updateBogangLogReason: 1, syncRefundToLog: 1, offerEarlierQuarterSuik: 1, rfFundMenu: 2,
+    deleteRefundLogEntry: 1, setRefundLogFund: 1, setRefundLogOfs: 1, rfSetOfs: 1, ofsOpen: 1, ofsSelect: 1, updateRefundLogReason: 1, deleteBogangLogEntry: 1, setBogangLogFund: 1, updateBogangLogReason: 1, syncRefundToLog: 1, offerEarlierQuarterSuik: 1, rfFundMenu: 2,
     clearStudentQuarterFees: 1, clearStudentQuarterRefunds: 1, updateLiveFee: 1, moveSubjectOrder: 1, openSubSelectionSubPopup: 1 };
 var QC_ACT_RE = new RegExp('\\b(' + Object.keys(QC_ACT).join('|') + ')\\(([^)]*)\\)');
 function qcActQ(attr) {
@@ -21994,6 +22071,195 @@ function fpChanged() { renderGrid(); }
     if (oR) window.resetAllFilters = function () { var r = oR.apply(this, arguments); try { fpBadge(); } catch (e) {} return r; };
 })();
 setTimeout(fpBadge, 400);
+
+// ===== V22.6 상계: 과목 고르기 · 줄어든 수익자 금액 반환/덜 걷기 고르기 =====
+var OFS = null;
+function ofsEsc(v) { return String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+function ofsArgs(id, q, sIdx, li) { return "'" + id + "', " + q + ", " + sIdx + ", " + li; }
+// 학생 상세창 '환불지원금 구분' 칸 아래: 이월/상계 고르기 + 상계 내용
+function ofsCellHtml(r, ctx, l, alloc) {
+    var on = !!l.ofs, o = (l.ofs && typeof l.ofs === 'object') ? l.ofs : null;
+    var u = alloc && alloc.ofsUse ? alloc.ofsUse[ctx.li] : null, A = ofsArgs(r.id, ctx.q, ctx.sIdx, ctx.li);
+    var h = '<select class="no-print ofs-sel' + (on ? ' on' : '') + '" title="돌려받은 지원금을 언제 쓸지 고르기" onchange="ofsSelect(' + A + ', this.value)">'
+        + '<option value=""' + (on ? '' : ' selected') + '>➡️ 다음 분기로 (이월)</option>'
+        + '<option value="1"' + (on ? ' selected' : '') + '>🔁 이번 분기에 쓰기 (상계)</option></select>';
+    if (!on) return h;
+    h += '<div class="ofs-info no-print">';
+    if (!o) h += '<div class="ofs-warn">⚠️ 상계할 과목과 반환 여부를 다시 골라 주세요</div>';
+    else if (u) {
+        var names = Object.keys(u.to || {});
+        if (!names.length) h += '<div class="ofs-warn">고른 과목에 메울 수익자 금액이 없어요</div>';
+        names.forEach(function (n) {
+            h += '<div>→ <b>' + ofsEsc(n) + '</b> 수익자 ' + formatMoney(u.to[n]) + (o.ret ? ' <span class="ofs-ret">학부모 반환</span>' : ' <span class="ofs-less">덜 걷기</span>') + '</div>';
+        });
+        var left = Math.max(0, u.all - u.used);
+        if (left > 0) h += '<div class="ofs-left">남은 ' + formatMoney(left) + '은 다음 분기로</div>';
+    }
+    h += '<button type="button" class="ofs-edit" onclick="ofsOpen(' + A + ')">✏️ 상계 바꾸기</button></div>';
+    return h;
+}
+// 학생 상세창 환불 내역: 상계로 줄어든 수익자 금액(학부모 반환) 줄 — 자동 기록, 직접 지울 수 없음
+function ofsRetRowsHtml(r, c, q, subs) {
+    var al = (c && c.allocs && c.allocs['q' + q]) || [], h = '';
+    al.forEach(function (t) {
+        if (!t || !t.ofsIn) return;
+        t.ofsIn.forEach(function (o) {
+            var tot = o.Su + o.Gy + o.J;
+            if (!o.ret || tot <= 0) return;
+            var s = subs[t.sIdx] || {}, m = o.month === 'pre' ? '수강전취소' : (o.month ? o.month + '차' : '-');
+            h += '<tr class="sd-ofs-row"><td><b>' + ofsEsc(s.name) + '</b></td><td class="month" style="cursor:default;">' + m + ' <span title="상계로 자동 기록">🔁</span></td>'
+                + '<td class="r">-</td><td class="r">-</td><td class="r su">' + (o.Su ? formatMoney(o.Su) : '-') + '</td><td class="r">' + (o.Gy ? formatMoney(o.Gy) : '-') + '</td><td class="r">' + (o.J ? formatMoney(o.J) : '-') + '</td>'
+                + '<td class="r tot">' + formatMoney(tot) + '</td>'
+                + '<td class="fund"><div style="color:#b91c1c; font-weight:700;">수익자 ' + formatMoney(tot) + '</div><div class="ofs-tag">🔁 상계 · 학부모 반환</div></td>'
+                + '<td class="ofs-why"><b>' + ofsEsc(o.from) + '</b> 환불을 이 과목에 상계<br><span>수강료는 그대로 · 낸 곳만 바뀌어 학부모님께 돌려드림</span></td>'
+                + '<td style="text-align:center;" title="자동으로 적힌 줄이에요. ' + ofsEsc(o.from) + ' 환불을 \'다음 분기로 (이월)\'로 바꾸면 사라져요">🔒</td></tr>';
+        });
+    });
+    return h;
+}
+function ofsRefreshDetail(id) {
+    var modal = document.getElementById('detailModal');
+    if (!modal || modal.style.display !== 'flex') return;
+    var b = modal.querySelector('.detail-body'), keep = b ? b.scrollTop : 0;
+    showDetailModal(id);
+    var b2 = modal.querySelector('.detail-body'); if (b2) b2.scrollTop = keep;
+}
+function ofsSelect(id, q, sIdx, li, val) {
+    if (val) ofsOpen(id, q, sIdx, li);
+    else setRefundLogOfs(id, q, sIdx, li, '');
+}
+// 상계 설정 창
+function ofsCalc(r, q, sIdx, li, ofs) {
+    var cl = JSON.parse(JSON.stringify(r)), l = cl['q' + q].subs[sIdx].refundLog[li];
+    if (ofs) l.ofs = ofs; else delete l.ofs;
+    return calcStudent(cl);
+}
+function ofsSkOf(a) { return a ? a.skSu + a.skGy + a.skJ : 0; }
+function ofsOpen(id, q, sIdx, li) {
+    var r = db.find(function (x) { return x.id == id; });
+    var s = r && r['q' + q] && r['q' + q].subs[sIdx], l = s && s.refundLog && s.refundLog[li];
+    if (!l) return;
+    var base = ofsCalc(r, q, sIdx, li, null), al = base.allocs['q' + q] || [], a = al[sIdx] || {};
+    var e = a.refEntries && a.refEntries[li], back = e ? (e.g3.Su + e.g3.Gy + e.g3.J + e.fr.Su + e.fr.Gy + e.fr.J) : 0;
+    var cands = [];
+    r['q' + q].subs.forEach(function (t, i) {
+        var nm = String((t && t.name) || '').trim();
+        if (i === sIdx || !nm || !al[i]) return;
+        var sk = ofsSkOf(al[i]);
+        cands.push({ name: nm, sIdx: i, sk: sk, g3: al[i].g3Su + al[i].g3Gy + al[i].g3J, fr: al[i].frSu + al[i].frGy + al[i].frJ });
+    });
+    var o = (l.ofs && typeof l.ofs === 'object') ? l.ofs : null, to = [];
+    if (o) to = o.to.filter(function (n) { return cands.some(function (c) { return c.name === n; }); });
+    else { var withSk = cands.filter(function (c) { return c.sk > 0; }); if (withSk.length === 1) to = [withSk[0].name]; }
+    OFS = { id: id, q: q, sIdx: sIdx, li: li, to: to, ret: o ? (o.ret ? 1 : 0) : null, cands: cands, back: back, was: !!l.ofs, r: r, s: s, l: l };
+    ofsRender();
+}
+function ofsRender() {
+    var S = OFS; if (!S) return;
+    var r = S.r, mLabel = S.l.month === 'pre' ? '수강전취소' : (S.l.month ? S.l.month + '차' : '차 미지정');
+    var h = '<div class="ofs-hd"><div class="ofs-t">🔁 상계 · 돌려받은 지원금을 이번 분기에 쓰기</div><button type="button" class="ofs-x" onclick="ofsCancel()" title="닫기">✕</button></div><div class="ofs-bd">'
+        + '<div class="ofs-src"><b>' + ofsEsc(r.name) + '</b> · ' + S.q + '분기 <b>' + ofsEsc(S.s.name) + '</b> ' + mLabel + ' 환불로 돌려받은 지원금 <b class="amt">' + formatMoney(S.back) + '</b></div>';
+    if (!S.cands.length) {
+        h += '<div class="ofs-empty">같은 분기에 다른 과목이 없어서 상계할 수 없어요. 돌려받은 지원금은 다음 분기로 넘어가요.</div></div><div class="ofs-ft"><button type="button" class="ofs-b" onclick="ofsCancel()">닫기</button></div>';
+        return ofsShow(h);
+    }
+    h += '<div class="ofs-step">① 어느 과목의 수익자 금액에 쓸까요?</div><div class="ofs-list">';
+    S.cands.forEach(function (c, i) {
+        var dis = c.sk <= 0, on = S.to.indexOf(c.name) >= 0;
+        h += '<label class="ofs-opt' + (dis ? ' dis' : '') + (on ? ' on' : '') + '"><input type="checkbox"' + (on ? ' checked' : '') + (dis ? ' disabled' : '') + ' onchange="ofsToggle(' + i + ', this.checked)">'
+            + '<span class="nm">' + ofsEsc(c.name) + '</span><span class="sk">' + (dis ? '수익자 없음' : '수익자 ' + formatMoney(c.sk)) + '</span></label>';
+    });
+    h += '</div><div class="ofs-step">② 줄어든 수익자 금액은 어떻게 할까요? <span class="req">꼭 골라 주세요</span></div><div class="ofs-list">'
+        + '<label class="ofs-opt ret' + (S.ret === 1 ? ' on' : '') + '"><input type="radio" name="ofsRet"' + (S.ret === 1 ? ' checked' : '') + ' onchange="ofsSetRet(1)"><span class="nm">💸 학부모님께 돌려드려요</span><span class="ds">이미 통장에서 걷은 돈 · 환불 목록에 <b>상계 반환</b>으로 적혀요</span></label>'
+        + '<label class="ofs-opt less' + (S.ret === 0 ? ' on' : '') + '"><input type="radio" name="ofsRet"' + (S.ret === 0 ? ' checked' : '') + ' onchange="ofsSetRet(0)"><span class="nm">📝 다음 청구에서 덜 받아요 또는 환불하지 않아요</span><span class="ds">아직 걷지 않은 돈 · 환불 목록에는 적지 않아요</span></label></div>';
+    // 미리 보기
+    h += '<div class="ofs-step">③ 이렇게 바뀌어요</div><div class="ofs-pv">';
+    if (!S.to.length) h += '<div class="muted">과목을 고르면 바뀌는 금액이 보여요.</div>';
+    else {
+        var c2 = ofsCalc(r, S.q, S.sIdx, S.li, { to: S.to, ret: S.ret ? 1 : 0 }), al2 = c2.allocs['q' + S.q] || [];
+        // 차별 금액 (청구서와 같은 계산)
+        if (S.cha0 === undefined) { var rb = JSON.parse(JSON.stringify(r)); delete rb['q' + S.q].subs[S.sIdx].refundLog[S.li].ofs; S.cha0 = ofsChaOf(rb, S.q); }
+        var rp = JSON.parse(JSON.stringify(r)); rp['q' + S.q].subs[S.sIdx].refundLog[S.li].ofs = { to: S.to, ret: S.ret ? 1 : 0 };
+        var cha1 = S.cha0 ? ofsChaOf(rp, S.q) : null, nM = (typeof getMonthsPerQuarter === 'function') ? getMonthsPerQuarter() : 3, chaMs = [];
+        var u = (al2[S.sIdx] && al2[S.sIdx].ofsUse && al2[S.sIdx].ofsUse[S.li]) || { used: 0, all: S.back };
+        S.cands.forEach(function (c) {
+            if (S.to.indexOf(c.name) < 0) return;
+            var a2 = al2[c.sIdx], sk2 = ofsSkOf(a2), d = c.sk - sk2;
+            var g2 = a2.g3Su + a2.g3Gy + a2.g3J, f2 = a2.frSu + a2.frGy + a2.frJ;
+            h += '<div class="pv-row"><b>' + ofsEsc(c.name) + '</b>'
+                + (g2 !== c.g3 ? ' · ' + getG3LabelShort() + ' ' + formatMoney(c.g3) + ' → <b class="g3">' + formatMoney(g2) + '</b>' : '')
+                + (f2 !== c.fr ? ' · 자유수강 ' + formatMoney(c.fr) + ' → <b class="fr">' + formatMoney(f2) + '</b>' : '')
+                + ' · 수익자 ' + formatMoney(c.sk) + ' → <b class="sk">' + formatMoney(sk2) + '</b>'
+                + (d > 0 ? (S.ret === 1 ? ' <span class="ofs-ret">학부모 반환 ' + formatMoney(d) + '</span>' : (S.ret === 0 ? ' <span class="ofs-less">덜 걷기 ' + formatMoney(d) + '</span>' : '')) : ' <span class="muted">(바뀌는 금액 없음)</span>')
+                + '</div>';
+            if (cha1 && d > 0) {
+                var cl = [];
+                for (var m = 1; m <= nM; m++) {
+                    var a0 = S.cha0[c.sIdx + '_' + m] || { sk: 0, sup: 0 }, a1 = cha1[c.sIdx + '_' + m] || { sk: 0, sup: 0 };
+                    if (a0.sk !== a1.sk) { cl.push('<b>' + m + '차</b> 수익자 ' + formatMoney(a0.sk) + ' → <b class="sk">' + formatMoney(a1.sk) + '</b> <span class="muted">(' + formatMoney(a0.sk - a1.sk) + ' 줄어듦)</span>'); if (chaMs.indexOf(m) < 0) chaMs.push(m); }
+                }
+                if (cl.length) h += '<div class="pv-cha">📅 ' + cl.join('<br>📅 ') + '</div>';
+            }
+        });
+        if (chaMs.length) {
+            chaMs.sort();
+            var ms = chaMs.map(function (m) { return m + '차'; }).join('·');
+            h += '<div class="pv-tip">💡 수익자는 <b>' + ms + ' 청구</b>에서 줄어요. <b>' + ms + ' 수익자를 이미 걷었다면</b> → 💸 학부모님께 돌려드려요 · <b>아직 걷지 않았다면</b> → 📝 덜 받아요 또는 환불하지 않아요</div>';
+        }
+        var left = Math.max(0, S.back - u.used);
+        if (left > 0) h += '<div class="muted">남은 ' + formatMoney(left) + '은 다음 분기로 넘어가요 (이월)</div>';
+        h += '<div class="muted">수강료는 그대로예요. 낸 곳(지원금 ↔ 수익자)만 바뀌어요. 그 과목 청구서를 이미 냈다면 다시 확인해 주세요.</div>';
+    }
+    var ok = S.to.length > 0 && (S.ret === 0 || S.ret === 1);
+    h += '</div></div><div class="ofs-ft">'
+        + (S.was ? '<button type="button" class="ofs-b" onclick="ofsOff()">➡️ 이월로 되돌리기</button>' : '')
+        + '<button type="button" class="ofs-b" onclick="ofsCancel()">취소</button>'
+        + '<button type="button" class="ofs-b pri"' + (ok ? '' : ' disabled') + ' onclick="ofsSave()">🔁 상계하기</button></div>';
+    ofsShow(h);
+}
+function ofsShow(h) {
+    var ov = document.getElementById('ofsOverlay');
+    if (!ov) { ov = document.createElement('div'); ov.id = 'ofsOverlay'; ov.innerHTML = '<div class="ofs-box"></div>'; document.body.appendChild(ov); ov.addEventListener('mousedown', function (ev) { if (ev.target === ov) ofsCancel(); }); }
+    ov.querySelector('.ofs-box').innerHTML = h; ov.style.display = 'flex';
+}
+function ofsToggle(i, on) {
+    var c = OFS.cands[i]; if (!c) return;
+    OFS.to = OFS.to.filter(function (n) { return n !== c.name; });
+    if (on) OFS.to.push(c.name);
+    var order = OFS.cands.map(function (x) { return x.name; });
+    OFS.to.sort(function (a, b) { return order.indexOf(a) - order.indexOf(b); });
+    ofsRender();
+}
+function ofsSetRet(v) { OFS.ret = v; ofsRender(); }
+function ofsHide() { var ov = document.getElementById('ofsOverlay'); if (ov) ov.style.display = 'none'; }
+function ofsCancel() { var S = OFS; ofsHide(); OFS = null; if (S) ofsRefreshDetail(S.id); }
+function ofsOff() { var S = OFS; ofsHide(); OFS = null; if (S) setRefundLogOfs(S.id, S.q, S.sIdx, S.li, ''); }
+function ofsSave() {
+    var S = OFS; if (!S || !S.to.length || !(S.ret === 0 || S.ret === 1)) return;
+    if (typeof qcIsLocked === 'function' && qcIsLocked(S.q)) { ofsHide(); qcLockedMsg(S.q); return; }
+    ofsHide(); OFS = null;
+    setRefundLogOfs(S.id, S.q, S.sIdx, S.li, { to: S.to, ret: S.ret });
+}
+// ✨ [v22.6] 미리 보기: 청구서(정산파일)와 같은 계산으로 과목의 차별 수익자·지원금 금액을 구함
+//    학생 사본 하나만 넣고 계산한 뒤 원래 명단으로 바로 되돌림 (실제 자료는 건드리지 않음)
+function ofsChaOf(rc, q) {
+    var out = {}, keep = db;
+    try {
+        db = [rc];
+        var n = (typeof getMonthsPerQuarter === 'function') ? getMonthsPerQuarter() : 3;
+        for (var m = 1; m <= n; m++) {
+            buildTuitionStatementGroups(q, m, false).forEach(function (g) {
+                g.rowGroups.forEach(function (rg) {
+                    (rg.contributions || []).forEach(function (c) {
+                        var k = c.sIdx + '_' + m, o = out[k] || (out[k] = { sk: 0, sup: 0 });
+                        if (c.type === 'sk') o.sk += toNum(c.amount); else o.sup += toNum(c.amount);
+                    });
+                });
+            });
+        }
+    } catch (e) { out = null; } finally { db = keep; }
+    return out;
+}
 
 </script>
 </body>
