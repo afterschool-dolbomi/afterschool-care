@@ -2067,6 +2067,12 @@ body.dark-mode select.ofs-sel { background: #1e293b; color: #e2e8f0; border-colo
 #ofsOverlay .pv-cha { margin: 2px 0 6px 12px; padding-left: 10px; border-left: 3px solid #fecaca; font-size: 12.5px; line-height: 1.7; }
 #ofsOverlay .pv-tip { margin-top: 8px; background: #fffbeb; border: 1px solid #fde68a; color: #92400e; border-radius: 8px; padding: 8px 10px; font-size: 12px; line-height: 1.6; }
 body.dark-mode #ofsOverlay .pv-tip { background: #3b2f12; border-color: #78591a; color: #fde68a; }
+#ofsOverlay .ofs-chas { display: flex; flex-wrap: wrap; gap: 6px; }
+#ofsOverlay .ofs-cha { border: 1.5px solid #e2e8f0; background: #fff; color: #334155; font-weight: 800; font-size: 13px; padding: 8px 14px; border-radius: 10px; cursor: pointer; }
+#ofsOverlay .ofs-cha span { font-weight: 600; font-size: 11.5px; color: #64748b; }
+#ofsOverlay .ofs-cha.on { border-color: #b91c1c; background: #fef2f2; color: #b91c1c; }
+body.dark-mode #ofsOverlay .ofs-cha { background: #1e293b; border-color: #334155; color: #e2e8f0; }
+body.dark-mode #ofsOverlay .ofs-cha.on { background: #3f1d1d; border-color: #f87171; color: #fecaca; }
 
 </style>
 </head>
@@ -8204,7 +8210,7 @@ function toggleStatusPanel() {
                                 let l = logs[li]; if (!l || !l.ofs) return;
                                 let e = a.refEntries[li], o = (typeof l.ofs === 'object') ? l.ofs : null;
                                 src.push({ a, li, g: e.g3.Su + e.g3.Gy + e.g3.J, f: e.fr.Su + e.fr.Gy + e.fr.J,
-                                    to: (o && Array.isArray(o.to)) ? o.to : null, ret: (o && o.ret) ? 1 : 0, month: l.month, from: String(sub.name || '').trim() });
+                                    to: (o && Array.isArray(o.to)) ? o.to : null, ret: (o && o.ret) ? 1 : 0, month: (o && o.ret && o.rm) ? o.rm : l.month, from: String(sub.name || '').trim() }); // rm: 학부모 반환을 넣을 차 (없으면 원래 환불 차)
                             });
                         });
                         // V22.5 때 저장된 상계(ofs: 1)는 V22.5처럼 한 덩어리로 계산 (예전 금액 그대로)
@@ -12781,7 +12787,7 @@ function updateG3LimitTotal() {
             if (!r) return;
             let s = r[`q${q}`] && r[`q${q}`].subs[sIdx];
             if (!s || !s.refundLog || !s.refundLog[li]) return;
-            if (val && typeof val === 'object') s.refundLog[li].ofs = { to: val.to.slice(), ret: val.ret ? 1 : 0 }; else delete s.refundLog[li].ofs;
+            if (val && typeof val === 'object') { s.refundLog[li].ofs = { to: val.to.slice(), ret: val.ret ? 1 : 0 }; if (val.ret && val.rm) s.refundLog[li].ofs.rm = val.rm; } else delete s.refundLog[li].ofs;
             persistData();
             if (!window._rfNoDetail) {
                 let modal = document.getElementById('detailModal');
@@ -22090,7 +22096,7 @@ function ofsCellHtml(r, ctx, l, alloc) {
         var names = Object.keys(u.to || {});
         if (!names.length) h += '<div class="ofs-warn">고른 과목에 메울 수익자 금액이 없어요</div>';
         names.forEach(function (n) {
-            h += '<div>→ <b>' + ofsEsc(n) + '</b> 수익자 ' + formatMoney(u.to[n]) + (o.ret ? ' <span class="ofs-ret">학부모 반환</span>' : ' <span class="ofs-less">덜 걷기</span>') + '</div>';
+            h += '<div>→ <b>' + ofsEsc(n) + '</b> 수익자 ' + formatMoney(u.to[n]) + (o.ret ? ' <span class="ofs-ret">' + (o.rm ? o.rm + '차 ' : '') + '학부모 반환</span>' : ' <span class="ofs-less">덜 걷기</span>') + '</div>';
         });
         var left = Math.max(0, u.all - u.used);
         if (left > 0) h += '<div class="ofs-left">남은 ' + formatMoney(left) + '은 다음 분기로</div>';
@@ -22107,7 +22113,7 @@ function ofsRetRowsHtml(r, c, q, subs) {
             var tot = o.Su + o.Gy + o.J;
             if (!o.ret || tot <= 0) return;
             var s = subs[t.sIdx] || {}, m = o.month === 'pre' ? '수강전취소' : (o.month ? o.month + '차' : '-');
-            h += '<tr class="sd-ofs-row"><td><b>' + ofsEsc(s.name) + '</b></td><td class="month" style="cursor:default;">' + m + ' <span title="상계로 자동 기록">🔁</span></td>'
+            h += '<tr class="sd-ofs-row"><td><b>' + ofsEsc(s.name) + '</b></td><td class="month" onclick="ofsOpen(' + ofsArgs(r.id, q, o.fromIdx, o.li) + ')" title="눌러서 학부모 반환할 차 바꾸기">' + m + ' <span title="상계로 자동 기록">🔁</span></td>'
                 + '<td class="r">-</td><td class="r">-</td><td class="r su">' + (o.Su ? formatMoney(o.Su) : '-') + '</td><td class="r">' + (o.Gy ? formatMoney(o.Gy) : '-') + '</td><td class="r">' + (o.J ? formatMoney(o.J) : '-') + '</td>'
                 + '<td class="r tot">' + formatMoney(tot) + '</td>'
                 + '<td class="fund"><div style="color:#b91c1c; font-weight:700;">수익자 ' + formatMoney(tot) + '</div><div class="ofs-tag">🔁 상계 · 학부모 반환</div></td>'
@@ -22151,7 +22157,7 @@ function ofsOpen(id, q, sIdx, li) {
     var o = (l.ofs && typeof l.ofs === 'object') ? l.ofs : null, to = [];
     if (o) to = o.to.filter(function (n) { return cands.some(function (c) { return c.name === n; }); });
     else { var withSk = cands.filter(function (c) { return c.sk > 0; }); if (withSk.length === 1) to = [withSk[0].name]; }
-    OFS = { id: id, q: q, sIdx: sIdx, li: li, to: to, ret: o ? (o.ret ? 1 : 0) : null, cands: cands, back: back, was: !!l.ofs, r: r, s: s, l: l };
+    OFS = { id: id, q: q, sIdx: sIdx, li: li, to: to, ret: o ? (o.ret ? 1 : 0) : null, rm: (o && o.rm) ? o.rm : null, cands: cands, back: back, was: !!l.ofs, r: r, s: s, l: l };
     ofsRender();
 }
 function ofsRender() {
@@ -22172,8 +22178,17 @@ function ofsRender() {
     h += '</div><div class="ofs-step">② 줄어든 수익자 금액은 어떻게 할까요? <span class="req">꼭 골라 주세요</span></div><div class="ofs-list">'
         + '<label class="ofs-opt ret' + (S.ret === 1 ? ' on' : '') + '"><input type="radio" name="ofsRet"' + (S.ret === 1 ? ' checked' : '') + ' onchange="ofsSetRet(1)"><span class="nm">💸 학부모님께 돌려드려요</span><span class="ds">이미 통장에서 걷은 돈 · 환불 목록에 <b>상계 반환</b>으로 적혀요</span></label>'
         + '<label class="ofs-opt less' + (S.ret === 0 ? ' on' : '') + '"><input type="radio" name="ofsRet"' + (S.ret === 0 ? ' checked' : '') + ' onchange="ofsSetRet(0)"><span class="nm">📝 다음 청구에서 덜 받아요 또는 환불하지 않아요</span><span class="ds">아직 걷지 않은 돈 · 환불 목록에는 적지 않아요</span></label></div>';
+    var nMq = (typeof getMonthsPerQuarter === 'function') ? getMonthsPerQuarter() : 3, step = 3;
+    if (S.ret === 1) {
+        var orig = S.l.month, origLbl = orig === 'pre' ? '수강전취소' : (orig ? orig + '차' : '원래 차');
+        h += '<div class="ofs-step">③ 학부모 반환은 몇 차 환불 명단에 넣을까요?</div><div class="ofs-chas">'
+            + '<button type="button" class="ofs-cha' + (!S.rm ? ' on' : '') + '" onclick="ofsSetRm(null)">' + origLbl + ' <span>(환불한 차와 같게)</span></button>';
+        for (var mm = 1; mm <= nMq; mm++) if (mm !== orig) h += '<button type="button" class="ofs-cha' + (S.rm === mm ? ' on' : '') + '" onclick="ofsSetRm(' + mm + ')">' + mm + '차</button>';
+        h += '</div>';
+        step = 4;
+    }
     // 미리 보기
-    h += '<div class="ofs-step">③ 이렇게 바뀌어요</div><div class="ofs-pv">';
+    h += '<div class="ofs-step">' + (step === 4 ? '④' : '③') + ' 이렇게 바뀌어요</div><div class="ofs-pv">';
     if (!S.to.length) h += '<div class="muted">과목을 고르면 바뀌는 금액이 보여요.</div>';
     else {
         var c2 = ofsCalc(r, S.q, S.sIdx, S.li, { to: S.to, ret: S.ret ? 1 : 0 }), al2 = c2.allocs['q' + S.q] || [];
@@ -22190,7 +22205,7 @@ function ofsRender() {
                 + (g2 !== c.g3 ? ' · ' + getG3LabelShort() + ' ' + formatMoney(c.g3) + ' → <b class="g3">' + formatMoney(g2) + '</b>' : '')
                 + (f2 !== c.fr ? ' · 자유수강 ' + formatMoney(c.fr) + ' → <b class="fr">' + formatMoney(f2) + '</b>' : '')
                 + ' · 수익자 ' + formatMoney(c.sk) + ' → <b class="sk">' + formatMoney(sk2) + '</b>'
-                + (d > 0 ? (S.ret === 1 ? ' <span class="ofs-ret">학부모 반환 ' + formatMoney(d) + '</span>' : (S.ret === 0 ? ' <span class="ofs-less">덜 걷기 ' + formatMoney(d) + '</span>' : '')) : ' <span class="muted">(바뀌는 금액 없음)</span>')
+                + (d > 0 ? (S.ret === 1 ? ' <span class="ofs-ret">' + (S.rm ? S.rm + '차 ' : (S.l.month && S.l.month !== 'pre' ? S.l.month + '차 ' : '')) + '학부모 반환 ' + formatMoney(d) + '</span>' : (S.ret === 0 ? ' <span class="ofs-less">덜 걷기 ' + formatMoney(d) + '</span>' : '')) : ' <span class="muted">(바뀌는 금액 없음)</span>')
                 + '</div>';
             if (cha1 && d > 0) {
                 var cl = [];
@@ -22231,6 +22246,7 @@ function ofsToggle(i, on) {
     ofsRender();
 }
 function ofsSetRet(v) { OFS.ret = v; ofsRender(); }
+function ofsSetRm(m) { OFS.rm = m; ofsRender(); }
 function ofsHide() { var ov = document.getElementById('ofsOverlay'); if (ov) ov.style.display = 'none'; }
 function ofsCancel() { var S = OFS; ofsHide(); OFS = null; if (S) ofsRefreshDetail(S.id); }
 function ofsOff() { var S = OFS; ofsHide(); OFS = null; if (S) setRefundLogOfs(S.id, S.q, S.sIdx, S.li, ''); }
@@ -22238,7 +22254,7 @@ function ofsSave() {
     var S = OFS; if (!S || !S.to.length || !(S.ret === 0 || S.ret === 1)) return;
     if (typeof qcIsLocked === 'function' && qcIsLocked(S.q)) { ofsHide(); qcLockedMsg(S.q); return; }
     ofsHide(); OFS = null;
-    setRefundLogOfs(S.id, S.q, S.sIdx, S.li, { to: S.to, ret: S.ret });
+    setRefundLogOfs(S.id, S.q, S.sIdx, S.li, { to: S.to, ret: S.ret, rm: S.ret ? S.rm : null });
 }
 // ✨ [v22.6] 미리 보기: 청구서(정산파일)와 같은 계산으로 과목의 차별 수익자·지원금 금액을 구함
 //    학생 사본 하나만 넣고 계산한 뒤 원래 명단으로 바로 되돌림 (실제 자료는 건드리지 않음)
