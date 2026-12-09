@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>방과후 지원금 돌보미 V22.8</title>
+    <title>방과후 지원금 돌보미 V22.9</title>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap">
    <script>/* 아이콘 도구 lucide 1.67.0 (파일 안에 포함) */
 /**
@@ -2121,6 +2121,13 @@ body.dark-mode #wsOverlay .ws-stat b { color: #bae6fd; }
 body.dark-mode #wsOverlay .ws-tbl td { border-color: #1e293b; }
 body.dark-mode #wsOverlay .ws-tbl .tel { color: #e2e8f0; }
 
+/* V22.9 학년도 설정: 학기 구분 고르기 */
+.ys-split-opt { display:flex; align-items:flex-start; gap:6px; font-size:12.5px; color:#334155; cursor:pointer; background:white; border:1px solid #e5e7eb; border-radius:6px; padding:7px 8px; }
+.ys-split-opt.on { border-color:#7dd3fc; background:#f0f9ff; }
+.ys-split-opt input { margin-top:2px; }
+/* V22.9 학생 상세창 '총 지원금 사용액' 금액 글씨 조금 작게 (24px → 20px) */
+.sd-total .v { font-size: 20px; }
+
 </style>
 </head>
 <body>
@@ -2755,7 +2762,7 @@ body.dark-mode #wsOverlay .ws-tbl .tel { color: #e2e8f0; }
     <!-- ✨ [v21.3] 위쪽 남색 메뉴 : 예전 왼쪽 메뉴의 버튼을 모두 여기로 옮김 (버튼 이름·기능 그대로) -->
     <div class="tm-bar">
         <div class="brand tm-brand">
-            <div class="brand-top"><span class="brand-version">V22.8</span><span id="dataYearBadge" title="지금 명단이 몇 학년도 자료인지 표시합니다. 금액은 이 학년도 설정으로 계산돼요."></span></div>
+            <div class="brand-top"><span class="brand-version">V22.9</span><span id="dataYearBadge" title="지금 명단이 몇 학년도 자료인지 표시합니다. 금액은 이 학년도 설정으로 계산돼요."></span></div>
             <div class="brand-title">방과후 지원금 돌보미</div>
         </div>
         <nav class="tm-menu tabs">
@@ -3026,8 +3033,15 @@ body.dark-mode #wsOverlay .ws-tbl .tel { color: #e2e8f0; }
             </div>
             <div style="background:#f9fafb; border:2px solid #7dd3fc; border-radius:8px; padding:14px; margin-bottom:12px;">
                 <div style="margin-bottom:12px;">
-                   <label style="font-size:12px; font-weight:700; color:#374151; display:block; margin-bottom:4px;">초3지원금 (연간)</label>
+                   <label style="font-size:12px; font-weight:700; color:#374151; display:block; margin-bottom:4px;" id="ys_g3Title">초3지원금 (연간)</label>
                     <input type="text" id="ys_g3" oninput="this.value=this.value.replace(/[^0-9]/g,'').replace(/\B(?=(\d{3})+(?!\d))/g,','); updateYsG3H2();" style="width:100%; padding:8px; border:1px solid #d1d5db; border-radius:6px; font-size:14px; box-sizing:border-box; margin-bottom:10px;">
+                    <label style="font-size:12px; font-weight:700; color:#374151; display:block; margin-bottom:6px;">학기 구분</label>
+                    <div style="display:flex; flex-direction:column; gap:6px; margin-bottom:10px;">
+                        <label class="ys-split-opt"><input type="radio" name="ys_g3split" value="0" onchange="ysApplySplitUi()"> <span><b>나누지 않음 (연간 통으로)</b><br><span style="font-size:11px; color:#64748b;">1분기부터 연간 금액을 이어서 사용 (2027학년도~)</span></span></label>
+                        <label class="ys-split-opt"><input type="radio" name="ys_g3split" value="1" onchange="ysApplySplitUi()"> <span><b>상반기·하반기로 나눔</b><br><span style="font-size:11px; color:#64748b;">학기마다 정해진 금액만 사용 (2026학년도까지)</span></span></label>
+                    </div>
+                    <div id="ys_g3splitOffNote" style="display:none; font-size:11.5px; color:#6d28d9; background:#f5f3ff; border:1px solid #ddd6fe; border-radius:6px; padding:7px 9px; margin-bottom:12px; line-height:1.5;">연간 금액을 <b>1분기부터 남은 만큼 계속</b> 써요. 상반기·하반기 금액과 이월 설정은 쓰지 않아요.</div>
+                    <div id="ys_g3splitBox">
                     <div style="display:flex; gap:8px; margin-bottom:6px;">
                         <div style="flex:1;">
                             <label style="font-size:12px; font-weight:700; color:#0369a1; display:block; margin-bottom:4px;">상반기 금액</label>
@@ -3048,6 +3062,7 @@ body.dark-mode #wsOverlay .ws-tbl .tel { color: #e2e8f0; }
                         <label style="display:flex; align-items:flex-start; gap:6px; font-size:12.5px; color:#334155; cursor:pointer; background:white; border:1px solid #e5e7eb; border-radius:6px; padding:7px 8px;">
                             <input type="radio" name="ys_g3carry" value="0" style="margin-top:2px;"> <span><b>이월 안 함</b><br><span style="font-size:11px; color:#64748b;">상반기 금액은 상반기에만, 하반기는 하반기 금액만 사용</span></span>
                         </label>
+                    </div>
                     </div>
                     <label style="font-size:12px; font-weight:700; color:#374151; display:block; margin-bottom:4px;">지원 대상 학년 (시작 ~ 끝)</label>
                     <div style="display:flex; align-items:center; gap:8px;">
@@ -3224,23 +3239,23 @@ body.dark-mode #wsOverlay .ws-tbl .tel { color: #e2e8f0; }
                 <div class="form-group" id="g3LimitGroup" style="display:none; flex:1; min-width:280px; margin:0;">
                     <div style="background:#eff6ff; border:1px solid #93c5fd; border-radius:6px; padding:8px;">
                         <label style="font-size:12px; color:#1e40af; font-weight:700; display:block; margin-bottom:6px;">
-                            🎒 초3지원금 학기별 한도 (전입·전출 등 예외 시에만 수정)
+                            <span id="fG3LimitTitle">🎒 초3지원금 학기별 한도 (전입·전출 등 예외 시에만 수정)</span>
                         </label>
                         <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:6px;">
-                            <span style="font-size:12px; color:#374151;">1학기</span>
+                            <span id="fG3LimitLab1" style="font-size:12px; color:#374151;">1학기</span>
                             <input type="text" id="fG3Limit1" value="250,000"
                                    oninput="this.value=this.value.replace(/[^0-9]/g,'').replace(/\B(?=(\d{3})+(?!\d))/g,','); updateG3LimitTotal();"
                                    style="width:110px; padding:6px; border:1px solid #93c5fd; border-radius:4px; font-size:13px;"> 원
 
-                            <span style="font-size:12px; color:#374151; margin-left:8px;">2학기</span>
+                            <span id="fG3LimitLab2" style="font-size:12px; color:#374151; margin-left:8px;">2학기</span>
                             <input type="text" id="fG3Limit2" value="250,000"
                                    oninput="this.value=this.value.replace(/[^0-9]/g,'').replace(/\B(?=(\d{3})+(?!\d))/g,','); updateG3LimitTotal();"
-                                   style="width:110px; padding:6px; border:1px solid #93c5fd; border-radius:4px; font-size:13px;"> 원
+                                   style="width:110px; padding:6px; border:1px solid #93c5fd; border-radius:4px; font-size:13px;"> <span id="fG3LimitWon2">원</span>
                         </div>
                         <div style="font-size:12px; font-weight:700; color:#1e40af;">
                             총 연간 지원금: <span id="fG3LimitTotal">500,000</span> 원
                         </div>
-                        <div style="font-size:11px; color:#9ca3af; margin-top:4px;">
+                        <div id="fG3LimitHelp" style="font-size:11px; color:#9ca3af; margin-top:4px;">
                             타 학교에서 이미 사용한 금액이 있거나 전출로 잔여 사용이 불가한 경우, 위 1·2학기 금액을 실제 사용(또는 사용 가능)한 금액으로 줄여서 입력하세요.
                         </div>
                     </div>
@@ -3302,7 +3317,7 @@ body.dark-mode #wsOverlay .ws-tbl .tel { color: #e2e8f0; }
                         <input type="date" id="fTransferInDate" style="padding:5px; border:1px solid #67e8f9; border-radius:4px; font-size:13px;">
                     </div>
                     <!-- [수정] 기존 문구에 초3지원금 안내 문구 추가 -->
-                    <div style="font-size:11px; color:#9ca3af;">다른 학교에서 초3지원금 또는 자유수강권을 이미 썼다면, 위 "초3지원금 학기별 한도" 또는 "자유수강권 총 한도" 칸을 남은 금액으로 줄여서 입력하세요.</div>
+                    <div style="font-size:11px; color:#9ca3af;">다른 학교에서 초3지원금 또는 자유수강권을 이미 썼다면, 위 "초3지원금 한도" 또는 "자유수강권 총 한도" 칸을 남은 금액으로 줄여서 입력하세요.</div>
                 </div>
 
                 <label class="checkbox-label" style="margin-top:12px;">
@@ -3318,7 +3333,7 @@ body.dark-mode #wsOverlay .ws-tbl .tel { color: #e2e8f0; }
                         <input type="date" id="fTransferOutDate" style="padding:5px; border:1px solid #fca5a5; border-radius:4px; font-size:13px;">
                     </div>
                     <!-- [수정] 기존 문구에 초3지원금 안내 문구 추가 -->
-                    <div style="font-size:11px; color:#9ca3af;">전출 후 남은 금액은 사용할 수 없으니, 위 "초3지원금 학기별 한도" 또는 "자유수강권 총 한도" 칸을 지금까지 사용한 금액으로 줄여서 입력하세요.</div>
+                    <div style="font-size:11px; color:#9ca3af;">전출 후 남은 금액은 사용할 수 없으니, 위 "초3지원금 한도" 또는 "자유수강권 총 한도" 칸을 지금까지 사용한 금액으로 줄여서 입력하세요.</div>
                 </div>
                 <div id="transferResetToast" style="display:none; margin-top:8px; padding:8px 12px; background:#334155; color:#fff; font-size:12px; font-weight:600; border-radius:6px; opacity:0; transition:opacity 0.3s;"></div>
             </div>
@@ -9545,7 +9560,7 @@ function toggleStatusPanel() {
     } else {
         g3Box.disabled = false;
         desc.style.color = "var(--sidebar-accent)";
-        desc.innerHTML = `연 ${Math.round(getG3Allowance()/10000)}만원 (${getG3MinGrade() === getG3MaxGrade() ? getG3MinGrade() + '학년' : getG3MinGrade() + '~' + getG3MaxGrade() + '학년'} 전용).<br>상반기 ${(getG3H1Default()/10000).toLocaleString()}만원 / 하반기 ${(getG3H2Default()/10000).toLocaleString()}만원 한도 분할${isG3CarryOver() ? ' (상반기 잔액 이월)' : ' (이월 없음)'}`;
+        desc.innerHTML = `연 ${Math.round(getG3Allowance()/10000)}만원 (${getG3MinGrade() === getG3MaxGrade() ? getG3MinGrade() + '학년' : getG3MinGrade() + '~' + getG3MaxGrade() + '학년'} 전용).<br>${g3SplitOn() ? `상반기 ${(getG3H1Default()/10000).toLocaleString()}만원 / 하반기 ${(getG3H2Default()/10000).toLocaleString()}만원 한도 분할${isG3CarryOver() ? ' (상반기 잔액 이월)' : ' (이월 없음)'}` : '학기 구분 없이 1년 동안 이어서 사용'}`;
                 
                if(grade >= getG3MinGrade() && grade <= getG3MaxGrade() && event && event.type === 'input') {
                     g3Box.checked = true;
@@ -10011,7 +10026,7 @@ function updateG3LimitTotal() {
             if (!r.hasG3 && !r.hasFree) {
                 summary += `<div class="pp-box sk"><div class="pp-t">수익자 학생 (지원금 미사용)</div><div class="pp-main">총 <b>${formatMoney(c.total.exp)}</b></div><div class="pp-sub">전액 본인부담</div></div>`;
             } else {
-                if (r.hasG3) summary += box('g3', getG3Label(), c.total.usedG3, c.remG3, allowanceG3,
+                if (r.hasG3) summary += box('g3', getG3Label(), c.total.usedG3, c.remG3, allowanceG3, !g3SplitOn() ? '' :
                     `<div class="pp-sub">${maxQuarter === 6 ? '1~3' : '1~2'}분기 사용 ${formatMoney(usedH1)} · 잔액 ${formatMoney(Math.max(0, getG3H1LimitFor(r) - usedH1))}<br>${maxQuarter === 6 ? '4~6' : '3~4'}분기 사용 ${formatMoney(usedH2)} · 잔액 ${formatMoney(c.remG3)}</div>`);
                 if (r.hasFree) summary += box('fr', '자유수강', c.total.usedFree, c.remFree, allowanceFree);
                 summary += box('tot', '총 지원금', c.total.usedG3 + c.total.usedFree, c.remG3 + c.remFree, allowanceG3 + allowanceFree,
@@ -10174,8 +10189,8 @@ function updateG3LimitTotal() {
                             <div class="sd-gl all"><span>총액</span>${formatMoney(allowanceG3)}</div>
                         </div>
                     </div>
-                    <div class="sd-halfrow"><span class="sd-half h1">${h1Str}</span><span>사용 <b class="c-g3">${formatMoney(usedG3_H1)}</b> · 잔액 <b>${formatMoney(remG3_H1_disp)}</b></span></div>
-                    <div class="sd-halfrow"><span class="sd-half h2">${h2Str}</span><span>사용 <b class="c-g3">${formatMoney(usedG3_H2)}</b> · 잔액 <b>${formatMoney(c.remG3)}</b></span></div>`;
+                    ${g3SplitOn() ? `<div class="sd-halfrow"><span class="sd-half h1">${h1Str}</span><span>사용 <b class="c-g3">${formatMoney(usedG3_H1)}</b> · 잔액 <b>${formatMoney(remG3_H1_disp)}</b></span></div>
+                    <div class="sd-halfrow"><span class="sd-half h2">${h2Str}</span><span>사용 <b class="c-g3">${formatMoney(usedG3_H2)}</b> · 잔액 <b>${formatMoney(c.remG3)}</b></span></div>` : `<div class="sd-halfrow"><span class="sd-half h1">1년</span><span>학기 구분 없이 1분기부터 이어서 사용</span></div>`}`;
                 }
                 if (r.hasFree) {
                     let p = pct(c.total.usedFree, allowanceFree);
@@ -10592,7 +10607,7 @@ function updateG3LimitTotal() {
                     let usedH2 = 0; for (let i = h1Cut + 1; i < q; i++) usedH2 += c[`q${i}`] ? c[`q${i}`].usedG3 : 0;
                     return Math.max(0, getG3H2LimitFor(r) - usedH2);
                 })());
-                let g3ResetNote = (q <= h1Cut) ? (isG3CarryOver()
+                let g3ResetNote = (q <= h1Cut && g3SplitOn()) ? (isG3CarryOver()
                     ? ` (${h1Cut + 1}분기에 ${getG3Label()} ${formatMoney(getG3H2LimitFor(r))}을 다시 사용 가능합니다.)`
                     : ` (${h1Cut + 1}분기부터는 하반기 금액 ${formatMoney(getG3H2LimitFor(r))}만 사용 가능하며, 상반기 잔액은 이월되지 않습니다.)`) : '';
                 let lines = [];
@@ -14280,7 +14295,7 @@ function updateG3LimitTotal() {
                         const metaWs = wb.addWorksheet('_meta');
                         metaWs.state = 'veryHidden';
                         metaWs.getCell('A1').value = 'edusync_meta';
-                        metaWs.getCell('B1').value = JSON.stringify({ dataYear: bkYear, maxQuarter: maxQuarter, yearly: yearlySettings[bkYear] || getYearSetting(bkYear), version: 'V22.8', qclose: (typeof qcExport === 'function') ? qcExport(bkYear) : null });
+                        metaWs.getCell('B1').value = JSON.stringify({ dataYear: bkYear, maxQuarter: maxQuarter, yearly: yearlySettings[bkYear] || getYearSetting(bkYear), version: 'V22.9', qclose: (typeof qcExport === 'function') ? qcExport(bkYear) : null });
                     } catch (e) {}
                     const buffer = await wb.xlsx.writeBuffer();
                     saveAs(new Blob([buffer]), `방과후세로형정산백업_${bkYear}학년도_${todayLocal()}.xlsx`);
@@ -18319,7 +18334,7 @@ async function buildSmartAttendanceWorkbook(ExcelJS, tplBuffer, job) {
                 parts.push(sec('지원금 제도 및 중복 지원 현황', `${y}학년도 설정 기준`, `
                     <table class="rpt-t"><thead><tr><th style="width:110px;">구분</th><th>지원 대상</th><th style="width:150px;">1인당 연간 지원액</th><th>사용 기준</th></tr></thead>
                     <tbody>
-                        <tr><td class="c c-g3"><b>${rptEsc(g3L)}</b></td><td>${gradeTxt} (학년도 설정)</td><td class="n"><b><span class="rpt-nw">${rptWon(g3Year)}원</span></b><div class="c-mute" style="font-size:10.5px;">상반기 <span class="rpt-nw">${rptWon(g3H1)}원</span> · 하반기 <span class="rpt-nw">${rptWon(g3H2)}원</span></div></td><td>상반기 잔액은 하반기로 <b>${carry ? '이월됨' : '이월되지 않음(소멸)'}</b></td></tr>
+                        <tr><td class="c c-g3"><b>${rptEsc(g3L)}</b></td><td>${gradeTxt} (학년도 설정)</td><td class="n"><b><span class="rpt-nw">${rptWon(g3Year)}원</span></b>${g3SplitOn() ? `<div class="c-mute" style="font-size:10.5px;">상반기 <span class="rpt-nw">${rptWon(g3H1)}원</span> · 하반기 <span class="rpt-nw">${rptWon(g3H2)}원</span></div></td><td>상반기 잔액은 하반기로 <b>${carry ? '이월됨' : '이월되지 않음(소멸)'}</b></td></tr>` : `<div class="c-mute" style="font-size:10.5px;">학기 구분 없음</div></td><td>1분기부터 연간 금액을 <b>이어서 사용</b> (학기 구분 없음)</td></tr>`}
                         <tr><td class="c c-free"><b>자유수강권</b></td><td>교육급여 수급자·법정차상위·한부모가족 등 NEIS 자유수강권 선정 학생</td><td class="n"><b><span class="rpt-nw">${rptWon(freeYear)}원</span></b><div class="c-mute" style="font-size:10.5px;">전입·전출 등은 학생별 조정</div></td><td>선정일이 속한 달 <b>1일부터</b> 수강분에 사용 (예: 5월 15일 선정 → 5월 1일 수강분부터)</td></tr>
                         <tr><td class="c c-sk"><b>수익자부담</b></td><td>지원 대상이 아닌 일반 학생, 지원 대상자의 한도 초과분</td><td class="n">-</td><td>보호자 부담 (행정실 CMS 수납)</td></tr>
                     </tbody></table>
@@ -19783,6 +19798,8 @@ function showBackupNudge() {
           a: '위쪽 <b>⚙ 설정·명단·백업</b>의 <b>4. 과목 목록 관리</b>에서 우리 학교 방과후 과목 이름과 수강료(강사료·수용비)를 적어요. 신청 안내장에 나간 과목 이름과 금액 그대로 적어 주세요.', opts: [{ label: '👉 어디 있는지 알려줘', guide: 'subject' }] },
         { id: 'year', q: '지원금 금액이나 분기 수는 어디서 바꿔?', kw: ['학년도', '분기제', '분기설정', '6분기', '4분기', '지원금금액', '지원금설정', '한도', '설정', '초3'],
           a: '위쪽 <b>⚙ 설정·명단·백업</b>의 <b>1. 학년도 지원금·분기제 설정</b>에서 학년도 지원금과 분기제를 정해요. 처음 쓸 때 가장 먼저 확인해 주세요.', opts: [{ label: '👉 어디 있는지 알려줘', guide: 'yearSet' }] },
+        { id: 'g3policy', q: '2027년부터 초3·4지원금은 어떻게 설정해?', kw: ['2027', '초4', '4학년', '초3·4', '초34', '학기구분', '학기 구분', '상반기', '하반기', '반반', '25만원', '정책', '바뀐'],
+          a: '2027학년도부터는 <b>초3·4학년</b>이 연간 50만원을 <b>학기 구분 없이 1분기부터 이어서</b> 써요.<br>위쪽 <b>⚙ 설정·명단·백업 → 1. 학년도 지원금·분기제 설정</b>에서 <b>2027학년도</b>를 고르면 <b>학기 구분: 나누지 않음</b>, <b>지원 대상 학년: 3~4학년</b>으로 미리 채워져 있어요. 공문과 같은지 보고 <b>저장</b>만 누르면 돼요.<br>2026학년도 자료는 예전처럼 상반기·하반기로 나눠 계산돼서 금액이 바뀌지 않아요.', opts: [{ label: '👉 어디 있는지 알려줘', guide: 'yearSet' }] },
         { id: 'newYear', q: '새 학년도는 어떻게 시작해? (명단정리 마법사)', kw: ['새학년도', '새 학년도', '학년도시작', '학년올리', '진급', '새해', '내년', '2월', '3월', '학년말', '마감'],
           a: '<b>🎓 새 학년도 시작</b>은 위쪽 <b>⚙ 설정·명단·백업 → 1. 학년도 지원금·분기제 설정</b> 창 <b>맨 위</b>에 있어요.<br>2~3월에는 ⚙ 메뉴와 홈의 <b>확인할 일</b>에도 보여요.<br>창이 열리면 ① 지난 학년도 백업 → ② 새 학년도 지원금·분기제 설정 → ③ 명단 정리 → ④ 시작하기 순서로 하면 돼요. ①·②는 <b>따라하기</b> 버튼으로 누를 곳을 알려 드려요.',
           opts: [{ label: '👉 어디 있는지 알려줘', guide: 'newYear' }] },
@@ -20216,7 +20233,7 @@ function renderNewYearWizard() {
         + (db.length ? btn(bDone ? '👆 한 번 더 백업하기' : '👆 따라하기로 백업하기', 'nyGuideBackup()', !bDone) : ''));
     let s2 = card('②', `${t}학년도 지원금·분기제 설정하기`, sDone,
         `<div style="font-size:13px; color:#475569; line-height:1.6; margin-bottom:8px;">위쪽 <b>⚙ 설정·명단·백업</b>의 <b>1. 학년도 지원금·분기제 설정</b>에서 <b>${t}학년도</b>를 골라 저장해요. ${f}학년도 금액이 미리 채워져 있으니 교육청 공문과 다른 것만 고치면 돼요.`
-        + (st ? `<br>저장된 설정: 초3 ${toNum(st.g3).toLocaleString()}원(상반기 ${toNum(st.g3H1 !== undefined ? st.g3H1 : Math.round(st.g3 / 2)).toLocaleString()}원) · 자유수강 ${toNum(st.free).toLocaleString()}원 · ${st.quarterSystem || 4}분기제` : '') + `</div>`
+        + (st ? `<br>저장된 설정: ${(st.g3MinGrade || 3) === (st.g3MaxGrade || 3) ? '초' + (st.g3MinGrade || 3) : '초' + (st.g3MinGrade || 3) + ((st.g3MaxGrade || 3) === (st.g3MinGrade || 3) + 1 ? '·' : '~') + (st.g3MaxGrade || 3)} ${toNum(st.g3).toLocaleString()}원(${st.g3Split === false ? '학기 구분 없음' : '상반기 ' + toNum(st.g3H1 !== undefined ? st.g3H1 : Math.round(st.g3 / 2)).toLocaleString() + '원'}) · 자유수강 ${toNum(st.free).toLocaleString()}원 · ${st.quarterSystem || 4}분기제` : '') + `</div>`
         + btn(sDone ? '👆 설정 다시 보기' : '👆 따라하기로 설정하기', 'nyGuideSetting()', !sDone));
     let s3 = card('③', '지난 학년도 명단 정리하기', true,
         `<div style="font-size:12.5px; color:#475569;">새 학년도에 무엇을 지우고 무엇을 남길지 골라 주세요. (지우기 전에 <b>7. 날짜별 과거 기록</b>에 자동으로 보관돼요)</div>`
@@ -20263,7 +20280,7 @@ function nyGuideSetting() {
             { sel: '#btnYearSettings', text: `여기 <b>1. 학년도 지원금·분기제 설정</b>을 눌러 주세요.`, skipIf: panelOpen },
             { sel: '#ys_year', pos: ['left'], text: `<b>${t}학년도</b>가 골라져 있어요. ${f}학년도 금액이 미리 채워져 있어요.<br>확인했으면 이 칸을 눌러 주세요.` },
             { sel: '#ys_quarterSystem', pos: ['left'], text: `${t}학년도 <b>분기제(4분기/6분기)</b>를 확인해 주세요.` },
-            { sel: '#ys_g3', pos: ['left'], text: `<b>${getG3Label()}</b> 연간 금액, 상반기 금액, 상반기 잔액 이월 여부를 교육청 공문대로 확인·수정해 주세요.` },
+            { sel: '#ys_g3', pos: ['left'], text: `<b>${getG3Label()}</b> 연간 금액, <b>학기 구분</b>(2027학년도부터는 '나누지 않음'), 지원 대상 학년(2027학년도부터 3~4학년)을 교육청 공문대로 확인·수정해 주세요.` },
             { sel: '#ys_free', pos: ['left'], text: `<b>자유수강권</b> 금액도 확인해 주세요.` },
             { sel: '#ysSaveBtn', pos: ['left', 'bottom'], text: `다 확인했으면 <b>💾 저장</b>을 눌러 주세요.<br>저장하면 새 학년도 시작 창으로 돌아가요.` }
         ]);
@@ -22510,6 +22527,150 @@ window.rfAutoMatRia = function () {
         return out;
     };
 })();
+
+// ===== V22.9 초3(초3·4)지원금 '학기 구분' 설정 =====
+// 2026학년도까지: 연간 50만원을 상반기(1·2분기) 25만원 / 하반기(3·4분기) 25만원으로 나눠 씀
+// 2027학년도부터: 초3·4학년, 연간 50만원을 학기 구분 없이 1분기부터 이어서 씀
+// 학년도 설정에 g3Split(true=학기 나눔, false=나누지 않음)을 저장. 값이 없는 예전 설정은 '나눔' 그대로 → 예전 금액은 바뀌지 않음
+// 나누지 않음일 때는 '상반기 한도 = 연간 전체, 하반기 0원, 이월함'과 똑같이 계산하므로 계산 엔진은 그대로 씀
+var G3_POLICY_YEAR = 2027; // 이 학년도부터 새 정책을 기본값으로 채움
+function g3SplitOn(year) {
+    var st = getYearSetting(year === undefined ? getCurrentAcademicYear() : year);
+    return !(st && st.g3Split === false);
+}
+(function () {
+    // 1) 아직 저장하지 않은 2027학년도 이후: 지난 학년도 설정을 가져오되 새 정책(초3·4, 학기 구분 없음)으로 채워 둠
+    var origYS = window.getYearSetting;
+    window.getYearSetting = function (year) {
+        var st = origYS.apply(this, arguments);
+        var y = toNum(year);
+        if (y >= G3_POLICY_YEAR && !yearlySettings[y]) {
+            var src = Object.keys(yearlySettings).map(Number).filter(function (k) { return k < y && yearlySettings[k]; }).sort(function (a, b) { return b - a; })[0];
+            if (!src || src < G3_POLICY_YEAR) {
+                st = Object.assign({}, st, { g3Split: false, g3MinGrade: 3, g3MaxGrade: Math.max(4, toNum(st.g3MaxGrade) || 4), g3Carry: true });
+                st.g3H1 = toNum(st.g3);
+                st.policyFilled = true;
+            }
+        }
+        return st;
+    };
+    // 2) 학기 구분 없음 → 상반기 한도 = 연간 전체, 하반기 0원, 이월
+    var origH1 = window.getG3H1Default;
+    window.getG3H1Default = function () {
+        if (!g3SplitOn()) return Math.max(0, toNum(getYearSetting(getCurrentAcademicYear()).g3));
+        return origH1.apply(this, arguments);
+    };
+    var origCarry = window.isG3CarryOver;
+    window.isG3CarryOver = function () { return g3SplitOn() ? origCarry.apply(this, arguments) : true; };
+    // 전입·전출 학생: 학기 구분이 없으면 학생별 한도도 '연간 한 칸'(1학기 칸 + 2학기 칸 합계)으로 봄
+    var origL1 = window.getG3H1LimitFor, origL2 = window.getG3H2LimitFor;
+    window.getG3H1LimitFor = function (r) {
+        if (!g3SplitOn()) return origL1.apply(this, arguments) + origL2.apply(this, arguments);
+        return origL1.apply(this, arguments);
+    };
+    window.getG3H2LimitFor = function (r) {
+        if (!g3SplitOn()) return 0;
+        return origL2.apply(this, arguments);
+    };
+    // 3) 두 학년이면 '초3·4지원금', 세 학년 이상은 예전처럼 '초1~4지원금'
+    function gl() {
+        var a = getG3MinGrade(), b = getG3MaxGrade();
+        return a === b ? '초' + a : (b === a + 1 ? '초' + a + '·' + b : '초' + a + '~' + b);
+    }
+    window.getG3Label = function () { return gl() + '지원금'; };
+    window.getG3LabelShort = function () { return gl(); };
+
+    // 4) 학년도 설정 창: '학기 구분' 고르기
+    function ysYear() { var el = document.getElementById('ys_year'); return el ? toNum(el.value) : getCurrentAcademicYear(); }
+    function ysSplitVal() { var el = document.querySelector('input[name="ys_g3split"]:checked'); return el ? el.value === '1' : true; }
+    window.ysApplySplitUi = function () {
+        var on = ysSplitVal();
+        var box = document.getElementById('ys_g3splitBox');
+        if (box) box.style.display = on ? '' : 'none';
+        var off = document.getElementById('ys_g3splitOffNote');
+        if (off) off.style.display = on ? 'none' : 'block';
+        document.querySelectorAll('.ys-split-opt').forEach(function (l) { var i = l.querySelector('input'); l.classList.toggle('on', !!(i && i.checked)); });
+    };
+    var origLoad = window.loadYearSetting;
+    window.loadYearSetting = function () {
+        var out = origLoad.apply(this, arguments);
+        try {
+            var st = getYearSetting(ysYear());
+            var on = st.g3Split !== false;
+            document.querySelectorAll('input[name="ys_g3split"]').forEach(function (el) { el.checked = (el.value === (on ? '1' : '0')); });
+            if (!on) { // 나누지 않으면 상반기 칸은 숨기고, 다시 '나눔'을 고를 때를 위해 절반으로 채워 둠
+                var g3 = toNum(st.g3), h1 = document.getElementById('ys_g3h1');
+                if (h1 && toNum(String(h1.value).replace(/,/g, '')) >= g3) { h1.value = Math.round(g3 / 2).toLocaleString(); if (typeof updateYsG3H2 === 'function') updateYsG3H2(); }
+            }
+            ysApplySplitUi();
+            var n = document.getElementById('ys_currentNotice');
+            if (n && st.policyFilled) n.innerHTML += '<br><span style="color:#7c3aed;">📢 ' + G3_POLICY_YEAR + '학년도부터 바뀐 정책(초3·4학년, 연간 금액을 학기 구분 없이 이어서 사용)으로 미리 채워 두었어요. 교육청 공문과 같은지 확인 후 <b>저장</b>해 주세요.</span>';
+        } catch (e) {}
+        return out;
+    };
+    // 저장: 나누지 않음이면 상반기 = 연간 전체, 이월함으로 함께 저장 (예전 버전 프로그램으로 열어도 같은 금액이 나오게)
+    var ysPendingSplit = null;
+    var origSave = window.saveYearSetting;
+    window.saveYearSetting = function () {
+        var on = ysSplitVal();
+        ysPendingSplit = { year: String(ysYear()), on: on };
+        if (!on) {
+            var g3El = document.getElementById('ys_g3'), h1 = document.getElementById('ys_g3h1');
+            if (g3El && h1) h1.value = g3El.value;
+            document.querySelectorAll('input[name="ys_g3carry"]').forEach(function (el) { el.checked = (el.value === '1'); });
+        }
+        try { return origSave.apply(this, arguments); }
+        finally {
+            ysPendingSplit = null;
+            try { loadYearSetting(); } catch (e) {}
+        }
+    };
+    var origPersist = window.persistYearlySettings;
+    window.persistYearlySettings = function () {
+        if (ysPendingSplit && yearlySettings[ysPendingSplit.year]) yearlySettings[ysPendingSplit.year].g3Split = ysPendingSplit.on;
+        return origPersist.apply(this, arguments);
+    };
+
+    // 5) 학생 정보 창: 학기 구분이 없으면 전입·전출 한도를 '연간' 한 칸으로
+    var origTog = window.toggleG3Limit;
+    window.toggleG3Limit = function () {
+        var out = origTog.apply(this, arguments);
+        try {
+            var on = g3SplitOn();
+            var l1 = document.getElementById('fG3Limit1'), l2 = document.getElementById('fG3Limit2');
+            var lab1 = document.getElementById('fG3LimitLab1'), lab2 = document.getElementById('fG3LimitLab2');
+            var ttl = document.getElementById('fG3LimitTitle'), help = document.getElementById('fG3LimitHelp');
+            if (!on && l1 && l2) {
+                var v2 = toNum(String(l2.value).replace(/[^0-9]/g, ''));
+                if (v2 > 0) { l1.value = (toNum(String(l1.value).replace(/[^0-9]/g, '')) + v2).toLocaleString(); l2.value = '0'; }
+            }
+            if (l2) l2.style.display = on ? '' : 'none';
+            if (lab2) lab2.style.display = on ? '' : 'none';
+            var won2 = document.getElementById('fG3LimitWon2'); if (won2) won2.style.display = on ? '' : 'none';
+            if (lab1) lab1.textContent = on ? '1학기' : '연간';
+            if (ttl) ttl.textContent = '🎒 ' + getG3Label() + (on ? ' 학기별 한도' : ' 연간 한도') + ' (전입·전출 등 예외 시에만 수정)';
+            if (help) help.textContent = on
+                ? '타 학교에서 이미 사용한 금액이 있거나 전출로 잔여 사용이 불가한 경우, 위 1·2학기 금액을 실제 사용(또는 사용 가능)한 금액으로 줄여서 입력하세요.'
+                : '타 학교에서 이미 사용한 금액이 있거나 전출로 잔여 사용이 불가한 경우, 위 연간 금액을 실제 사용(또는 사용 가능)한 금액으로 줄여서 입력하세요. (학기 구분 없이 1년 동안 이어서 사용)';
+            if (typeof updateG3LimitTotal === 'function') updateG3LimitTotal();
+        } catch (e) {}
+        return out;
+    };
+})();
+// 화면 글: 학기 구분 안내 (분기 범위 글자)
+function g3HalfNote() {
+    if (!g3SplitOn()) return '학기 구분 없이 1년 동안 이어서 사용';
+    return '상반기 ' + (getG3H1Default() / 10000).toLocaleString() + '만원 / 하반기 ' + (getG3H2Default() / 10000).toLocaleString() + '만원';
+}
+// 학년도 설정 창 제목: 고른 학년 범위로 '초3지원금 (연간)' / '초3·4지원금 (연간)'
+function ysUpdateG3Title() {
+    var t = document.getElementById('ys_g3Title'), a = document.getElementById('ys_g3min'), b = document.getElementById('ys_g3max');
+    if (!t || !a || !b) return;
+    var x = toNum(a.value) || 3, y = toNum(b.value) || 3;
+    t.textContent = (x === y ? '초' + x : (y === x + 1 ? '초' + x + '·' + y : '초' + x + '~' + y)) + '지원금 (연간)';
+}
+document.addEventListener('change', function (e) { if (e.target && (e.target.id === 'ys_g3min' || e.target.id === 'ys_g3max')) ysUpdateG3Title(); });
+(function () { var o = window.loadYearSetting; window.loadYearSetting = function () { var out = o.apply(this, arguments); try { ysUpdateG3Title(); } catch (e) {} return out; }; })();
 
 </script>
 </body>
