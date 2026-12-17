@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>방과후 지원금 돌보미 V22.9</title>
+    <title>방과후 지원금 돌보미 V23.1</title>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap">
    <script>/* 아이콘 도구 lucide 1.67.0 (파일 안에 포함) */
 /**
@@ -2128,6 +2128,112 @@ body.dark-mode #wsOverlay .ws-tbl .tel { color: #e2e8f0; }
 /* V22.9 학생 상세창 '총 지원금 사용액' 금액 글씨 조금 작게 (24px → 20px) */
 .sd-total .v { font-size: 20px; }
 
+/* ===== V23.0 전교학생명단: 표에서 바로 고치기 · 상세창 번호 넣기 ===== */
+.ws-tel-wrap { display: inline-flex; align-items: center; gap: 4px; vertical-align: middle; }
+.ws-tel-wrap .sd-hdr-tel { margin-left: 10px; }
+.sd-hdr-tel.add { font-size: 13px; font-weight: 700; background: transparent; border: 1px dashed rgba(212,175,55,.7); color: #fde68a; opacity: .85; font-family: inherit; }
+.sd-hdr-tel.add:hover { opacity: 1; background: rgba(212,175,55,.18); }
+.sd-hdr-tel-ed { background: transparent; border: none; color: #fde68a; font-size: 15px; cursor: pointer; padding: 2px 5px; border-radius: 6px; opacity: .7; }
+.sd-hdr-tel-ed:hover { opacity: 1; background: rgba(212,175,55,.2); }
+.sd-hdr-tel-in { margin-left: 10px; width: 150px; padding: 4px 10px; border-radius: 999px; border: 1.5px solid #d4af37; background: #fff; color: #0f172a; font-size: 14px; font-weight: 700; outline: none; font-family: inherit; }
+.sd-hdr-tel-ok, .sd-hdr-tel-no { font-size: 12px; font-weight: 800; padding: 4px 10px; border-radius: 999px; cursor: pointer; border: 1px solid #d4af37; font-family: inherit; }
+.sd-hdr-tel-ok { background: #d4af37; color: #0f172a; }
+.sd-hdr-tel-no { background: transparent; color: #fde68a; border-color: rgba(212,175,55,.6); }
+#wsOverlay .ws-info2 { margin-top: 6px; padding-top: 6px; border-top: 1px dashed #e2e8f0; color: #1e3a5f; }
+#wsOverlay .ws-msg { border-radius: 8px; padding: 8px 12px; font-size: 12.5px; line-height: 1.55; background: #f0fdf4; border: 1px solid #bbf7d0; color: #166534; }
+#wsOverlay .ws-msg.warn { background: #fff7ed; border-color: #fdba74; color: #9a3412; }
+#wsOverlay .ws-mini { font-size: 11.5px; font-weight: 800; padding: 4px 9px; border-radius: 6px; border: 1px solid #cbd5e1; background: #fff; color: #334155; cursor: pointer; margin: 0 2px; font-family: inherit; }
+#wsOverlay .ws-mini.pri { background: #1e3a5f; border-color: #1e3a5f; color: #fff; }
+#wsOverlay .ws-mini.gold { background: #fef3c7; border-color: #d4af37; color: #78350f; }
+#wsOverlay .ws-ico { background: transparent; border: 1px solid transparent; border-radius: 6px; cursor: pointer; font-size: 13px; padding: 2px 5px; opacity: .65; }
+#wsOverlay .ws-ico:hover { opacity: 1; border-color: #cbd5e1; background: #f8fafc; }
+#wsOverlay .ws-ico.del:hover { border-color: #fca5a5; background: #fef2f2; }
+#wsOverlay .ws-mg { white-space: nowrap; }
+#wsOverlay .ws-pin-box { display: inline-flex; gap: 4px; align-items: center; }
+#wsOverlay .ws-pin { width: 140px; border: 1.5px solid #d4af37; border-radius: 6px; padding: 4px 8px; font-size: 12.5px; outline: none; text-align: center; font-family: inherit; }
+#wsOverlay .ws-pin:focus, #wsOverlay .ws-ein:focus { box-shadow: 0 0 0 3px rgba(212,175,55,.25); }
+#wsOverlay .ws-erow td { background: #fffbeb; }
+#wsOverlay .ws-ein { border: 1.5px solid #d4af37; border-radius: 6px; padding: 4px 6px; font-size: 12.5px; outline: none; text-align: center; width: 100%; box-sizing: border-box; font-family: inherit; }
+#wsOverlay .ws-ein.num { max-width: 56px; }
+#wsOverlay .ws-ein.nm { max-width: 110px; }
+#wsOverlay .ws-ein.tel { max-width: 140px; }
+#wsOverlay tr.has-sug td { border-bottom: none; }
+#wsOverlay tr.ws-sug td { text-align: left; padding: 0 10px 8px 10px; }
+#wsOverlay .ws-sug-i { background: #fffbeb; border: 1px dashed #f59e0b; border-radius: 8px; padding: 5px 10px; font-size: 12px; color: #78350f; margin-top: 3px; }
+#wsOverlay .ws-sug-i .why { background: #fde68a; color: #78350f; font-size: 11px; font-weight: 800; padding: 1px 7px; border-radius: 999px; }
+body.dark-mode #wsOverlay .ws-info2 { color: #e2e8f0; border-color: #334155; }
+body.dark-mode #wsOverlay .ws-msg { background: #052e1666; border-color: #166534; color: #bbf7d0; }
+body.dark-mode #wsOverlay .ws-msg.warn { background: #431407aa; border-color: #9a3412; color: #fed7aa; }
+body.dark-mode #wsOverlay .ws-mini, body.dark-mode #wsOverlay .ws-pin, body.dark-mode #wsOverlay .ws-ein { background: #1e293b; border-color: #475569; color: #e2e8f0; }
+body.dark-mode #wsOverlay .ws-pin, body.dark-mode #wsOverlay .ws-ein { border-color: #d4af37; }
+body.dark-mode #wsOverlay .ws-mini.pri { background: #d4af37; border-color: #d4af37; color: #0f172a; }
+body.dark-mode #wsOverlay .ws-mini.gold { background: #78350f; color: #fde68a; }
+body.dark-mode #wsOverlay .ws-ico:hover { background: #1e293b; border-color: #475569; }
+body.dark-mode #wsOverlay .ws-erow td { background: #422006; }
+body.dark-mode #wsOverlay .ws-sug-i { background: #42200666; border-color: #b45309; color: #fde68a; }
+/* ===== V23.1 담은 환불 적용 전 확인 창 ===== */
+#rfxOverlay { position: fixed; inset: 0; z-index: 100030; background: rgba(15,23,42,.5); display: none; align-items: center; justify-content: center; padding: 20px; }
+#rfxOverlay .rfx-box { background: #fff; border-radius: 16px; width: min(1080px, 100%); max-height: 92vh; display: flex; flex-direction: column; overflow: hidden; border-top: 3px solid #d4af37; box-shadow: 0 24px 60px rgba(15,23,42,.35); }
+#rfxOverlay .rfx-hd { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; padding: 14px 18px; background: #1e293b; color: #fff; }
+#rfxOverlay .rfx-t { font-size: 17px; font-weight: 800; }
+#rfxOverlay .rfx-s { font-size: 12px; color: #cbd5e1; margin-top: 3px; }
+#rfxOverlay .rfx-x { background: transparent; border: 1px solid rgba(255,255,255,.35); color: #fff; border-radius: 8px; width: 30px; height: 30px; cursor: pointer; flex-shrink: 0; }
+#rfxOverlay .rfx-bd { padding: 12px 18px; overflow: auto; display: flex; flex-direction: column; gap: 10px; min-height: 0; font-size: 13px; color: #334155; }
+#rfxOverlay .rfx-sum { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+#rfxOverlay .chip { font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; border: 1px solid #e2e8f0; background: #f8fafc; }
+#rfxOverlay .chip.g { background: #f0fdf4; border-color: #bbf7d0; color: #166534; }
+#rfxOverlay .chip.o { background: #fffbeb; border-color: #fde68a; color: #92400e; }
+#rfxOverlay .chip.r { background: #fef2f2; border-color: #fecaca; color: #b91c1c; }
+#rfxOverlay .chip.o2 { background: #fff7ed; border-color: #fed7aa; color: #c2410c; }
+#rfxOverlay .chip.g2 { background: #f0fdf4; border-color: #bbf7d0; color: #15803d; }
+#rfxOverlay .chip.k { background: #f1f5f9; color: #475569; }
+#rfxOverlay .sp { flex: 1; }
+#rfxOverlay .rfx-lnk { background: none; border: none; color: #1d4ed8; font-size: 12px; font-weight: 700; cursor: pointer; text-decoration: underline; padding: 2px 4px; }
+#rfxOverlay .rfx-tw { border: 1px solid #e2e8f0; border-radius: 10px; overflow: auto; max-height: 56vh; }
+#rfxOverlay .rfx-tbl { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+#rfxOverlay .rfx-tbl th { position: sticky; top: 0; z-index: 1; background: #f1f5f9; color: #334155; font-weight: 800; padding: 7px 8px; border-bottom: 1px solid #e2e8f0; text-align: left; white-space: nowrap; }
+#rfxOverlay .rfx-tbl td { padding: 8px; border-bottom: 1px solid #f1f5f9; vertical-align: top; text-align: left; }
+#rfxOverlay .rfx-tbl td.c { text-align: center; }
+#rfxOverlay .rfx-tbl td.c input { width: 17px; height: 17px; cursor: pointer; accent-color: #1e3a5f; }
+#rfxOverlay .rfx-tbl tr { cursor: pointer; }
+#rfxOverlay .rfx-tbl tr:hover td { background: #f8fafc; }
+#rfxOverlay .rfx-tbl tr.off td { opacity: .5; }
+#rfxOverlay .rfx-tbl tr.off td.c { opacity: 1; }
+#rfxOverlay .rfx-tbl tr.k-dup td:first-child { box-shadow: inset 3px 0 0 #dc2626; }
+#rfxOverlay .rfx-tbl tr.k-same td:first-child { box-shadow: inset 3px 0 0 #f97316; }
+#rfxOverlay .rfx-tbl tr.k-new td:first-child { box-shadow: inset 3px 0 0 #22c55e; }
+#rfxOverlay .nm { font-weight: 800; color: #0f172a; white-space: nowrap; }
+#rfxOverlay .m { color: #64748b; font-size: 11.5px; }
+#rfxOverlay .rfx-ex { white-space: nowrap; padding: 1px 0; }
+#rfxOverlay .rfx-ex.hit { color: #c2410c; }
+#rfxOverlay .rfx-ex.hit b { background: #ffedd5; border-radius: 4px; padding: 0 4px; }
+#rfxOverlay .rfx-now { white-space: nowrap; color: #b91c1c; }
+#rfxOverlay .rfx-tag { font-size: 11.5px; font-weight: 700; padding: 3px 8px; border-radius: 6px; margin-bottom: 3px; line-height: 1.45; }
+#rfxOverlay .rfx-tag.r { background: #fef2f2; color: #b91c1c; }
+#rfxOverlay .rfx-tag.o { background: #fff7ed; color: #c2410c; }
+#rfxOverlay .rfx-tag.g { background: #f0fdf4; color: #15803d; }
+#rfxOverlay .rfx-tag.b { background: #eff6ff; color: #1d4ed8; }
+#rfxOverlay .rfx-note { font-size: 12px; color: #92400e; background: #fffbeb; border: 1px solid #fde68a; border-radius: 8px; padding: 7px 12px; }
+#rfxOverlay .rfx-ft { display: flex; gap: 8px; align-items: center; justify-content: flex-end; padding: 12px 18px; border-top: 1px solid #e2e8f0; background: #f8fafc; }
+#rfxOverlay .rfx-ft > span { margin-right: auto; font-size: 13px; color: #334155; }
+#rfxOverlay .rfx-b { font-size: 13px; font-weight: 800; padding: 9px 16px; border-radius: 8px; border: 1px solid #cbd5e1; background: #fff; color: #334155; cursor: pointer; }
+#rfxOverlay .rfx-b.pri { background: #1e3a5f; border-color: #1e3a5f; color: #fff; }
+#rfxOverlay .rfx-b:disabled { opacity: .45; cursor: not-allowed; }
+body.dark-mode #rfxOverlay .rfx-box { background: #0f172a; }
+body.dark-mode #rfxOverlay .rfx-bd { color: #cbd5e1; }
+body.dark-mode #rfxOverlay .rfx-tbl th, body.dark-mode #rfxOverlay .rfx-ft { background: #1e293b; color: #e2e8f0; border-color: #334155; }
+body.dark-mode #rfxOverlay .rfx-ft > span { color: #e2e8f0; }
+body.dark-mode #rfxOverlay .rfx-tbl td { border-color: #1e293b; }
+body.dark-mode #rfxOverlay .rfx-tbl tr:hover td { background: #1e293b; }
+body.dark-mode #rfxOverlay .rfx-tw { border-color: #334155; }
+body.dark-mode #rfxOverlay .nm { color: #f1f5f9; }
+body.dark-mode #rfxOverlay .m { color: #94a3b8; }
+body.dark-mode #rfxOverlay .rfx-now { color: #fca5a5; }
+body.dark-mode #rfxOverlay .rfx-ex.hit { color: #fdba74; } body.dark-mode #rfxOverlay .rfx-ex.hit b { background: #7c2d12; }
+body.dark-mode #rfxOverlay .chip, body.dark-mode #rfxOverlay .rfx-tag, body.dark-mode #rfxOverlay .rfx-note { background: #1e293b; border-color: #334155; }
+body.dark-mode #rfxOverlay .rfx-b { background: #1e293b; border-color: #475569; color: #e2e8f0; }
+body.dark-mode #rfxOverlay .rfx-b.pri { background: #d4af37; border-color: #d4af37; color: #0f172a; }
+body.dark-mode #rfxOverlay .rfx-lnk { color: #93c5fd; }
 </style>
 </head>
 <body>
@@ -2762,7 +2868,7 @@ body.dark-mode #wsOverlay .ws-tbl .tel { color: #e2e8f0; }
     <!-- ✨ [v21.3] 위쪽 남색 메뉴 : 예전 왼쪽 메뉴의 버튼을 모두 여기로 옮김 (버튼 이름·기능 그대로) -->
     <div class="tm-bar">
         <div class="brand tm-brand">
-            <div class="brand-top"><span class="brand-version">V22.9</span><span id="dataYearBadge" title="지금 명단이 몇 학년도 자료인지 표시합니다. 금액은 이 학년도 설정으로 계산돼요."></span></div>
+            <div class="brand-top"><span class="brand-version">V23.1</span><span id="dataYearBadge" title="지금 명단이 몇 학년도 자료인지 표시합니다. 금액은 이 학년도 설정으로 계산돼요."></span></div>
             <div class="brand-title">방과후 지원금 돌보미</div>
         </div>
         <nav class="tm-menu tabs">
@@ -10818,7 +10924,7 @@ function updateG3LimitTotal() {
                 else {
                     if (gy > 0 && toNum(s.rGy) + gy > toNum(s.gy)) { notes.push(['r', '⚠️ 교재비 환불이 낸 금액보다 많아요']); ok = false; }
                     if (j > 0 && toNum(s.rJ) + j > toNum(s.j)) { notes.push(['r', '⚠️ 재료비 환불이 낸 금액보다 많아요']); ok = false; }
-                    if (p.existingRSu > 0) notes.push(['r', `기존 환불 ${formatMoney(p.existingRSu)} 있음`]);
+                    if (p.existingRSu > 0 || rfxExistShort(s)) notes.push(['r', `이미 환불 있음: ${rfxExistShort(s) || formatMoney(p.existingRSu)}`]);
                     if (p.hasSessionRatio) notes.push(['b', '🍼 중간부터 지원 학생']);
                 }
                 let row = { st: 'wait', idx, r, sub: s, q: item.q, sIdx: item.sIdx, month: item.month, monthFirst: !!item.monthFirst, sessions: toNum(item.sessionCount), fg: sp.g, fs: sp.s, su, gy, j, parts: null, reason: item.reason || '', date: '', ok, notes };
@@ -12566,7 +12672,7 @@ function updateG3LimitTotal() {
                             if (!preview || !preview.ok) warn = '<div style="color:#dc2626; font-size:11px;">⚠️총차시 미설정</div>';
                             else {
                                 if (preview.hasSessionRatio) warn += '<div style="color:#2563eb; font-size:11px;">🍼 중간부터 지원 학생</div>';
-                                if (preview.existingRSu > 0) warn += `<div style="color:#dc2626; font-size:11px;">기존환불 ${formatMoney(preview.existingRSu)}</div>`;
+                                if (preview.existingRSu > 0 || rfxExistShort(rfxSubOf(item))) warn += `<div style="color:#dc2626; font-size:11px;">이미 환불: ${rfxExistShort(rfxSubOf(item)) || formatMoney(preview.existingRSu)}</div>`;
                             }
                             let rowTotal = (preview && preview.ok ? preview.amount : 0) + toNum(item.gy) + toNum(item.j);
                             return `<tr style="border-bottom:1px solid #f1f5f9;">
@@ -12619,12 +12725,12 @@ function updateG3LimitTotal() {
                 let preview = computeSessionRefund(item.studentId, item.q, item.sIdx, item.sessionCount);
                 if (!preview || !preview.ok) { skippedNoSession++; return; }
 
-                if (s.sessionRatioEnabled) {
+                if (false && s.sessionRatioEnabled) { // V23.1: 적용 전 확인 창에서 한 번에 고름
                     let ok = confirm(`${r.grade}-${r.classNum}-${r.studentNum} ${r.name} 학생은 '지원 시작 시점'이 설정된 학생입니다.\n이 학생에게도 지금 입력한 환불(${item.subjectName}, ${item.sessionCount}차시, ${formatMoney(preview.amount)})을 적용할까요?`);
                     if (!ok) { skippedConfirmDeclined++; return; }
                 }
 
-                if (preview.existingRSu > 0) {
+                if (false && preview.existingRSu > 0) { // V23.1: 적용 전 확인 창에서 한 번에 고름
                     let ok = confirm(`기존에 환불이 있는 ${r.grade}-${r.classNum}-${r.studentNum} ${r.name} 학생입니다.\n이 학생도 현재 환불을 기존환불 금액(${formatMoney(preview.existingRSu)}) + 현재입력 환불 금액(${formatMoney(preview.amount)})으로 추가 적용할까요?`);
                     if (!ok) { skippedConfirmDeclined++; return; }
                 }
@@ -12660,6 +12766,7 @@ function updateG3LimitTotal() {
             if (skippedGyOver > 0) msg += `\n교재비 환불 금액이 결제 금액을 초과하여 적용 안 됨: ${skippedGyOver}건`;
             if (skippedJOver > 0) msg += `\n재료비 환불 금액이 결제 금액을 초과하여 적용 안 됨: ${skippedJOver}건`;
             if (skippedConfirmDeclined > 0) msg += `\n확인창에서 취소하여 적용 안 됨: ${skippedConfirmDeclined}건`;
+            if (window._rfHeld > 0) msg += `\n체크를 풀어 담은 목록에 남겨 둠: ${window._rfHeld}건`;
             alert(msg);
         }
 
@@ -14295,7 +14402,7 @@ function updateG3LimitTotal() {
                         const metaWs = wb.addWorksheet('_meta');
                         metaWs.state = 'veryHidden';
                         metaWs.getCell('A1').value = 'edusync_meta';
-                        metaWs.getCell('B1').value = JSON.stringify({ dataYear: bkYear, maxQuarter: maxQuarter, yearly: yearlySettings[bkYear] || getYearSetting(bkYear), version: 'V22.9', qclose: (typeof qcExport === 'function') ? qcExport(bkYear) : null });
+                        metaWs.getCell('B1').value = JSON.stringify({ dataYear: bkYear, maxQuarter: maxQuarter, yearly: yearlySettings[bkYear] || getYearSetting(bkYear), version: 'V23.1', qclose: (typeof qcExport === 'function') ? qcExport(bkYear) : null });
                     } catch (e) {}
                     const buffer = await wb.xlsx.writeBuffer();
                     saveAs(new Blob([buffer]), `방과후세로형정산백업_${bkYear}학년도_${todayLocal()}.xlsx`);
@@ -22671,6 +22778,386 @@ function ysUpdateG3Title() {
 }
 document.addEventListener('change', function (e) { if (e.target && (e.target.id === 'ys_g3min' || e.target.id === 'ys_g3max')) ysUpdateG3Title(); });
 (function () { var o = window.loadYearSetting; window.loadYearSetting = function () { var out = o.apply(this, arguments); try { ysUpdateG3Title(); } catch (e) {} return out; }; })();
+
+
+// ===== V23.0 전교학생명단: 표에서 바로 고치기 · 번호 넣기 · 비슷한 학생 연결 · 상세창에서 번호 넣기 =====
+// 저장소는 V22.7과 같음 (SA_CONTACT_KEY, 학년도별 { '학년-반-번호-이름': 연락처 }) → 똑똑한 출석부 연락처에도 그대로 들어감
+// 금액 계산과는 상관없음 (연락처만 다룸)
+WS.edit = null;   // 고치고 있는 줄의 key ('__new__' = 새 학생 추가)
+WS.rows = [];     // 지금 표에 그린 줄 (버튼이 번호로 가리킴)
+WS.msg = null;    // 표 위 안내 줄 { t: 'ok' | 'warn', h: html }
+function wsRO() { return typeof isTimeTravelMode !== 'undefined' && !!isTimeTravelMode; }
+// 전화번호 모양 맞추기 (엑셀 올리기와 같은 규칙 + 지역번호)
+function wsNormPhone(v) {
+    var s = String(v == null ? '' : v).trim(); if (!s) return '';
+    var d = s.replace(/[^0-9]/g, '');
+    if (/^1\d{9}$/.test(d)) d = '0' + d; // 앞자리 0이 빠진 경우
+    if (/^01\d{9}$/.test(d)) return d.replace(/(\d{3})(\d{4})(\d{4})/, '$1-$2-$3');
+    if (/^01\d{8}$/.test(d)) return d.replace(/(\d{3})(\d{3})(\d{4})/, '$1-$2-$3');
+    if (/^02\d{7,8}$/.test(d)) return d.replace(/^(02)(\d{3,4})(\d{4})$/, '$1-$2-$3');
+    if (/^0\d{9,10}$/.test(d)) return d.replace(/^(0\d{2})(\d{3,4})(\d{4})$/, '$1-$2-$3');
+    return s;
+}
+function wsPhoneOk(p) { var n = String(p || '').replace(/[^0-9]/g, '').length; return n >= 9 && n <= 12; }
+function wsSaveContacts(fn) {
+    if (wsRO()) { alert('지금은 과거 기록을 보는 중(보기 전용)이라 고칠 수 없어요.'); return false; }
+    var all = saLoadAll(SA_CONTACT_KEY), cur = all[saYear()] || {};
+    if (fn(cur) === false) return false;
+    all[saYear()] = cur;
+    return saSaveAll(SA_CONTACT_KEY, all);
+}
+function wsKeyOf(r) { return saStudentKey(r.grade, r.classNum, r.studentNum, r.name); }
+function wsLinkedMap() { var m = {}; db.forEach(function (r) { m[wsKeyOf(r)] = r; }); return m; }
+function wsWho(g, c, n, name) { return (g ? g + '학년 ' : '') + (c ? c + '반 ' : '') + (n ? n + '번 ' : '') + name; }
+function wsOpenNow() { var ov = document.getElementById('wsOverlay'); return !!(ov && ov.style.display === 'flex'); }
+
+// 상세창 제목의 전화번호 자리만 다시 그림
+function wsRefreshDetail() {
+    try {
+        document.querySelectorAll('#detailTitle .ws-tel-wrap').forEach(function (w) {
+            var r = db.find(function (x) { return String(x.id) === w.getAttribute('data-sid'); });
+            if (r) w.outerHTML = wsPhoneHtml(r);
+        });
+    } catch (e) {}
+}
+// 표를 다시 그리되 스크롤 위치 유지, 필요하면 n번째 번호 칸에 커서
+function wsRefresh(focusIdx) {
+    var w = document.getElementById('wsList'), st = w ? w.scrollTop : 0;
+    wsRender();
+    var w2 = document.getElementById('wsList'); if (w2) w2.scrollTop = st;
+    if (focusIdx != null) {
+        var ins = document.querySelectorAll('#wsList .ws-pin');
+        var el = ins[Math.min(focusIdx, ins.length - 1)];
+        if (el) el.focus();
+    }
+    wsRefreshDetail();
+}
+
+// ----- 학생 상세창 제목: 📞 번호 (누르면 복사) + ✎ 고치기 / 번호 없으면 '📞 번호 넣기' -----
+window.wsPhoneHtml = function (r) {
+    if (!r) return '';
+    var p = wsPhoneOf(r), sid = saEsc(String(r.id));
+    if (p) return '<span class="ws-tel-wrap no-print" data-sid="' + sid + '"><span class="sd-hdr-tel" title="전교학생명단 연락처 · 누르면 복사돼요" onclick="event.stopPropagation(); wsCopy(\'' + saEsc(p) + '\')">📞 ' + saEsc(p) + '</span>'
+        + (wsRO() ? '' : '<button type="button" class="sd-hdr-tel-ed" title="전화번호 고치기" onclick="event.stopPropagation(); wsHdrEdit(this)">✎</button>') + '</span>';
+    if (wsRO()) return '';
+    return '<span class="ws-tel-wrap no-print" data-sid="' + sid + '"><button type="button" class="sd-hdr-tel add" title="전화번호를 여기서 바로 넣을 수 있어요 (전교학생명단에 저장)" onclick="event.stopPropagation(); wsHdrEdit(this)">📞 번호 넣기</button></span>';
+};
+function wsHdrEdit(btn) {
+    var w = btn.closest('.ws-tel-wrap'); if (!w) return;
+    var r = db.find(function (x) { return String(x.id) === w.getAttribute('data-sid'); }); if (!r) return;
+    var p = wsPhoneOf(r);
+    w.innerHTML = '<input type="tel" class="sd-hdr-tel-in" placeholder="010-0000-0000" value="' + saEsc(p) + '" onclick="event.stopPropagation()" onmousedown="event.stopPropagation()" onkeydown="event.stopPropagation(); if(event.key===\'Enter\'){wsHdrSave(this);} else if(event.key===\'Escape\'){wsRefreshDetail();}">'
+        + '<button type="button" class="sd-hdr-tel-ok" onclick="event.stopPropagation(); wsHdrSave(this)">저장</button>'
+        + '<button type="button" class="sd-hdr-tel-no" onclick="event.stopPropagation(); wsRefreshDetail()">취소</button>';
+    var inp = w.querySelector('input'); if (inp) { inp.focus(); inp.select(); }
+}
+function wsHdrSave(el) {
+    var w = el.closest('.ws-tel-wrap'); if (!w) return;
+    var r = db.find(function (x) { return String(x.id) === w.getAttribute('data-sid'); }); if (!r) return;
+    var p = wsNormPhone(w.querySelector('input').value), k = wsKeyOf(r);
+    if (p && !wsPhoneOk(p)) { alert('전화번호를 다시 확인해 주세요. (예: 010-1234-5678)'); return; }
+    var old = saContacts()[k];
+    if (!p && !old) { wsRefreshDetail(); return; }
+    if (!p && !confirm(r.name + ' 학생의 전화번호를 지울까요?')) return;
+    var ok = wsSaveContacts(function (cur) { if (p) cur[k] = p; else if (k in cur) cur[k] = ''; });
+    if (!ok) return;
+    wsRefreshDetail();
+    wsToast(p ? '📞 ' + r.name + ' 학생 번호를 저장했어요' : '🗑 ' + r.name + ' 학생 번호를 지웠어요');
+    if (wsOpenNow()) wsRefresh();
+}
+
+// ----- 방과후 학생과 비슷한 전교생 명단 줄 (번호가 없는 진짜 이유 찾기) -----
+// 이름이 같은데 학년·반·번호가 다른 줄 / 학년·반·번호가 같은데 이름이 다른 줄. 다른 방과후 학생과 이미 연결된 줄은 뺌(동명이인)
+function wsCands(r, c, linked) {
+    var me = wsKeyOf(r), nm = String(r.name || '').replace(/\s/g, ''), g = saNum(r.grade), cl = saNum(r.classNum), n = saNum(r.studentNum), out = [];
+    Object.keys(c).forEach(function (k) {
+        if (k === me || linked[k] || !c[k]) return;
+        var a = k.split('-'), kg = Number(a[0]) || 0, kc = Number(a[1]) || 0, kn = Number(a[2]) || 0, knm = a.slice(3).join('-'), why = '', rank = 9;
+        if (knm === nm) {
+            if (kg === g && kc === cl) { why = '번호가 달라요'; rank = 0; }
+            else if (kg === g) { why = '반이 달라요'; rank = 1; }
+            else { why = '학년이 달라요'; rank = 2; }
+        } else if (g && kg === g && kc === cl && kn === n) { why = '이름이 달라요'; rank = 3; }
+        if (why) out.push({ k: k, g: kg, c: kc, n: kn, name: knm, p: c[k], why: why, rank: rank });
+    });
+    out.sort(function (a, b) { return a.rank - b.rank; });
+    return out.slice(0, 3);
+}
+// 이 학생으로 연결: 전교생 명단 줄의 학년·반·번호·이름을 방과후 명단과 같게 고침 (번호는 그대로)
+function wsLinkCand(i, j) {
+    var x = WS.rows[i]; if (!x || !x.r || !x.cands || !x.cands[j]) return;
+    var cd = x.cands[j], r = x.r, me = wsKeyOf(r);
+    if (!confirm('전교생 명단의 「' + wsWho(cd.g, cd.c, cd.n, cd.name) + '」을(를)\n방과후 명단과 같게 「' + wsWho(saNum(r.grade), saNum(r.classNum), saNum(r.studentNum), String(r.name || '').replace(/\s/g, '')) + '」(으)로 고쳐서 연결할까요?\n\n전화번호 ' + cd.p + ' 를 그대로 써요.\n(방과후 명단 쪽 학년·반·번호가 틀렸다면, 연결하지 말고 학생 정보 수정에서 고쳐 주세요)')) return;
+    var ok = wsSaveContacts(function (cur) { if (!(cd.k in cur)) return false; cur[me] = cur[cd.k]; delete cur[cd.k]; });
+    if (!ok) return;
+    WS.msg = { t: 'ok', h: '✅ <b>' + saEsc(r.name) + '</b> 학생을 전교생 명단과 연결했어요 · 📞 ' + saEsc(cd.p) };
+    wsToast('✅ ' + r.name + ' 학생 연결했어요');
+    wsRefresh(i);
+}
+// 번호 없음 화면: 칸에 바로 넣고 Enter
+function wsPinSave(i) {
+    var x = WS.rows[i]; if (!x || !x.r) return;
+    var inp = document.querySelector('#wsList .ws-pin[data-i="' + i + '"]'); if (!inp) return;
+    var raw = inp.value.trim(); if (!raw) { inp.focus(); return; }
+    var p = wsNormPhone(raw);
+    if (!wsPhoneOk(p)) { alert('전화번호를 다시 확인해 주세요. (예: 010-1234-5678)'); inp.focus(); return; }
+    var k = wsKeyOf(x.r);
+    if (!wsSaveContacts(function (cur) { cur[k] = p; })) return;
+    WS.msg = { t: 'ok', h: '📞 <b>' + saEsc(x.r.name) + '</b> 학생 번호 ' + saEsc(p) + ' 저장했어요 · 다음 학생 칸으로 넘어갔어요' };
+    wsRefresh(i);
+}
+
+// ----- 전교생 줄 고치기 · 지우기 · 새 학생 추가 -----
+function wsEditStart(i) { if (wsRO()) return; var x = WS.rows[i]; if (!x) return; WS.edit = x.k; WS.msg = null; wsRefresh(); wsFocusEdit(); }
+function wsAddStart() {
+    if (wsRO()) { alert('지금은 과거 기록을 보는 중(보기 전용)이라 고칠 수 없어요.'); return; }
+    WS.edit = '__new__'; WS.f = 'all'; WS.q = ''; WS.msg = null; wsRender(); wsFocusEdit();
+    var w = document.getElementById('wsList'); if (w) w.scrollTop = 0;
+}
+function wsFocusEdit() { var el = document.querySelector('#wsList .ws-erow input'); if (el) el.focus(); }
+function wsEditCancel() { WS.edit = null; wsRefresh(); }
+function wsEditKey(e) { e.stopPropagation(); if (e.key === 'Enter') { e.preventDefault(); wsEditSave(); } else if (e.key === 'Escape') wsEditCancel(); }
+function wsEditSave() {
+    var v = function (id) { var el = document.getElementById(id); return el ? el.value.trim() : ''; };
+    var g = saNum(v('wsE_g')), c = saNum(v('wsE_c')), n = saNum(v('wsE_n')), name = v('wsE_name').replace(/\s/g, ''), praw = v('wsE_p'), p = wsNormPhone(praw);
+    if (!name) { alert('이름을 적어 주세요.'); return; }
+    if (!g || !c || !n) { if (!confirm('학년·반·번호 중 빈 칸이 있어요.\n그러면 방과후 학생과 연결되지 않을 수 있어요. 이대로 저장할까요?')) return; }
+    if (p && !wsPhoneOk(p)) { alert('전화번호를 다시 확인해 주세요. (예: 010-1234-5678)'); return; }
+    var oldK = WS.edit === '__new__' ? null : WS.edit, newK = saStudentKey(g, c, n, name), cur0 = saContacts();
+    if (newK !== oldK && (newK in cur0) && !confirm('「' + wsWho(g, c, n, name) + '」 학생이 이미 명단에 있어요 (' + (cur0[newK] || '번호 없음') + ').\n지금 적은 내용으로 바꿀까요?')) return;
+    var linked = wsLinkedMap(), wasR = oldK ? linked[oldK] : null, nowR = linked[newK];
+    if (!wsSaveContacts(function (cur) { if (oldK && oldK !== newK) delete cur[oldK]; cur[newK] = p; })) return;
+    WS.edit = null;
+    if (nowR) WS.msg = { t: 'ok', h: '✅ 저장했어요 · 방과후 <b>' + saEsc(nowR.name) + '</b> 학생과 연결됐어요 (상세창에 📞 번호가 보여요)' };
+    else if (wasR) WS.msg = { t: 'warn', h: '⚠️ 저장했어요 · 그런데 방과후 <b>' + saEsc(wasR.name) + '</b> 학생과 <b>연결이 끊겼어요</b>. 학년·반·번호·이름이 방과후 명단(' + saEsc(wsWho(saNum(wasR.grade), saNum(wasR.classNum), saNum(wasR.studentNum), wasR.name)) + ')과 같아야 연결돼요.' };
+    else WS.msg = { t: 'ok', h: '✅ 저장했어요 · 「' + saEsc(wsWho(g, c, n, name)) + '」 (방과후 수강 아동은 아니에요)' };
+    wsRefresh();
+}
+function wsDel(i) {
+    if (wsRO()) return;
+    var x = WS.rows[i]; if (!x || !x.k) return;
+    if (!confirm('「' + wsWho(x.g, x.c, x.n, x.name) + '」 학생을 전교생 명단에서 지울까요?' + (x.r ? '\n\n방과후 수강 아동이라 상세창의 📞 전화번호도 함께 사라져요.' : ''))) return;
+    if (!wsSaveContacts(function (cur) { delete cur[x.k]; })) return;
+    WS.msg = { t: 'ok', h: '🗑 「' + saEsc(wsWho(x.g, x.c, x.n, x.name)) + '」 학생을 명단에서 지웠어요' };
+    wsRefresh();
+}
+
+// ----- 창 그리기 (V22.7 위에 덧붙임) -----
+(function () {
+    var orig = window.wsRender;
+    window.wsRender = function () {
+        orig.apply(this, arguments);
+        var b = document.getElementById('wsBody'); if (!b) return;
+        var info = b.querySelector('.ws-info');
+        if (info) info.insertAdjacentHTML('beforeend', wsRO()
+            ? '<div class="ws-info2">🕰 지금은 과거 기록을 보는 중(보기 전용)이라 명단을 고칠 수 없어요.</div>'
+            : '<div class="ws-info2">✏️ <b>엑셀을 다시 올리지 않아도 돼요.</b> 표에서 바로 고칠 수 있어요 — 번호 없는 학생은 <b>방과후 아동 중 번호 없음</b>에서 칸에 번호를 넣고 <b>Enter</b> · 다른 줄은 오른쪽 <b>✏️</b> · 학생 상세창 맨 위 <b>📞 번호 넣기</b>에서도 돼요.'
+              + '<br><span class="muted">※ 나중에 명단 엑셀을 다시 올리면, 같은 학생(학년·반·번호·이름)의 번호는 엑셀에 있는 번호로 바뀌어요.</span></div>');
+        var act = b.querySelector('.ws-act');
+        if (act && !wsRO()) {
+            var lnk = act.querySelector('.ws-lnk');
+            var btn = '<button type="button" class="ws-b" id="wsAddBtn" onclick="wsAddStart()">➕ 학생 한 명 추가</button>';
+            if (lnk) lnk.insertAdjacentHTML('beforebegin', btn); else act.insertAdjacentHTML('beforeend', btn);
+        }
+        var list = document.getElementById('wsList');
+        if (list) list.insertAdjacentHTML('beforebegin', '<div id="wsMsg" class="ws-msg' + (WS.msg ? ' ' + WS.msg.t : '') + '"' + (WS.msg ? '' : ' style="display:none"') + '>' + (WS.msg ? WS.msg.h : '') + '</div>');
+    };
+    var origSetF = window.wsSetF;
+    window.wsSetF = function (f) { WS.edit = null; WS.msg = null; return origSetF.apply(this, arguments); };
+    var origOpen = window.wsOpen;
+    window.wsOpen = function () { WS.edit = null; WS.msg = null; return origOpen.apply(this, arguments); };
+    var origUp = window.wsUpload;
+    window.wsUpload = async function () { WS.edit = null; WS.msg = null; var o = await origUp.apply(this, arguments); wsRefreshDetail(); return o; };
+    var origClear = window.wsClear;
+    window.wsClear = function () { WS.edit = null; WS.msg = null; var o = origClear.apply(this, arguments); wsRefreshDetail(); return o; };
+})();
+
+window.wsRenderList = function () {
+    var el = document.getElementById('wsList'); if (!el) return;
+    var ro = wsRO(), d = wsList(), q = String(WS.q || '').replace(/\s/g, ''), rows, c = saContacts();
+    if (WS.f === 'miss') {
+        var linked = wsLinkedMap();
+        rows = db.filter(function (r) { return !c[wsKeyOf(r)]; })
+            .map(function (r) { return { k: wsKeyOf(r), g: saNum(r.grade), c: saNum(r.classNum), n: saNum(r.studentNum), name: String(r.name || ''), p: '', r: r, miss: true, inList: (wsKeyOf(r) in c) }; })
+            .sort(function (a, b) { return (a.g - b.g) || (a.c - b.c) || (a.n - b.n); });
+        rows.forEach(function (x) { x.cands = wsCands(x.r, c, linked); });
+    } else rows = d.list.filter(function (x) { return WS.f === 'all' || x.r; });
+    if (q) rows = rows.filter(function (x) { return x.name.replace(/\s/g, '').indexOf(q) >= 0; });
+    var lim = 500, more = rows.length > lim;
+    rows = rows.slice(0, lim); WS.rows = rows;
+    var adding = WS.edit === '__new__' && !ro && WS.f !== 'miss';
+    if (!rows.length && !adding) { el.innerHTML = '<div class="ws-empty">' + (d.list.length || WS.f === 'miss' ? (WS.f === 'miss' && !q ? '🎉 방과후 아동 모두 전화번호가 있어요.' : '해당하는 학생이 없어요.') : '아직 올린 명단이 없어요. 위의 <b>📤 명단 엑셀 올리기</b>를 누르거나 <b>➕ 학생 한 명 추가</b>로 직접 넣어 주세요.') + '</div>'; return; }
+    var editRow = function (x) {
+        var k = 'wsEditKey';
+        var inp = function (id, val, cls, ph, type) { return '<input id="' + id + '" class="ws-ein ' + cls + '" type="' + (type || 'text') + '" value="' + saEsc(val) + '" placeholder="' + ph + '" onkeydown="' + k + '(event)">'; };
+        return '<tr class="ws-erow"><td>' + inp('wsE_g', x ? (x.g || '') : '', 'num', '학년', 'number') + '</td><td>' + inp('wsE_c', x ? (x.c || '') : '', 'num', '반', 'number') + '</td><td>' + inp('wsE_n', x ? (x.n || '') : '', 'num', '번호', 'number') + '</td>'
+            + '<td>' + inp('wsE_name', x ? x.name : '', 'nm', '이름') + '</td><td>' + inp('wsE_p', x ? (x.p || '') : '', 'tel', '010-0000-0000', 'tel') + '</td>'
+            + '<td>' + (x && x.r ? '<span class="as">수강</span>' : '') + '</td>'
+            + '<td class="ws-mg"><button type="button" class="ws-mini pri" onclick="wsEditSave()">저장</button><button type="button" class="ws-mini" onclick="wsEditCancel()">취소</button></td></tr>';
+    };
+    var html = '<table class="ws-tbl"><thead><tr><th>학년</th><th>반</th><th>번호</th><th>이름</th><th>연락처</th><th>방과후</th>' + (ro ? '' : '<th>' + (WS.f === 'miss' ? '' : '고치기') + '</th>') + '</tr></thead><tbody>';
+    if (adding) html += editRow(null);
+    rows.forEach(function (x, i) {
+        if (!ro && WS.f !== 'miss' && WS.edit === x.k) { html += editRow(x); return; }
+        var nm = x.r ? '<a onclick="wsClose(); showDetailModal(\'' + x.r.id + '\')">' + saEsc(x.name) + '</a>' : saEsc(x.name);
+        var tel;
+        if (x.miss && !ro) tel = '<span class="ws-pin-box"><input type="tel" class="ws-pin" data-i="' + i + '" placeholder="번호 넣고 Enter" onkeydown="event.stopPropagation(); if(event.key===\'Enter\'){event.preventDefault(); wsPinSave(' + i + ');}"><button type="button" class="ws-mini pri" onclick="wsPinSave(' + i + ')">저장</button></span>';
+        else tel = x.p ? '<span class="tel" onclick="wsCopy(\'' + saEsc(x.p) + '\')" title="누르면 복사">' + saEsc(x.p) + '</span>' : '<span class="muted">없음</span>';
+        html += '<tr' + (x.cands && x.cands.length ? ' class="has-sug"' : '') + '><td>' + (x.g || '-') + '</td><td>' + (x.c || '-') + '</td><td>' + (x.n || '-') + '</td><td class="nm">' + nm + '</td><td>' + tel + '</td>'
+            + '<td>' + (x.r ? '<span class="as">수강</span>' : '') + '</td>'
+            + (ro ? '' : '<td class="ws-mg">' + (x.miss ? '' : '<button type="button" class="ws-ico" title="고치기" onclick="wsEditStart(' + i + ')">✏️</button><button type="button" class="ws-ico del" title="명단에서 지우기" onclick="wsDel(' + i + ')">🗑</button>') + '</td>')
+            + '</tr>';
+        if (x.cands && x.cands.length) {
+            html += '<tr class="ws-sug"><td colspan="' + (ro ? 6 : 7) + '">' + x.cands.map(function (cd, j) {
+                return '<div class="ws-sug-i">🔎 전교생 명단에 비슷한 학생: <b>' + saEsc(wsWho(cd.g, cd.c, cd.n, cd.name)) + '</b> · ' + saEsc(cd.p) + ' <span class="why">' + cd.why + '</span>'
+                    + (ro ? '' : ' <button type="button" class="ws-mini gold" onclick="wsLinkCand(' + i + ',' + j + ')" title="전교생 명단의 학년·반·번호·이름을 방과후 명단과 같게 고쳐서 연결해요">이 학생으로 연결</button>') + '</div>';
+            }).join('') + '</td></tr>';
+        }
+    });
+    html += '</tbody></table>' + (more ? '<div class="ws-empty">앞의 ' + lim + '명만 보여요. 이름으로 검색해 주세요.</div>' : '');
+    el.innerHTML = html;
+};
+
+
+// ===== V23.1 담은 환불 [전체 적용]: 학생마다 뜨던 확인창 대신 '적용 전 확인' 창 한 번 =====
+// 예전: 기존 환불이 있거나 중간부터 지원 학생이면 학생마다 confirm → 몇 번 눌러야 끝날지 모르고, 몇 분기 몇 차 환불이 있는지 안 보였음
+// 지금: 확인할 건만 한 표로 모아 '이미 들어간 환불(차·금액·날짜·사유)'과 '이번 환불'을 나란히 보여 주고, 체크한 건만 한 번에 적용
+//       체크를 푼 건은 담은 목록에 그대로 남김. 금액 계산·적용 방법은 예전과 똑같음 (확인 방법만 바뀜)
+function rfxMonthTxt(m) { return m === 'pre' ? '수강전취소' : (m ? m + '차' : '차 미지정'); }
+function rfxMonthKey(m) { return m === 'pre' ? 0 : (Number(m) || 99); }
+// 이 과목에 이미 들어간 환불 (refundLog 기준, 목록에 없는 예전 금액은 '차 미지정'으로)
+function rfxExisting(s) {
+    var logs = (s && s.refundLog) || [], out = [];
+    logs.forEach(function (l) {
+        var tot = toNum(l.amount) + toNum(l.gy) + toNum(l.j);
+        if (tot <= 0) return;
+        out.push({ month: l.month || '', tot: tot, su: toNum(l.amount), gy: toNum(l.gy), j: toNum(l.j), sessions: toNum(l.sessions), date: l.date || '', reason: l.reason || '' });
+    });
+    var sum = function (k) { return logs.reduce(function (t, l) { return t + toNum(l[k]); }, 0); };
+    var restSu = Math.max(0, toNum(s && s.rSu) - sum('amount')), restGy = Math.max(0, toNum(s && s.rGy) - sum('gy')), restJ = Math.max(0, toNum(s && s.rJ) - sum('j'));
+    if (restSu + restGy + restJ > 0) out.push({ month: '', tot: restSu + restGy + restJ, su: restSu, gy: restGy, j: restJ, sessions: 0, date: '', reason: '예전 버전에서 넣은 환불' });
+    out.sort(function (a, b) { return rfxMonthKey(a.month) - rfxMonthKey(b.month); });
+    return out;
+}
+// 짧은 글: '1차 12,000원 · 수강전취소 30,000원'
+function rfxExistShort(s) {
+    if (!s) return '';
+    var ex = rfxExisting(s); if (!ex.length) return '';
+    var by = {}, order = [];
+    ex.forEach(function (e) { var k = rfxMonthTxt(e.month); if (!(k in by)) { by[k] = 0; order.push(k); } by[k] += e.tot; });
+    return order.map(function (k) { return k + ' ' + formatMoney(by[k]); }).join(' · ');
+}
+function rfxSubOf(item) { var r = db.find(function (x) { return x.id == item.studentId; }); return (r && r['q' + item.q] && r['q' + item.q].subs && r['q' + item.q].subs[item.sIdx]) || null; }
+function rfxEsc(v) { return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+function rfxDate(d) { var m = String(d || '').match(/^\d{4}-(\d{2})-(\d{2})/); return m ? Number(m[1]) + '/' + Number(m[2]) : ''; }
+
+var RFX = null; // { list: [...], held: [] }
+(function () {
+    var inner = window.applyRefundCart;
+    window.applyRefundCart = function () {
+        if (!refundCart.length) return inner.apply(this, arguments);
+        var locked = function (it) { return typeof qcIsLocked === 'function' && qcIsLocked(Number(it.q)); };
+        var list = [], seen = {};
+        refundCart.forEach(function (item, idx) {
+            if (locked(item)) return;
+            var r = db.find(function (x) { return x.id == item.studentId; });
+            var s = r && r['q' + item.q] && r['q' + item.q].subs && r['q' + item.q].subs[item.sIdx];
+            if (!r || !s) return;
+            var p = computeSessionRefund(item.studentId, item.q, item.sIdx, item.sessionCount);
+            if (!p || !p.ok) return; // 총 차시 없음 → 예전처럼 적용 안 됨으로 셈
+            var ex = rfxExisting(s), gy = toNum(item.gy), j = toNum(item.j), now = p.amount + gy + j;
+            var sig = item.studentId + '|' + item.q + '|' + item.sIdx + '|' + item.month + '|' + toNum(item.sessionCount) + '|' + gy + '|' + j;
+            var same = ex.filter(function (e) { return String(e.month) === String(item.month) && e.month !== ''; });
+            var exact = same.some(function (e) { return e.su === p.amount && e.gy === gy && e.j === j; });
+            var cartDup = !!seen[sig]; seen[sig] = 1;
+            var kind = '', tags = [];
+            if (exact) { kind = 'dup'; tags.push(['r', '⚠️ 똑같은 ' + rfxMonthTxt(item.month) + ' 환불이 이미 있어요 · 두 번 담은 건 아닌지 확인']); }
+            else if (cartDup) { kind = 'dup'; tags.push(['r', '⚠️ 담은 목록에 똑같은 환불이 한 번 더 있어요']); }
+            else if (same.length) { kind = 'same'; tags.push(['o', '같은 ' + rfxMonthTxt(item.month) + '에 환불이 이미 있어요 · 추가 환불이 맞는지 확인']); }
+            else if (ex.length) { kind = 'new'; tags.push(['g', '다른 차 환불이에요 · 새 환불']); }
+            if (p.hasSessionRatio) tags.push(['b', '🍼 중간부터 지원 학생 · 지원 시작 전 수익자 금액은 맨 마지막에 환불돼요']);
+            if (!tags.length) return; // 확인할 것 없음 → 바로 적용
+            list.push({ idx: idx, item: item, r: r, s: s, ex: ex, now: now, su: p.amount, gy: gy, j: j, kind: kind, tags: tags, on: kind !== 'dup' });
+        });
+        if (!list.length) return inner.apply(this, arguments);
+        RFX = { list: list };
+        rfxOpen();
+    };
+    // 창에서 [적용]을 누르면: 체크 푼 건은 빼 두었다가 적용 뒤 담은 목록에 다시 넣음
+    window.rfxApply = function () {
+        if (!RFX) return;
+        var heldIdx = {}; RFX.list.forEach(function (x) { if (!x.on) heldIdx[x.idx] = 1; });
+        var held = refundCart.filter(function (it, i) { return heldIdx[i]; });
+        rfxClose();
+        window._rfHeld = held.length;
+        refundCart = refundCart.filter(function (it, i) { return !heldIdx[i]; });
+        try {
+            if (refundCart.length) inner.apply(this, []);
+            else alert('적용한 환불이 없어요. 체크를 푼 ' + held.length + '건은 담은 목록에 남겨 뒀어요.');
+        } finally {
+            refundCart = held.concat(refundCart); window._rfHeld = 0; RFX = null;
+            try { if (typeof renderRefundCartTable === 'function') renderRefundCartTable(); } catch (e) {}
+            try { if (typeof rfRefresh === 'function') rfRefresh(); } catch (e) {}
+        }
+    };
+})();
+
+function rfxOpen() {
+    var ov = document.getElementById('rfxOverlay');
+    if (!ov) {
+        ov = document.createElement('div'); ov.id = 'rfxOverlay';
+        ov.addEventListener('mousedown', function (e) { if (e.target === ov) rfxClose(); });
+        document.body.appendChild(ov);
+    }
+    ov.style.display = 'flex'; rfxRender();
+}
+function rfxClose() { var ov = document.getElementById('rfxOverlay'); if (ov) ov.style.display = 'none'; }
+function rfxToggle(i, on) { if (!RFX || !RFX.list[i]) return; RFX.list[i].on = !!on; rfxRender(); }
+function rfxAll(on) { if (!RFX) return; RFX.list.forEach(function (x) { x.on = !!on; }); rfxRender(); }
+function rfxRender() {
+    var ov = document.getElementById('rfxOverlay'); if (!ov || !RFX) return;
+    var L = RFX.list, total = refundCart.length;
+    var lockedN = refundCart.filter(function (it) { return typeof qcIsLocked === 'function' && qcIsLocked(Number(it.q)); }).length;
+    var on = L.filter(function (x) { return x.on; }).length, off = L.length - on, direct = total - L.length - lockedN;
+    var nDup = L.filter(function (x) { return x.kind === 'dup'; }).length, nSame = L.filter(function (x) { return x.kind === 'same'; }).length, nNew = L.filter(function (x) { return x.kind === 'new'; }).length;
+    var rows = L.map(function (x, i) {
+        var r = x.r, it = x.item;
+        var exHtml = x.ex.length ? x.ex.map(function (e) {
+            var hit = e.month !== '' && String(e.month) === String(it.month);
+            return '<div class="rfx-ex' + (hit ? ' hit' : '') + '"><b>' + rfxMonthTxt(e.month) + '</b> ' + formatMoney(e.tot)
+                + (e.sessions ? ' <span class="m">(' + e.sessions + '차시)</span>' : '')
+                + (e.date ? ' <span class="m">· ' + rfxDate(e.date) + ' 적용</span>' : '')
+                + (e.reason ? ' <span class="m">· ' + rfxEsc(e.reason) + '</span>' : '') + '</div>';
+        }).join('') : '<span class="m">없음</span>';
+        var nowHtml = '<div class="rfx-now"><b>' + rfxMonthTxt(it.month) + '</b> ' + formatMoney(x.now) + '</div>'
+            + '<div class="m">' + (toNum(it.sessionCount) ? it.sessionCount + '차시 ' + formatMoney(x.su) : '') + (x.gy ? ' · 교재비 ' + formatMoney(x.gy) : '') + (x.j ? ' · 재료비 ' + formatMoney(x.j) : '') + '</div>'
+            + (it.reason ? '<div class="m">사유: ' + rfxEsc(it.reason) + '</div>' : '');
+        var tags = x.tags.map(function (t) { return '<div class="rfx-tag ' + t[0] + '">' + t[1] + '</div>'; }).join('');
+        return '<tr class="' + (x.on ? '' : 'off ') + 'k-' + (x.kind || 'b') + '" onclick="if(event.target.tagName!==\'INPUT\')rfxToggle(' + i + ',' + (!x.on) + ')">'
+            + '<td class="c"><input type="checkbox" ' + (x.on ? 'checked' : '') + ' onchange="rfxToggle(' + i + ', this.checked)"></td>'
+            + '<td><div class="nm">' + rfxEsc(r.name) + '</div><div class="m">' + r.grade + '-' + r.classNum + '-' + (r.studentNum || '') + '</div></td>'
+            + '<td><div class="nm">' + it.q + '분기</div><div class="m">' + rfxEsc(it.subjectName || x.s.name) + '</div></td>'
+            + '<td>' + exHtml + '</td><td>' + nowHtml + '</td><td>' + tags + '</td></tr>';
+    }).join('');
+    ov.innerHTML = '<div class="rfx-box"><div class="rfx-hd"><div><div class="rfx-t">담은 환불 ' + total + '건 · 적용 전 확인</div>'
+        + '<div class="rfx-s">이미 환불이 있거나 확인이 필요한 학생만 모았어요 · 체크한 건만 적용되고, 체크를 푼 건은 담은 목록에 남아요</div></div>'
+        + '<button type="button" class="rfx-x" onclick="rfxClose()" title="닫기">✕</button></div>'
+        + '<div class="rfx-bd">'
+        + '<div class="rfx-sum">'
+        + (direct > 0 ? '<span class="chip g">✅ 확인 없이 바로 적용 <b>' + direct + '</b>건</span>' : '')
+        + '<span class="chip o">🔎 확인할 건 <b>' + L.length + '</b>건</span>'
+        + (nDup ? '<span class="chip r">⚠️ 똑같은 환불 ' + nDup + '</span>' : '')
+        + (nSame ? '<span class="chip o2">같은 차 추가 ' + nSame + '</span>' : '')
+        + (nNew ? '<span class="chip g2">다른 차 새 환불 ' + nNew + '</span>' : '')
+        + (lockedN ? '<span class="chip k">🔒 마감 분기 ' + lockedN + '건 (따로 물어봐요)</span>' : '')
+        + '<span class="sp"></span><button type="button" class="rfx-lnk" onclick="rfxAll(true)">모두 체크</button><button type="button" class="rfx-lnk" onclick="rfxAll(false)">모두 풀기</button></div>'
+        + '<div class="rfx-tw"><table class="rfx-tbl"><thead><tr><th>적용</th><th>학생</th><th>분기 · 과목</th><th>이미 들어간 환불</th><th>이번에 담은 환불</th><th>확인할 점</th></tr></thead><tbody>' + rows + '</tbody></table></div>'
+        + (nDup ? '<div class="rfx-note">💡 <b>똑같은 환불</b>(같은 차·같은 금액)은 두 번 담았을 수 있어서 처음에 체크를 풀어 뒀어요. 정말 한 번 더 환불하는 거라면 체크해 주세요.</div>' : '')
+        + '</div><div class="rfx-ft"><span>적용 <b>' + (direct + on) + '</b>건' + (off ? ' · 담은 목록에 남김 <b>' + off + '</b>건' : '') + '</span>'
+        + '<button type="button" class="rfx-b" onclick="rfxClose()">취소 (적용 안 함)</button>'
+        + '<button type="button" class="rfx-b pri" onclick="rfxApply()"' + (direct + on + lockedN ? '' : ' disabled') + '>' + (direct + on) + '건 적용</button></div></div>';
+}
+document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { var ov = document.getElementById('rfxOverlay'); if (ov && ov.style.display === 'flex') rfxClose(); } });
 
 </script>
 </body>
