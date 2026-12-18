@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>방과후 지원금 돌보미 V24.9</title>
+    <title>방과후 지원금 돌보미 V25.0</title>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap">
    <script>/* 아이콘 도구 lucide 1.67.0 — V23.3: 프로그램이 쓰는 아이콘 6개만 남김 (달력·필터·현황·달·해·안내). 그리는 부분은 원본 그대로.
    새 아이콘(data-lucide="이름")을 쓰려면 lucide 1.67.0에서 그 모양을 아래 I_ 목록과 Tw에 더해야 보임 */
@@ -1975,6 +1975,10 @@ body.dark-mode #ntfFreeLimitGroup { background: #431407 !important; border-color
 body.dark-mode #ntfFreeLimitGroup label { color: #fdba74 !important; }
 body.dark-mode #ntfFreeLimitHelp { color: #d6d3d1 !important; }
 body.dark-mode #neisTransferModal button[onclick="closeNeisTransferModal()"] { background: #334155 !important; color: #e2e8f0 !important; border-color: #475569 !important; }
+/* ===== [V25.0] 학생 입력 창 지원 총액 칸 다크 모드 ===== */
+body.dark-mode #freeLimitGroup > div { background: #431407 !important; border-color: #9a3412 !important; color: #e2e8f0; }
+body.dark-mode #freeLimitGroup label { color: #fdba74 !important; }
+body.dark-mode #fFreeLimitHelp { color: #d6d3d1 !important; }
 /* ===== [v22.3] 분기 마감 ===== */
 #qcOverlay { position: fixed; inset: 0; background: rgba(15, 23, 42, .55); display: none; align-items: center; justify-content: center; z-index: 100030; padding: 16px; }
 #qcOverlay .qc-box { background: #fff; color: #1e293b; border-radius: 14px; width: 520px; max-width: 100%; max-height: calc(100vh - 32px); display: flex; flex-direction: column; box-shadow: 0 20px 50px rgba(0,0,0,.3); overflow: hidden; }
@@ -2998,7 +3002,7 @@ body.dark-mode .sa-ct-cnt.on { color: #86efac; }
     <!-- ✨ [v21.3] 위쪽 남색 메뉴 : 예전 왼쪽 메뉴의 버튼을 모두 여기로 옮김 (버튼 이름·기능 그대로) -->
     <div class="tm-bar">
         <div class="brand tm-brand">
-            <div class="brand-top"><span class="brand-version">V24.9</span><span id="dataYearBadge" title="지금 명단이 몇 학년도 자료인지 표시합니다. 금액은 이 학년도 설정으로 계산돼요."></span></div>
+            <div class="brand-top"><span class="brand-version">V25.0</span><span id="dataYearBadge" title="지금 명단이 몇 학년도 자료인지 표시합니다. 금액은 이 학년도 설정으로 계산돼요."></span></div>
             <div class="brand-title">방과후 지원금 돌보미</div>
         </div>
         <nav class="tm-menu tabs">
@@ -3517,12 +3521,12 @@ body.dark-mode .sa-ct-cnt.on { color: #86efac; }
                     <span class="desc-text" id="freeDesc">연 60만원. 3학년의 경우 초3지원금 소진 후 적용됨.</span>
                 </div>
 
-                <!-- [신규 추가] 자유수강권 총 한도 입력 박스 (fFree + 전입/전출 체크 시에만 표시) -->
+                <!-- [신규 추가] 자유수강권 지원 총액 입력 박스 (fFree + 전입/전출 체크 또는 육아기근로단축일 때 표시) -->
                 <div class="form-group" id="freeLimitGroup" style="display:none; flex:1; min-width:280px; margin:0;">
                     <div style="background:#fff7ed; border:1px solid #fed7aa; border-radius:6px; padding:8px;">
-                        <label style="font-size:12px; color:#9a3412; font-weight:700; display:block; margin-bottom:4px;">🚌 자유수강권 총 한도 (전학생 등 예외 시에만 수정)</label>
+                        <label style="font-size:12px; color:#9a3412; font-weight:700; display:block; margin-bottom:4px;">💰 자유수강권 지원 총액 (전입·전출, 육아기근로시간단축 학생만 수정)</label>
                         <input type="text" id="fFreeLimit" value="600,000" oninput="this.value=this.value.replace(/[^0-9]/g,'').replace(/\B(?=(\d{3})+(?!\d))/g,',')" style="width:140px; padding:6px; border:1px solid #f97316; border-radius:4px; font-size:13px;"> 원
-                        <div style="font-size:11px; color:#9ca3af; margin-top:2px;">타 학교에서 이미 사용한 금액이 있다면, 남은 금액만큼으로 줄여서 입력하세요.</div>
+                        <div id="fFreeLimitHelp" style="font-size:11px; color:#78716c; margin-top:4px; line-height:1.5;">타 학교에서 이미 사용한 금액이 있다면, 남은 금액만큼으로 줄여서 입력하세요.</div>
                     </div>
                 </div>
             </div>
@@ -9696,6 +9700,16 @@ function toggleStatusPanel() {
             // ✨ 자유수강권 총 한도 입력칸은 전입/전출 체크 시, 또는 육아기근로단축 학생일 때 보이게
             let isTransfer = document.getElementById('fTransferIn').checked || document.getElementById('fTransferOut').checked;
             document.getElementById('freeLimitGroup').style.display = (isFree && (isTransfer || tier === '육아기근로단축')) ? 'block' : 'none';
+            { // ✨ [V25.0] 지원 총액 도움말: 육아기·전입·전출에 맞게
+                const hp = document.getElementById('fFreeLimitHelp');
+                if (hp) {
+                    const t = [];
+                    if (tier === '육아기근로단축') t.push('🍼 육아기근로시간단축 학생이에요. 지원 마감일까지 쓴 금액만큼으로 줄여서 적어 주세요.');
+                    if (isTransfer) t.push('🚏 다른 학교에서 이미 쓴 금액이 있으면, 남은 금액만큼으로 줄여서 적어 주세요.');
+                    t.push('바꾼 금액은 프로그램 전체 계산에 바로 들어가요. (기본 ' + getFreeAllowanceDefault().toLocaleString() + '원)');
+                    hp.innerHTML = t.join('<br>');
+                }
+            }
         }
         function toggleTransferIn() {
             document.getElementById('transferInGroup').style.display = document.getElementById('fTransferIn').checked ? 'block' : 'none';
@@ -14217,7 +14231,7 @@ function updateG3LimitTotal() {
                         const metaWs = wb.addWorksheet('_meta');
                         metaWs.state = 'veryHidden';
                         metaWs.getCell('A1').value = 'edusync_meta';
-                        metaWs.getCell('B1').value = JSON.stringify({ dataYear: bkYear, maxQuarter: maxQuarter, yearly: yearlySettings[bkYear] || getYearSetting(bkYear), version: 'V24.9', layout: 'v2', qclose: (typeof qcExport === 'function') ? qcExport(bkYear) : null });
+                        metaWs.getCell('B1').value = JSON.stringify({ dataYear: bkYear, maxQuarter: maxQuarter, yearly: yearlySettings[bkYear] || getYearSetting(bkYear), version: 'V25.0', layout: 'v2', qclose: (typeof qcExport === 'function') ? qcExport(bkYear) : null });
                     } catch (e) {}
                     const buffer = await wb.xlsx.writeBuffer();
                     saveAs(new Blob([buffer]), `방과후세로형정산백업_${bkYear}학년도_${todayLocal()}.xlsx`);
