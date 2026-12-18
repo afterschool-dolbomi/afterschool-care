@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>방과후 지원금 돌보미 V24.5</title>
+    <title>방과후 지원금 돌보미 V24.9</title>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap">
    <script>/* 아이콘 도구 lucide 1.67.0 — V23.3: 프로그램이 쓰는 아이콘 6개만 남김 (달력·필터·현황·달·해·안내). 그리는 부분은 원본 그대로.
    새 아이콘(data-lucide="이름")을 쓰려면 lucide 1.67.0에서 그 모양을 아래 I_ 목록과 Tw에 더해야 보임 */
@@ -1944,6 +1944,37 @@ body.dark-mode .neis-link.warn { background: #431407; color: #fed7aa; border-col
 body.dark-mode .neis-link button, body.dark-mode .uw-link-btn, body.dark-mode .f-neis-link { background: #4c1d95; color: #ede9fe; border-color: #7c3aed; }
 body.dark-mode .neis-link.ok button { background: #334155; color: #e2e8f0; border-color: #64748b; }
 
+/* ===== [V24.6] 확인할 일 두 번째 버튼 (없어요 / 이대로 둘게요) ===== */
+.hd-go-col { display: flex; flex-direction: column; align-items: stretch; gap: 3px; flex-shrink: 0; }
+.hd-go2 { color: #64748b; font-weight: 700; font-size: 11px; padding: 2px 8px; }
+body.dark-mode .hd-go2 { color: #cbd5e1; }
+
+/* ===== [V24.7] 자유수강자 명단 표: 지원금 총액 칸 ===== */
+td.neis-lim { white-space: nowrap; text-align: center; }
+td.neis-lim .v { font-weight: 800; color: #334155; }
+td.neis-lim.chg .v { color: #7c3aed; }
+td.neis-lim .s { font-size: 11px; color: #64748b; margin-top: 1px; }
+td.neis-lim.off { color: #94a3b8; }
+.neis-lim-btn { margin-top: 4px; font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 5px; cursor: pointer; border: 1px solid #c4b5fd; background: #f5f3ff; color: #6d28d9; }
+.neis-lim-btn.ok { background: #7c3aed; color: #fff; border-color: #7c3aed; }
+.neis-lim-row { display: flex; gap: 4px; justify-content: center; }
+.neis-lim-in { width: 96px; padding: 4px 6px; border: 2px solid #a78bfa; border-radius: 5px; font-size: 13px; font-weight: 700; text-align: right; }
+
+/* ===== [V24.8] 전출입/지원총액변경 창 ===== */
+.ntf-hint { font-size: 12px; color: #475569; background: #f1f5f9; border: 1px solid #e2e8f0; border-radius: 6px; padding: 6px 8px; margin-bottom: 12px; line-height: 1.5; word-break: keep-all; }
+.ntf-off { font-size: 12px; color: #64748b; background: #f8fafc; border: 1px dashed #cbd5e1; border-radius: 6px; padding: 8px; margin-bottom: 16px; line-height: 1.5; word-break: keep-all; }
+body.dark-mode .ntf-hint { background: #1e293b; border-color: #334155; color: #cbd5e1; }
+body.dark-mode .ntf-off { background: #0f172a; border-color: #475569; color: #94a3b8; }
+body.dark-mode #neisTransferModal > div { background: #1e293b !important; color: #e2e8f0; }
+body.dark-mode #neisTransferModal #ntfName { color: #94a3b8 !important; }
+body.dark-mode #ntfInGroup { background: #083344 !important; border-color: #155e75 !important; }
+body.dark-mode #ntfOutGroup { background: #450a0a !important; border-color: #7f1d1d !important; }
+body.dark-mode #ntfInGroup label { color: #67e8f9 !important; }
+body.dark-mode #ntfOutGroup label { color: #fca5a5 !important; }
+body.dark-mode #ntfFreeLimitGroup { background: #431407 !important; border-color: #9a3412 !important; }
+body.dark-mode #ntfFreeLimitGroup label { color: #fdba74 !important; }
+body.dark-mode #ntfFreeLimitHelp { color: #d6d3d1 !important; }
+body.dark-mode #neisTransferModal button[onclick="closeNeisTransferModal()"] { background: #334155 !important; color: #e2e8f0 !important; border-color: #475569 !important; }
 /* ===== [v22.3] 분기 마감 ===== */
 #qcOverlay { position: fixed; inset: 0; background: rgba(15, 23, 42, .55); display: none; align-items: center; justify-content: center; z-index: 100030; padding: 16px; }
 #qcOverlay .qc-box { background: #fff; color: #1e293b; border-radius: 14px; width: 520px; max-width: 100%; max-height: calc(100vh - 32px); display: flex; flex-direction: column; box-shadow: 0 20px 50px rgba(0,0,0,.3); overflow: hidden; }
@@ -2374,8 +2405,9 @@ body.dark-mode .sa-ct-cnt.on { color: #86efac; }
 
     <div id="neisTransferModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.6); z-index:99998; align-items:center; justify-content:center;">
         <div style="background:white; border-radius:16px; padding:24px; width:90%; max-width:340px; box-shadow:0 20px 25px -5px rgba(0,0,0,0.2);">
-            <div style="font-weight:800; font-size:16px; margin-bottom:6px; color:var(--text-dark);">🚌 전입/전출 관리</div>
-            <div id="ntfName" style="font-size:13px; color:#6b7280; margin-bottom:14px;"></div>
+            <div style="font-weight:800; font-size:16px; margin-bottom:6px; color:var(--text-dark);">🚌 전출입 / 지원 총액 변경</div>
+            <div id="ntfName" style="font-size:13px; color:#6b7280; margin-bottom:8px;"></div>
+            <div class="ntf-hint">전입·전출한 학생, <b>육아기근로시간단축</b> 학생의 자유수강권 지원 총액을 여기서 바꿔요.</div>
 
             <label style="display:flex; align-items:center; gap:6px; font-weight:700; color:#0891b2; margin-bottom:6px;">
                 <input type="checkbox" id="ntf_in" onchange="toggleNtfInGroup(); resetNtfFreeLimitIfNone();"> 🚏 전입
@@ -2402,10 +2434,11 @@ body.dark-mode .sa-ct-cnt.on { color: #86efac; }
             </div>
 
             <div id="ntfFreeLimitGroup" style="margin-bottom:16px; background:#fff7ed; border:1px solid #fed7aa; border-radius:6px; padding:8px;">
-                <label style="font-size:12px; color:#9a3412; font-weight:700; display:block; margin-bottom:4px;">🚌 자유수강권 총 한도 (전학생 등 예외 시에만 수정)</label>
+                <label style="font-size:12px; color:#9a3412; font-weight:700; display:block; margin-bottom:4px;">💰 자유수강권 지원 총액</label>
                 <input type="text" id="ntf_freeLimit" value="600,000" oninput="this.value=this.value.replace(/[^0-9]/g,'').replace(/\B(?=(\d{3})+(?!\d))/g,',')" style="width:140px; padding:6px; border:1px solid #f97316; border-radius:4px; font-size:13px;"> 원
-                <div style="font-size:11px; color:#9ca3af; margin-top:2px;">타 학교에서 이미 사용한 금액이 있다면, 남은 금액만큼으로 줄여서 입력하세요. 이 금액은 프로그램 전체 계산에 바로 반영됩니다.</div>
+                <div id="ntfFreeLimitHelp" style="font-size:11px; color:#78716c; margin-top:4px; line-height:1.5;"></div>
             </div>
+            <div id="ntfFreeLimitOff" class="ntf-off">전입이나 전출을 체크하면 지원 총액을 바꿀 수 있어요.<br>(육아기근로시간단축 학생은 언제든 바꿀 수 있어요)</div>
             <div id="ntfResetToast" style="display:none; margin-bottom:12px; padding:8px 12px; background:#334155; color:#fff; font-size:12px; font-weight:600; border-radius:6px; opacity:0; transition:opacity 0.3s;"></div>
 
             <div style="display:flex; gap:8px;">
@@ -2965,7 +2998,7 @@ body.dark-mode .sa-ct-cnt.on { color: #86efac; }
     <!-- ✨ [v21.3] 위쪽 남색 메뉴 : 예전 왼쪽 메뉴의 버튼을 모두 여기로 옮김 (버튼 이름·기능 그대로) -->
     <div class="tm-bar">
         <div class="brand tm-brand">
-            <div class="brand-top"><span class="brand-version">V24.5</span><span id="dataYearBadge" title="지금 명단이 몇 학년도 자료인지 표시합니다. 금액은 이 학년도 설정으로 계산돼요."></span></div>
+            <div class="brand-top"><span class="brand-version">V24.9</span><span id="dataYearBadge" title="지금 명단이 몇 학년도 자료인지 표시합니다. 금액은 이 학년도 설정으로 계산돼요."></span></div>
             <div class="brand-title">방과후 지원금 돌보미</div>
         </div>
         <nav class="tm-menu tabs">
@@ -3769,7 +3802,7 @@ body.dark-mode .sa-ct-cnt.on { color: #86efac; }
 
            <!-- 🎓 자유수강자 명단 관리 (NEIS 수혜수급자) -->
     <div class="slide-panel-overlay" id="neisOverlay" onclick="closeNeisModal()" style="z-index: 2500;"></div>
-    <div class="detail-modal subject" id="neisModal" style="width: 1000px; max-height: 85vh; z-index: 2501; max-width: 95vw;">
+    <div class="detail-modal subject" id="neisModal" style="width: 1120px; max-height: 85vh; z-index: 2501; max-width: 95vw;">
         <div class="detail-header" style="background: #8b5cf6;">
             <h3 style="font-size:16px;">🎓 자유수강자 명단 관리 (NEIS 수혜수급자)</h3>
             <button class="close-btn" onclick="closeNeisModal()">&times;</button>
@@ -3833,12 +3866,12 @@ body.dark-mode .sa-ct-cnt.on { color: #86efac; }
                     <thead style="background:#f3f4f6; position: sticky; top: 0; z-index: 10;">
                         <tr>
                             <th>No.</th><th>학년</th><th>반</th><th>번호</th><th>학생명</th>
-                           <th>방과후</th><th>가구자격</th><th>신청일자<br><span style="font-size:11px; color:#9ca3af; font-weight:400;">(육아기시작일)</span></th><th>심사완료일자<br><span style="font-size:11px; color:#9ca3af; font-weight:400;">(육아기마감일)</span></th>
+                           <th>방과후</th><th>가구자격</th><th>지원금 총액<br><span style="font-size:11px; color:#9ca3af; font-weight:400;">(자유수강)</span></th><th>신청일자<br><span style="font-size:11px; color:#9ca3af; font-weight:400;">(육아기시작일)</span></th><th>심사완료일자<br><span style="font-size:11px; color:#9ca3af; font-weight:400;">(육아기마감일)</span></th>
                             <th>관리</th>
                         </tr>
                     </thead>
                     <tbody id="neisListBody">
-                        <tr><td colspan="10" style="padding:30px; color:#9ca3af;">업로드된 명단이 없습니다.</td></tr>
+                        <tr><td colspan="11" style="padding:30px; color:#9ca3af;">업로드된 명단이 없습니다.</td></tr>
                     </tbody>
                 </table>
             </div>
@@ -13870,9 +13903,58 @@ function updateG3LimitTotal() {
         }
         // 자유수강자 관리(NEIS) 명단에서 이 학생 찾기 (학번 같고 이름도 같아야 함, 통보X·특수반·명단누락은 빼고)
         function rsNeisNorm(s) { return String(s || '').replace(/\s/g, ''); }
+        // ===== ✨ [V24.7] 육아기근로단축: NEIS 신청일(육아기 시작일)·심사완료일(육아기 마감일)과 자유수강권 한도를 방과후 학생에게도 =====
+        function neisIsYuka(st) { return !!st && translateFreeTier(st.familyTier) === '육아기근로단축'; }
+        function neisDbStudent(st) {
+            return db.find(x => toNum(x.grade) === toNum(st.grade) && toNum(x.classNum) === toNum(st.classNum) && toNum(x.studentNum) === toNum(st.studentNum) && neisNameMatch(st, x.name));
+        }
+        function neisCopyYuka(t, st) { // 비어 있는 칸만 채움
+            if (!t || !neisIsYuka(st)) return false;
+            let ch = false;
+            if (!t.freeStartDate && st.reqDate) { t.freeStartDate = st.reqDate; ch = true; }
+            if (!t.freeEndDate && st.confirmDate) { t.freeEndDate = st.confirmDate; ch = true; }
+            if (st.freeLimit !== undefined && st.freeLimit !== '' && (t.freeLimit === undefined || t.freeLimit === '')) { t.freeLimit = toNum(st.freeLimit); ch = true; }
+            return ch;
+        }
+        function neisCurLimit(st) { const r = neisDbStudent(st); return r ? getFreeLimitFor(r) : limitVal(st.freeLimit, getFreeAllowanceDefault()); }
+        // ===== ✨ [V24.7] 자유수강자 명단 표: 지원금 총액 칸 (전입·전출·육아기 학생은 바로 고칠 수 있음) =====
+        function neisLimitWhy(st) {
+            const r = neisDbStudent(st), w = [];
+            if (st.transferIn || (r && r.transferIn)) w.push('전입');
+            if (st.transferOut || (r && r.transferOut)) w.push('전출');
+            if (neisIsYuka(st)) w.push('육아기');
+            return w;
+        }
+        function neisLimitCell(st, idx) {
+            if (st.status === '제외' || st.status === '통보X' || st.status === '특수반') return '<td class="neis-lim off">-</td>';
+            const def = getFreeAllowanceDefault(), cur = neisCurLimit(st), why = neisLimitWhy(st), chg = cur !== def;
+            return `<td class="neis-lim${chg ? ' chg' : ''}" id="neisLim${idx}"><div class="v">${cur.toLocaleString()}원</div>`
+                + (chg ? `<div class="s">기본 ${def.toLocaleString()}원${why.length ? ' · ' + why.join('·') : ''}</div>` : '')
+                + `</td>`;
+        }
+        function neisLimitEdit(idx) {
+            const st = neisList[idx], td = document.getElementById('neisLim' + idx); if (!st || !td) return;
+            td.innerHTML = `<input type="text" class="neis-lim-in" value="${neisCurLimit(st).toLocaleString()}" inputmode="numeric"
+                oninput="this.value=this.value.replace(/[^0-9]/g,'').replace(/\\B(?=(\\d{3})+(?!\\d))/g,',')"
+                onkeydown="if(event.key==='Enter'){neisLimitSave(${idx}, this.value)} else if(event.key==='Escape'){renderNeisList()}">
+                <div class="neis-lim-row"><button type="button" class="neis-lim-btn ok" onclick="neisLimitSave(${idx}, this.parentNode.previousElementSibling.value)">저장</button><button type="button" class="neis-lim-btn" onclick="renderNeisList()">취소</button></div>`;
+            const i = td.querySelector('input'); i.focus(); i.select();
+        }
+        function neisLimitSave(idx, raw) {
+            const st = neisList[idx]; if (!st) return;
+            const def = getFreeAllowanceDefault(), s = String(raw || '').replace(/,/g, '').trim();
+            const v = s === '' ? def : toNum(s);
+            if (v < 0 || v > def) { alert(`0원부터 ${def.toLocaleString()}원 사이로 적어 주세요.`); return; }
+            st.freeLimit = v;
+            const r = neisDbStudent(st);
+            if (r) { r.freeLimit = v; persistData(); renderGrid(); }
+            persistNeisList(); renderNeisList();
+            appToast(`${st.name} 자유수강권 총액을 ${v.toLocaleString()}원으로 바꿨어요.${r ? '' : ' (방과후 명단에 등록하면 이 금액으로 들어가요)'}`);
+        }
         function rsCopyNeisTransfer(t, st) { // ✨ [V24.1] NEIS 창에 적어 둔 전입·전출과 자유수강권 한도를 명단 학생에게도 (학생에게 전입·전출이 이미 있으면 그대로 둠)
             if (!st || !t) return;
             if (!Object.prototype.hasOwnProperty.call(t, '_neisSrc')) Object.defineProperty(t, '_neisSrc', { value: st, enumerable: false, writable: true });
+            neisCopyYuka(t, st); // ✨ [V24.7]
             if (!(st.transferIn || st.transferOut) || t.transferIn || t.transferOut) return;
             ['transferIn', 'transferInQuarter', 'transferInDate', 'transferOut', 'transferOutQuarter', 'transferOutDate'].forEach(k => { if (st[k] !== undefined) t[k] = st[k]; });
             if (st.freeLimit !== undefined && st.freeLimit !== '') t.freeLimit = st.freeLimit;
@@ -13899,6 +13981,18 @@ function updateG3LimitTotal() {
             formNeisEval();
         }
         let formNeisDiff = null;
+        function formNeisYuka(st) { // ✨ [V24.7] 육아기: NEIS 신청일·심사완료일 → 지원 시작일·마감일, NEIS 창에서 고친 한도
+            if (!neisIsYuka(st)) return '';
+            const s = document.getElementById('fFreeStartDate'), e = document.getElementById('fFreeEndDate'), lim = document.getElementById('fFreeLimit');
+            const got = [];
+            if (!s.value && st.reqDate) { s.value = st.reqDate; got.push('시작일'); }
+            if (!e.value && st.confirmDate) { e.value = st.confirmDate; got.push('마감일'); }
+            if (st.freeLimit !== undefined && st.freeLimit !== '' && toNum(st.freeLimit) !== getFreeAllowanceDefault()) { lim.value = toNum(st.freeLimit).toLocaleString(); got.push('총 한도'); }
+            const tierSel = document.getElementById('fTier');
+            if (!tierSel.value) tierSel.value = '육아기근로단축';
+            toggleTier();
+            return got.length ? `<br>육아기근로단축 지원 ${got.join('·')}도 NEIS 명단에서 가져왔어요.${st.reqDate || st.confirmDate ? ` (${escHtmlAttr(st.reqDate || '?')} ~ ${escHtmlAttr(st.confirmDate || '?')})` : ''}` : '';
+        }
         function formNeisLink() { // ✨ [V24.4]
             const x = formNeisDiff; if (!x) return;
             if (!neisLinkName(x.g, x.c, x.n, x.neisName, x.name)) return;
@@ -13924,7 +14018,8 @@ function updateG3LimitTotal() {
             if (formNeisPick && formNeisPick.key === key) return; // 이미 이 학생으로 처리함
             formNeisPick = { key, start: st.reqDate || '' };
             const linkTxt = st.linkName && rsNeisNorm(st.name) !== rsNeisNorm(name) ? ` · NEIS 이름 '${escHtmlAttr(st.name)}'과 연결됨` : '';
-            if (freeBox.checked) { formNeisNote('ok', `✓ 자유수강자 명단(NEIS)에 있는 학생이에요. (명단 계층: ${escHtmlAttr(tier)}${linkTxt})`); return; }
+            const yukaTxt = formNeisYuka(st); // ✨ [V24.7]
+            if (freeBox.checked) { formNeisNote('ok', `✓ 자유수강자 명단(NEIS)에 있는 학생이에요. (명단 계층: ${escHtmlAttr(tier)}${linkTxt})${yukaTxt}`); return; }
             freeBox.checked = true;
             if (!tierSel.value && [...tierSel.options].some(o => o.value === tier)) tierSel.value = tier;
             let extra = '';
@@ -13936,7 +14031,7 @@ function updateG3LimitTotal() {
                 extra = `<br>NEIS 창에 적어 둔 ${st.transferIn ? '전입' : '전출'} 정보와 자유수강권 한도도 함께 가져왔어요.`;
             }
             toggleTier();
-            formNeisNote('ok', `🤖 자유수강자 명단(NEIS)에 있는 학생이라 <b>자유수강권</b>을 체크했어요. (계층: ${escHtmlAttr(tierSel.value || tier)}${linkTxt})${extra}<br><span>아니면 체크를 풀어 주세요.</span>`);
+            formNeisNote('ok', `🤖 자유수강자 명단(NEIS)에 있는 학생이라 <b>자유수강권</b>을 체크했어요. (계층: ${escHtmlAttr(tierSel.value || tier)}${linkTxt})${extra}${yukaTxt}<br><span>아니면 체크를 풀어 주세요.</span>`);
         }
         // ===== ✨ [V24.4] NEIS 이름과 방과후 이름이 다른 학생(외국어 이름 등)을 '같은 학생'으로 연결 =====
         //   연결하면 NEIS 명단 학생에 linkName(방과후 이름)을 저장 → 이름 비교 때 NEIS 이름 또는 linkName 중 하나만 같아도 같은 학생
@@ -14122,7 +14217,7 @@ function updateG3LimitTotal() {
                         const metaWs = wb.addWorksheet('_meta');
                         metaWs.state = 'veryHidden';
                         metaWs.getCell('A1').value = 'edusync_meta';
-                        metaWs.getCell('B1').value = JSON.stringify({ dataYear: bkYear, maxQuarter: maxQuarter, yearly: yearlySettings[bkYear] || getYearSetting(bkYear), version: 'V24.5', layout: 'v2', qclose: (typeof qcExport === 'function') ? qcExport(bkYear) : null });
+                        metaWs.getCell('B1').value = JSON.stringify({ dataYear: bkYear, maxQuarter: maxQuarter, yearly: yearlySettings[bkYear] || getYearSetting(bkYear), version: 'V24.9', layout: 'v2', qclose: (typeof qcExport === 'function') ? qcExport(bkYear) : null });
                     } catch (e) {}
                     const buffer = await wb.xlsx.writeBuffer();
                     saveAs(new Blob([buffer]), `방과후세로형정산백업_${bkYear}학년도_${todayLocal()}.xlsx`);
@@ -14824,6 +14919,7 @@ function updateG3LimitTotal() {
         function closeSpecialModal() {
             document.getElementById('specialOverlay').classList.remove('active');
             document.getElementById('specialModal').style.display = 'none';
+            if (typeof renderHomeDash === 'function') renderHomeDash(); // ✨ [V24.6]
         }
         function persistSpecialList() {
 		if(isTimeTravelMode) return;
@@ -14903,6 +14999,7 @@ function updateG3LimitTotal() {
             if(editIdx === -1) { // 신규 추가 모드
                 if(exists !== -1) { alert("이미 등록된 학번입니다."); return; }
                 specialList.push({grade, classNum, studentNum, name});
+                if (typeof hdListMark === 'function') hdListMark('special', false); // ✨ [V24.6]
 
                 // ✨ 자유수강자 명단 관리에 이미 같은 학번이 등록되어 있으면 알려주고, 그 학생은 특수반(중복불가)으로 자동 처리
                 let dupInNeis = neisList.filter(s => s.grade === grade && s.classNum === classNum && s.studentNum === studentNum);
@@ -14956,6 +15053,7 @@ function updateG3LimitTotal() {
             renderNeisList(); // 목록 전체 보기로 복구
             document.getElementById('neisOverlay').classList.remove('active');
             document.getElementById('neisModal').style.display = 'none';
+            if (typeof renderHomeDash === 'function') renderHomeDash(); // ✨ [V24.6]
         }
 
 
@@ -14988,7 +15086,7 @@ function updateG3LimitTotal() {
             const searchKw = searchInput ? searchInput.value.trim() : '';
 
             if (neisList.length === 0) {
-                tbody.innerHTML = '<tr><td colspan="10" style="text-align:center; padding:30px; color:#9ca3af;">업로드된 명단이 없습니다.</td></tr>';
+                tbody.innerHTML = '<tr><td colspan="11" style="text-align:center; padding:30px; color:#9ca3af;">업로드된 명단이 없습니다.</td></tr>';
                 return;
             }
 
@@ -15001,7 +15099,7 @@ function updateG3LimitTotal() {
             }
 
             if (displayList.length === 0) {
-                tbody.innerHTML = '<tr><td colspan="10" style="text-align:center; padding:30px; color:#9ca3af;">검색 결과가 없습니다.</td></tr>';
+                tbody.innerHTML = '<tr><td colspan="11" style="text-align:center; padding:30px; color:#9ca3af;">검색 결과가 없습니다.</td></tr>';
                 return;
             }
 			
@@ -15054,11 +15152,12 @@ function updateG3LimitTotal() {
                     <td style="font-weight:bold; color:var(--text-dark); text-align:center;">${st.name} <div style="margin-top:4px;">${stBadge}</div>${neisLinkCell(st, idx)}</td>
                     <td style="text-align:center;">${afterSchoolHtml}</td>
                     <td style="text-align:center;">${st.familyTier}</td>
+                    ${neisLimitCell(st, idx)}
                     <td style="text-align:center;">${st.reqDate}</td>
                     <td style="text-align:center;">${st.confirmDate}</td>
                     <td style="text-align:center; white-space:nowrap;">
                         <button class="btn-tool" style="color:white; background:#3b82f6; border:none; padding:4px 10px; border-radius:4px; font-size:11px; font-weight:bold; cursor:pointer; margin-right:4px;" onclick="editNeisDate(${idx})">수정</button>
-                        <button class="btn-tool" style="color:white; background:#0891b2; border:none; padding:4px 10px; border-radius:4px; font-size:11px; font-weight:bold; cursor:pointer; margin-right:4px;" onclick="openNeisTransferModal(${idx})">🚌전입출</button>
+                        <button class="btn-tool" style="color:white; background:#0891b2; border:none; padding:4px 10px; border-radius:4px; font-size:11px; font-weight:bold; cursor:pointer; margin-right:4px;" onclick="openNeisTransferModal(${idx})">🚌전출입/지원총액변경</button>
                         <button class="btn-tool" style="color:white; background:#ef4444; border:none; padding:4px 10px; border-radius:4px; font-size:11px; font-weight:bold; cursor:pointer;" onclick="deleteNeisStudent(${idx})">삭제</button>
                         <span style="position:relative; display:inline-block; margin-left:4px;">
                             <button class="btn-tool" style="color:white; background:#10b981; border:none; padding:4px 10px; border-radius:4px; font-size:11px; font-weight:bold; cursor:pointer;"
@@ -15118,6 +15217,10 @@ function updateG3LimitTotal() {
     st.name = newName;
     st.reqDate = document.getElementById('neisDateEdit1').value;
     st.confirmDate = document.getElementById('neisDateEdit2').value;
+    if (neisIsYuka(st)) { // ✨ [V24.7] 육아기 학생은 방과후 학생의 지원 기간도 같이
+        let yr = neisDbStudent(st);
+        if (yr && yr.hasFree && (yr.freeStartDate !== st.reqDate || yr.freeEndDate !== st.confirmDate)) { yr.freeStartDate = st.reqDate; yr.freeEndDate = st.confirmDate; persistData(); renderGrid(); }
+    }
     
     persistNeisList();
     renderNeisList();
@@ -15148,6 +15251,7 @@ function updateG3LimitTotal() {
             let changed = false;
             if (!r.hasFree) { r.hasFree = true; changed = true; }
             if (!r.freeTier) { r.freeTier = translateFreeTier(st.familyTier); changed = true; }
+            if (neisCopyYuka(r, st)) changed = true; // ✨ [V24.7] 육아기 기간·한도
             if (st.reqDate && r.freeAutoStartDate !== st.reqDate) { r.freeAutoStartDate = st.reqDate; changed = true; }
             return changed;
         }
@@ -15173,6 +15277,8 @@ function updateG3LimitTotal() {
 
             toggleNtfInGroup();
             toggleNtfOutGroup();
+            ntfLimitVisible();
+            { const tt = document.getElementById('ntfResetToast'); if (tt) { clearTimeout(ntfResetToastTimer); tt.style.opacity = '0'; tt.style.display = 'none'; } } // ✨ [V24.8] 지난번 안내가 남지 않게
             document.getElementById('neisTransferModal').style.display = 'flex';
         }
 
@@ -15189,11 +15295,27 @@ function updateG3LimitTotal() {
             document.getElementById('ntfOutGroup').style.display = document.getElementById('ntf_out').checked ? 'block' : 'none';
         }
 
+        // ✨ [V24.8] 지원 총액 칸: 전입·전출을 체크했거나 육아기근로시간단축 학생이면 보이기
+        function ntfLimitVisible() {
+            const st = neisTransferEditIdx === null ? null : neisList[neisTransferEditIdx];
+            const tr = document.getElementById('ntf_in').checked || document.getElementById('ntf_out').checked;
+            const yk = !!(st && neisIsYuka(st));
+            document.getElementById('ntfFreeLimitGroup').style.display = (tr || yk) ? 'block' : 'none';
+            document.getElementById('ntfFreeLimitOff').style.display = (tr || yk) ? 'none' : 'block';
+            const help = [];
+            if (yk) help.push('🍼 육아기근로시간단축 학생이에요. 지원 마감일까지 쓴 금액만큼으로 줄여서 적어 주세요.');
+            if (tr) help.push('🚏 다른 학교에서 이미 쓴 금액이 있으면, 남은 금액만큼으로 줄여서 적어 주세요.');
+            help.push('바꾼 금액은 프로그램 전체 계산에 바로 들어가요. (기본 ' + getFreeAllowanceDefault().toLocaleString() + '원)');
+            document.getElementById('ntfFreeLimitHelp').innerHTML = help.join('<br>');
+        }
+
         // ✨ 전입/전출이 둘 다 해제됐을 때 기준 금액으로 되돌리고 2.5초간 안내
         let ntfResetToastTimer = null;
         function resetNtfFreeLimitIfNone() {
             let isTransfer = document.getElementById('ntf_in').checked || document.getElementById('ntf_out').checked;
+            ntfLimitVisible(); // ✨ [V24.8]
             if (isTransfer) return;
+            { const st0 = neisTransferEditIdx === null ? null : neisList[neisTransferEditIdx]; if (st0 && neisIsYuka(st0)) return; } // ✨ [V24.8] 육아기는 적은 총액 그대로
             let freeDefault = getFreeAllowanceDefault();
             document.getElementById('ntf_freeLimit').value = freeDefault.toLocaleString();
 
@@ -15213,6 +15335,13 @@ function updateG3LimitTotal() {
             let st = neisList[neisTransferEditIdx];
             if (!st) return;
 
+            { // ✨ [V24.8] 총액 칸을 보여 준 경우 금액 범위 먼저 확인 (틀리면 아무것도 바꾸지 않음)
+                const tr0 = document.getElementById('ntf_in').checked || document.getElementById('ntf_out').checked;
+                if (tr0 || neisIsYuka(st)) {
+                    const def0 = getFreeAllowanceDefault(), v0 = readLimitInput('ntf_freeLimit', def0);
+                    if (!(v0 >= 0 && v0 <= def0)) { alert(`지원 총액은 0원부터 ${def0.toLocaleString()}원 사이로 적어 주세요.`); return; }
+                }
+            }
             st.transferIn = document.getElementById('ntf_in').checked;
             st.transferInQuarter = document.getElementById('ntf_inQ').value;
             st.transferInDate = document.getElementById('ntf_inDate').value;
@@ -15222,11 +15351,13 @@ function updateG3LimitTotal() {
 
             // ✨ 자유수강권 총 한도 - 전입/전출 중 하나라도 체크된 경우에만 입력값을 반영, 아니면 기본값으로
             let isTransferChecked = st.transferIn || st.transferOut;
-            let freeLimitVal = isTransferChecked ? readLimitInput('ntf_freeLimit', getFreeAllowanceDefault()) : getFreeAllowanceDefault();
+            let freeLimitVal = (isTransferChecked || neisIsYuka(st)) ? readLimitInput('ntf_freeLimit', getFreeAllowanceDefault()) : getFreeAllowanceDefault(); // ✨ [V24.8] 육아기 학생도 이 창에서 총액 변경
             st.freeLimit = freeLimitVal;
 
             // ✨ 이미 프로그램(db)에 등록된 학생이면 전입/전출 정보와 자유수강권 한도도 함께 동기화
             let r = db.find(x => String(x.grade) === String(st.grade) && String(x.classNum) === String(st.classNum) && String(x.studentNum) === String(st.studentNum));
+            if (!r && typeof neisDbStudent === 'function') r = neisDbStudent(st) || null; // ✨ [V24.8]
+            const ntfPrevLimit = r ? getFreeLimitFor(r) : null; // ✨ [V24.8]
             if (r) {
                 r.transferIn = st.transferIn; r.transferInQuarter = st.transferInQuarter; r.transferInDate = st.transferInDate;
                 r.transferOut = st.transferOut; r.transferOutQuarter = st.transferOutQuarter; r.transferOutDate = st.transferOutDate;
@@ -15238,9 +15369,11 @@ function updateG3LimitTotal() {
             persistNeisList();
             renderNeisList();
             closeNeisTransferModal();
+            if (ntfPrevLimit !== null && ntfPrevLimit !== freeLimitVal && typeof appToast === 'function') appToast(`${st.name} 자유수강권 지원 총액: ${ntfPrevLimit.toLocaleString()}원 → ${freeLimitVal.toLocaleString()}원`); // ✨ [V24.8]
         }
 
         function addManualNeisStudent() {
+            if (typeof hdListMark === 'function') hdListMark('neis', false); // ✨ [V24.6]
             let grade = parseInt(document.getElementById('nm_g').value);
             let classNum = parseInt(document.getElementById('nm_c').value);
             let studentNum = parseInt(document.getElementById('nm_n').value);
@@ -15355,6 +15488,7 @@ function updateG3LimitTotal() {
         }
 
         function processNeisDataRows(rows) {
+            if (typeof hdListMark === 'function') hdListMark('neis', false); // ✨ [V24.6]
             let colGrade = -1, colClass = -1, colNum = -1, colName = -1;
             let colAfterSchool = -1, colFamily = -1, colReqDate = -1, colConfirmDate = -1;
 
@@ -15547,6 +15681,7 @@ function updateG3LimitTotal() {
                         for(let subIdx=1; subIdx<=6; subIdx++) subs.push({ name:'', g:0, s:0, su:0, gy:0, j:0, rG:0, rS:0, rSu:0, rGy:0, rJ:0 });
                         rec[`q${q}`] = { subs, g:0, s:0, su:0, gy:0, j:0 };
                     }
+                    neisCopyYuka(rec, st); // ✨ [V24.7]
                     db.push(rec); newCount++;
                 }
             });
@@ -15581,6 +15716,7 @@ function updateG3LimitTotal() {
                 for(let subIdx=1; subIdx<=6; subIdx++) subs.push({ name:'', g:0, s:0, su:0, gy:0, j:0, rG:0, rS:0, rSu:0, rGy:0, rJ:0 });
                 rec[`q${q}`] = { subs, g:0, s:0, su:0, gy:0, j:0 };
             }
+            neisCopyYuka(rec, st); // ✨ [V24.7]
             db.push(rec);
             persistData();
             renderGrid();
@@ -19578,6 +19714,10 @@ function showBackupNudge() {
             { sel: '#btn-neis-manage', text: '여기 <b>3. 자유수강자 관리 (NEIS)</b>를 눌러 주세요.' },
             { sel: function () { return document.querySelector('#neisListBody .neis-link.warn button') || document.querySelector('#neisListBody'); }, pos: ['bottom', 'left'], text: '이름이 다른 학생은 이름 아래에 주황색 <b>⚠️ 방과후 명단에는 \'OOO\'</b>가 보여요.<br>같은 학생이 맞으면 <b>🔗 같은 학생</b>을 눌러 주세요. 바로 자유수강으로 표시되고, 다음에 명단을 다시 올려도 연결이 유지돼요.<br>잘못 연결했으면 <b>연결 풀기</b>를 누르면 돼요.' }
         ],
+        freeLimit: [
+            { sel: '#btn-neis-manage', text: '여기 <b>3. 자유수강자 관리 (NEIS)</b>를 눌러 주세요.' },
+            { sel: function () { var b = [].slice.call(document.querySelectorAll('#neisListBody button')).filter(function (x) { return /openNeisTransferModal/.test(x.getAttribute('onclick') || ''); }); return b[0] || document.querySelector('#neisListBody'); }, pos: ['bottom', 'left'], text: '지원 총액을 바꿀 학생 줄의 관리 칸에서 <b>🚌전출입/지원총액변경</b>을 눌러 주세요.<br>육아기근로시간단축 학생은 <b>💰 자유수강권 지원 총액</b> 칸이 바로 보여요. 전입·전출 학생은 전입이나 전출을 체크하면 나와요.<br>금액을 적고 <b>저장</b>하면 끝이에요.' }
+        ],
         special: [{ sel: '#btn-special-manage', text: '여기 <b>2. 특수학급 명단 관리</b>를 눌러 주세요.' }],
         subject: [{ sel: '#btn-subject-manage', text: '여기 <b>4. 과목 목록 관리</b>를 눌러 과목 이름과 수강료를 적어 주세요.' }],
         yearSet: [{ sel: '#btnYearSettings', text: '여기 <b>1. 학년도 지원금·분기제 설정</b>을 눌러 주세요.' }],
@@ -19673,10 +19813,13 @@ function showBackupNudge() {
         { id: 'addOne', q: '학생 한 명만 직접 추가하고 싶어', kw: ['한명', '한 명', '개별', '직접', '추가', '학생추가', '아동추가', '새학생', '전입'],
           a: '위쪽 오른쪽 <b>＋ 학생 개별 추가</b>를 누르면 학생 한 명을 직접 적어 넣을 수 있어요.', opts: [{ label: '👉 어디 있는지 알려줘', guide: 'addStudent' }] },
         { id: 'neis', q: '자유수강권 대상자는 어떻게 등록해?', kw: ['자유수강', '자유수강권', '나이스', 'neis', '수혜', '수급', '대상자', '저소득'],
-          a: '위쪽 <b>⚙ 설정·명단·백업</b>의 <b>3. 자유수강자 관리 (NEIS)</b>에서 나이스 수혜수급자 명단 엑셀을 올리면, 자유수강 대상자만 골라서 넣어 줘요.<br>방과후 학생과 <b>학번·이름이 같으면</b> 자동으로 자유수강으로 표시돼요.', opts: [{ label: '👉 어디 있는지 알려줘', guide: 'neis' }, { label: '🔗 이름이 달라서 안 켜질 때', faq: 'neisLink' }] },
+          a: '위쪽 <b>⚙ 설정·명단·백업</b>의 <b>3. 자유수강자 관리 (NEIS)</b>에서 나이스 수혜수급자 명단 엑셀을 올리면, 자유수강 대상자만 골라서 넣어 줘요.<br>방과후 학생과 <b>학번·이름이 같으면</b> 자동으로 자유수강으로 표시돼요.', opts: [{ label: '👉 어디 있는지 알려줘', guide: 'neis' }, { label: '🔗 이름이 달라서 안 켜질 때', faq: 'neisLink' }, { label: '💰 지원 총액 바꾸기', faq: 'freeLimit' }] },
         { id: 'neisLink', q: 'NEIS 이름과 방과후 이름이 달라서 자유수강이 안 켜져 (중국어 이름 등)', kw: ['이름이달', '이름다름', '이름이다른', '다른이름', '중국', '중국어', '중국인', '외국', '외국인', '다문화', '한자', '영어이름', '같은학생', '연결풀', '안켜', '안 켜', '표시안', '표시가안', '자유수강안', '자유수강이안', '이름불일치', '불일치'],
           a: '자유수강은 <b>학번과 이름이 모두 같을 때만</b> 자동으로 켜져요. 학번만 같은 다른 학생이 잘못 켜지지 않게 하려는 거예요.<br>그래서 NEIS에는 <b>王小明</b>, 방과후에는 <b>왕소명</b>처럼 이름이 다르면 켜지지 않아요. 이럴 때는 <b>한 번만 \'같은 학생\'으로 연결</b>해 주세요.<br><br>· <b>3. 자유수강자 관리 (NEIS)</b> 명단 표: 이름 아래 주황 <b>⚠️ 방과후 명단에는 \'OOO\'</b> 옆의 <b>🔗 같은 학생</b><br>· <b>단체 명단 엑셀 업로드</b> 미리보기: \'이름 다름\' 칸의 <b>🔗 같은 학생으로 연결</b><br>· <b>학생 개별 추가</b> 창: 주황 안내 줄의 <b>🔗 같은 학생으로 연결</b><br><br>연결하면 바로 자유수강으로 표시되고, 명단을 다시 올려도·백업을 복원해도 연결이 유지돼요. NEIS 명단 표에는 <b>🔗 방과후 이름: OOO</b>로 보여요.<br>잘못 연결했으면 <b>연결 풀기</b>를 누르세요. (이미 켜진 자유수강 표시는 그대로라서, 필요하면 학생 수정 창에서 체크를 풀어 주세요)',
           opts: [{ label: '👉 NEIS 명단에서 연결하기', guide: 'neisLink' }] },
+        { id: 'freeLimit', q: '육아기근로시간단축·전입·전출 학생의 자유수강권 지원 총액을 바꾸려면?', kw: ['육아기', '근로시간단축', '근로단축', '육아', '단축', '지원총액', '총액', '총한도', '한도', '한도변경', '한도조정', '한도줄', '금액줄', '줄이', '전출입', '전입출', '전입', '전출', '전학', '다른학교', '마감일', '종료일', '사용한금액', '쓴금액'],
+          a: '<b>3. 자유수강자 관리 (NEIS)</b> 명단 표의 관리 칸에서 <b>🚌전출입/지원총액변경</b>을 누르면 돼요.<br><br>· <b>육아기근로시간단축</b> 학생: <b>💰 자유수강권 지원 총액</b> 칸이 바로 보여요. 지원 마감일까지 쓴 금액만큼으로 줄여서 적어 주세요. 종료 7일 전 알림을 기다리지 않고 <b>언제든</b> 바꿀 수 있어요.<br>· <b>전입·전출</b> 학생: 전입이나 전출을 체크하면 총액 칸이 나와요. 다른 학교에서 이미 쓴 금액이 있으면 남은 금액만큼으로 적어 주세요.<br>· 그 밖의 학생은 기본 금액(예: 600,000원) 그대로예요.<br><br>0원부터 기본 금액 사이로 적을 수 있고, 저장하면 NEIS 명단과 방과후 학생 금액이 <b>함께</b> 바뀌어 전체 계산에 바로 들어가요.<br>바꾼 금액은 명단 표의 <b>지원금 총액</b> 칸에 보라색으로 보여요. (예: 350,000원 · 기본 600,000원 · 육아기)',
+          opts: [{ label: '👉 어디서 바꾸는지 알려줘', guide: 'freeLimit' }] },
         { id: 'special', q: '특수학급 학생은 어디서 관리해? (자유수강 중복 걸러내기)', kw: ['특수', '특수학급', '특수반', '도움반', '중복', '중복수강', '중복불가', '걸러'],
           a: '위쪽 <b>⚙ 설정·명단·백업</b>의 <b>2. 특수학급 명단 관리</b>에서 특수학급 학생의 학년·반·번호·이름을 적어 두면 1년 내내 남아 있어요.<br>특수학급 아동은 자유수강 지원을 <b>중복으로 받을 수 없어서</b>, 나이스 자유수강자 명단을 올리거나 자유수강 학생을 넣을 때 <b>학번이 같은 학생을 자동으로 걸러 내요.</b> (자유수강자 명단에는 <b>특수반</b>으로 표시돼요)<br>그래서 <b>3. 자유수강자 관리(NEIS)</b>보다 먼저 적어 두는 게 좋아요.', opts: [{ label: '👉 어디 있는지 알려줘', guide: 'special' }] },
         { id: 'subject', q: '과목과 수강료는 어디서 등록해?', kw: ['과목', '강좌', '수강료', '강사료', '수용비', '교재비', '재료비', '과목등록', '과목추가', '과목수정', '금액', '단가', '부서'],
@@ -20202,6 +20345,10 @@ function nyExecute() {
     if (o.neis === 'clear') neisList = [];
     if (o.special === 'clear') specialList = [];
     setDataYear(t);
+    try { // ✨ [V24.6] 지난 학년도 명단을 그대로 가져왔는지 기록 → 확인할 일에서 새 명단을 올리라고 알림
+        if (neisList.length) localStorage.setItem('edusync_list_carried_neis_' + t, '1'); else localStorage.removeItem('edusync_list_carried_neis_' + t);
+        if (specialList.length) localStorage.setItem('edusync_list_carried_special_' + t, '1'); else localStorage.removeItem('edusync_list_carried_special_' + t);
+    } catch (e) {}
     persistData(); persistSubjects(); persistNeisList(); persistSpecialList();
     localStorage.removeItem('yuka_expiry_popup_shown_date');
     localStorage.removeItem('edusync_newyear_banner_hide');
@@ -20483,6 +20630,7 @@ function renderHomeDash() {
     var miss = hdMissingSess(q);
     if (miss.length) todos.push(['#e0f2fe', '📚', `${q}분기 차시 미입력 과목 ${miss.length}개`, miss.slice(0, 3).join(', ') + (miss.length > 3 ? ' 외' : ''), 'openSubjectManager()', '과목 목록']);
     var nyT = nyTodo(); if (nyT) todos.unshift(['#fef9c3', '🎓', nyT.t, nyT.d, 'openNewYearWizard()', '시작하기']); // ✨ [v21.4]
+    hdListTodos().forEach(function (t) { todos.push(t); }); // ✨ [V24.6] NEIS·특수학급 명단을 이번 학년도에 안 올렸으면
     var bk = hdBackupDate(), bkDays = bk ? Math.floor((today - new Date(bk + 'T00:00:00')) / 864e5) : null;
     if (db.length && (bk === '' || bkDays >= 7)) todos.push(['#dcfce7', '💾', bk ? `마지막 백업이 ${bkDays}일 전이에요` : '아직 이 학년도 백업을 안 했어요', '자주 백업해 두면 안전해요', 'exportExcel()', '백업하기']);
 
@@ -20547,7 +20695,7 @@ function renderHomeDash() {
             <button class="hd-mini" onclick="hdShiftQ(-1)" title="이전 분기">‹</button><button class="hd-mini" onclick="hdShiftQ(1)" title="다음 분기">›</button></div>
             <div class="hd-b">${flow}</div></div>
         <div class="hd-card"><div class="hd-h"><h3>확인할 일</h3><span class="cnt ${todos.length ? '' : 'ok'}">${todos.length}</span><span class="sp"></span><span class="s">누르면 바로 그 화면으로</span></div>
-            <div class="hd-b">${todos.length ? todos.map(function (t) { return `<div class="hd-todo"><div class="ic" style="background:${t[0]}">${t[1]}</div><div class="tx"><div class="t">${t[2]}</div><div class="d" title="${alEsc(t[3])}">${alEsc(t[3])}</div></div><button class="hd-go" onclick="${t[4]}">${t[5]} →</button></div>`; }).join('') : '<div class="hd-empty">확인할 일이 없어요 👍</div>'}</div></div>
+            <div class="hd-b">${todos.length ? todos.map(function (t) { return `<div class="hd-todo"><div class="ic" style="background:${t[0]}">${t[1]}</div><div class="tx"><div class="t">${t[2]}</div><div class="d" title="${alEsc(t[3])}">${alEsc(t[3])}</div></div>${t[6] ? '<div class="hd-go-col">' : ''}<button class="hd-go" onclick="${t[4]}">${t[5]} →</button>${t[6] ? `<button class="hd-go hd-go2" onclick="${t[6][0]}" title="${alEsc(t[6][2] || '')}">${t[6][1]}</button></div>` : ''}</div>`; }).join('') : '<div class="hd-empty">확인할 일이 없어요 👍</div>'}</div></div>
         <div class="hd-card"><div class="hd-h"><h3>분기별 집행액</h3><span class="sp"></span><span class="s">단위: 원</span></div>
             <div class="hd-b">${qHtml}${(function () { var T = qs.reduce(function (a, x) { a.g += x.g; a.f += x.f; a.p += x.p; a.e += x.e; return a; }, { g: 0, f: 0, p: 0, e: 0 });
                 return `<div class="hd-qt"><div class="hd-qt1"><span>1년 합계</span><b>${T.e.toLocaleString()}</b></div><div class="hd-qt2"><span style="color:var(--color-g3)">${g3L} ${T.g.toLocaleString()}</span><i class="pl">+</i><span style="color:var(--color-free)">자유 ${T.f.toLocaleString()}</span><i class="pl">+</i><span style="color:#ef4444">수익자 ${T.p.toLocaleString()}</span></div></div>`; })()}<div class="hd-leg" style="display:none;"><span style="--c:var(--color-g3)">${g3L}지원금</span><span style="--c:var(--color-free)">자유수강</span><span style="--c:#ef4444">수익자</span></div></div></div>
@@ -20868,6 +21016,37 @@ function sfSubjStyle() {
 
 // ✨ [v21.4] 새 학년도 시작 : 평소에는 1번 설정 창 맨 위에, 2~3월에는 ⚙ 메뉴와 홈 '확인할 일'에도
 function nySeason() { var m = new Date().getMonth() + 1; return m === 2 || m === 3; }
+// ===== ✨ [V24.6] 새 학년도에 아동 명단만 넣고 NEIS 자유수강자 명단·특수학급 명단을 안 올렸으면 '확인할 일'에 알림 =====
+//   - 명단이 비어 있으면 "아직 안 올렸어요"
+//   - 새 학년도 시작 때 '남기기'로 지난 학년도 명단을 가져왔고, 그 뒤 새로 올리거나 추가한 적이 없으면 "지난 학년도 그대로예요"
+//     (edusync_list_carried_neis_<학년도> / edusync_list_carried_special_<학년도> : 새 학년도 시작 때 기록, 올리거나 추가하면 지움)
+//   - [없어요]를 누르면 그 학년도에는 다시 알리지 않음 (edusync_todo_skip_neis_<학년도> / edusync_todo_skip_special_<학년도>)
+function hdListYear() { return (typeof getDataYear === 'function' && getDataYear()) || hdYear(); }
+function hdListMark(kind, on) { try { var k = 'edusync_list_carried_' + kind + '_' + hdListYear(); if (on) localStorage.setItem(k, '1'); else localStorage.removeItem(k); } catch (e) {} }
+function hdListTodos() {
+    var out = [];
+    if (!db.length || (typeof isTimeTravelMode !== 'undefined' && isTimeTravelMode)) return out;
+    var y = hdListYear();
+    var neisN = (neisList || []).length, spN = (specialList || []).length;
+    if (!localStorage.getItem('edusync_todo_skip_neis_' + y)) {
+        if (!neisN) out.push(['#ede9fe', '🎓', 'NEIS 명단을 안 올렸어요', '자유수강자 명단을 올리면 학번·이름이 같은 학생을 자유수강으로 표시해 줘요', 'openNeisModal()', 'NEIS 명단', ["hdListSkip('neis')", '없어요', '올해 자유수강 학생이 없으면 눌러 주세요']]);
+        else if (localStorage.getItem('edusync_list_carried_neis_' + y)) out.push(['#ede9fe', '🎓', 'NEIS 명단이 작년 그대로예요', '새 학년도 명단을 올려 주세요 · 학년·반·번호가 바뀌었을 수 있어요', 'openNeisModal()', 'NEIS 명단', ["hdListSkip('neis')", '이대로 둘게요', '지금 명단이 맞으면 눌러 주세요']]);
+    }
+    if (!localStorage.getItem('edusync_todo_skip_special_' + y)) {
+        if (!spN) out.push(['#fef3c7', '🧩', '특수학급 명단을 안 올렸어요', '자유수강과 겹치는 특수학급 학생을 걸러 줘요', 'openSpecialModal()', '특수학급', ["hdListSkip('special')", '없어요', '올해 특수학급 학생이 없으면 눌러 주세요']]);
+        else if (localStorage.getItem('edusync_list_carried_special_' + y)) out.push(['#fef3c7', '🧩', '특수학급 명단이 작년 그대로예요', '새 학년도 학년·반·번호로 고쳐 주세요', 'openSpecialModal()', '특수학급', ["hdListSkip('special')", '이대로 둘게요', '지금 명단이 맞으면 눌러 주세요']]);
+    }
+    return out;
+}
+function hdListSkip(kind) {
+    var y = hdListYear(), carried = localStorage.getItem('edusync_list_carried_' + kind + '_' + y);
+    var what = kind === 'neis' ? '자유수강자(NEIS) 명단' : '특수학급 명단';
+    var msg = carried ? `${what}을 지금 그대로 쓸까요?\n\n[확인]을 누르면 ${y}학년도에는 이 알림을 다시 보여 주지 않아요.`
+                      : `${y}학년도에는 ${kind === 'neis' ? '자유수강 학생이' : '특수학급 학생이'} 없나요?\n\n[확인]을 누르면 ${y}학년도에는 이 알림을 다시 보여 주지 않아요.\n(나중에 명단을 올리면 그대로 쓸 수 있어요)`;
+    if (!confirm(msg)) return;
+    try { localStorage.setItem('edusync_todo_skip_' + kind + '_' + y, '1'); } catch (e) {}
+    renderHomeDash();
+}
 function nyTodo() {
     if (!nySeason() || (typeof isTimeTravelMode !== 'undefined' && isTimeTravelMode)) return null;
     var dy = (typeof getDataYear === 'function' && getDataYear()) || (typeof getDateAcademicYear === 'function' ? getDateAcademicYear() : 0), y = new Date().getFullYear();
