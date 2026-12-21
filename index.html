@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>방과후 지원금 돌보미 V25.0</title>
+    <title>방과후 지원금 돌보미 V25.2</title>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap">
    <script>/* 아이콘 도구 lucide 1.67.0 — V23.3: 프로그램이 쓰는 아이콘 6개만 남김 (달력·필터·현황·달·해·안내). 그리는 부분은 원본 그대로.
    새 아이콘(data-lucide="이름")을 쓰려면 lucide 1.67.0에서 그 모양을 아래 I_ 목록과 Tw에 더해야 보임 */
@@ -1979,6 +1979,18 @@ body.dark-mode #neisTransferModal button[onclick="closeNeisTransferModal()"] { b
 body.dark-mode #freeLimitGroup > div { background: #431407 !important; border-color: #9a3412 !important; color: #e2e8f0; }
 body.dark-mode #freeLimitGroup label { color: #fdba74 !important; }
 body.dark-mode #fFreeLimitHelp { color: #d6d3d1 !important; }
+/* ===== [V25.1] 학생별 1·2·3차 금액 ===== */
+.stu-cha-title { color: #7c3aed; }
+.stu-cha-th { font-size: 11px; font-weight: 600; opacity: 0.8; }
+.stu-cha-subs { font-size: 12px; color: #475569; line-height: 1.4; word-break: keep-all; }
+.stu-cha-note { font-size: 11px; color: #c2410c; font-weight: 700; margin-top: 2px; }
+body.dark-mode .stu-cha-subs { color: #cbd5e1; }
+.stu-z { color: #cbd5e1; }
+body.dark-mode .stu-z { color: #475569 !important; }
+body.dark-mode .stu-sk, body.dark-mode #tHead th[data-sk] { color: #f87171 !important; }
+/* ===== [V25.2] 운영보고서 전교생 수 ===== */
+.rpt-st-note { display: block; color: #94a3b8; font-size: 11px; margin-top: 4px; line-height: 1.45; word-break: keep-all; }
+.rpt-st-note b { color: #6ee7b7; }
 /* ===== [v22.3] 분기 마감 ===== */
 #qcOverlay { position: fixed; inset: 0; background: rgba(15, 23, 42, .55); display: none; align-items: center; justify-content: center; z-index: 100030; padding: 16px; }
 #qcOverlay .qc-box { background: #fff; color: #1e293b; border-radius: 14px; width: 520px; max-width: 100%; max-height: calc(100vh - 32px); display: flex; flex-direction: column; box-shadow: 0 20px 50px rgba(0,0,0,.3); overflow: hidden; }
@@ -2567,6 +2579,7 @@ body.dark-mode .sa-ct-cnt.on { color: #86efac; }
                     <label class="rpt-f"><span>수강현황 보기</span><select id="rptDeptView" onchange="rptFieldChanged()"><option value="dept">부서별 (1부·2부 합침)</option><option value="course">강좌별 (개별 강좌)</option></select></label>
                 </div>
                 <label class="rpt-f"><span id="rptG3TotalLbl">올해 초3 전체 학생 수</span><input id="rptG3Total" type="number" min="0" placeholder="예) 112 (학교 전체 3학년 인원)" oninput="rptFieldChanged()"><small style="display:block; color:#94a3b8; font-size:11px; margin-top:4px; line-height:1.4;">프로그램엔 이용 학생만 등록되어 있어서, 전체 인원을 넣어야 정확한 이용률이 나와요</small></label>
+                <label class="rpt-f"><span>전교생 수</span><input id="rptSchoolTotal" type="number" min="0" placeholder="예) 620 (학교 전체 학생 수)" oninput="rptFieldChanged()"><small id="rptSchoolTotalNote" class="rpt-st-note"></small></label>
                 <div class="rpt-f" id="rptApprovalField"><span>결재란</span>
                     <div class="rpt-seg"><button type="button" id="rptApprOn" onclick="rptSetApproval(true)">넣기</button><button type="button" id="rptApprOff" onclick="rptSetApproval(false)">빼기</button></div>
                     <input id="rptApprovalLabels" placeholder="담당,행정실장,교감,교장" oninput="rptFieldChanged()" style="margin-top:6px;"></div>
@@ -3002,7 +3015,7 @@ body.dark-mode .sa-ct-cnt.on { color: #86efac; }
     <!-- ✨ [v21.3] 위쪽 남색 메뉴 : 예전 왼쪽 메뉴의 버튼을 모두 여기로 옮김 (버튼 이름·기능 그대로) -->
     <div class="tm-bar">
         <div class="brand tm-brand">
-            <div class="brand-top"><span class="brand-version">V25.0</span><span id="dataYearBadge" title="지금 명단이 몇 학년도 자료인지 표시합니다. 금액은 이 학년도 설정으로 계산돼요."></span></div>
+            <div class="brand-top"><span class="brand-version">V25.2</span><span id="dataYearBadge" title="지금 명단이 몇 학년도 자료인지 표시합니다. 금액은 이 학년도 설정으로 계산돼요."></span></div>
             <div class="brand-title">방과후 지원금 돌보미</div>
         </div>
         <nav class="tm-menu tabs">
@@ -14231,7 +14244,7 @@ function updateG3LimitTotal() {
                         const metaWs = wb.addWorksheet('_meta');
                         metaWs.state = 'veryHidden';
                         metaWs.getCell('A1').value = 'edusync_meta';
-                        metaWs.getCell('B1').value = JSON.stringify({ dataYear: bkYear, maxQuarter: maxQuarter, yearly: yearlySettings[bkYear] || getYearSetting(bkYear), version: 'V25.0', layout: 'v2', qclose: (typeof qcExport === 'function') ? qcExport(bkYear) : null });
+                        metaWs.getCell('B1').value = JSON.stringify({ dataYear: bkYear, maxQuarter: maxQuarter, yearly: yearlySettings[bkYear] || getYearSetting(bkYear), version: 'V25.2', layout: 'v2', qclose: (typeof qcExport === 'function') ? qcExport(bkYear) : null });
                     } catch (e) {}
                     const buffer = await wb.xlsx.writeBuffer();
                     saveAs(new Blob([buffer]), `방과후세로형정산백업_${bkYear}학년도_${todayLocal()}.xlsx`);
@@ -18009,6 +18022,7 @@ async function buildSmartAttendanceWorkbook(ExcelJS, tplBuffer, job) {
             if (!st.titles) st.titles = {};
             if (!st.opinions) st.opinions = {};
             if (!st.g3Totals) st.g3Totals = {};
+            if (!st.schoolTotals) st.schoolTotals = {}; // ✨ [V25.2] 학년도마다 전교생 수 (비어 있으면 전교학생명단 인원)
             st._year = y;
             return st;
         }
@@ -18034,6 +18048,7 @@ async function buildSmartAttendanceWorkbook(ExcelJS, tplBuffer, job) {
             document.getElementById('rptOpinion').value = st.opinions[y] || '';
             document.getElementById('rptG3Total').value = st.g3Totals[y] || '';
             document.getElementById('rptG3TotalLbl').textContent = `올해 ${getG3LabelShort()} 전체 학생 수`;
+            rptSchoolTotalUi(st); // ✨ [V25.2]
             let sc = document.getElementById('rptScope');
             let n = maxQuarter === 6 ? 6 : 4;
             sc.innerHTML = `<option value="all">연간 전체 (1~${n}분기)</option>` + Array.from({ length: n }, (_, i) => `<option value="${i + 1}">${i + 1}분기까지 누적</option>`).join('');
@@ -18089,6 +18104,11 @@ async function buildSmartAttendanceWorkbook(ExcelJS, tplBuffer, job) {
             st.approvalLabels = document.getElementById('rptApprovalLabels').value;
             st.opinions[y] = document.getElementById('rptOpinion').value;
             st.g3Totals[y] = document.getElementById('rptG3Total').value;
+            { // ✨ [V25.2] 전교생 수: 비우거나 전교학생명단 인원과 같으면 저장하지 않음 → 명단을 다시 올리면 자동으로 따라감
+                const sv = String(document.getElementById('rptSchoolTotal').value || '').trim(), auto = rptRosterCount();
+                st.schoolTotals[y] = (sv === '' || (auto > 0 && toNum(sv) === auto)) ? '' : sv;
+                rptSchoolTotalNote(st);
+            }
             st.scope = document.getElementById('rptScope').value;
             st.deptView = document.getElementById('rptDeptView').value;
             rptSave(st);
@@ -18290,6 +18310,23 @@ async function buildSmartAttendanceWorkbook(ExcelJS, tplBuffer, job) {
         }
 
         // ✨ 초3 전체 인원(사용자 입력)으로 대상자 수 보정: 프로그램엔 이용 학생만 등록되므로 미등록 = 미이용으로 계산
+        // ✨ [V25.2] 전교생 수: 직접 적은 수 → 없으면 '전교학생명단'(학생 연락처 명단) 인원
+        function rptRosterCount() { try { return typeof saContacts === 'function' ? Object.keys(saContacts()).length : 0; } catch (e) { return 0; } }
+        function rptSchoolTotal(st) { const v = toNum((st.schoolTotals || {})[st._year]); return v > 0 ? v : rptRosterCount(); }
+        function rptSchoolTotalNote(st) {
+            const el = document.getElementById('rptSchoolTotalNote'); if (!el) return;
+            const manual = toNum((st.schoolTotals || {})[st._year]) > 0, auto = rptRosterCount();
+            el.innerHTML = manual
+                ? `직접 적은 수예요.${auto ? ` (전교학생명단 ${auto.toLocaleString()}명 — 칸을 비우면 이 수로 돌아가요)` : ''}`
+                : (auto ? `✓ 전교학생명단에 올린 <b>${auto.toLocaleString()}명</b>을 자동으로 넣었어요. 다르면 고쳐 주세요.` : '전교학생명단을 올리면 자동으로 채워져요. 직접 적어도 돼요.');
+            el.style.display = 'block';
+        }
+        function rptSchoolTotalUi(st) {
+            const inp = document.getElementById('rptSchoolTotal'); if (!inp) return;
+            const v = toNum((st.schoolTotals || {})[st._year]);
+            inp.value = v > 0 ? v : (rptRosterCount() || '');
+            rptSchoolTotalNote(st);
+        }
         function rptApplyG3Total(D, total) {
             let G = D.g3;
             G.registered = G.students;
@@ -18310,6 +18347,7 @@ async function buildSmartAttendanceWorkbook(ExcelJS, tplBuffer, job) {
             let issued = `${now.getFullYear()}. ${pad(now.getMonth() + 1)}. ${pad(now.getDate())}.`;
             let scopeLabel = st.scope === 'all' ? `연간 전체 (1~${D.n}분기)` : `1~${D.lastQ}분기 누적`;
             let g3L = getG3Label();
+            let schoolTotal = rptSchoolTotal(st); // ✨ [V25.2]
             let secNo = 0;
             const sec = (title, right, body, keep) => `<section class="rpt-sec ${keep ? 'keep' : ''}"><div class="rpt-sec-h"><span class="rpt-sec-no">${++secNo}</span><span class="rpt-sec-t">${title}</span>${right ? `<span class="rpt-sec-r">${right}</span>` : ''}</div>${body}</section>`;
             let parts = [];
@@ -18342,7 +18380,7 @@ async function buildSmartAttendanceWorkbook(ExcelJS, tplBuffer, job) {
                     <div><b>작성자</b>${rptEsc(st.writer || '-')}</div>
                 </div>
                 <div class="rpt-kpis">
-                    <div class="rpt-kpi"><div class="k">수강 학생 (실인원)</div><div class="v">${D.totalStudents.toLocaleString()}명</div><div class="s">분기 연인원 ${T.enrollSum.toLocaleString()}명 · 수강인원 ${D.qs.reduce((s, q) => s + D.q[q].enroll, 0).toLocaleString()}명</div></div>
+                    <div class="rpt-kpi"><div class="k">수강 학생 (실인원)</div><div class="v">${D.totalStudents.toLocaleString()}명</div><div class="s">분기 연인원 ${T.enrollSum.toLocaleString()}명 · 수강인원 ${D.qs.reduce((s, q) => s + D.q[q].enroll, 0).toLocaleString()}명${schoolTotal > 0 ? ` · 전교생 ${schoolTotal.toLocaleString()}명의 ${rptPct(D.totalStudents, schoolTotal)}` : ''}</div></div>
                     <div class="rpt-kpi g3"><div class="k">${rptEsc(g3L)} 집행</div><div class="v"><span class="rpt-nw">${rptWon(T.g3)}원</span></div><div class="s">집행률 ${rptPct(D.g3.used, D.g3.allowance)}</div></div>
                     <div class="rpt-kpi free"><div class="k">자유수강권 집행</div><div class="v"><span class="rpt-nw">${rptWon(T.free)}원</span></div><div class="s">집행률 ${rptPct(D.free.used, D.free.allowance)}</div></div>
                     <div class="rpt-kpi sk"><div class="k">수익자부담</div><div class="v"><span class="rpt-nw">${rptWon(T.sk)}원</span></div><div class="s">일반 ${D.genStudents}명 · 초과 ${D.supportedOverStudents}명</div></div>
@@ -18383,13 +18421,13 @@ async function buildSmartAttendanceWorkbook(ExcelJS, tplBuffer, job) {
 
             // 1. 분기 총괄 요약
             if (st.on.summary) {
-                let rows = D.qs.map(q => { let Q = D.q[q]; return `<tr><td class="c"><b>${q}분기</b></td><td class="n"><b>${Q.students}</b></td><td class="n">${Q.enroll}</td><td class="n">${Q.students ? (Q.enroll / Q.students).toFixed(1) : '-'}</td><td class="n">${Q.g3t}</td><td class="n">${Q.frt}</td><td class="n">${Q.gen}</td><td class="n c-g3">${rptWon(Q.g3)}</td><td class="n c-free">${rptWon(Q.free)}</td><td class="n c-sk">${rptWon(Q.sk)}</td><td class="n"><b>${rptWon(Q.bill)}</b></td><td class="n">${rptPct(Q.g3 + Q.free, Q.bill)}</td></tr>`; }).join('');
+                let rows = D.qs.map(q => { let Q = D.q[q]; return `<tr><td class="c"><b>${q}분기</b></td><td class="n"><b>${Q.students}</b></td>${schoolTotal > 0 ? `<td class="n c-ok"><b>${rptPct(Q.students, schoolTotal)}</b></td>` : ''}<td class="n">${Q.enroll}</td><td class="n">${Q.students ? (Q.enroll / Q.students).toFixed(1) : '-'}</td><td class="n">${Q.g3t}</td><td class="n">${Q.frt}</td><td class="n">${Q.gen}</td><td class="n c-g3">${rptWon(Q.g3)}</td><td class="n c-free">${rptWon(Q.free)}</td><td class="n c-sk">${rptWon(Q.sk)}</td><td class="n"><b>${rptWon(Q.bill)}</b></td><td class="n">${rptPct(Q.g3 + Q.free, Q.bill)}</td></tr>`; }).join('');
                 let tg3t = D.qs.reduce((s, q) => s + D.q[q].g3t, 0), tfrt = D.qs.reduce((s, q) => s + D.q[q].frt, 0), tgen = D.qs.reduce((s, q) => s + D.q[q].gen, 0), tEnroll = D.qs.reduce((s, q) => s + D.q[q].enroll, 0);
                 parts.push(sec('분기 총괄 요약', '단위: 명, 원', `
-                    <table class="rpt-t compact"><thead><tr><th>분기</th><th>실인원</th><th>수강인원</th><th>1인당<br>과목 수</th><th>${rptEsc(getG3LabelShort())} 대상</th><th>자유 대상</th><th>일반(수익자)</th><th>${rptEsc(getG3LabelShort())} 지원액</th><th>자유 지원액</th><th>수익자부담</th><th>총 청구액</th><th>지원율</th></tr></thead>
+                    <table class="rpt-t compact"><thead><tr><th>분기</th><th>실인원</th>${schoolTotal > 0 ? '<th>전교생<br>대비</th>' : ''}<th>수강인원</th><th>1인당<br>과목 수</th><th>${rptEsc(getG3LabelShort())} 대상</th><th>자유 대상</th><th>일반(수익자)</th><th>${rptEsc(getG3LabelShort())} 지원액</th><th>자유 지원액</th><th>수익자부담</th><th>총 청구액</th><th>지원율</th></tr></thead>
                     <tbody>${rows}</tbody>
-                    <tfoot><tr><td class="c">합계</td><td class="n">${T.enrollSum}</td><td class="n">${tEnroll}</td><td class="n">${T.enrollSum ? (tEnroll / T.enrollSum).toFixed(1) : '-'}</td><td class="n">${tg3t}</td><td class="n">${tfrt}</td><td class="n">${tgen}</td><td class="n">${rptWon(T.g3)}</td><td class="n">${rptWon(T.free)}</td><td class="n">${rptWon(T.sk)}</td><td class="n">${rptWon(T.bill)}</td><td class="n">${rptPct(T.g3 + T.free, T.bill)}</td></tr></tfoot></table>
-                    <div class="rpt-note">※ 합계 줄은 분기별 인원을 더한 연인원입니다. 1인당 과목 수 = 수강인원 ÷ 실인원. ${rptEsc(getG3LabelShort())}·자유 대상은 두 지원을 함께 받는 학생이 양쪽에 포함되며, 일반(수익자)은 지원 대상이 아닌 학생입니다. 수익자부담은 일반 학생 결제액과 지원 대상자의 한도 초과분을 합한 금액입니다. 지원율 = (${rptEsc(g3L)} + 자유수강권) ÷ 총 청구액</div><div class="rpt-note" style="background:#f8fafc; border:1px solid #e2e8f0; border-left:3px solid #1e3a5f; padding:6px 9px; margin-top:6px;"><b style="color:#1e3a5f;">📖 실인원과 수강인원</b><br>· <b>실인원</b>: 방과후를 듣는 <b>학생 수</b>입니다. 한 학생이 여러 과목을 들어도 1명으로 셉니다.<br>· <b>수강인원</b>: 과목별 수강 <b>건수</b>입니다. 한 학생이 영어와 수학 2과목을 들으면 실인원은 1명, 수강인원은 2명입니다. (부서별 수강현황 인원과 같은 기준)<br>· 전액 환불한 수강은 두 인원 모두에서 뺍니다.</div>`, true));
+                    <tfoot><tr><td class="c">합계</td><td class="n">${T.enrollSum}</td>${schoolTotal > 0 ? `<td class="n" title="1년 동안 한 번이라도 수강한 학생(실인원 ${D.totalStudents}명) ÷ 전교생">${rptPct(D.totalStudents, schoolTotal)}</td>` : ''}<td class="n">${tEnroll}</td><td class="n">${T.enrollSum ? (tEnroll / T.enrollSum).toFixed(1) : '-'}</td><td class="n">${tg3t}</td><td class="n">${tfrt}</td><td class="n">${tgen}</td><td class="n">${rptWon(T.g3)}</td><td class="n">${rptWon(T.free)}</td><td class="n">${rptWon(T.sk)}</td><td class="n">${rptWon(T.bill)}</td><td class="n">${rptPct(T.g3 + T.free, T.bill)}</td></tr></tfoot></table>
+                    <div class="rpt-note">※ 합계 줄은 분기별 인원을 더한 연인원입니다.${schoolTotal > 0 ? ` <b>전교생 대비</b> = 분기 실인원 ÷ 전교생 ${schoolTotal.toLocaleString()}명 (합계 줄은 1년 동안 한 번이라도 수강한 학생 ${D.totalStudents.toLocaleString()}명 기준).` : ''} 1인당 과목 수 = 수강인원 ÷ 실인원. ${rptEsc(getG3LabelShort())}·자유 대상은 두 지원을 함께 받는 학생이 양쪽에 포함되며, 일반(수익자)은 지원 대상이 아닌 학생입니다. 수익자부담은 일반 학생 결제액과 지원 대상자의 한도 초과분을 합한 금액입니다. 지원율 = (${rptEsc(g3L)} + 자유수강권) ÷ 총 청구액</div><div class="rpt-note" style="background:#f8fafc; border:1px solid #e2e8f0; border-left:3px solid #1e3a5f; padding:6px 9px; margin-top:6px;"><b style="color:#1e3a5f;">📖 실인원과 수강인원</b><br>· <b>실인원</b>: 방과후를 듣는 <b>학생 수</b>입니다. 한 학생이 여러 과목을 들어도 1명으로 셉니다.<br>· <b>수강인원</b>: 과목별 수강 <b>건수</b>입니다. 한 학생이 영어와 수학 2과목을 들으면 실인원은 1명, 수강인원은 2명입니다. (부서별 수강현황 인원과 같은 기준)<br>· 전액 환불한 수강은 두 인원 모두에서 뺍니다.</div>`, true));
             }
 
             // 2. 부서별 수강현황 - ✨ 현황보기의 [중복안함 표]와 같은 기준 (N부 합침, 학생-과목 1건 = 1명, 초3 > 자유 > 수익자 한 칸)
@@ -18466,8 +18504,8 @@ async function buildSmartAttendanceWorkbook(ExcelJS, tplBuffer, job) {
             if (st.on.trend) {
                 let max = Math.max(1, ...D.qs.map(q => Math.max(D.q[q].students, D.q[q].enroll)));
                 let bars = D.qs.map(q => `<div style="margin:6px 0 8px;"><div style="font-size:11.5px; font-weight:800; color:#334155; margin-bottom:2px;">${q}분기</div>
-                    <div class="rpt-bar-row" style="margin:2px 0;"><span class="lbl" style="width:52px; font-size:10.5px; color:#1e3a5f;">실인원</span><span class="track"><span class="fill" style="display:block; width:${(D.q[q].students / max * 100).toFixed(1)}%"></span></span><span class="val">${D.q[q].students}명</span></div>
-                    <div class="rpt-bar-row" style="margin:2px 0;"><span class="lbl" style="width:52px; font-size:10.5px; color:#b45309;">수강인원</span><span class="track"><span class="fill" style="display:block; width:${(D.q[q].enroll / max * 100).toFixed(1)}%; background:linear-gradient(90deg, #b45309, #d4af37);"></span></span><span class="val">${D.q[q].enroll}명</span></div></div>`).join('');
+                    <div class="rpt-bar-row" style="margin:2px 0;"><span class="lbl" style="width:52px; font-size:10.5px; color:#1e3a5f;">실인원</span><span class="track"><span class="fill" style="display:block; width:${(D.q[q].students / max * 100).toFixed(1)}%"></span></span><span class="val"${schoolTotal > 0 ? ' style="width:108px; white-space:nowrap;"' : ''}>${D.q[q].students}명${schoolTotal > 0 ? ` <span style="color:#15803d; font-weight:800;">(${rptPct(D.q[q].students, schoolTotal)})</span>` : ''}</span></div>
+                    <div class="rpt-bar-row" style="margin:2px 0;"><span class="lbl" style="width:52px; font-size:10.5px; color:#b45309;">수강인원</span><span class="track"><span class="fill" style="display:block; width:${(D.q[q].enroll / max * 100).toFixed(1)}%; background:linear-gradient(90deg, #b45309, #d4af37);"></span></span><span class="val"${schoolTotal > 0 ? ' style="width:108px; white-space:nowrap;"' : ''}>${D.q[q].enroll}명</span></div></div>`).join('');
                 let lastDataQ = Math.max(0, ...D.qs.filter(q => D.q[q].students > 0));
                 const cell = (a, b) => { let d = b - a; let cls = d > 0 ? 'c-ok' : (d < 0 ? 'c-sk' : 'c-mute'); return `<td class="n ${cls}">${d > 0 ? '▲ ' : d < 0 ? '▼ ' : ''}${Math.abs(d)}명</td><td class="n ${cls}">${a > 0 ? (d >= 0 ? '+' : '') + (d / a * 100).toFixed(1) + '%' : '-'}</td>`; };
                 let chg = D.qs.slice(1).map(q => {
@@ -18477,7 +18515,7 @@ async function buildSmartAttendanceWorkbook(ExcelJS, tplBuffer, job) {
                 parts.push(sec('수강자 증가추이', '분기별 실인원·수강인원', `
                     <div class="rpt-trend" style="grid-template-columns:1fr 330px;"><div>${bars}</div>
                     <table class="rpt-t"><thead><tr><th rowspan="2">구간</th><th colspan="2">실인원</th><th colspan="2">수강인원</th></tr><tr><th>증감</th><th>증감률</th><th>증감</th><th>증감률</th></tr></thead><tbody>${chg}</tbody></table></div>
-                    <div class="rpt-note">※ <b>실인원</b> = 학생 수(여러 과목을 들어도 1명), <b>수강인원</b> = 과목별 수강 건수(영어·수학 2과목이면 2명). 전액 환불한 수강은 제외합니다.</div>`, true));
+                    <div class="rpt-note">※ <b>실인원</b> = 학생 수(여러 과목을 들어도 1명), <b>수강인원</b> = 과목별 수강 건수(영어·수학 2과목이면 2명). 전액 환불한 수강은 제외합니다.${schoolTotal > 0 ? ` 실인원 옆 <b style="color:#15803d;">( % )</b>는 전교생 ${schoolTotal.toLocaleString()}명 대비 비율입니다.` : ''}</div>`, true));
             }
 
             // 4. 부서별 실적 요약
@@ -21159,7 +21197,7 @@ function pvInfo() {
     var period = currentTab === 'all' ? '1년 전체' : (currentTab.replace('q', '') + '분기');
     var parts = [period];
     if (!home) parts.push(isFeeViewOn ? '강사료·수용비 보기' : '수강료 보기');
-    if (viewMode === 'subject' && currentTab !== 'all' && typeof chaViewFilter !== 'undefined' && chaViewFilter !== 'all') parts.push(chaViewFilter + '차 금액');
+    if ((viewMode === 'subject' || (viewMode !== 'subject' && !home)) && currentTab !== 'all' && typeof chaViewFilter !== 'undefined' && chaViewFilter !== 'all') parts.push(chaViewFilter + '차 금액'); // ✨ [V25.1] 학생별도
     var rf = []; if (typeof isG3RefundOn !== 'undefined' && isG3RefundOn) rf.push('초3'); if (typeof isFreeRefundOn !== 'undefined' && isFreeRefundOn) rf.push('자유수강'); if (typeof isSkRefundOn !== 'undefined' && isSkRefundOn) rf.push('수익자');
     if (!home && rf.length) parts.push(rf.join('·') + ' 환불 펼침');
     var ic = home ? '🏠' : (viewMode === 'subject' ? '📚' : '👤');
@@ -21309,6 +21347,110 @@ function chaSlotSync() {
     slot.style.display = f ? '' : 'none';
 }
 (function () { var o = renderGrid; renderGrid = function () { var r = o.apply(this, arguments); try { chaSlotSync(); } catch (e) { console.warn(e); } return r; }; })();
+// ===== ✨ [V25.1] 👤 학생별(분기)에서도 '전체·1차·2차·3차' 금액 보기 =====
+//  과목별 1·2·3차와 똑같은 계산(expandSubjectRowsByCha → computeSubChaFees, 청구서와 같은 방식)을 학생마다 더해서 보여 줌
+function stuChaRows(r, c, q) { // 과목별 보기와 같은 줄(학생·과목·분기)을 만든 뒤 차별로 나눔
+    var qIdx = parseInt(String(q).replace('q', ''), 10) - 1, rows = [];
+    ((r[q] && r[q].subs) || []).forEach(function (s, sIdx) {
+        if (toNum(s.g) > 0 || toNum(s.s) > 0) s.su = toNum(s.g) + toNum(s.s); // 과목별 보기와 같음
+        var subName = s.name ? s.name.trim() : ''; if (!subName) return;
+        var a = (c.allocs && c.allocs[q] && c.allocs[q][sIdx]) ? c.allocs[q][sIdx] : {};
+        rows.push({ r: r, c: c, qStr: q, qNum: qIdx + 1, sName: subName, alloc: a, sObj: s,
+            g3Gy: a.g3Gy || 0, g3J: a.g3J || 0, freeGy: a.frGy || 0, freeJ: a.frJ || 0, skGy: a.skGy || 0, skJ: a.skJ || 0,
+            g3RefundGy: a.refG3Gy || 0, g3RefundJ: a.refG3J || 0, freeRefundGy: a.refFrGy || 0, freeRefundJ: a.refFrJ || 0, skRefundGy: a.refSkGy || 0, skRefundJ: a.refSkJ || 0 });
+    });
+    return rows;
+}
+function stuChaData(list, q, m) { // 학생마다 m차 금액 합계
+    var keep = chaViewFilter, miss = 0, even = 0, out = [];
+    try {
+        chaViewFilter = 'all'; // 모든 차를 받아서 m차만 고름 (차시 미입력 줄도 세기 위해)
+        list.forEach(function (it) {
+            var ex = expandSubjectRowsByCha(stuChaRows(it.r, it.c, q));
+            var o = { r: it.r, c: it.c, g3Su: 0, g3Gy: 0, g3J: 0, freeSu: 0, freeGy: 0, freeJ: 0, skSu: 0, skGy: 0, skJ: 0,
+                g3FeeG: 0, g3FeeS: 0, freeFeeG: 0, freeFeeS: 0, skFeeG: 0, skFeeS: 0, miss: 0, even: 0, subs: [] };
+            var evenSeen = {};
+            ex.forEach(function (x) {
+                if (x.chaMissing) { o.miss++; return; }
+                if (x.chaEven && !evenSeen[x.sName]) { evenSeen[x.sName] = 1; o.even++; }
+                if (x.cha !== m) return;
+                ['g3Su', 'g3Gy', 'g3J', 'freeSu', 'freeGy', 'freeJ', 'skSu', 'skGy', 'skJ', 'g3FeeG', 'g3FeeS', 'freeFeeG', 'freeFeeS', 'skFeeG', 'skFeeS'].forEach(function (k) { o[k] += toNum(x[k]); });
+                o.subs.push(x.sName);
+            });
+            o.g3Tot = o.g3Su + o.g3Gy + o.g3J; o.freeTot = o.freeSu + o.freeGy + o.freeJ; o.skTot = o.skSu + o.skGy + o.skJ;
+            o.tot = o.g3Tot + o.freeTot + o.skTot;
+            miss += o.miss; even += o.even; out.push(o);
+        });
+    } finally { chaViewFilter = keep; }
+    return { rows: out, miss: miss, even: even };
+}
+function stuChaButtonsHtml(months) {
+    return '<div class="cha-filter no-print" title="전체 = 분기금액 / 1차·2차' + (months === 3 ? '·3차' : '') + ' = 과목 목록 관리의 차시로 청구서와 같은 방식으로 나눈 차시금액 (과목별 보기와 같은 금액)">'
+        + ['all'].concat(Array.from({ length: months }, function (_, i) { return i + 1; })).map(function (v) {
+            return '<button type="button" class="' + (chaViewFilter === v ? 'on' : '') + '" onclick="setChaViewFilter(' + (v === 'all' ? "'all'" : v) + ')">' + (v === 'all' ? '전체' : v + '차') + '</button>';
+        }).join('') + '</div>';
+}
+function stuChaRender() {
+    if (typeof viewMode === 'undefined' || viewMode === 'subject' || window.isRealHome !== false || currentTab === 'all') return;
+    var months = getMonthsPerQuarter();
+    if (chaViewFilter !== 'all' && chaViewFilter > months) chaViewFilter = 'all';
+    var slot = document.getElementById('tmChaSlot');
+    if (slot) { slot.innerHTML = stuChaButtonsHtml(months); slot.style.display = ''; }
+    if (chaViewFilter === 'all') return;
+    var m = chaViewFilter, q = currentTab, qt = q.replace('q', '') + '분기';
+    var d = stuChaData(currentViewData || [], q, m);
+    var fee = !!isFeeViewOn, M = formatMoney;
+    var tb = document.getElementById('tabBanner');
+    if (tb) {
+        var w = document.createTreeWalker(tb, NodeFilter.SHOW_TEXT, null), n;
+        while ((n = w.nextNode())) { if (/상세 현황/.test(n.nodeValue)) {
+            var sp = document.createElement('span'); sp.className = 'stu-cha-title'; sp.textContent = ' · ' + m + '차 금액'; n.parentNode.insertBefore(sp, n.nextSibling);
+            if (d.miss) { var b1 = document.createElement('span'); b1.className = 'cha-badge miss'; b1.style.marginLeft = '6px'; b1.title = "과목 목록 관리에 이 분기 차시가 입력되지 않은 과목은 차별로 나눌 수 없어 '전체'에서만 보입니다."; b1.textContent = '⚠️차시 미입력 ' + d.miss + '건 제외'; sp.parentNode.insertBefore(b1, sp.nextSibling); }
+            if (d.even) { var b2 = document.createElement('span'); b2.className = 'cha-badge miss'; b2.style.marginLeft = '6px'; b2.title = '과목 목록 관리에 이 분기 차시가 입력되지 않은 과목은 분기 수강료를 차마다 똑같이 나눠(10원 단위) 보여줘요.'; b2.textContent = '⚠️차시 미입력 ' + d.even + '건: 똑같이 나눠 표시'; sp.parentNode.insertBefore(b2, sp.nextSibling); }
+            break; } }
+    }
+    var cg = document.getElementById('datatableColgroup'), th = document.getElementById('tHead'), bd = document.getElementById('tBody');
+    var feeCols = fee ? 4 : 3, money = '<col style="width:78px;">';
+    var cols = '<col style="width:40px;"><col style="width:55px;"><col style="width:70px;"><col style="width:100px;">';
+    for (var i = 0; i < 3 * feeCols; i++) cols += money;
+    cols += '<col style="width:110px;"><col style="width:100px;"><col style="width:150px;">';
+    cg.innerHTML = cols;
+    var sub = fee ? ['강사료', '수용비', '교재비', '재료비'] : ['수강료', '교재비', '재료비'];
+    var grp = function (label, color) { return '<th class="text-center" colspan="' + feeCols + '" style="color:' + color + ';">' + label + ' <span class="stu-cha-th">' + qt + ' ' + m + '차</span></th>'; };
+    var sticky = 'position:sticky !important; top:0 !important; z-index:20 !important; background:var(--th-stick-bg, #f3f4f6) !important; color:var(--th-stick-fg, #334155);';
+    th.innerHTML = '<tr><th class="text-center" rowspan="2" style="' + sticky + '">No.</th><th class="text-center" rowspan="2" style="' + sticky + '">학번</th><th class="text-center" rowspan="2" style="' + sticky + '">이름</th><th class="text-center" rowspan="2">지원 · 상태</th>'
+        + grp(getG3Label(), 'var(--color-g3)') + grp('자유수강', 'var(--color-free)') + grp('수익자', '#b91c1c').replace('<th ', '<th data-sk="1" ')
+        + '<th class="text-right" rowspan="2" style="font-weight:800;">' + m + '차 합계</th><th class="text-right" rowspan="2" style="color:#b91c1c;">수익자부담</th><th class="text-left" rowspan="2">' + m + '차 과목</th></tr>'
+        + '<tr>' + [0, 1, 2].map(function () { return sub.map(function (t) { return '<th class="text-right">' + t + '</th>'; }).join(''); }).join('') + '</tr>';
+    var cells = function (o, p, colr, tot) {
+        var v = fee ? [o[p + 'FeeG'], o[p + 'FeeS'], o[p + 'Gy'], o[p + 'J']] : [o[p + 'Su'], o[p + 'Gy'], o[p + 'J']];
+        return v.map(function (x, k) { return '<td class="text-right' + (x ? '' : ' stu-z') + (x && colr === '#b91c1c' ? ' stu-sk' : '') + '" style="' + (x ? 'color:' + colr + ';' + (k === 0 ? 'font-weight:700;' : '') : '') + (tot ? 'font-weight:800;' : '') + '">' + (tot ? M(x) : (x ? toNum(x).toLocaleString() : '0')) + '</td>'; }).join('');
+    };
+    var S = { g3Su: 0, g3Gy: 0, g3J: 0, freeSu: 0, freeGy: 0, freeJ: 0, skSu: 0, skGy: 0, skJ: 0, g3FeeG: 0, g3FeeS: 0, freeFeeG: 0, freeFeeS: 0, skFeeG: 0, skFeeS: 0, tot: 0, skTot: 0 };
+    var html = d.rows.map(function (o, idx) {
+        Object.keys(S).forEach(function (k) { S[k] += o[k]; });
+        var r = o.r, badge = '';
+        if (r.hasG3) badge += '<span class="badge bg-g3">' + getG3LabelShort() + '</span>';
+        if (r.hasFree) badge += '<span class="badge bg-free">자유</span><span class="tier-text">' + (r.freeTier || '') + '</span>';
+        if (!r.hasG3 && !r.hasFree) badge += '<span class="badge" style="background:#e0f2fe; color:#0369a1;">수익자</span>';
+        var note = o.miss ? '<div class="stu-cha-note">⚠️ 차시 미입력 ' + o.miss + '과목 빠짐</div>' : '';
+        return '<tr><td class="text-center" style="font-weight:700; color:#9ca3af;">' + (idx + 1) + '</td>'
+            + '<td class="text-center" style="font-weight:600;">' + r.grade + '-' + r.classNum + '-' + r.studentNum + '</td>'
+            + '<td><a class="student-name" onclick="showDetailModal(\'' + r.id + '\')" title="상세 내역 보기">' + r.name + '</a></td>'
+            + '<td>' + badge + '</td>'
+            + cells(o, 'g3', 'var(--color-g3)') + cells(o, 'free', 'var(--color-free)') + cells(o, 'sk', '#b91c1c')
+            + '<td class="text-right" style="font-weight:800;">' + M(o.tot) + '</td>'
+            + '<td class="text-right" style="color:#b91c1c; font-weight:700;">' + M(o.skTot) + '</td>'
+            + '<td class="stu-cha-subs">' + (o.subs.length ? rfEsc(o.subs.join(', ')) : '<span style="color:#cbd5e1;">-</span>') + note + '</td></tr>';
+    }).join('');
+    if (d.rows.length) html += '<tr class="total-row"><td></td><td></td><td style="text-align:center; font-weight:bold;" colspan="2">' + qt + ' ' + m + '차 총합</td>'
+        + cells(S, 'g3', 'var(--color-g3)', 1) + cells(S, 'free', 'var(--color-free)', 1) + cells(S, 'sk', '#b91c1c', 1)
+        + '<td class="text-right" style="font-weight:800;">' + M(S.tot) + '</td><td class="text-right" style="color:#b91c1c; font-weight:800;">' + M(S.skTot) + '</td><td></td></tr>';
+    else html = '<tr><td colspan="' + (8 + 3 * feeCols) + '" style="text-align:center; padding:30px; color:#94a3b8;">보여 줄 학생이 없어요.</td></tr>';
+    bd.innerHTML = html;
+}
+(function () { var o = renderGrid; renderGrid = function () { var r = o.apply(this, arguments); try { stuChaRender(); } catch (e) { console.warn(e); } return r; }; })();
+
 
 // ✨ [v22.1] 홈 안내 줄의 👤·📚 그림 글자도 위 메뉴와 같은 선 아이콘으로
 (function () {
