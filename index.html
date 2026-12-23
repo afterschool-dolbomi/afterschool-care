@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>방과후 지원금 돌보미 V25.2</title>
+    <title>방과후 지원금 돌보미 V25.3</title>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap">
    <script>/* 아이콘 도구 lucide 1.67.0 — V23.3: 프로그램이 쓰는 아이콘 6개만 남김 (달력·필터·현황·달·해·안내). 그리는 부분은 원본 그대로.
    새 아이콘(data-lucide="이름")을 쓰려면 lucide 1.67.0에서 그 모양을 아래 I_ 목록과 Tw에 더해야 보임 */
@@ -3015,7 +3015,7 @@ body.dark-mode .sa-ct-cnt.on { color: #86efac; }
     <!-- ✨ [v21.3] 위쪽 남색 메뉴 : 예전 왼쪽 메뉴의 버튼을 모두 여기로 옮김 (버튼 이름·기능 그대로) -->
     <div class="tm-bar">
         <div class="brand tm-brand">
-            <div class="brand-top"><span class="brand-version">V25.2</span><span id="dataYearBadge" title="지금 명단이 몇 학년도 자료인지 표시합니다. 금액은 이 학년도 설정으로 계산돼요."></span></div>
+            <div class="brand-top"><span class="brand-version">V25.3</span><span id="dataYearBadge" title="지금 명단이 몇 학년도 자료인지 표시합니다. 금액은 이 학년도 설정으로 계산돼요."></span></div>
             <div class="brand-title">방과후 지원금 돌보미</div>
         </div>
         <nav class="tm-menu tabs">
@@ -13806,29 +13806,28 @@ function updateG3LimitTotal() {
 
 
            async function downloadSampleExcel() {
-            // ✨ [V24.1] 학년·반·번호·이름 + 분기별 과목만 적는 양식 (초3지원금·자유수강권·계층 칸 없앰)
-            //   초3지원금은 학년을 보고, 자유수강권은 3. 자유수강자 관리(NEIS) 명단과 학번·이름을 비교해서 프로그램이 표시함
+            // ✨ [V25.3] 시트 2개: ① 학생명단에 학년·반·번호·이름을 붙여 넣으면 ② 과목입력에 6줄마다 자동으로 들어감 → ② 에서는 과목만 적음
+            //   (V24.1부터 초3지원금·자유수강권·계층 칸은 없음. 학년과 NEIS 명단을 보고 프로그램이 표시)
             const wb = new ExcelJS.Workbook();
-            const ws = wb.addWorksheet('명단업로드');
-            rsSetupSheet(ws, { editable: true });
-            const sample = [
-                { info: [3, 1, 10, '서강준'], q1: [['컴퓨터', 100000, 10000, 15000, 5000], ['주산암산', 80000, 8000, 20000, 0]] },
-                { info: [3, 2, 15, '차은우'], q1: [['피아노', 120000, 12000, 10000, 0], ['로봇과학', 90000, 9000, 0, 30000]] }
-            ];
-            for (let s = 0; s < 200; s++) {
-                const sm = sample[s] || null;
+            wb.calcProperties.fullCalcOnLoad = true;
+            const ls = wb.addWorksheet(RS_LIST_SHEET, { properties: { tabColor: { argb: 'FF16A34A' } } });
+            const ws = wb.addWorksheet(RS_SUB_SHEET, { properties: { tabColor: { argb: 'FF2563EB' } } });
+            rsSetupListSheet(ls, `① 먼저 여기에 학생의 학년·반·번호·이름을 적거나, 다른 명단에서 복사해 A3 칸에 한 번에 붙여 넣으세요. (학생 1명당 1줄, 최대 ${RS_FORM_STUDENTS}명)\n→ 적은 학생은 '② 과목입력' 시트에 6줄마다 자동으로 들어가요. '② 과목입력' 시트에서는 과목만 적으면 돼요.\n※ 학년·반·번호는 숫자로 적어 주세요('3학년', '1반'처럼 붙여 넣어도 돼요). 중간에 줄을 끼워 넣거나 정렬하지 말고, 새 학생은 맨 아래에 이어서 적어 주세요.`);
+            rsSetupSheet(ws, { editable: true, inst: rsSubInst(false) });
+            for (let s = 0; s < RS_FORM_STUDENTS; s++) {
+                const first = ws.rowCount + 1, lr = RS_LIST_FIRST + s, tinted = s % 2 === 1;
+                rsListRow(ls, lr, ['', '', '', ''], `${first}~${first + 5}번째 줄`, tinted);
                 for (let r = 0; r < 6; r++) {
                     const rowNo = ws.rowCount + 1;
-                    const rowData = (r === 0 && sm) ? sm.info.slice() : ['', '', '', ''];
-                    for (let q = 1; q <= maxQuarter; q++) {
-                        const it = (q === 1 && sm && sm.q1[r]) ? sm.q1[r] : null;
-                        const f = { formula: rsFeeFormula(q, rowNo) };
-                        if (it) rowData.push(it[0], it[1], it[2], f, it[3], it[4]); else rowData.push('', '', '', f, '', '');
-                    }
-                    rsPaintRow(ws.addRow(rowData), s % 2 === 1);
+                    const rowData = r === 0 ? RS_INFO_KEYS.map(k => ({ formula: rsInfoFormula(k, lr) })) : ['', '', '', ''];
+                    for (let q = 1; q <= maxQuarter; q++) rowData.push('', '', '', { formula: rsFeeFormula(q, rowNo) }, '', '');
+                    const row = ws.addRow(rowData);
+                    rsPaintRow(row, tinted);
+                    rsLockInfo(row, r === 0);
                 }
             }
-            // ✨ 수식 열(분기별 수강료)만 잠그고 시트 보호 — 나머지 칸은 계속 자유롭게 입력 가능
+            // ✨ ① 은 줄 끼워 넣기·지우기·정렬만 막고(학생과 과목 칸이 어긋나지 않게) 붙여 넣기는 그대로 / ② 는 수식 칸(학생 정보·수강료)만 잠금
+            await ls.protect('', { selectLockedCells: true, selectUnlockedCells: true, formatCells: true, formatColumns: true });
             await ws.protect('', { selectLockedCells: true, selectUnlockedCells: true });
             const buffer = await wb.xlsx.writeBuffer();
             saveAs(new Blob([buffer]), '업로드용_세로형_빈양식.xlsx');
@@ -13873,7 +13872,7 @@ function updateG3LimitTotal() {
             ws.spliceRows(1, 0, []);
             ws.mergeCells(1, 1, 1, RS_INFO_COLS + maxQuarter * 6);
             const instCell = ws.getCell('A1');
-            instCell.value = "※ 1명의 학생당 아래로 강좌 6개까지 입력 가능합니다. 엑셀 줄 색을 보고 학생을 구분하여 입력 해주세요. 수강료 부분은 강사료+수용비 계산이 들어있습니다. (직접 수강료를 덮어써서 입력해도 정상 인식 됩니다.) 초3지원금은 학년을 보고, 자유수강권은 '3. 자유수강자 관리(NEIS)' 명단과 학번·이름을 비교해서 프로그램이 알아서 표시해요.";
+            instCell.value = opt.inst || "※ 1명의 학생당 아래로 강좌 6개까지 입력 가능합니다. 엑셀 줄 색을 보고 학생을 구분하여 입력 해주세요. 수강료 부분은 강사료+수용비 계산이 들어있습니다. (직접 수강료를 덮어써서 입력해도 정상 인식 됩니다.) 초3지원금은 학년을 보고, 자유수강권은 '3. 자유수강자 관리(NEIS)' 명단과 학번·이름을 비교해서 프로그램이 알아서 표시해요.";
             instCell.font = { bold: true, color: { argb: 'FFDC2626' } };
             instCell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFFFFBEB' } };
             instCell.alignment = { vertical: 'middle', horizontal: 'left', wrapText: true };
@@ -13896,24 +13895,107 @@ function updateG3LimitTotal() {
                 cell.border = { top: bd, left: bd, bottom: bd, right: bd };
             }
         }
+
+        // ===== ✨ [V25.3] 입력 양식·전체 명단 백업을 시트 2개로 =====
+        //   ① 학생명단: 학년·반·번호·이름 (다른 명단에서 복사해 한 번에 붙여 넣기)
+        //   ② 과목입력: 예전 양식 그대로. 학생마다 첫 줄 A~D는 ① 학생명단 칸을 가리키는 수식 → 6줄마다 자동으로 들어감
+        //   업로드: '1분기_과목' 머리줄이 있는 시트를 찾아 읽음(예전 한 시트 파일도 그대로 읽힘)
+        const RS_LIST_SHEET = '① 학생명단', RS_SUB_SHEET = '② 과목입력', RS_LIST_FIRST = 3, RS_FORM_STUDENTS = 600;
+        const RS_INFO_KEYS = ['A', 'B', 'C', 'D'];
+        function rsInfoFormula(col, listRow) { const r = `'${RS_LIST_SHEET}'!${col}${listRow}`; return `IF(${r}="","",${r})`; }
+        function rsSubInst(backup) {
+            return backup
+                ? `※ 1명의 학생당 아래로 강좌를 적은 전체 명단 백업이에요. 학년·반·번호·이름은 '① 학생명단' 시트에서 자동으로 들어와요. 이 파일을 그대로 '5. 단체 명단 엑셀 업로드'에 올리면 복원돼요. 맨 아래 빈 칸(50명분)에 새 학생을 더 적을 수 있어요(새 학생 이름은 '① 학생명단' 맨 아래 빈 줄에). ${getG3Label()}은 학년을 보고, 자유수강권은 '3. 자유수강자 관리(NEIS)' 명단과 학번·이름을 비교해서 프로그램이 알아서 표시해요.`
+                : `※ 이 시트에서는 과목만 적어 주세요. 학년·반·번호·이름은 '① 학생명단' 시트에 적으면 여기에 6줄마다 자동으로 들어와요(이 시트에서는 고칠 수 없어요). 1명의 학생당 아래로 강좌 6개까지 입력 가능합니다. 수강료는 강사료+수용비로 자동 계산돼요(직접 덮어써도 돼요). ${getG3Label()}은 학년을 보고, 자유수강권은 '3. 자유수강자 관리(NEIS)' 명단과 학번·이름을 비교해서 프로그램이 알아서 표시해요.`;
+        }
+        function rsSetupListSheet(ws, inst) {
+            ws.columns = [
+                { header: '학년', width: 8 }, { header: '반', width: 8 }, { header: '번호', width: 8 }, { header: '이름', width: 16 },
+                { header: '과목 적는 곳 (② 과목입력)', width: 30 }
+            ];
+            ws.spliceRows(1, 0, []);
+            ws.mergeCells(1, 1, 1, 5);
+            const c = ws.getCell('A1');
+            c.value = inst;
+            c.font = { bold: true, color: { argb: 'FF166534' } };
+            c.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFF0FDF4' } };
+            c.alignment = { vertical: 'middle', horizontal: 'left', wrapText: true };
+            ws.getRow(1).height = 96;
+            ws.views = [{ state: 'frozen', ySplit: 2 }];
+            const bd = { style: 'thin', color: { argb: 'FFBDBDBD' } };
+            ws.getRow(2).eachCell((cell, ci) => {
+                cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: ci <= 4 ? 'FF92D050' : 'FFE5E7EB' } };
+                cell.font = { bold: true };
+                cell.alignment = { vertical: 'middle', horizontal: 'center' };
+                cell.border = { top: bd, left: bd, bottom: bd, right: bd };
+            });
+        }
+        function rsListRow(ws, rowNo, info, where, tinted) {
+            const row = ws.getRow(rowNo), bd = { style: 'thin', color: { argb: 'FFD1D5DB' } };
+            for (let ci = 1; ci <= 5; ci++) {
+                const cell = row.getCell(ci);
+                if (ci <= 4) { cell.value = info[ci - 1] === undefined ? '' : info[ci - 1]; cell.protection = { locked: false }; }
+                else { cell.value = where; cell.font = { color: { argb: 'FF6B7280' }, size: 10 }; }
+                cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: RS_BG.base[tinted ? 1 : 0] } };
+                cell.border = { top: bd, left: bd, bottom: bd, right: bd };
+            }
+        }
+        function rsLockInfo(row, first) { // ② 과목입력의 학년·반·번호·이름 칸은 잠금 (① 학생명단에서 들어옴)
+            for (let ci = 1; ci <= RS_INFO_COLS; ci++) {
+                const cell = row.getCell(ci);
+                cell.protection = { locked: true };
+                if (first) cell.font = { bold: true, color: { argb: 'FF1E3A8A' } };
+            }
+        }
+        function rsPickSheet(wb) {
+            const list = (wb.worksheets || []).filter(w => w && w.name !== '_meta');
+            return list.find(w => w.name === RS_SUB_SHEET && rsDetectLayout(w)) || list.find(w => rsDetectLayout(w)) || wb.worksheets[0];
+        }
+        function rsIsListFormula(cell) { const f = cell && cell.formula; return !!f && String(f).indexOf(`'${RS_LIST_SHEET}'!`) >= 0; }
+        function rsListRowOf(cell) { const m = String((cell && cell.formula) || '').match(/!\$?[A-Z]{1,3}\$?(\d+)/); return m ? +m[1] : 0; }
+        function rsPlain(v) {
+            if (v === null || v === undefined) return '';
+            if (typeof v === 'object' && !(v instanceof Date)) {
+                if (v.richText) return v.richText.map(t => t.text).join('');
+                if (v.error) return '';
+                if (v.formula || v.sharedFormula || 'result' in v) return rsPlain(v.result);
+                if (v.text !== undefined) return String(v.text);
+            }
+            return v;
+        }
+        // 수식 칸 값: 엑셀이 저장해 둔 결과를 쓰고, 결과가 없으면(엑셀에서 한 번도 열지 않은 파일) 가리키는 칸을 직접 읽음
+        function rsCellVal(wb, cell, depth) {
+            const f = cell && cell.formula;
+            if (!f) return rsPlain(cell ? cell.value : '');
+            const res = cell.result;
+            if (res !== undefined && res !== null) return (typeof res === 'object' && !(res instanceof Date) && res.error) ? '' : rsPlain(res);
+            const m = String(f).match(/^\s*IF\(\s*(?:'([^']+)'|([^!'"(),=\s]+))!\$?([A-Z]{1,3})\$?(\d+)\s*=\s*""\s*,\s*""\s*,/) || String(f).match(/^\s*(?:'([^']+)'|([^!'"(),=\s]+))!\$?([A-Z]{1,3})\$?(\d+)\s*$/);
+            if (m && (depth || 0) < 3) { const t = wb.getWorksheet(m[1] || m[2]); if (t) return rsCellVal(wb, t.getCell(m[3] + m[4]), (depth || 0) + 1); }
+            return '';
+        }
+        function rsInfoNum(x) { // 학년·반·번호: 숫자, 또는 '3학년'·'1반'·'10번'처럼 붙여 넣은 글자
+            const n = toNum(x); if (n) return n;
+            const m = String(x === null || x === undefined ? '' : x).trim().match(/^(\d+)\s*(학년|반|번)?$/);
+            return m ? +m[1] : 0;
+        }
         // 엑셀 모양 알아내기: 새 모양(V24.1, A~D 뒤 바로 과목) / 예전 모양(초3·자유수강·계층 칸 있음)
         function rsDetectLayout(ws) {
             let hdrRow = 0, sub0 = 0, nQ = 0, g3Col = 0, frCol = 0, tiCol = 0, hidCol = 0, bigCol = 0;
             for (let r = 1; r <= 3 && !sub0; r++) {
                 const row = ws.getRow(r);
                 for (let c = 1; c <= Math.max(row.cellCount, 1); c++) {
-                    const t = String(row.getCell(c).value || '').trim();
+                    const t = String(rsPlain(row.getCell(c).value) || '').trim(); // ✨ [V25.3] 서식 있는 글자도
                     if (t === '1분기_과목') { hdrRow = r; sub0 = c; break; }
                 }
             }
             if (!sub0) {
-                const h1 = ws.getCell('H1').value ? String(ws.getCell('H1').value) : '', h2 = ws.getCell('H2').value ? String(ws.getCell('H2').value) : '';
+                const h1 = ws.getCell('H1').value ? String(rsPlain(ws.getCell('H1').value)) : '', h2 = ws.getCell('H2').value ? String(rsPlain(ws.getCell('H2').value)) : '';
                 if (!(h1.includes('과목') || h2.includes('과목'))) return null;
                 return { old: true, sub0: 8, nQ: maxQuarter, g3Col: 5, frCol: 6, tiCol: 7, hidCol: 7 + maxQuarter * 6 + 1, bigCol: 7 + maxQuarter * 6 + 2 };
             }
             const row = ws.getRow(hdrRow);
             for (let c = 1; c <= row.cellCount; c++) {
-                const t = String(row.getCell(c).value || '').trim();
+                const t = String(rsPlain(row.getCell(c).value) || '').trim(); // ✨ [V25.3]
                 const m = t.match(/^(\d+)분기_과목$/); if (m) nQ = Math.max(nQ, toNum(m[1]));
                 if (c < sub0) {
                     if (t.includes('O/X') && t.includes('자유수강')) frCol = c;
@@ -14111,9 +14193,13 @@ function updateG3LimitTotal() {
             setTimeout(async () => {
                 try {
                     const wb = new ExcelJS.Workbook();
-                    const ws = wb.addWorksheet('전체명단(상세)');
-                    
-                    rsSetupSheet(ws, { editable: false }); // ✨ [V24.1] 입력 양식과 같은 모양
+                    // ✨ [V25.3] 입력 양식과 같은 시트 2개 (① 학생명단 → ② 과목입력)
+                    wb.calcProperties.fullCalcOnLoad = true;
+                    const ls = wb.addWorksheet(RS_LIST_SHEET, { properties: { tabColor: { argb: 'FF16A34A' } } });
+                    const ws = wb.addWorksheet(RS_SUB_SHEET, { properties: { tabColor: { argb: 'FF2563EB' } } });
+                    rsSetupListSheet(ls, `① 전체 명단 백업의 학생 명단이에요. 여기 적힌 학년·반·번호·이름이 '② 과목입력' 시트에 자동으로 들어가요.\n→ 이 파일을 그대로 '5. 단체 명단 엑셀 업로드'에 올리면 복원돼요.\n※ 학생 순서를 바꾸거나 줄을 끼워 넣거나 지우지 마세요. 새 학생은 맨 아래 빈 줄(50명분)에 적고, '② 과목입력'의 그 학생 칸에 과목을 적어 주세요.`);
+                    let listRowNo = RS_LIST_FIRST;
+                    rsSetupSheet(ws, { editable: false, inst: rsSubInst(true) }); // ✨ [V24.1] 입력 양식과 같은 모양
 
                    // ✨ 분기 수에 맞춰서 백업 데이터 숨김 위치 자동 조절
                     let hiddenColIndex = RS_INFO_COLS + (maxQuarter * 6) + 1; 
@@ -14141,9 +14227,12 @@ function updateG3LimitTotal() {
                             }
                         }
 
+                        const firstRowNo = ws.rowCount + 1, myListRow = listRowNo; // ✨ [V25.3]
+                        rsListRow(ls, myListRow, [r.grade, r.classNum, r.studentNum, r.name], `${firstRowNo}~${firstRowNo + rowCount - 1}번째 줄`, isTinted);
+                        listRowNo++;
                         for(let i=0; i<rowCount; i++) {
                             let rowData = [];
-                            if(i === 0) rowData = [r.grade, r.classNum, r.studentNum, r.name]; // ✨ [V24.1] 초3·자유수강·계층은 숨은 칸(backupData)에 기록
+                            if(i === 0) rowData = [r.grade, r.classNum, r.studentNum, r.name].map((x, ki) => ({ formula: rsInfoFormula(RS_INFO_KEYS[ki], myListRow), result: (x === undefined || x === null) ? '' : x })); // ✨ [V24.1] 초3·자유수강·계층은 숨은 칸(backupData)에 기록 / ✨ [V25.3] ① 학생명단을 가리키는 수식(결과도 함께 저장)
                             else rowData = ['', '', '', ''];
                             
                             for(let q=1; q<=maxQuarter; q++) {
@@ -14168,6 +14257,7 @@ function updateG3LimitTotal() {
                             }
 
                             rsPaintRow(newRow, isTinted);
+                            if (i === 0) newRow.eachCell({ includeEmpty: false }, (cl, ci) => { if (ci <= RS_INFO_COLS) cl.font = { bold: true, color: { argb: 'FF1E3A8A' } }; });
 
                             if (i === 0) {
                                 let targetQs = [];
@@ -14230,13 +14320,19 @@ function updateG3LimitTotal() {
 
                     // ✨ 추가 등록용 빈 서식 50명분(각 6과목)을 맨 아래에 이어서 추가 — 여기에 새 학생을 적으면 초3지원금/자유수강권/수강료가 자동 계산됩니다
                     for(let s2=0; s2<50; s2++) {
+                        const first2 = ws.rowCount + 1, lr2 = listRowNo; // ✨ [V25.3] 빈 칸도 ① 학생명단 빈 줄과 연결
+                        rsListRow(ls, lr2, ['', '', '', ''], `${first2}~${first2 + 5}번째 줄`, s2 % 2 === 1);
+                        listRowNo++;
                         for(let i2=0; i2<6; i2++) {
                             let rowNo = ws.rowCount + 1;
-                            let rowData2 = ['', '', '', ''];
+                            let rowData2 = i2 === 0 ? RS_INFO_KEYS.map(k => ({ formula: rsInfoFormula(k, lr2), result: '' })) : ['', '', '', ''];
                             for(let q=1; q<=maxQuarter; q++) rowData2.push('', '', '', { formula: rsFeeFormula(q, rowNo) }, '', '');
-                            rsPaintRow(ws.addRow(rowData2), s2 % 2 === 1);
+                            const fr2 = ws.addRow(rowData2);
+                            rsPaintRow(fr2, s2 % 2 === 1);
+                            if (i2 === 0) for (let ci = 1; ci <= RS_INFO_COLS; ci++) fr2.getCell(ci).font = { bold: true, color: { argb: 'FF1E3A8A' } };
                         }
                     }
+                    await ls.protect('', { selectLockedCells: true, selectUnlockedCells: true, formatCells: true, formatColumns: true }); // ✨ [V25.3] 줄 끼워 넣기·지우기·정렬만 막음
 
                     // ✨ [v21.0] 몇 학년도 자료인지 숨은 시트에 기록 (복원할 때 학년도가 다르면 알려 줌)
                     let bkYear = getCurrentAcademicYear();
@@ -14244,7 +14340,7 @@ function updateG3LimitTotal() {
                         const metaWs = wb.addWorksheet('_meta');
                         metaWs.state = 'veryHidden';
                         metaWs.getCell('A1').value = 'edusync_meta';
-                        metaWs.getCell('B1').value = JSON.stringify({ dataYear: bkYear, maxQuarter: maxQuarter, yearly: yearlySettings[bkYear] || getYearSetting(bkYear), version: 'V25.2', layout: 'v2', qclose: (typeof qcExport === 'function') ? qcExport(bkYear) : null });
+                        metaWs.getCell('B1').value = JSON.stringify({ dataYear: bkYear, maxQuarter: maxQuarter, yearly: yearlySettings[bkYear] || getYearSetting(bkYear), version: 'V25.3', layout: 'v2', qclose: (typeof qcExport === 'function') ? qcExport(bkYear) : null });
                     } catch (e) {}
                     const buffer = await wb.xlsx.writeBuffer();
                     saveAs(new Blob([buffer]), `방과후세로형정산백업_${bkYear}학년도_${todayLocal()}.xlsx`);
@@ -14273,7 +14369,8 @@ function updateG3LimitTotal() {
 
          // ✨ [v19.6] 명단 업로드 본체. dry=true면 저장·화면 갱신 없이 결과만 돌려줌 (미리보기용, 복사본 위에서 실행)
          function runExcelImport(wb, dry) {
-            const ws = wb.worksheets[0];
+            const ws = rsPickSheet(wb); // ✨ [V25.3] '1분기_과목' 머리줄이 있는 시트 (새 양식은 ② 과목입력, 예전 파일은 첫 시트)
+            let sheetMsgs = [], orphanBlock = null; const usedListRows = new Set(); // ✨ [V25.3]
 
             let newCount = 0;
             let mergeCount = 0;
@@ -14431,6 +14528,7 @@ function updateG3LimitTotal() {
                 let bigBackupStr = '';
                 ws.eachRow({ includeEmpty: true }, (row) => {
                     let cellVal = row.getCell(bigBackupColIndex).value;
+                    if (cellVal && typeof cellVal === 'object' && cellVal.richText) cellVal = rsPlain(cellVal); // ✨ [V25.3]
                     if (cellVal && typeof cellVal === 'string' && cellVal !== '시스템 백업용 데이터2 (수정금지)') {
                         bigBackupStr += cellVal;
                     }
@@ -14472,23 +14570,41 @@ function updateG3LimitTotal() {
             } catch(e) {}
 
             ws.eachRow((row, rowNumber) => {
-                let v1Str = String(row.getCell(1).value || '');
+                let v1Str = row.getCell(1).formula ? '' : String(rsPlain(row.getCell(1).value) || ''); // ✨ [V25.3] 서식 있는 글자도 · 수식 칸('3학년' 결과 등)은 머리줄로 보지 않음
                 if (rowNumber === 1 && v1Str.includes('학생당')) return;
                 if (v1Str === '학년' || v1Str.includes('학년')) return;
 
-                let v = (idx) => { let cell = row.getCell(idx); return cell.result !== undefined ? cell.result : (cell.value || ''); };
+                let v = (idx) => { let cell = row.getCell(idx); if (cell.formula && (cell.result === undefined || cell.result === null || (typeof cell.result === 'object' && !(cell.result instanceof Date) && cell.result.error))) return rsCellVal(wb, cell); if (cell.value && typeof cell.value === 'object' && cell.value.richText) return rsPlain(cell.value); return cell.result !== undefined ? cell.result : (cell.value || ''); }; // ✨ [V25.3] 결과가 없는 수식은 가리키는 칸을 읽음 · 서식 있는 글자도 글자로
 
                 // ✨ 업로드된 파일이 4분기 파일이든 6분기 파일이든 백업 JSON을 똑똑하게 찾기 위한 장치
                 let hiddenColIndex = LY.hidCol;
 
                 if(isVerticalFormat) {
-                    let grade = toNum(v(1)), classNum = toNum(v(2)), studentNum = toNum(v(3));
+                    let grade = rsInfoNum(v(1)), classNum = rsInfoNum(v(2)), studentNum = rsInfoNum(v(3)); // ✨ [V25.3] '3학년'·'1반'도 읽음
                     let sName = String(v(4)).trim();
                     
                     let isNewRowHeader = false;
 
                     if(grade > 0 && sName !== '') {
                         isNewRowHeader = true;
+                    }
+                    // ✨ [V25.3] ② 과목입력: 학생 칸 첫 줄(① 학생명단을 가리키는 수식)에서 학생 칸이 바뀜.
+                    //   ① 에 학생이 없는 칸은 앞 학생에 붙이지 않고 따로 알려 줌
+                    const isBlockStart = rsIsListFormula(row.getCell(1));
+                    if (isBlockStart) { const lr0 = rsListRowOf(row.getCell(1)); if (lr0) usedListRows.add(lr0); }
+                    if (isBlockStart && !isNewRowHeader) {
+                        processCurrentStudent();
+                        currentStudent = null; currentIsMerge = false; currentExStudent = null; skipCurrentStudent = false; currentRowSlot = 0;
+                        orphanBlock = { row: rowNumber, listRow: rsListRowOf(row.getCell(1)), warned: false };
+                    }
+                    if (isNewRowHeader) orphanBlock = null;
+                    if (!isNewRowHeader && !currentStudent && orphanBlock && !orphanBlock.warned) {
+                        let hasSub = false;
+                        for (let q = 1; q <= maxQuarter && q <= LY.nQ; q++) if (String(v(LY.sub0 + (q - 1) * 6)).trim()) hasSub = true;
+                        if (hasSub) {
+                            orphanBlock.warned = true;
+                            sheetMsgs.push(`'② 과목입력' ${orphanBlock.row}번째 줄 칸에 과목이 적혀 있는데, '① 학생명단' ${orphanBlock.listRow}번째 줄에 학생(학년·이름)이 없어서 올리지 않았어요. '① 학생명단'에 학생을 적어 주세요.`);
+                        }
                     }
 
                     if(isNewRowHeader) { 
@@ -14506,7 +14622,7 @@ function updateG3LimitTotal() {
                         }
 
                         // ✨ 구버전(4분기) 엑셀을 업로드해도 호환되도록 백업 열(34번 등)을 자동으로 찾아냄
-                        let backupJsonStr = String(row.getCell(hiddenColIndex).value || (LY.old ? row.getCell(34).value : '') || '').trim();
+                        let backupJsonStr = String(rsPlain(row.getCell(hiddenColIndex).value || (LY.old ? row.getCell(34).value : '') || '') || '').trim(); // ✨ [V25.3] 서식 있는 글자도
 						
                         let backupData = null;
                         if(backupJsonStr.startsWith('{')) {
@@ -14676,6 +14792,20 @@ function updateG3LimitTotal() {
 
             processCurrentStudent();
 
+            // ✨ [V25.3] ① 학생명단에 있는데 ② 과목입력에 칸이 없는 학생 (줄을 끼워 넣었거나 너무 많음)
+            try {
+                const lsw = wb.getWorksheet(RS_LIST_SHEET);
+                if (lsw && usedListRows.size && ws.name !== RS_LIST_SHEET) {
+                    const miss = [];
+                    lsw.eachRow((row, rn) => {
+                        if (rn < RS_LIST_FIRST || usedListRows.has(rn)) return;
+                        const g = rsInfoNum(rsCellVal(wb, row.getCell(1))), nm = String(rsCellVal(wb, row.getCell(4)) || '').trim();
+                        if (g > 0 && nm) miss.push(`${rn}번째 줄 ${g}-${rsInfoNum(rsCellVal(wb, row.getCell(2)))}-${rsInfoNum(rsCellVal(wb, row.getCell(3)))} ${nm}`);
+                    });
+                    if (miss.length) sheetMsgs.push(`'① 학생명단'에 있는데 '② 과목입력'에 칸이 없는 학생 ${miss.length}명은 올리지 않았어요: ${miss.slice(0, 10).join(', ')}${miss.length > 10 ? ` 외 ${miss.length - 10}명` : ''}. (중간에 줄을 끼워 넣었거나 ${RS_FORM_STUDENTS}명보다 많아요. 입력 양식을 새로 받아 나눠서 올려 주세요.)`);
+                }
+            } catch (e) {}
+
 
             if(isSubUpdated && !dry) {
                 persistSubjects();
@@ -14684,7 +14814,7 @@ function updateG3LimitTotal() {
 
             if(!dry) { persistData(); renderGrid(); }
 
-            return { newCount, mergeCount, intraDups, blockMsgs, specialDups, ignoredChanges, isBackup: sawBackup, fileKeys: [...processedKeys], skippedKeys: [...skippedKeys], layoutNew: !LY.old, autoFree: sawBackup ? [] : autoFree, autoFreeNameDiff: sawBackup ? [] : autoFreeNameDiff, autoFreeNameDiffLinks: sawBackup ? [] : autoFreeNameDiffLinks, autoFreeSpecial: sawBackup ? [] : autoFreeSpecial, autoG3 };
+            return { sheetMsgs, newCount, mergeCount, intraDups, blockMsgs, specialDups, ignoredChanges, isBackup: sawBackup, fileKeys: [...processedKeys], skippedKeys: [...skippedKeys], layoutNew: !LY.old, autoFree: sawBackup ? [] : autoFree, autoFreeNameDiff: sawBackup ? [] : autoFreeNameDiff, autoFreeNameDiffLinks: sawBackup ? [] : autoFreeNameDiffLinks, autoFreeSpecial: sawBackup ? [] : autoFreeSpecial, autoG3 };
         }
 
         // ✨ [v19.6] 명단 업로드 마법사 (1 양식 받기 → 2 파일 선택 → 3 미리보기 후 반영)
@@ -14835,7 +14965,7 @@ function updateG3LimitTotal() {
                     <div class="uw-ic">📄</div>
                     <div class="uw-grow">
                         <div class="uw-h">처음이신가요? 입력 양식을 받아 주세요</div>
-                        <div class="uw-p">학생 명단과 분기별 수강 과목을 적는 엑셀입니다. 예시 학생 2명이 적혀 있으니 지우고 적어 주세요.</div>
+                        <div class="uw-p">시트가 2개예요. <b>① 학생명단</b>에 학년·반·번호·이름을 적거나 다른 명단에서 <b>복사해 한 번에 붙여 넣으면</b>, <b>② 과목입력</b>에 6줄마다 자동으로 들어가요. <b>② 과목입력</b>에서는 <b>과목만</b> 적으면 돼요.</div>
                     </div>
                     <button class="uw-btn uw-green" onclick="uwDownloadForm(this)">⤓ 입력 양식 받기</button>
                 </div>
@@ -14869,6 +14999,7 @@ function updateG3LimitTotal() {
                 ...r.intraDups.map(x => ({ t: '제외된 학생', d: x })),
                 ...r.specialDups.map(x => ({ t: '특수학급 중복', d: x })),
                 ...r.blockMsgs.map(x => ({ t: '일부 누락', d: x })),
+                ...(r.sheetMsgs || []).map(x => ({ t: '올리지 않음', d: x })), // ✨ [V25.3]
                 ...(r.autoFreeNameDiffLinks || []).map((x, li) => ({ t: '자유수강 표시 안 함 (이름 다름)', d: `${x.g}-${x.c}-${x.n} ${x.name} → 자유수강자 명단(NEIS)에는 '${x.neisName}'${neisForeignHint(x.neisName)}. 학번은 같지만 이름이 달라서 자유수강으로 표시하지 않았어요. 같은 학생이면 아래 버튼을 눌러 주세요.`, link: li })), // ✨ [V24.4]
                 ...(r.autoFreeSpecial || []).map(x => ({ t: '자유수강 표시 안 함 (특수학급)', d: `${x} → 특수학급 명단에 있어서 자유수강으로 표시하지 않았어요. 학생 명단은 그대로 반영돼요.` }))
             ];
