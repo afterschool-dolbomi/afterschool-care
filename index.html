@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>방과후 지원금 돌보미 V25.4</title>
+    <title>방과후 지원금 돌보미 V25.5</title>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap">
    <script>/* 아이콘 도구 lucide 1.67.0 — V23.3: 프로그램이 쓰는 아이콘 6개만 남김 (달력·필터·현황·달·해·안내). 그리는 부분은 원본 그대로.
    새 아이콘(data-lucide="이름")을 쓰려면 lucide 1.67.0에서 그 모양을 아래 I_ 목록과 Tw에 더해야 보임 */
@@ -3015,7 +3015,7 @@ body.dark-mode .sa-ct-cnt.on { color: #86efac; }
     <!-- ✨ [v21.3] 위쪽 남색 메뉴 : 예전 왼쪽 메뉴의 버튼을 모두 여기로 옮김 (버튼 이름·기능 그대로) -->
     <div class="tm-bar">
         <div class="brand tm-brand">
-            <div class="brand-top"><span class="brand-version">V25.4</span><span id="dataYearBadge" title="지금 명단이 몇 학년도 자료인지 표시합니다. 금액은 이 학년도 설정으로 계산돼요."></span></div>
+            <div class="brand-top"><span class="brand-version">V25.5</span><span id="dataYearBadge" title="지금 명단이 몇 학년도 자료인지 표시합니다. 금액은 이 학년도 설정으로 계산돼요."></span></div>
             <div class="brand-title">방과후 지원금 돌보미</div>
         </div>
         <nav class="tm-menu tabs">
@@ -3026,7 +3026,7 @@ body.dark-mode .sa-ct-cnt.on { color: #86efac; }
             <button class="tm-btn" id="btn-bogang-manage" onclick="openBogangModal()" title="보강 관리"><svg class="tm-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>보강관리</button>
             <span class="tm-dd-wrap"><button class="tm-btn" id="btn-print-export" onclick="event.stopPropagation(); openPrintExportModal()" title="행정실 제출 · 서류 · 화면 저장"><svg class="tm-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V3h10v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/></svg>업무,저장,인쇄 <span class="tm-car">▾</span></button><div class="tm-dd" id="tmWorkDD" onclick="tmWorkDDClick(event)"><div class="tm-ddg wk4"><div class="tm-ddc"><h4>행정실 제출</h4><button type="button" class="tm-ddi" onclick="openAdminRosterModal()"><span class="ic wk" style="background:#e0e7ff"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 10h16M4 15h16M10 4v16"/></svg></span><span class="tx"><span class="t">CMS 엑셀 수납 명단</span><span class="s">수익자·초3·자유수강 나눠서</span></span></button><button type="button" class="tm-ddi" onclick="openRefundRosterModal()"><span class="ic wk" style="background:#fee2e2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg></span><span class="tx"><span class="t">환불 내역 명단</span><span class="s">행정실에 내는 환불 명단</span></span></button><button type="button" class="tm-ddi" onclick="openTuitionStatementModal()"><span class="ic wk" style="background:#ccfbf1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7l3 10 3-8 2 0 3 8 3-10"/><path d="M3 11h18"/></svg></span><span class="tx"><span class="t">방과후 정산파일 (교육비)</span><span class="s">차(월)별 강사료·수용비</span></span></button></div><div class="tm-ddc"><h4>서류</h4><button type="button" class="tm-ddi" onclick="openSmartAttModal()"><span class="ic wk" style="background:#fef3c7"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 9l2 2 4-4M8 16h8"/></svg></span><span class="tx"><span class="t">똑똑한 출석부 만들기</span><span class="s">출석부·출근부·활동일지</span></span></button><button type="button" class="tm-ddi" onclick="openOpsReport()"><span class="ic wk" style="background:#fef9c3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V4M4 20h16"/><path d="M8 16v-4M12 16V8M16 16v-6"/></svg></span><span class="tx"><span class="t">운영보고서</span><span class="s">A4 인쇄 · PDF 저장</span></span></button><button type="button" class="tm-ddi" onclick="generateEduOfficeExcel()"><span class="ic wk" style="background:#f3e8ff"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10 12 5l9 5-9 5z"/><path d="M7 12v5c3 2 7 2 10 0v-5"/></svg></span><span class="tx"><span class="t">교육청) 학생별 지원 내역 관리 서식</span><span class="s">자유수강 관리 엑셀</span></span></button></div><div class="tm-ddc"><h4>화면저장 <span id="pvNow"></span></h4><button type="button" class="tm-ddi" onclick="exportCurrentViewExcel()"><span class="ic wk" style="background:#dcfce7"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4"/><path d="M9 11l5 6M14 11l-5 6"/></svg></span><span class="tx"><span class="t">현재 화면 엑셀저장</span><span class="s">지금 보이는 표 그대로</span></span></button><button type="button" class="tm-ddi" onclick="printCurrentView()"><span class="ic wk" style="background:#dcfce7"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V3h10v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/></svg></span><span class="tx"><span class="t">현재 화면 종이 인쇄</span><span class="s">종이 너비에 맞춰 가로로</span></span></button><div class="wk-note">명단 백업은 ⚙ 설정·명단·백업의 6번</div></div></div></div></span>
             <span class="tm-dd-wrap"><button class="tm-btn" id="tmSetBtn" onclick="event.stopPropagation(); tmOpenDD()" title="기초 설정 · 명단 입력 · 백업 (예전 왼쪽 메뉴)">⚙ 설정·명단·백업 <span class="tm-car">▾</span></button>
-            <div class="tm-dd" id="tmDD" onclick="tmDDClick(event)"><div class="tm-ddg"><div class="tm-ddc"><h4>기초 설정 <span>학기 초에 한 번</span></h4><button type="button" class="tm-ddi" id="btnYearSettings" onclick="toggleYearSettingsPanel()"><span class="ic" style="background:#e0e7ff">1</span><span class="tx"><span class="t">학년도 지원금·분기제 설정</span><span class="s">지원금 한도 · 분기제 · 월별 차시</span></span></button><button type="button" class="tm-ddi" id="btn-special-manage" onclick="openSpecialModal()"><span class="ic" style="background:#e0f2fe">2</span><span class="tx"><span class="t">특수학급 명단 관리</span><span class="s">특수학급 학생 명단</span></span></button><button type="button" class="tm-ddi" id="btn-neis-manage" onclick="openNeisModal()"><span class="ic" style="background:#f3e8ff">3</span><span class="tx"><span class="t">자유수강자 관리 (NEIS)</span><span class="s">나이스 수혜수급자 명단 올리기</span></span></button></div><div class="tm-ddc"><h4>명단·수강료 입력 <span>분기마다</span></h4><button type="button" class="tm-ddi" id="btn-subject-manage" onclick="openSubjectManager()"><span class="ic" style="background:#ffedd5">4</span><span class="tx"><span class="t">과목 목록 관리</span><span class="s">명단 올리기 전에 먼저 · 과목·수강료</span></span></button><button type="button" class="tm-ddi" id="btn-codimaster-upload" title="코디마스터 강좌별 화면에서 오른쪽 마우스 → 엑셀 내보내기 한 파일을 올려 주세요" onclick="openCodimasterQuarterModal()"><span class="ic" style="background:#fdf2f8"><img loading="lazy" src="https://i.ibb.co/Ck4wQrk/20260811-134828-1.png" alt="" style="width:18px; height:auto;"></span><span class="tx"><span class="t">코디마스터 수강료 업로드</span><span class="s">강좌별 엑셀 내보내기 → 그대로 올리기</span></span></button><button type="button" class="tm-ddi" id="btn-excel-upload" onclick="openUploadWizard()"><span class="ic" style="background:#dcfce7">5</span><span class="tx"><span class="t">단체 명단 엑셀 업로드</span><span class="s">양식에 적어 한 번에 등록 · 백업 복원</span></span></button></div><div class="tm-ddc"><h4>백업, 복원, 초기화</h4><button type="button" class="tm-ddi" id="btn-excel-export" onclick="exportExcel()"><span class="ic" style="background:#dcfce7">6</span><span class="tx"><span class="t">전체 명단 백업 (엑셀)</span><span class="s">환불·메모까지 엑셀 한 파일로</span></span></button><button type="button" class="tm-ddi" id="btn-snapshot-manage" onclick="openSnapshotModal()"><span class="ic" style="background:#f1f5f9">7</span><span class="tx"><span class="t">날짜별 과거 기록</span><span class="s">원하는 날짜 상태로 보기·되돌리기</span></span></button><button type="button" class="tm-ddi" id="btn-new-year" onclick="openNewYearWizard()"><span class="ic" style="background:#fef9c3">🎓</span><span class="tx"><span class="t">새 학년도 시작 <span class="tm-season">지금 할 때</span></span><span class="s">2~3월에만 여기 보여요 · 평소엔 1번 안에</span></span></button><button type="button" class="tm-ddi danger" onclick="openResetModal()"><span class="ic" style="background:#fee2e2">⚠️</span><span class="tx"><span class="t">데이터 초기화</span><span class="s">지운 내용은 되살릴 수 없어요</span></span></button></div></div><div class="tm-ddf"><button type="button" class="tm-ddl" onclick="window.open('https://youtu.be/tHAhCjcMA2s', '_blank')">📞 문의 · 실습 영상</button><button type="button" class="tm-ddl" onclick="startTutorial()">💡 튜토리얼</button><button type="button" class="tm-ddl" onclick="dbChatOpen()">🎧 돌보미 챗봇</button><button type="button" class="tm-ddl" id="btnDonate" onclick="toggleDonatePopup()">☕ 후원하기</button><span class="tm-copy">ⓒ인천갈월초 늘봄행정실무사 · <span id="copyrightLine2"><무단 복제·재배포 및 상업적 이용 금지></span></span></div></div></span>
+            <div class="tm-dd" id="tmDD" onclick="tmDDClick(event)"><div class="tm-ddg"><div class="tm-ddc"><h4>기초 설정 <span>학기 초에 한 번</span></h4><button type="button" class="tm-ddi" id="btnYearSettings" onclick="toggleYearSettingsPanel()"><span class="ic" style="background:#e0e7ff">1</span><span class="tx"><span class="t">학년도 지원금·분기제 설정</span><span class="s">지원금 한도 · 분기제 · 월별 차시</span></span></button><button type="button" class="tm-ddi" id="btn-special-manage" onclick="openSpecialModal()"><span class="ic" style="background:#e0f2fe">2</span><span class="tx"><span class="t">특수학급 명단 관리</span><span class="s">특수학급 학생 명단</span></span></button><button type="button" class="tm-ddi" id="btn-neis-manage" onclick="openNeisModal()"><span class="ic" style="background:#f3e8ff">3</span><span class="tx"><span class="t">자유수강자 관리 (NEIS)</span><span class="s">나이스 수혜수급자 명단 올리기</span></span></button></div><div class="tm-ddc"><h4>명단·수강료 입력 <span>분기마다</span></h4><button type="button" class="tm-ddi" id="btn-subject-manage" onclick="openSubjectManager()"><span class="ic" style="background:#ffedd5">4</span><span class="tx"><span class="t">과목 & 수강료 관리</span><span class="s">명단 올리기 전에 먼저 · 과목·수강료</span></span></button><button type="button" class="tm-ddi" id="btn-codimaster-upload" title="코디마스터 강좌별 화면에서 오른쪽 마우스 → 엑셀 내보내기 한 파일을 올려 주세요" onclick="openCodimasterQuarterModal()"><span class="ic" style="background:#fdf2f8"><img loading="lazy" src="https://i.ibb.co/Ck4wQrk/20260811-134828-1.png" alt="" style="width:18px; height:auto;"></span><span class="tx"><span class="t">코디마스터 수강료 업로드</span><span class="s">강좌별 엑셀 내보내기 → 그대로 올리기</span></span></button><button type="button" class="tm-ddi" id="btn-excel-upload" onclick="openUploadWizard()"><span class="ic" style="background:#dcfce7">5</span><span class="tx"><span class="t">단체 명단 엑셀 업로드</span><span class="s">양식에 적어 한 번에 등록 · 백업 복원</span></span></button></div><div class="tm-ddc"><h4>백업, 복원, 초기화</h4><button type="button" class="tm-ddi" id="btn-excel-export" onclick="exportExcel()"><span class="ic" style="background:#dcfce7">6</span><span class="tx"><span class="t">전체 명단 백업 (엑셀)</span><span class="s">환불·메모까지 엑셀 한 파일로</span></span></button><button type="button" class="tm-ddi" id="btn-snapshot-manage" onclick="openSnapshotModal()"><span class="ic" style="background:#f1f5f9">7</span><span class="tx"><span class="t">날짜별 과거 기록</span><span class="s">원하는 날짜 상태로 보기·되돌리기</span></span></button><button type="button" class="tm-ddi" id="btn-new-year" onclick="openNewYearWizard()"><span class="ic" style="background:#fef9c3">🎓</span><span class="tx"><span class="t">새 학년도 시작 <span class="tm-season">지금 할 때</span></span><span class="s">2~3월에만 여기 보여요 · 평소엔 1번 안에</span></span></button><button type="button" class="tm-ddi danger" onclick="openResetModal()"><span class="ic" style="background:#fee2e2">⚠️</span><span class="tx"><span class="t">데이터 초기화</span><span class="s">지운 내용은 되살릴 수 없어요</span></span></button></div></div><div class="tm-ddf"><button type="button" class="tm-ddl" onclick="window.open('https://youtu.be/tHAhCjcMA2s', '_blank')">📞 문의 · 실습 영상</button><button type="button" class="tm-ddl" onclick="startTutorial()">💡 튜토리얼</button><button type="button" class="tm-ddl" onclick="dbChatOpen()">🎧 돌보미 챗봇</button><button type="button" class="tm-ddl" id="btnDonate" onclick="toggleDonatePopup()">☕ 후원하기</button><span class="tm-copy">ⓒ인천갈월초 늘봄행정실무사 · <span id="copyrightLine2"><무단 복제·재배포 및 상업적 이용 금지></span></span></div></div></span>
         </nav>
         <div class="tm-spacer"></div>
         <div id="sponsorTicker" title="후원해 주셔서 감사합니다" style="display:none;">
@@ -4581,7 +4581,7 @@ body.dark-mode .sa-ct-cnt.on { color: #86efac; }
                                // ✨ 수강료(P열, 기수수강료)는 항상 코디마스터 파일 값을 그대로 사용
                 let su = quarterSu;
                 let g = 0, s = 0;
-                // ✨ 과목명이 '과목 목록 관리'에 있고, 그 단가가 코디마스터 금액과 정확히 같으면 강사료/수용비만 가져옴
+                // ✨ 과목명이 '과목 & 수강료 관리'에 있고, 그 단가가 코디마스터 금액과 정확히 같으면 강사료/수용비만 가져옴
                 let master = savedSubjects.find(sub => sub.name === subjectName);
                 if (master && master.fees && master.fees[q] && toNum(master.fees[q].su) === quarterSu) {
                     let mf = master.fees[q];
@@ -4782,7 +4782,7 @@ body.dark-mode .sa-ct-cnt.on { color: #86efac; }
             if (typeof saAutoGroup === 'function') return saAutoGroup(name);
             return name;
         }
-        // ✨ 주N회 표시: '과목 목록 관리'의 표준차시(한 달) 기준 (4 → 주1회, 8 → 주2회). 표준차시가 없을 때만 이번 달 차시로 계산
+        // ✨ 주N회 표시: '과목 & 수강료 관리'의 표준차시(한 달) 기준 (4 → 주1회, 8 → 주2회). 표준차시가 없을 때만 이번 달 차시로 계산
         function getTsWeeklyLabelFor(sub, q, sessThisMonth) {
             let std = (sub && sub.fees && sub.fees[q]) ? toNum(sub.fees[q].stdSessions) : 0;
             return getTsWeeklyLabel(std > 0 ? std : sessThisMonth);
@@ -5407,7 +5407,7 @@ body.dark-mode .sa-ct-cnt.on { color: #86efac; }
             renderTsSubjectOrder();
         }
         function resetTsSubjectOrder() {
-            if (!confirm('부서 순서를 과목 목록 관리에 등록된 기본 순서로 되돌릴까요?')) return;
+            if (!confirm('부서 순서를 과목 & 수강료 관리에 등록된 기본 순서로 되돌릴까요?')) return;
             tsOrderList = [];
             saveTsOrderList();
             renderTsSubjectOrder();
@@ -5465,18 +5465,18 @@ body.dark-mode .sa-ct-cnt.on { color: #86efac; }
             renderTsSubjectOrder();
         }
 
-        // ✨ 표준차시 미입력 안내 (출석부·정산파일 공용) - 무엇을 어디서 해야 하는지 단계별로 알려주고, 원하면 과목 목록 관리를 바로 열어줌
+        // ✨ 표준차시 미입력 안내 (출석부·정산파일 공용) - 무엇을 어디서 해야 하는지 단계별로 알려주고, 원하면 과목 & 수강료 관리를 바로 열어줌
         function alertMissingStdSessions(q, names, whatLabel, notInList) {
             let msg = `⚠️ 아래 강좌는 ${q}분기 '표준차시'가 입력되어 있지 않아서 ${whatLabel}${(((whatLabel.charCodeAt(whatLabel.length - 1) - 0xAC00) % 28) ? '을' : '를')} 만들 수 없어요.\n\n` +
                 names.map(n => ' · ' + n).join('\n') +
                 `\n\n👉 이렇게 입력해 주세요\n` +
-                `  1. 위쪽 [⚙ 설정·명단·백업] → [5.과목 목록 관리] 클릭\n` +
+                `  1. 위쪽 [⚙ 설정·명단·백업] → [4. 과목 & 수강료 관리] 클릭\n` +
                 `  2. 왼쪽 목록에서 위 강좌의 과목명 클릭\n` +
                 `  3. ${q}분기 줄의 '표준차시(한달)' 칸에 한 달 수업 횟수 입력\n` +
                 `      (주1회 수업 = 4, 주2회 수업 = 8)\n` +
                 `  4. 저장한 뒤 다시 ${whatLabel} 만들기 진행` +
-                (notInList && notInList.length ? `\n\n※ 과목 목록에 아예 없는 강좌: ${notInList.join(', ')}\n   → 과목 목록 관리에서 [+ 새 과목 및 기준 등록]으로 먼저 추가해 주세요.` : '') +
-                `\n\n지금 [과목 목록 관리]를 열까요?`;
+                (notInList && notInList.length ? `\n\n※ 과목 목록에 아예 없는 강좌: ${notInList.join(', ')}\n   → 과목 & 수강료 관리에서 [+ 새 과목 및 기준 등록]으로 먼저 추가해 주세요.` : '') +
+                `\n\n지금 [과목 & 수강료 관리]를 열까요?`;
             if (confirm(msg)) { try { openSubjectManager(); } catch (e) {} }
         }
 
@@ -5748,7 +5748,7 @@ body.dark-mode .sa-ct-cnt.on { color: #86efac; }
 
             let groups = buildTuitionStatementGroups(q, month, mergeParts); // ✨ [v19.9] 계산 부분은 buildTuitionStatementGroups로 옮김 (내용은 그대로) - 학생 상세·과목별 보기도 같은 계산을 씀
 
-            if (groups.length === 0) return alert('선택한 분기·차에 해당하는 수강 내역이 없습니다. (과목 목록 관리에서 해당 달의 차시가 입력되어 있는지 확인해주세요)');
+            if (groups.length === 0) return alert('선택한 분기·차에 해당하는 수강 내역이 없습니다. (과목 & 수강료 관리에서 해당 달의 차시가 입력되어 있는지 확인해주세요)');
 
             const wb = new ExcelJS.Workbook();
             let monthLabel = (month === 'pre') ? `${q}분기 수강전취소` : `${q}분기 ${month}차`;
@@ -7011,7 +7011,7 @@ function toggleStatusPanel() {
             { target: 'btnYearSettings', text: '<b>1. 학년도 지원금·분기제 설정</b>: 처음 쓸 때 가장 먼저 지원금 금액과 분기제(4분기/6분기)를 확인해 주세요.<br>1년에 한 번 하는 <b>🎓 새 학년도 시작</b>도 이 창 맨 위에 있어요. (2~3월에는 이 메뉴에도 보여요)', align: 'right', before: tutGo('home') },
             { target: 'btn-special-manage', text: '<b>2. 특수학급 명단 관리</b>: 특수학급 학생의 학년·반·번호·이름을 한 번만 적어 두면 1년 내내 남아 있어요.<br>특수학급 아동은 자유수강 지원을 <b>중복으로 받을 수 없어서</b>, 나이스 자유수강자 명단을 올리거나 자유수강 학생을 추가할 때 <b>학번이 같은 학생을 자동으로 걸러 내요.</b> (자유수강자 명단에서 <b>특수반</b>으로 표시되고 자유수강 지원에서 빠져요)', align: 'right' },
             { target: 'btn-neis-manage', text: '나이스(NEIS) 수혜수급자 명단 엑셀을 업로드하여 자유수강 대상자만 쏙쏙 골라내어 자동으로 추가할 수 있습니다!', align: 'right' },
-            { target: 'btn-subject-manage', text: '<b>4. 과목 목록 관리</b>: 명단을 올리기 <b>전에 먼저</b> 우리 학교 방과후 과목을 설정해 주세요.<br>신청 안내장에 나간 과목명과 수강금액(강사료·수용비, 교재비·재료비)을 적으면, 명단을 올릴 때 이 과목·금액으로 계산돼요.', align: 'right' },
+            { target: 'btn-subject-manage', text: '<b>4. 과목 & 수강료 관리</b>: 명단을 올리기 <b>전에 먼저</b> 우리 학교 방과후 과목을 설정해 주세요.<br>신청 안내장에 나간 과목명과 수강금액(강사료·수용비, 교재비·재료비)을 적으면, 명단을 올릴 때 이 과목·금액으로 계산돼요.', align: 'right' },
             { target: 'btn-codimaster-upload', text: '과목을 설정했으면 이제 명단을 올려요.<br><b>코디마스터 수강료 업로드</b>: 코디마스터-수강료(강좌별)-엑셀내보내기 엑셀을 그대로 업로드하면, 자유수강 대상자 자동 인식부터 학생별 과목·금액(교재비·재료비 개인별 차이까지) 등록이 한번에 처리됩니다!', align: 'right' },
             { target: 'btn-excel-upload', text: '<b>5. 단체 명단 엑셀 업로드</b>: 이 버튼을 누르면 입력 양식을 받아 지원금 아동 명단을 작성하고 그대로 올릴 수 있어요. 신규 학생은 추가되고, 기존 학생은 새로운 과목만 쏙쏙 찾아 업데이트 됩니다!', align: 'right' },
             { target: 'btn-add-student', text: '학생을 추가로 입력 하고 싶다면 학생 개별 추가 버튼을 누르세요.', align: 'bottom' },
@@ -7450,7 +7450,7 @@ function toggleStatusPanel() {
         // ✨ 과목 목록 전체 삭제 (쓸모없는 샘플 과목이 많을 때 한번에 정리용)
         function deleteAllSubjects() {
             if (savedSubjects.length === 0) return alert('삭제할 과목이 없습니다.');
-            if (!confirm(`등록된 과목 ${savedSubjects.length}개를 전부 삭제하시겠습니까?\n\n⚠️ 이미 학생들에게 등록되어 있는 수강 기록(과목명·금액)은 그대로 남아있고, '과목 목록 관리'에서 단가·차시를 다시 불러오는 기능만 사라집니다.`)) return;
+            if (!confirm(`등록된 과목 ${savedSubjects.length}개를 전부 삭제하시겠습니까?\n\n⚠️ 이미 학생들에게 등록되어 있는 수강 기록(과목명·금액)은 그대로 남아있고, '과목 & 수강료 관리'에서 단가·차시를 다시 불러오는 기능만 사라집니다.`)) return;
             savedSubjects.length = 0;
             persistSubjects();
             renderSubjectList();
@@ -8937,12 +8937,12 @@ function toggleStatusPanel() {
                     <div style="position:relative; display: flex; justify-content: space-between; align-items: center; gap: 12px; width: 100%; margin-bottom: -11px;">
                         <div style="display: flex; align-items: flex-start; flex-wrap: nowrap; gap: 8px; flex: 1; min-width: 0;">
                             <span style="font-weight:700; font-size:16px; color:var(--text-dark); white-space:nowrap; flex-shrink:0; line-height:30px;">📋 ${currentTab === 'all' ? '전체 분기' : currentTab.replace('q','')+'분기'} 과목별 상세 현황${chaViewFilter !== 'all' ? ` <span style="color:#7c3aed;">· ${chaViewFilter}차 차시금액</span>` : ''}</span>
-                            ${chaViewFilter !== 'all' && chaMissingCount ? `<span class="cha-badge miss" title="과목 목록 관리에 이 분기 차시가 입력되지 않은 과목은 차별로 나눌 수 없어 '전체'에서만 보입니다.">⚠️차시 미입력 ${chaMissingCount}건 제외</span>` : ''}${chaViewFilter !== 'all' && chaEvenCount ? `<span class="cha-badge miss" title="과목 목록 관리에 이 분기 차시가 입력되지 않은 과목은 분기 수강료를 차마다 똑같이 나눠(10원 단위) 보여줘요. 이 과목들은 청구서에는 나오지 않아요. 차시를 입력하면 청구서와 같은 금액으로 바뀌어요.">⚠️차시 미입력 ${chaEvenCount}건: 똑같이 나눠 표시</span>` : ''}
+                            ${chaViewFilter !== 'all' && chaMissingCount ? `<span class="cha-badge miss" title="과목 & 수강료 관리에 이 분기 차시가 입력되지 않은 과목은 차별로 나눌 수 없어 '전체'에서만 보입니다.">⚠️차시 미입력 ${chaMissingCount}건 제외</span>` : ''}${chaViewFilter !== 'all' && chaEvenCount ? `<span class="cha-badge miss" title="과목 & 수강료 관리에 이 분기 차시가 입력되지 않은 과목은 분기 수강료를 차마다 똑같이 나눠(10원 단위) 보여줘요. 이 과목들은 청구서에는 나오지 않아요. 차시를 입력하면 청구서와 같은 금액으로 바뀌어요.">⚠️차시 미입력 ${chaEvenCount}건: 똑같이 나눠 표시</span>` : ''}
                             ${subjChipHtml}
                         </div>
                         <div style="display:flex; flex-direction:column-reverse; align-items:flex-end; gap:6px; flex-shrink:0;">
                           
-                        <div class="cha-filter no-print${chaLocked ? ' locked' : ''}" title="${chaLocked ? '1차·2차' + (chaMonths === 3 ? '·3차' : '') + ' 금액은 분기를 골라야 볼 수 있습니다 (위쪽 분기 탭 선택)' : '전체 = 분기금액 / 1차·2차' + (chaMonths === 3 ? '·3차' : '') + ' = 과목 목록 관리의 차시로 청구서와 같은 방식으로 나눈 차시금액'}">${['all'].concat(Array.from({ length: chaMonths }, (_, i) => i + 1)).map(v => `<button type="button" class="${chaViewFilter === v ? 'on' : ''}${chaLocked && v !== 'all' ? ' dis' : ''}" onclick="setChaViewFilter(${v === 'all' ? "'all'" : v})">${v === 'all' ? '전체' : (chaLocked ? '🔒' : '') + v + '차'}</button>`).join('')}</div>
+                        <div class="cha-filter no-print${chaLocked ? ' locked' : ''}" title="${chaLocked ? '1차·2차' + (chaMonths === 3 ? '·3차' : '') + ' 금액은 분기를 골라야 볼 수 있습니다 (위쪽 분기 탭 선택)' : '전체 = 분기금액 / 1차·2차' + (chaMonths === 3 ? '·3차' : '') + ' = 과목 & 수강료 관리의 차시로 청구서와 같은 방식으로 나눈 차시금액'}">${['all'].concat(Array.from({ length: chaMonths }, (_, i) => i + 1)).map(v => `<button type="button" class="${chaViewFilter === v ? 'on' : ''}${chaLocked && v !== 'all' ? ' dis' : ''}" onclick="setChaViewFilter(${v === 'all' ? "'all'" : v})">${v === 'all' ? '전체' : (chaLocked ? '🔒' : '') + v + '차'}</button>`).join('')}</div>
                         </div>
                     </div>
                 `;
@@ -9087,7 +9087,7 @@ function toggleStatusPanel() {
                                                         <td style="${br} position:sticky; left:${currentTab === 'all' ? 150 : 95}px; z-index:1; background:var(--card-bg);">
                                <a class="student-name" onclick="showDetailModal('${row.r.id}')" title="상세 내역 보기">${row.r.name}</a>
                             </td>
-                           <td style="${br} font-weight:700; position:sticky; left:${currentTab === 'all' ? 205 : 150}px; z-index:1; background:var(--card-bg); border-right:2px solid var(--border-color);">${row.sName}${newBadge}${row.chaMissing ? '<br><span class="cha-badge miss" title="과목 목록 관리에 이 분기 차시가 입력되지 않아 차별로 나눌 수 없어요. 분기금액 그대로 표시합니다.">⚠️차시 미입력</span>' : (row.cha ? `<br><span class="cha-badge c${row.cha}">${row.cha}차</span>${row.chaEven ? ' <span class="cha-badge miss" title="과목 목록 관리에 이 분기 차시가 입력되지 않아 분기 수강료를 차마다 똑같이 나눠(10원 단위) 보여줘요. 청구서에는 나오지 않아요.">차시 미입력</span>' : ''}` : '')}</td>
+                           <td style="${br} font-weight:700; position:sticky; left:${currentTab === 'all' ? 205 : 150}px; z-index:1; background:var(--card-bg); border-right:2px solid var(--border-color);">${row.sName}${newBadge}${row.chaMissing ? '<br><span class="cha-badge miss" title="과목 & 수강료 관리에 이 분기 차시가 입력되지 않아 차별로 나눌 수 없어요. 분기금액 그대로 표시합니다.">⚠️차시 미입력</span>' : (row.cha ? `<br><span class="cha-badge c${row.cha}">${row.cha}차</span>${row.chaEven ? ' <span class="cha-badge miss" title="과목 & 수강료 관리에 이 분기 차시가 입력되지 않아 분기 수강료를 차마다 똑같이 나눠(10원 단위) 보여줘요. 청구서에는 나오지 않아요.">차시 미입력</span>' : ''}` : '')}</td>
                            <td style="${br} width:52px; max-width:52px; padding:6px 2px;">${badge}</td>
                             
                             ${isFeeViewOn
@@ -11031,7 +11031,7 @@ function updateG3LimitTotal() {
                 let ok = !!(p && p.ok), su = ok ? p.amount : 0;
                 let sp = splitSuByRatio(su, getSubjectGSRatioSource(s, item.q));
                 let gy = toNum(item.gy), j = toNum(item.j), notes = [];
-                if (!ok) notes.push(['r', '⚠️ 총 차시가 없어 적용할 수 없어요 (과목 목록 관리에서 차시 입력)']);
+                if (!ok) notes.push(['r', '⚠️ 총 차시가 없어 적용할 수 없어요 (과목 & 수강료 관리에서 차시 입력)']);
                 else {
                     if (gy > 0 && toNum(s.rGy) + gy > toNum(s.gy)) { notes.push(['r', '⚠️ 교재비 환불이 낸 금액보다 많아요']); ok = false; }
                     if (j > 0 && toNum(s.rJ) + j > toNum(s.j)) { notes.push(['r', '⚠️ 재료비 환불이 낸 금액보다 많아요']); ok = false; }
@@ -11571,14 +11571,14 @@ function updateG3LimitTotal() {
                     <div class="bg-help-t">📅 이런 때 써요</div>
                     <div>현장체험학습 등으로 <b>일부 학생이 수업을 못 해서</b> 그 수업을 <b>다음 차(달)에 보강</b>했다면, 그 학생들의 차시를 뒤 차로 옮겨 주세요.<br>
                     <span class="ex">예) 1차(3월)에 못 한 2차시를 2차(4월)에 보강 → 보내는 차 <b>1차</b> · 받는 차 <b>2차</b> · <b>2차시</b></span></div>
-                    <div class="bg-help-n">· 분기 수강료와 지원금은 그대로이고, <b>차별(1·2·3차) 청구 금액만</b> 바뀌어요.<br>· 부서 학생 <b>모두</b>의 차시가 바뀌었으면 여기 말고 <b>⚙ 4. 과목 목록 관리</b>에서 차시를 고치세요.<br>· 순서: ① 분기·과목·차 고르기 → ② 학생 고르기 → <b>담기</b> → <b>전체 적용</b><br>· 적용한 뒤에는 <b>📚 과목별 → 분기 → 1·2·3차</b> 버튼이나, 학생 이름을 눌러 상세창에서 확인할 수 있어요.</div>
+                    <div class="bg-help-n">· 분기 수강료와 지원금은 그대로이고, <b>차별(1·2·3차) 청구 금액만</b> 바뀌어요.<br>· 부서 학생 <b>모두</b>의 차시가 바뀌었으면 여기 말고 <b>⚙ 4. 과목 & 수강료 관리</b>에서 차시를 고치세요.<br>· 순서: ① 분기·과목·차 고르기 → ② 학생 고르기 → <b>담기</b> → <b>전체 적용</b><br>· 적용한 뒤에는 <b>📚 과목별 → 분기 → 1·2·3차</b> 버튼이나, 학생 이름을 눌러 상세창에서 확인할 수 있어요.</div>
                 </div>
                 <div class="bg-two">
                     <div class="bg-pane"><h4>1. 어느 차시를 옮길까요? <span class="bg-h4s">(보강수업을 한 분기와 부서를 골라주세요)</span></h4>
                         <div class="bg-lab">분기</div><div class="bg-seg" id="bgQSeg">${quarterBtns}</div>
                         <div class="bg-lab">과목 (부서)</div>
                         <select class="bg-inp" id="bgSubject" onchange="bgSetSubject(this.value)"><option value="">과목을 선택하세요</option>${names.map(n => `<option value="${escHtmlAttr(n)}" ${n === st.subject ? 'selected' : ''}>${escHtmlAttr(n)}</option>`).join('')}</select>
-                        ${st.subject && !hasSess ? `<div class="bg-warn">이 과목은 ${st.q}분기 차시가 입력되어 있지 않거나 뒤로 옮길 차가 없습니다. <b>⚙ 4. 과목 목록 관리</b>에서 차시를 먼저 입력하세요.</div>` : ''}
+                        ${st.subject && !hasSess ? `<div class="bg-warn">이 과목은 ${st.q}분기 차시가 입력되어 있지 않거나 뒤로 옮길 차가 없습니다. <b>⚙ 4. 과목 & 수강료 관리</b>에서 차시를 먼저 입력하세요.</div>` : ''}
                         <div class="bg-lab">보내는 차 (수업을 못 한 차)</div><div class="bg-seg" id="bgFromSeg">${fromBtns}</div>
                         <div class="bg-lab">받는 차 (보강하는 차)</div><div class="bg-seg" id="bgToSeg">${toBtns}</div>
                         <div class="bg-lab">옮길 차시 수</div>
@@ -11839,7 +11839,7 @@ function updateG3LimitTotal() {
                 suAmount = g + sVal;
             } else if (hasAuto) {
                 let preview = computeSessionRefund(id, q, sIdx, sessionCount);
-                if (!preview || !preview.ok) return alert('이 과목은 총 차시 수가 설정되지 않아 자동계산할 수 없습니다. (과목 목록 관리에서 총 차시를 먼저 입력해주세요)');
+                if (!preview || !preview.ok) return alert('이 과목은 총 차시 수가 설정되지 않아 자동계산할 수 없습니다. (과목 & 수강료 관리에서 총 차시를 먼저 입력해주세요)');
                 suAmount = preview.amount;
                 let split = rfSplitSu(s, q, suAmount);
                 g = split.g; sVal = split.s;
@@ -12288,7 +12288,7 @@ function updateG3LimitTotal() {
         function rfSessionPreview(id, q, sIdx, count) {
             if (!count) return null;
             let calc = computeSessionRefund(id, q, sIdx, count);
-            if (!calc || !calc.ok) return { color: '#dc2626', text: '이 과목은 총 차시 수가 설정되지 않아 자동계산할 수 없습니다. (과목 목록 관리에서 총 차시를 먼저 입력해주세요)' };
+            if (!calc || !calc.ok) return { color: '#dc2626', text: '이 과목은 총 차시 수가 설정되지 않아 자동계산할 수 없습니다. (과목 & 수강료 관리에서 총 차시를 먼저 입력해주세요)' };
             if (calc.totalSessions && count > calc.totalSessions) return { color: '#dc2626', text: `⚠️ 차시를 잘못 입력 하였습니다. (이 과목의 분기 총 차시: ${calc.totalSessions}차시)` };
             let r = db.find(x => x.id == id);
             let s = r[`q${q}`] && r[`q${q}`].subs[sIdx];
@@ -12538,7 +12538,7 @@ function updateG3LimitTotal() {
                 if (open) { renderMonthFirstBtn(key); pop.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
             }
 
-            // ✨ [v21.1] 수강전취소 = 모든 금액 취소 → 과목 목록 관리의 이 분기 교재비·재료비를 자동으로 적어 줌
+            // ✨ [v21.1] 수강전취소 = 모든 금액 취소 → 과목 & 수강료 관리의 이 분기 교재비·재료비를 자동으로 적어 줌
             //   · 한 명씩: 그 학생이 실제로 낸 금액(이미 환불한 몫 제외)보다 많이 적히지 않게 맞춤 (교재 미신청 학생은 0원)
             //   · 여러 명: 칸에는 과목 목록 금액이 적히고, 담을 때 학생마다 실제로 낸 금액까지만 담음
             //   · 다른 차를 고르면, 자동으로 적은 값(직접 고치지 않은 값)은 다시 비움
@@ -13228,7 +13228,7 @@ function updateG3LimitTotal() {
                 delete s0.convRefund; persistData(); showDetailModal(id); renderGrid();
             }
         }
-        // 1단계 표의 '어느 차가 지원되나' 칸: 과목 목록 관리의 차별 차시로 뒤에서부터 보라색 칸을 채움
+        // 1단계 표의 '어느 차가 지원되나' 칸: 과목 & 수강료 관리의 차별 차시로 뒤에서부터 보라색 칸을 채움
         function swBarHtml(o) {
             let st = swState, months = getMonthsPerQuarter();
             if (!o.on) return '<span style="color:#64748b; font-size:12px; font-weight:700;">분기 전체 지원</span>';
@@ -13309,7 +13309,7 @@ function updateG3LimitTotal() {
                             <td id="swBar_${i}">${swBarHtml(o)}</td>
                         </tr>`).join('')}
                     </table>
-                    <div class="sw-note blue">🟪 보라색 = 자유수강 지원 · 🟥 분홍색 = 수익자 (과목 목록 관리의 차별 차시 기준)<br>체크를 푼 과목은 지원 시작 시점을 적용하지 않고 분기 전체를 지원합니다.</div>
+                    <div class="sw-note blue">🟪 보라색 = 자유수강 지원 · 🟥 분홍색 = 수익자 (과목 & 수강료 관리의 차별 차시 기준)<br>체크를 푼 과목은 지원 시작 시점을 적용하지 않고 분기 전체를 지원합니다.</div>
                     <div class="sw-btns"><button type="button" class="sw-btn" onclick="swClose()">취소</button><button type="button" class="sw-btn go" onclick="swNext()">다음 →</button></div>
                     ${st.wasOn ? `<button type="button" class="sw-del" onclick="swAskDelete()">🗑 이 분기 지원 시작 시점 지우기 <span style="font-weight:600;">(설정 전으로 되돌리기)</span></button>` : ''}`;
             } else if (st.step === 2) {
@@ -14341,7 +14341,7 @@ function updateG3LimitTotal() {
                         const metaWs = wb.addWorksheet('_meta');
                         metaWs.state = 'veryHidden';
                         metaWs.getCell('A1').value = 'edusync_meta';
-                        metaWs.getCell('B1').value = JSON.stringify({ dataYear: bkYear, maxQuarter: maxQuarter, yearly: yearlySettings[bkYear] || getYearSetting(bkYear), version: 'V25.4', layout: 'v2', qclose: (typeof qcExport === 'function') ? qcExport(bkYear) : null });
+                        metaWs.getCell('B1').value = JSON.stringify({ dataYear: bkYear, maxQuarter: maxQuarter, yearly: yearlySettings[bkYear] || getYearSetting(bkYear), version: 'V25.5', layout: 'v2', qclose: (typeof qcExport === 'function') ? qcExport(bkYear) : null });
                     } catch (e) {}
                     const buffer = await wb.xlsx.writeBuffer();
                     saveAs(new Blob([buffer]), `방과후세로형정산백업_${bkYear}학년도_${todayLocal()}.xlsx`);
@@ -18792,7 +18792,7 @@ async function buildSmartAttendanceWorkbook(ExcelJS, tplBuffer, job) {
                 const item = (lv, title, desc) => `<div class="rpt-check"><span class="ic ${lv}">${lv === 'ok' ? '✓' : (lv === 'warn' ? '!' : '✕')}</span><div><b>${title}</b>${desc ? `<div class="d">${desc}</div>` : ''}</div></div>`;
                 let items = [];
                 let stdQs = Object.keys(D.missingStd).filter(q => D.missingStd[q].size);
-                items.push(stdQs.length ? item('bad', '표준차시 미입력 과목이 있습니다', stdQs.map(q => `${q}분기: ${[...D.missingStd[q]].slice(0, 8).map(rptEsc).join(', ')}${D.missingStd[q].size > 8 ? ` 외 ${D.missingStd[q].size - 8}개` : ''}`).join('<br>') + '<br>→ 과목 목록 관리에서 표준차시를 입력해 주세요.') : item('ok', '모든 수강 과목에 표준차시가 입력되어 있습니다'));
+                items.push(stdQs.length ? item('bad', '표준차시 미입력 과목이 있습니다', stdQs.map(q => `${q}분기: ${[...D.missingStd[q]].slice(0, 8).map(rptEsc).join(', ')}${D.missingStd[q].size > 8 ? ` 외 ${D.missingStd[q].size - 8}개` : ''}`).join('<br>') + '<br>→ 과목 & 수강료 관리에서 표준차시를 입력해 주세요.') : item('ok', '모든 수강 과목에 표준차시가 입력되어 있습니다'));
                 items.push(D.unknownSubs.size ? item('warn', `과목 목록에 없는 강좌명 ${D.unknownSubs.size}개`, [...D.unknownSubs].slice(0, 10).map(rptEsc).join(', ') + ' → 과목 목록에 등록하거나 이름을 맞춰 주세요.') : item('ok', '학생 수강 과목이 모두 과목 목록과 일치합니다'));
                 items.push(D.missingInfo.length ? item('warn', `학년·반·이름 누락 학생 ${D.missingInfo.length}명`, D.missingInfo.slice(0, 10).map(r => rptEsc(r.name || '(이름 없음)')).join(', ')) : item('ok', '모든 학생의 학년·반·이름이 입력되어 있습니다'));
                 items.push(D.refundNoReason ? item('warn', `환불 사유가 비어 있는 과목 ${D.refundNoReason}건`, (D.refundNoReasonList || []).slice(0, 15).map(rptEsc).join(', ') + ((D.refundNoReasonList || []).length > 15 ? ` 외 ${D.refundNoReasonList.length - 15}건` : '') + '<br>→ 분기 탭에서 이름 아래 <b>⚠️ 환불사유 미입력</b> 표시를 누르면 바로 입력할 수 있어요. 정산파일 비고·환불 명단에 사유가 표시되도록 입력을 권장합니다.') : item('ok', '환불 건에 사유가 모두 입력되어 있습니다'));
@@ -19047,7 +19047,7 @@ async function buildSmartAttendanceWorkbook(ExcelJS, tplBuffer, job) {
         const SA_SESS_MIN = 4, SA_SESS_MAX = 10;
         function saSessKey() { return `${saState.quarter}-${saState.cha}`; }
         function saBaseSess(s) { return toNum(s.tpl) || 4; }
-        // 과목 설정(과목 목록 관리)에 적힌 '이번 차' 수업 차시 수
+        // 과목 설정(과목 & 수강료 관리)에 적힌 '이번 차' 수업 차시 수
         function saRegSess(s) {
             let sub = savedSubjects.find(x => x.name === s.name);
             return (sub && sub.sessions && sub.sessions[saState.quarter]) ? toNum(sub.sessions[saState.quarter][`m${saState.cha}`]) : 0;
@@ -19908,7 +19908,7 @@ function showBackupNudge() {
             { sel: function () { var b = [].slice.call(document.querySelectorAll('#neisListBody button')).filter(function (x) { return /openNeisTransferModal/.test(x.getAttribute('onclick') || ''); }); return b[0] || document.querySelector('#neisListBody'); }, pos: ['bottom', 'left'], text: '지원 총액을 바꿀 학생 줄의 관리 칸에서 <b>🚌전출입/지원총액변경</b>을 눌러 주세요.<br>육아기근로시간단축 학생은 <b>💰 자유수강권 지원 총액</b> 칸이 바로 보여요. 전입·전출 학생은 전입이나 전출을 체크하면 나와요.<br>금액을 적고 <b>저장</b>하면 끝이에요.' }
         ],
         special: [{ sel: '#btn-special-manage', text: '여기 <b>2. 특수학급 명단 관리</b>를 눌러 주세요.' }],
-        subject: [{ sel: '#btn-subject-manage', text: '여기 <b>4. 과목 목록 관리</b>를 눌러 과목 이름과 수강료를 적어 주세요.' }],
+        subject: [{ sel: '#btn-subject-manage', text: '여기 <b>4. 과목 & 수강료 관리</b>를 눌러 과목 이름과 수강료를 적어 주세요.' }],
         yearSet: [{ sel: '#btnYearSettings', text: '여기 <b>1. 학년도 지원금·분기제 설정</b>을 눌러 주세요.' }],
         // ✨ [v21.4] 새 학년도 시작 : 1번 설정 창 맨 위
         newYear: [
@@ -19997,7 +19997,7 @@ function showBackupNudge() {
     //  q: 질문, kw: 찾을 때 쓰는 낱말, a: 답, opts: 고를 수 있는 버튼 (guide = 따라하기, faq = 다른 질문으로, url = 새 창)
     var FAQ = [
         { id: 'enroll', q: '아동 수강 등록은 어떻게 해?', kw: ['수강등록', '수강 등록', '아동등록', '학생등록', '명단등록', '명단입력', '명단', '등록', '수강', '업로드', '올리', '입력', '코디마스터', '샘플', '양식', '엑셀'],
-          a: '명단을 올리기 <b>전에 먼저 ⚙ 설정·명단·백업 → 4. 과목 목록 관리</b>에서 과목과 수강료를 설정해 주세요.<br><br>학교에서 <b>코디마스터</b>를 이용 중이라면 코디마스터에 있는 내용을 그대로 업로드하는 게 가장 좋아요.<br>코디마스터를 이용하지 않는다면 돌보미에서 드리는 <b>샘플 파일</b>에 적어서 업로드하면 돼요.<br><br>어느 쪽으로 할까요?',
+          a: '명단을 올리기 <b>전에 먼저 ⚙ 설정·명단·백업 → 4. 과목 & 수강료 관리</b>에서 과목과 수강료를 설정해 주세요.<br><br>학교에서 <b>코디마스터</b>를 이용 중이라면 코디마스터에 있는 내용을 그대로 업로드하는 게 가장 좋아요.<br>코디마스터를 이용하지 않는다면 돌보미에서 드리는 <b>샘플 파일</b>에 적어서 업로드하면 돼요.<br><br>어느 쪽으로 할까요?',
           opts: [{ label: '📚 먼저 과목 설정하기', guide: 'subject' }, { label: '📗 코디마스터 업로드', guide: 'codimaster' }, { label: '📄 샘플 파일 업로드', guide: 'sampleUpload' }] },
         { id: 'addOne', q: '학생 한 명만 직접 추가하고 싶어', kw: ['한명', '한 명', '개별', '직접', '추가', '학생추가', '아동추가', '새학생', '전입'],
           a: '위쪽 오른쪽 <b>＋ 학생 개별 추가</b>를 누르면 학생 한 명을 직접 적어 넣을 수 있어요.', opts: [{ label: '👉 어디 있는지 알려줘', guide: 'addStudent' }] },
@@ -20012,7 +20012,7 @@ function showBackupNudge() {
         { id: 'special', q: '특수학급 학생은 어디서 관리해? (자유수강 중복 걸러내기)', kw: ['특수', '특수학급', '특수반', '도움반', '중복', '중복수강', '중복불가', '걸러'],
           a: '위쪽 <b>⚙ 설정·명단·백업</b>의 <b>2. 특수학급 명단 관리</b>에서 특수학급 학생의 학년·반·번호·이름을 적어 두면 1년 내내 남아 있어요.<br>특수학급 아동은 자유수강 지원을 <b>중복으로 받을 수 없어서</b>, 나이스 자유수강자 명단을 올리거나 자유수강 학생을 넣을 때 <b>학번이 같은 학생을 자동으로 걸러 내요.</b> (자유수강자 명단에는 <b>특수반</b>으로 표시돼요)<br>그래서 <b>3. 자유수강자 관리(NEIS)</b>보다 먼저 적어 두는 게 좋아요.', opts: [{ label: '👉 어디 있는지 알려줘', guide: 'special' }] },
         { id: 'subject', q: '과목과 수강료는 어디서 등록해?', kw: ['과목', '강좌', '수강료', '강사료', '수용비', '교재비', '재료비', '과목등록', '과목추가', '과목수정', '금액', '단가', '부서'],
-          a: '위쪽 <b>⚙ 설정·명단·백업</b>의 <b>4. 과목 목록 관리</b>에서 우리 학교 방과후 과목 이름과 수강료(강사료·수용비)를 적어요. 신청 안내장에 나간 과목 이름과 금액 그대로 적어 주세요.', opts: [{ label: '👉 어디 있는지 알려줘', guide: 'subject' }] },
+          a: '위쪽 <b>⚙ 설정·명단·백업</b>의 <b>4. 과목 & 수강료 관리</b>에서 우리 학교 방과후 과목 이름과 수강료(강사료·수용비)를 적어요. 신청 안내장에 나간 과목 이름과 금액 그대로 적어 주세요.', opts: [{ label: '👉 어디 있는지 알려줘', guide: 'subject' }] },
         { id: 'year', q: '지원금 금액이나 분기 수는 어디서 바꿔?', kw: ['학년도', '분기제', '분기설정', '6분기', '4분기', '지원금금액', '지원금설정', '한도', '설정', '초3'],
           a: '위쪽 <b>⚙ 설정·명단·백업</b>의 <b>1. 학년도 지원금·분기제 설정</b>에서 학년도 지원금과 분기제를 정해요. 처음 쓸 때 가장 먼저 확인해 주세요.', opts: [{ label: '👉 어디 있는지 알려줘', guide: 'yearSet' }] },
         { id: 'g3policy', q: '2027년부터 초3·4지원금은 어떻게 설정해?', kw: ['2027', '초4', '4학년', '초3·4', '초34', '학기구분', '학기 구분', '상반기', '하반기', '반반', '25만원', '정책', '바뀐'],
@@ -20030,10 +20030,10 @@ function showBackupNudge() {
         { id: 'refundDup', q: '이미 환불이 있는 학생에게 또 환불하려면? (적용 전 확인 창)', kw: ['이미환불', '기존환불', '추가환불', '또환불', '다시환불', '두번환불', '중복환불', '중복', '적용전', '적용 전 확인', '확인창', '전체적용', '체크'],
           a: '그대로 담고 <b>전체 적용</b>을 누르면 돼요. 이미 환불이 있는 학생이 섞여 있으면 <b>적용 전 확인</b> 창이 <b>한 번만</b> 떠요.<br>· 학생마다 <b>이미 들어간 환불</b>(몇 차 · 금액 · 날짜 · 사유)과 <b>이번에 담은 환불</b>이 나란히 보여요.<br>· <b>⚠️ 똑같은 환불</b>: 같은 차에 같은 금액이 이미 있거나 두 번 담긴 건이에요. 실수일 수 있어서 처음부터 <b>체크가 풀려</b> 있어요.<br>· <b>같은 차 추가 환불</b>: 같은 차에 다른 금액이 이미 있어요. 추가 환불이 맞는지 봐 주세요.<br>· <b>다른 차 새 환불</b>: 다른 차의 새 환불이에요.<br>체크한 건만 <b>[N건 적용]</b>으로 한 번에 들어가고, 체크를 푼 건은 지워지지 않고 <b>담은 목록에 남아요</b>.', opts: [{ label: '🧭 환불하는 방법 따라하기', guide: 'refund' }] },
         { id: 'bogang', q: '보강수업을 했어. 차시를 뒤로 미루려면? (보강관리)', kw: ['보강', '보강수업', '보강관리', '차시', '옮기', '미루', '뒤로', '현장체험', '빠졌', '결강', '휴강'],
-          a: '<b>보강관리</b>는 현장체험학습 등으로 <b>일부 학생이 수업을 못 해서</b> 그 수업을 <b>다음 차(달)에 보강</b>했을 때, 그 학생들의 차시를 뒤 차로 옮기는 곳이에요.<br>예) 1차(3월)에 못 한 2차시를 2차(4월)에 보강 → 보내는 차 1차 · 받는 차 2차 · 2차시<br><br>위쪽 <b>보강관리</b> → ① 분기·과목(부서)·차 고르기 → ② 학생 고르기 → <b>담기</b> → <b>전체 적용</b><br>분기 수강료와 지원금은 그대로이고 <b>1·2·3차 청구 금액만</b> 바뀌어요.<br>※ 부서 학생 <b>모두</b>의 차시가 바뀌었으면 <b>⚙ 4. 과목 목록 관리</b>에서 차시를 고치세요.',
-          opts: [{ label: '🧭 보강관리 따라하기', guide: 'bogang' }, { label: '🔎 적용한 금액 확인 (1·2·3차)', guide: 'chaView' }, { label: '📚 과목 목록 관리', faq: 'subject' }] },
+          a: '<b>보강관리</b>는 현장체험학습 등으로 <b>일부 학생이 수업을 못 해서</b> 그 수업을 <b>다음 차(달)에 보강</b>했을 때, 그 학생들의 차시를 뒤 차로 옮기는 곳이에요.<br>예) 1차(3월)에 못 한 2차시를 2차(4월)에 보강 → 보내는 차 1차 · 받는 차 2차 · 2차시<br><br>위쪽 <b>보강관리</b> → ① 분기·과목(부서)·차 고르기 → ② 학생 고르기 → <b>담기</b> → <b>전체 적용</b><br>분기 수강료와 지원금은 그대로이고 <b>1·2·3차 청구 금액만</b> 바뀌어요.<br>※ 부서 학생 <b>모두</b>의 차시가 바뀌었으면 <b>⚙ 4. 과목 & 수강료 관리</b>에서 차시를 고치세요.',
+          opts: [{ label: '🧭 보강관리 따라하기', guide: 'bogang' }, { label: '🔎 적용한 금액 확인 (1·2·3차)', guide: 'chaView' }, { label: '📚 과목 & 수강료 관리', faq: 'subject' }] },
         { id: 'menuWhere', q: '메뉴가 다 어디 갔어? (예전 왼쪽 메뉴)', kw: ['메뉴', '왼쪽', '왼쪽메뉴', '사라', '없어졌', '어디갔', '어디있', '숨은', '바뀐화면', '화면이바뀌', '설정메뉴', '못찾'],
-          a: '예전 왼쪽에 있던 메뉴(학년도 설정 · 특수학급 · NEIS · 과목 목록 · 명단 업로드 · 백업 · 과거 기록 · 초기화)는 모두 위쪽 <b>⚙ 설정·명단·백업</b> 안에 모아 두었어요.<br>학생 명단은 위쪽 <b>👤 학생별</b> · <b>📚 과목별</b>, 저장·인쇄는 <b>업무,저장,인쇄</b>에 있어요.',
+          a: '예전 왼쪽에 있던 메뉴(학년도 설정 · 특수학급 · NEIS · 과목 & 수강료 · 명단 업로드 · 백업 · 과거 기록 · 초기화)는 모두 위쪽 <b>⚙ 설정·명단·백업</b> 안에 모아 두었어요.<br>학생 명단은 위쪽 <b>👤 학생별</b> · <b>📚 과목별</b>, 저장·인쇄는 <b>업무,저장,인쇄</b>에 있어요.',
           opts: [{ label: '👉 어디 있는지 알려줘', guide: 'menuWhere' }, { label: '👤 학생별·과목별 보기', faq: 'viewMode' }] },
         { id: 'offset', q: '환불한 지원금을 같은 분기 다른 과목에 쓰려면? (상계·이월)', kw: ['상계', '이월', '환불지원금', '다른과목', '남은지원금', '다음분기', '같은분기', '수익자반환'],
           a: '환불로 돌려받은 초3·자유수강 지원금은 기본으로 <b>다음 분기로 넘어가요 (이월)</b>.<br>같은 분기 다른 과목의 수익자 금액에 쓰려면 <b>학생 상세창 → 환불 내역 → 환불지원금 구분</b> 아래 칸에서 <b>🔁 이번 분기에 쓰기 (상계)</b>를 고르세요. 작은 창에서 <b>어느 과목에 쓸지</b>와, 줄어든 수익자 금액을 <b>학부모님께 돌려드릴지(반환)</b> <b>다음 청구에서 덜 받을지</b>를 골라요.<br>반환을 고르면 그 과목 환불 내역·환불관리·수익자 환불 명단에 <b>🔁 상계 반환</b> 줄이 자동으로 생겨요. 상계를 이월로 되돌리면 같이 사라져요.' },
@@ -21524,7 +21524,7 @@ function stuChaData(list, q, m) { // 학생마다 m차 금액 합계
     return { rows: out, miss: miss, even: even };
 }
 function stuChaButtonsHtml(months) {
-    return '<div class="cha-filter no-print" title="전체 = 분기금액 / 1차·2차' + (months === 3 ? '·3차' : '') + ' = 과목 목록 관리의 차시로 청구서와 같은 방식으로 나눈 차시금액 (과목별 보기와 같은 금액)">'
+    return '<div class="cha-filter no-print" title="전체 = 분기금액 / 1차·2차' + (months === 3 ? '·3차' : '') + ' = 과목 & 수강료 관리의 차시로 청구서와 같은 방식으로 나눈 차시금액 (과목별 보기와 같은 금액)">'
         + ['all'].concat(Array.from({ length: months }, function (_, i) { return i + 1; })).map(function (v) {
             return '<button type="button" class="' + (chaViewFilter === v ? 'on' : '') + '" onclick="setChaViewFilter(' + (v === 'all' ? "'all'" : v) + ')">' + (v === 'all' ? '전체' : v + '차') + '</button>';
         }).join('') + '</div>';
@@ -21544,8 +21544,8 @@ function stuChaRender() {
         var w = document.createTreeWalker(tb, NodeFilter.SHOW_TEXT, null), n;
         while ((n = w.nextNode())) { if (/상세 현황/.test(n.nodeValue)) {
             var sp = document.createElement('span'); sp.className = 'stu-cha-title'; sp.textContent = ' · ' + m + '차 금액'; n.parentNode.insertBefore(sp, n.nextSibling);
-            if (d.miss) { var b1 = document.createElement('span'); b1.className = 'cha-badge miss'; b1.style.marginLeft = '6px'; b1.title = "과목 목록 관리에 이 분기 차시가 입력되지 않은 과목은 차별로 나눌 수 없어 '전체'에서만 보입니다."; b1.textContent = '⚠️차시 미입력 ' + d.miss + '건 제외'; sp.parentNode.insertBefore(b1, sp.nextSibling); }
-            if (d.even) { var b2 = document.createElement('span'); b2.className = 'cha-badge miss'; b2.style.marginLeft = '6px'; b2.title = '과목 목록 관리에 이 분기 차시가 입력되지 않은 과목은 분기 수강료를 차마다 똑같이 나눠(10원 단위) 보여줘요.'; b2.textContent = '⚠️차시 미입력 ' + d.even + '건: 똑같이 나눠 표시'; sp.parentNode.insertBefore(b2, sp.nextSibling); }
+            if (d.miss) { var b1 = document.createElement('span'); b1.className = 'cha-badge miss'; b1.style.marginLeft = '6px'; b1.title = "과목 & 수강료 관리에 이 분기 차시가 입력되지 않은 과목은 차별로 나눌 수 없어 '전체'에서만 보입니다."; b1.textContent = '⚠️차시 미입력 ' + d.miss + '건 제외'; sp.parentNode.insertBefore(b1, sp.nextSibling); }
+            if (d.even) { var b2 = document.createElement('span'); b2.className = 'cha-badge miss'; b2.style.marginLeft = '6px'; b2.title = '과목 & 수강료 관리에 이 분기 차시가 입력되지 않은 과목은 분기 수강료를 차마다 똑같이 나눠(10원 단위) 보여줘요.'; b2.textContent = '⚠️차시 미입력 ' + d.even + '건: 똑같이 나눠 표시'; sp.parentNode.insertBefore(b2, sp.nextSibling); }
             break; } }
     }
     var cg = document.getElementById('datatableColgroup'), th = document.getElementById('tHead'), bd = document.getElementById('tBody');
@@ -22349,7 +22349,7 @@ function qcToast(msg) { appToast(msg, { html: true, ms: 2600 }); }
 setTimeout(qcTabs, 300);
 
 // ===================== ✨ [v22.3] 마감된 분기는 처음부터 읽기 모드 =====================
-// 자주 쓰는 입력 화면(학생 상세창 · 환불관리 · 보강관리 · 과목 목록 관리 · 코디마스터 업로드)에서
+// 자주 쓰는 입력 화면(학생 상세창 · 환불관리 · 보강관리 · 과목 & 수강료 관리 · 코디마스터 업로드)에서
 // 마감된 분기는 칸·버튼을 잠그고 🔒 표시. 눌러도 "마감되어 읽기만 할 수 있어요" 안내만 뜸.
 // (저장할 때 되돌리는 장치 qcGuard는 빠뜨린 곳을 위한 안전장치로 그대로 둠)
 function qcFirstOpenQ() { for (var q = 1; q <= maxQuarter; q++) if (!qcIsLocked(q)) return q; return 0; }
@@ -22458,7 +22458,7 @@ function qcDecorQBtns(id, fn) {
         });
         qcDecorate(body);
     });
-    // 6) 과목 목록 관리: 마감 분기 수강료·차시 칸 잠금, 마감 분기에 쓰인 과목은 이름도 잠금
+    // 6) 과목 & 수강료 관리: 마감 분기 수강료·차시 칸 잠금, 마감 분기에 쓰인 과목은 이름도 잠금
     wrapAfter('editSubjectForm', function () {
         if (isTimeTravelMode) return;
         var locked = qcLockedList(); if (!locked.length) return;
