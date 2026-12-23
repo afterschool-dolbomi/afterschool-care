@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>방과후 지원금 돌보미 V25.5</title>
+    <title>방과후 지원금 돌보미 V25.6</title>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap">
    <script>/* 아이콘 도구 lucide 1.67.0 — V23.3: 프로그램이 쓰는 아이콘 6개만 남김 (달력·필터·현황·달·해·안내). 그리는 부분은 원본 그대로.
    새 아이콘(data-lucide="이름")을 쓰려면 lucide 1.67.0에서 그 모양을 아래 I_ 목록과 Tw에 더해야 보임 */
@@ -3015,7 +3015,7 @@ body.dark-mode .sa-ct-cnt.on { color: #86efac; }
     <!-- ✨ [v21.3] 위쪽 남색 메뉴 : 예전 왼쪽 메뉴의 버튼을 모두 여기로 옮김 (버튼 이름·기능 그대로) -->
     <div class="tm-bar">
         <div class="brand tm-brand">
-            <div class="brand-top"><span class="brand-version">V25.5</span><span id="dataYearBadge" title="지금 명단이 몇 학년도 자료인지 표시합니다. 금액은 이 학년도 설정으로 계산돼요."></span></div>
+            <div class="brand-top"><span class="brand-version">V25.6</span><span id="dataYearBadge" title="지금 명단이 몇 학년도 자료인지 표시합니다. 금액은 이 학년도 설정으로 계산돼요."></span></div>
             <div class="brand-title">방과후 지원금 돌보미</div>
         </div>
         <nav class="tm-menu tabs">
@@ -14341,11 +14341,12 @@ function updateG3LimitTotal() {
                         const metaWs = wb.addWorksheet('_meta');
                         metaWs.state = 'veryHidden';
                         metaWs.getCell('A1').value = 'edusync_meta';
-                        metaWs.getCell('B1').value = JSON.stringify({ dataYear: bkYear, maxQuarter: maxQuarter, yearly: yearlySettings[bkYear] || getYearSetting(bkYear), version: 'V25.5', layout: 'v2', qclose: (typeof qcExport === 'function') ? qcExport(bkYear) : null });
+                        metaWs.getCell('B1').value = JSON.stringify({ dataYear: bkYear, maxQuarter: maxQuarter, yearly: yearlySettings[bkYear] || getYearSetting(bkYear), version: 'V25.6', layout: 'v2', qclose: (typeof qcExport === 'function') ? qcExport(bkYear) : null });
                     } catch (e) {}
                     const buffer = await wb.xlsx.writeBuffer();
                     saveAs(new Blob([buffer]), `방과후세로형정산백업_${bkYear}학년도_${todayLocal()}.xlsx`);
                     if (!isTimeTravelMode) localStorage.setItem('edusync_backup_done_' + bkYear, todayLocal()); // ✨ [v21.0] 이 학년도 백업 날짜
+                    if (!isTimeTravelMode) localStorage.setItem('edusync_backup_ver_' + bkYear, appVer()); // ✨ [V25.6] 어느 버전에서 백업했는지
                     if (!isTimeTravelMode && typeof alAdd === 'function') alAdd([{ txt: '💾 전체 명단 백업 (엑셀) 저장' }]); // ✨ [v21.3]
                     if (typeof onNewYearBackupSaved === 'function') onNewYearBackupSaved();
                     
@@ -20789,6 +20790,14 @@ function hdMissingSess(q) {
     return miss;
 }
 function hdBackupDate() { return localStorage.getItem('edusync_backup_done_' + ((typeof getDataYear === 'function' && getDataYear()) || hdYear())) || ''; }
+// ✨ [V25.6] 화면 왼쪽 위에 적힌 프로그램 버전 (예: V25.6)
+function appVer() { var e = document.querySelector('.brand-version'); return e ? e.textContent.trim() : ''; }
+// ✨ [V25.6] 백업한 적은 있는데 지금 버전에서는 아직 안 했으면 true (한 번도 안 한 사람은 '아직 백업을 안 했어요'로 안내)
+function hdVerBackupNeeded() {
+    if (!db.length || (typeof isTimeTravelMode !== 'undefined' && isTimeTravelMode) || !hdBackupDate()) return false;
+    var y = (typeof getDataYear === 'function' && getDataYear()) || hdYear();
+    return !!appVer() && localStorage.getItem('edusync_backup_ver_' + y) !== appVer();
+}
 function hdDayStr(t) { var d = new Date(t); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
 function hdFold(v) { try { localStorage.setItem('edusync_homedash_fold', v ? '1' : ''); } catch (e) {} renderHomeDash(); }
 function renderHomeDash() {
@@ -20823,7 +20832,8 @@ function renderHomeDash() {
     var nyT = nyTodo(); if (nyT) todos.unshift(['#fef9c3', '🎓', nyT.t, nyT.d, 'openNewYearWizard()', '시작하기']); // ✨ [v21.4]
     hdListTodos().forEach(function (t) { todos.push(t); }); // ✨ [V24.6] NEIS·특수학급 명단을 이번 학년도에 안 올렸으면
     var bk = hdBackupDate(), bkDays = bk ? Math.floor((today - new Date(bk + 'T00:00:00')) / 864e5) : null;
-    if (db.length && (bk === '' || bkDays >= 7)) todos.push(['#dcfce7', '💾', bk ? `마지막 백업이 ${bkDays}일 전이에요` : '아직 이 학년도 백업을 안 했어요', '자주 백업해 두면 안전해요', 'exportExcel()', '백업하기']);
+    if (hdVerBackupNeeded()) todos.unshift(['#dcfce7', '💾', `새 버전(${appVer()})으로 바뀌었어요`, '6. 전체 명단 백업(엑셀) 저장하세요', 'exportExcel()', '백업하기']); // ✨ [V25.6]
+    else if (db.length && (bk === '' || bkDays >= 7)) todos.push(['#dcfce7', '💾', bk ? `마지막 백업이 ${bkDays}일 전이에요` : '아직 이 학년도 백업을 안 했어요', '자주 백업해 두면 안전해요', 'exportExcel()', '백업하기']);
 
     // 업무 흐름
     var log = alLoad(), lastChange = log.length ? hdDayStr(log.find(function (e) { return !(e.lines[0] && /백업/.test(e.lines[0].txt)); }) ? log.find(function (e) { return !(e.lines[0] && /백업/.test(e.lines[0].txt)); }).t : 0) : '';
