@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>방과후 지원금 돌보미 V25.3</title>
+    <title>방과후 지원금 돌보미 V25.4</title>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap">
    <script>/* 아이콘 도구 lucide 1.67.0 — V23.3: 프로그램이 쓰는 아이콘 6개만 남김 (달력·필터·현황·달·해·안내). 그리는 부분은 원본 그대로.
    새 아이콘(data-lucide="이름")을 쓰려면 lucide 1.67.0에서 그 모양을 아래 I_ 목록과 Tw에 더해야 보임 */
@@ -3015,7 +3015,7 @@ body.dark-mode .sa-ct-cnt.on { color: #86efac; }
     <!-- ✨ [v21.3] 위쪽 남색 메뉴 : 예전 왼쪽 메뉴의 버튼을 모두 여기로 옮김 (버튼 이름·기능 그대로) -->
     <div class="tm-bar">
         <div class="brand tm-brand">
-            <div class="brand-top"><span class="brand-version">V25.3</span><span id="dataYearBadge" title="지금 명단이 몇 학년도 자료인지 표시합니다. 금액은 이 학년도 설정으로 계산돼요."></span></div>
+            <div class="brand-top"><span class="brand-version">V25.4</span><span id="dataYearBadge" title="지금 명단이 몇 학년도 자료인지 표시합니다. 금액은 이 학년도 설정으로 계산돼요."></span></div>
             <div class="brand-title">방과후 지원금 돌보미</div>
         </div>
         <nav class="tm-menu tabs">
@@ -14267,6 +14267,7 @@ function updateG3LimitTotal() {
 
 							   
                                      let backupData = {
+                                    id: r.id, // ✨ [V25.4] 학생 고유번호 (분기 마감 기록이 이 번호로 저장되므로 복원할 때 그대로 되살림)
                                     hasG3: !!r.hasG3, hasFree: !!r.hasFree, freeTier: r.freeTier || '', // ✨ [V24.1] 엑셀에 안 보이는 지원금 표시
                                     memo: r.memo || '',
                                     freeAutoStartDate: r.freeAutoStartDate || '',
@@ -14340,7 +14341,7 @@ function updateG3LimitTotal() {
                         const metaWs = wb.addWorksheet('_meta');
                         metaWs.state = 'veryHidden';
                         metaWs.getCell('A1').value = 'edusync_meta';
-                        metaWs.getCell('B1').value = JSON.stringify({ dataYear: bkYear, maxQuarter: maxQuarter, yearly: yearlySettings[bkYear] || getYearSetting(bkYear), version: 'V25.3', layout: 'v2', qclose: (typeof qcExport === 'function') ? qcExport(bkYear) : null });
+                        metaWs.getCell('B1').value = JSON.stringify({ dataYear: bkYear, maxQuarter: maxQuarter, yearly: yearlySettings[bkYear] || getYearSetting(bkYear), version: 'V25.4', layout: 'v2', qclose: (typeof qcExport === 'function') ? qcExport(bkYear) : null });
                     } catch (e) {}
                     const buffer = await wb.xlsx.writeBuffer();
                     saveAs(new Blob([buffer]), `방과후세로형정산백업_${bkYear}학년도_${todayLocal()}.xlsx`);
@@ -14370,6 +14371,7 @@ function updateG3LimitTotal() {
          // ✨ [v19.6] 명단 업로드 본체. dry=true면 저장·화면 갱신 없이 결과만 돌려줌 (미리보기용, 복사본 위에서 실행)
          function runExcelImport(wb, dry) {
             const ws = rsPickSheet(wb); // ✨ [V25.3] '1분기_과목' 머리줄이 있는 시트 (새 양식은 ② 과목입력, 예전 파일은 첫 시트)
+            window.__qcBkSnaps = []; // ✨ [V25.4] 백업 속 과거 기록 (예전 백업의 마감 기록을 학생과 다시 잇는 데 씀)
             let sheetMsgs = [], orphanBlock = null; const usedListRows = new Set(); // ✨ [V25.3]
 
             let newCount = 0;
@@ -14486,6 +14488,7 @@ function updateG3LimitTotal() {
                             }
                             if(!subExists) {
                                 let emptyIdx = currentExStudent[`q${q}`].subs.findIndex(s => !s.name || s.name.trim() === '');
+                                if (emptyIdx === -1 && currentExStudent[`q${q}`].subs.length < MAX_SUBS) emptyIdx = currentExStudent[`q${q}`].subs.length; // ✨ [V25.4] 6칸이 다 찼으면 칸을 늘려 7번째 과목부터도 넣음 (최대 MAX_SUBS과목)
                                 if(emptyIdx !== -1) {
                                     currentExStudent[`q${q}`].subs[emptyIdx] = {...newSub, isNew: uploadTime};
                                     currentExStudent[`q${q}`].g += newSub.g;
@@ -14499,7 +14502,7 @@ function updateG3LimitTotal() {
                                         isSubUpdated = true;
                                     }
                                 } else {
-                                    let warningMsg = `${currentExStudent.grade}학년 ${currentExStudent.classNum}반 ${currentExStudent.studentNum}번 과목 6개 초과로 일부 누락`;
+                                    let warningMsg = `${currentExStudent.grade}학년 ${currentExStudent.classNum}반 ${currentExStudent.studentNum}번 ${currentExStudent.name}: ${q}분기 과목이 ${MAX_SUBS}개를 넘어 '${newSub.name}' 과목을 넣지 못했어요`;
                                     if(!blockMsgs.includes(warningMsg)) {
                                         blockMsgs.push(warningMsg);
                                     }
@@ -14548,6 +14551,7 @@ function updateG3LimitTotal() {
                         if(!dry) persistNeisList();
                     }
                    if (bigBackupData.snapshots && bigBackupData.snapshots.length) {
+                        window.__qcBkSnaps = bigBackupData.snapshots; // ✨ [V25.4]
                         snapshots = bigBackupData.snapshots.slice();
                         snapshots.sort((a, b) => new Date(b.date) - new Date(a.date));
                         if(!dry) persistSnapshots();
@@ -14670,7 +14674,7 @@ function updateG3LimitTotal() {
                         }
 
                             currentStudent = {
-                            id: Date.now() + Math.random().toString(36).substr(2, 5) + rowNumber,
+                            id: (backupData && backupData.id && !db.some(x => String(x.id) === String(backupData.id))) ? backupData.id : Date.now() + Math.random().toString(36).substr(2, 5) + rowNumber, // ✨ [V25.4] 백업에 고유번호가 있으면 그대로
                             createdAt: currentExStudent && currentExStudent.createdAt ? currentExStudent.createdAt : Date.now(), // ✨ 신규 생성 시간
                             grade, classNum, studentNum, name: sName,
                              hasG3: false, hasFree: false, freeTier: '',
@@ -14734,7 +14738,7 @@ function updateG3LimitTotal() {
                             
                             let gy = toNum(v(baseCol+4)), j = toNum(v(baseCol+5));
                             
-                            if(name && currentStudent[`q${q}`].subs.length < MAX_SUBS) { // ✨ [v20.9] 6과목 제한 해제
+                            if(name && currentStudent[`q${q}`].subs.filter(x => x.name).length < MAX_SUBS) { // ✨ [v20.9] 6과목 제한 해제
                                 let sIdx = currentRowSlot;   // ✅ 이름이 채워진 개수가 아니라 실제 물리적 줄 번호 사용
                                 
 								
@@ -14773,6 +14777,8 @@ function updateG3LimitTotal() {
                                     cvSess = bk.cvSess; cvMan = bk.cvMan; // ✨ [v21.1]
                                 }
 
+                                // ✨ [V25.4] 백업 복원: 중간에 빈 과목 칸이 있어도 원래 자리 그대로 (마감 금액이 과목 자리로 저장되므로)
+                                if (currentStudent._backupBurdens) while (currentStudent[`q${q}`].subs.length < sIdx) currentStudent[`q${q}`].subs.push({name:'', g:0, s:0, su:0, gy:0, j:0});
                                 currentStudent[`q${q}`].subs.push({ name, g, s, su, gy, j, burdenSu:bSu, burdenGy:bGy, burdenJ:bJ, rG, rS, rSu, rGy, rJ, refundLog, bogangLog, convRefund, isNew: isNewTime, mG3Su, mG3Gy, mG3J, mFreeSu, mFreeGy, mFreeJ, mSuikSu, mSuikGy, mSuikJ, sessionRatioEnabled, totalSessions, coveredSessions, freeApplyDate, cvSess, cvMan, _slotIdx: sIdx });
 
                               
@@ -20382,6 +20388,8 @@ function openBackupReadOnly(wb, meta) {
     db = []; savedSubjects = []; specialList = []; neisList = [];
     try { runExcelImport(wb, true); } catch (e) { console.error(e); } finally { snapshots = keepSnaps; }
     savedSubjects.forEach(ensureSubjectFees);
+    try { if (window.__qcView) window.__qcView = qcRebind(window.__qcView, window.__qcBkSnaps).rec; } catch (e) { console.error(e); } // ✨ [V25.4] 마감 금액을 학생과 다시 이음
+    window.__qcBkSnaps = [];
     document.getElementById('ttOverwriteBtn').style.display = 'none';
     document.getElementById('timeTravelBanner').style.display = 'flex';
     document.getElementById('timeTravelText').innerText = `📂 [${by}학년도 백업 파일]을 보기 전용으로 보고 있습니다. (${by}학년도 기준으로 계산 · 수정한 내용은 저장되지 않아요)`;
@@ -21969,6 +21977,49 @@ function qcAfterChange() {
     qcTabs();
 }
 
+// ---------- ✨ [V25.4] 백업 속 마감 기록을 복원된 학생과 다시 잇기 ----------
+// 마감 기록은 학생 고유번호(id)로 저장됨. V25.4 백업에는 고유번호가 들어 있어 그대로 이어지고,
+// 예전 백업은 ① 백업 속 과거 기록의 학번·이름 ② 마감 분기 자료가 똑같은 학생이 딱 한 명일 때, 순서로 찾음.
+// 확실히 이을 수 없는 분기가 있으면 그 분기부터 뒤 분기까지 마감을 푼 상태로 돌려줌 (자료를 지우거나 금액을 짐작하지 않음)
+function qcRebind(L0, snaps) {
+    var L = JSON.parse(JSON.stringify(L0 || {})); L.q = L.q || {};
+    var qs = qcLockedList(L), out = { rec: L, dropped: [] }; if (!qs.length) return out;
+    var ident = function (r) { return [toNum(r.grade), toNum(r.classNum), toNum(r.studentNum), String(r.name || '').trim()].join('|'); };
+    var byId = {}, byKey = {}, map = {}, used = {}, olds = {};
+    db.forEach(function (r) { byId[String(r.id)] = r; var k = ident(r); (byKey[k] = byKey[k] || []).push(r); });
+    qs.forEach(function (q) { Object.keys(L.q[q].h || {}).concat(Object.keys(L.q[q].o || {})).forEach(function (id) { olds[id] = 1; }); });
+    var link = function (id, r) { if (!map[id] && r && !used[String(r.id)]) { map[id] = r; used[String(r.id)] = 1; } };
+    Object.keys(olds).forEach(function (id) { link(id, byId[id]); });
+    (snaps || []).slice().sort(function (a, b) { return new Date(b.date) - new Date(a.date); }).forEach(function (sn) {
+        ((sn && sn.data && sn.data.db) || []).forEach(function (x) {
+            var id = String(x.id); if (!olds[id] || map[id]) return;
+            var c = byKey[ident(x)] || []; if (c.length === 1) link(id, c[0]);
+        });
+    });
+    var none = qcHash({}), sigO = {}, sigR = {};
+    Object.keys(olds).forEach(function (id) { if (map[id]) return; var s = qs.map(function (q) { return (L.q[q].h || {})[id] || none; }).join('|'); (sigO[s] = sigO[s] || []).push(id); });
+    db.forEach(function (r) { if (used[String(r.id)] || !qs.some(function (q) { return qcHasData(r['q' + q]); })) return; var s = qs.map(function (q) { return qcHash(r['q' + q]); }).join('|'); (sigR[s] = sigR[s] || []).push(r); });
+    Object.keys(sigR).forEach(function (s) { if (sigR[s].length === 1 && (sigO[s] || []).length === 1) link(sigO[s][0], sigR[s][0]); });
+    var net = function (r, q) { return ((r['q' + q] || {}).subs || []).reduce(function (t, s) { return t + Math.max(0, toNum(s.su) - toNum(s.rSu)) + Math.max(0, toNum(s.gy) - toNum(s.rGy)) + Math.max(0, toNum(s.j) - toNum(s.rJ)); }, 0); };
+    var bad = 0;
+    qs.forEach(function (q) {
+        if (bad) return;
+        var rec = L.q[q], h = {}, o = {};
+        Object.keys(map).forEach(function (id) {
+            var r = map[id], fz = (rec.o || {})[id];
+            if ((rec.h || {})[id] === undefined && !fz) return;
+            if (fz && toNum(fz.r[0]) !== net(r, q)) { bad = q; return; } // 마감 금액과 복원된 자료의 금액이 다름
+            h[r.id] = qcHash(r['q' + q]); if (fz) o[r.id] = fz;
+        });
+        db.forEach(function (r) { if (qcHasData(r['q' + q]) && !o[r.id]) bad = q; });
+        if (bad) return;
+        rec.h = h; rec.o = o;
+        savedSubjects.forEach(function (s) { if (s && s.name && rec.sh && rec.sh[s.name] !== undefined) rec.sh[s.name] = qcHash(qcSubPart(s, q)); });
+    });
+    if (bad) { out.dropped = qs.filter(function (q) { return q >= bad; }); out.dropped.forEach(function (q) { delete L.q[q]; }); }
+    return out;
+}
+
 // ---------- 저장할 때 마감된 분기 지키기 ----------
 var __qcNote = null;
 function qcNotify(line) {
@@ -21985,13 +22036,16 @@ function qcGuard() {
         return prevById[String(id)];
     };
     var ids = {}, cnt = {};
+    // ✨ [V25.4] 마감 기록의 학생이 지금 명단에 한 명도 없으면(기록과 명단이 서로 이어지지 않음) 자료를 비우지 않음
+    var linked = {}, liveIds = {}; db.forEach(function (r) { liveIds[String(r.id)] = 1; });
+    qs.forEach(function (q) { var hk = Object.keys(L.q[q].h || {}); linked[q] = !hk.length || hk.some(function (id) { return liveIds[id]; }); });
     var mark = function (q, nm) { (cnt[q] = cnt[q] || []).push(nm); };
     db.forEach(function (r) {
         ids[String(r.id)] = 1;
         qs.forEach(function (q) {
             var rec = L.q[q], h = rec.h ? rec.h[r.id] : undefined, key = 'q' + q;
             if (h === undefined) { // 마감 뒤에 새로 들어온 학생
-                if (qcHasData(r[key])) { r[key] = { subs: [], g: 0, s: 0, su: 0, gy: 0, j: 0 }; mark(q, r.name); }
+                if (linked[q] && qcHasData(r[key])) { r[key] = { subs: [], g: 0, s: 0, su: 0, gy: 0, j: 0 }; mark(q, r.name); }
                 return;
             }
             if (qcHash(r[key]) === h) return;
@@ -22267,10 +22321,13 @@ function qcToast(msg) { appToast(msg, { html: true, ms: 2600 }); }
         var ret = oUw.apply(this, arguments);
         try {
             if (wasEmpty && meta && meta.qclose && !isTimeTravelMode && db.length && String(meta.dataYear) === qcLiveYear() && !(qcLiveRec() && qcLockedList().length)) {
-                qcSaveRec(JSON.parse(JSON.stringify(meta.qclose)));
+                var rb = qcRebind(meta.qclose, window.__qcBkSnaps); // ✨ [V25.4] 마감 기록을 복원된 학생과 다시 이음
+                qcSaveRec(rb.rec);
                 qcAfterChange();
+                if (rb.dropped.length) alert('백업 속 ' + rb.dropped.join('·') + '분기 마감은 학생과 정확히 이을 수 없어서, 마감을 푼 상태로 복원했어요.\n수강 과목과 환불 자료는 그대로 있어요.\n\n금액을 확인한 뒤 분기 버튼 옆 자물쇠로 다시 마감해 주세요.');
             }
         } catch (e) { console.error(e); }
+        window.__qcBkSnaps = [];
         return ret;
     };
     // 분기 화면 위에 마감 안내
