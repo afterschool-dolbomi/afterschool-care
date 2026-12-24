@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>방과후 지원금 돌보미 V25.9</title>
+    <title>방과후 지원금 돌보미 V26.0</title>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap">
    <script>/* 아이콘 도구 lucide 1.67.0 — V23.3: 프로그램이 쓰는 아이콘 6개만 남김 (달력·필터·현황·달·해·안내). 그리는 부분은 원본 그대로.
    새 아이콘(data-lucide="이름")을 쓰려면 lucide 1.67.0에서 그 모양을 아래 I_ 목록과 Tw에 더해야 보임 */
@@ -1295,7 +1295,7 @@ body.dark-mode #yearSettingsPanelWrap{--bg:#10161f;--card:#19212c;--ink:#eef1f5;
 .fs-t th{font-weight:700;background:var(--soft)}.fs-t td.n{text-align:right;font-variant-numeric:tabular-nums}
 .fs-t tfoot td{background:var(--soft);font-weight:800;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
 .fs-t.cnt{width:auto}.fs-t.cnt .fs-f.num{width:80px}.fs-t.cnt td b{font-size:18px}
-.fs-lay{display:grid;grid-template-columns:214px minmax(0,1fr);gap:28px;margin-top:20px}
+.fs-lay{display:grid;grid-template-columns:214px minmax(0,1fr);gap:28px;margin-top:14px}.fs-rt{min-width:0}#fsLock{margin-bottom:18px}
 .fs-tabs{border-top:2px solid var(--ink)}
 .fs-tab{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;align-items:center;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;padding:15px 14px;font-weight:600;font-size:16px;word-break:keep-all}
 .fs-tab em{grid-column:2;font-style:normal;color:var(--sub);font-size:14px;font-weight:400}.fs-tab:hover{background:var(--soft)}
@@ -1313,7 +1313,7 @@ body.dark-mode #yearSettingsPanelWrap{--bg:#10161f;--card:#19212c;--ink:#eef1f5;
 .fs-lt{display:flex;align-items:baseline;gap:10px;margin:0 0 12px;font-size:18px;font-weight:800}.fs-lt b{color:var(--t)}.fs-lt small{margin-left:auto;color:var(--sub);font-size:14px;font-weight:400}
 .fs-cb{position:relative;width:min(340px,100%)}.fs-cb input{width:100%}
 .fs-cbl{position:absolute;z-index:4;left:0;right:0;top:calc(100% + 4px);background:var(--card);border:1px solid var(--line);border-radius:4px;box-shadow:0 10px 26px #0004;max-height:290px;overflow:auto;display:none}
-.fs-cbl button{display:flex;gap:10px;width:100%;border:0;background:none;padding:9px 13px;text-align:left;font-size:15px}.fs-cbl button.hi,.fs-cbl button:hover{background:#dbeafe;color:#0f172a}.fs-cbl p{margin:0;padding:12px;color:var(--sub)}.fs-cbl em{font-style:normal;margin-left:auto;color:#b45309;font-size:14px;font-weight:700}
+.fs-cbl button{display:flex;gap:10px;width:100%;border:0;background:none;padding:9px 13px;text-align:left;font-size:15px}.fs-cbl button.hi,.fs-cbl button:hover{background:#dbeafe;color:#0f172a}.fs-b:disabled{opacity:.45;cursor:not-allowed}.fs-aw{color:#b45309;font-size:15px}body.dark-mode .fs-aw{color:#fcd34d}.fs-t tr.fs-hit td{background:#fef3c7;color:#1e293b}body.dark-mode .fs-t tr.fs-hit td{background:#4a3a12;color:#fef3c7}.fs-cbl p{margin:0;padding:12px;color:var(--sub)}.fs-cbl em{font-style:normal;margin-left:auto;color:#b45309;font-size:14px;font-weight:700}
 .fs-bd{display:inline-block;border-radius:3px;padding:1px 8px;font-size:13px;font-weight:600;background:#e2e8f0;color:#1e293b}.fs-bd.g{background:#dcfce7;color:#14532d}.fs-bd.r{background:#fee2e2;color:#991b1b}.fs-bd.y{background:#fef3c7;color:#78350f}.fs-bd.p{background:#ede9fe;color:#5b21b6}
 .fs-err{color:var(--red);font-weight:700}.fs-ok{color:#15803d;font-weight:700}body.dark-mode .fs-ok{color:#86efac}
 .fs-ord{display:grid;gap:8px;max-width:760px}.fs-ord>div{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:4px;padding:10px 14px}.fs-no{width:28px;height:28px;border-radius:3px;background:var(--soft);border:1px solid var(--line);display:grid;place-items:center;font-weight:800;flex:none}
@@ -2391,6 +2391,75 @@ body.dark-mode #wsOverlay .ws-flt button.on, body.dark-mode #wsOverlay .ws-b.pri
 body.dark-mode #wsOverlay .ws-stat > div:not(.tip) { background: #0c4a6e33; border-color: #0c4a6e; }
 body.dark-mode #wsOverlay .ws-stat b { color: #bae6fd; }
 body.dark-mode #wsOverlay .ws-tbl td { border-color: #1e293b; }
+        /* ✨ [V26.0] 정산 금액 미리 보기 (#tsPrevBox) */
+        #tsPrevBox { display: none; flex-direction: column; background: #fff; color: #1e293b; border-radius: 14px; overflow: hidden; width: 96%; max-width: 1160px; max-height: 95vh; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5); font-size: 15px; line-height: 1.5; word-break: keep-all; }
+        #tsPrevBox.wide { max-width: 1500px; }
+        #tsPrevBox button, #tsPrevBox input { font-family: inherit; }
+        #tsPrevBox button { cursor: pointer; }
+        #tsPrevBox button:focus-visible, #tsPrevBox input:focus-visible, #tsPrevBox .tp-sc:focus-visible { outline: 3px solid #60a5fa; outline-offset: 2px; }
+        .tp-hd { background: linear-gradient(135deg, #1e3a5f, #0f172a); color: #fff; padding: 15px 24px; flex: none; display: flex; align-items: center; gap: 12px; }
+        .tp-hd b { display: block; font-size: 19px; }
+        .tp-hd span { color: #cbd5e1; font-size: 14px; }
+        .tp-hd button { margin-left: auto; border: 0; background: none; color: #fff; font-size: 26px; line-height: 1; padding: 4px 8px; }
+        .tp-bd { padding: 16px 24px 0; flex: 1 1 auto; display: flex; flex-direction: column; min-height: 0; overflow: auto; }
+        .tp-bd > * { flex: none; }
+        .tp-top { display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center; margin-bottom: 12px; }
+        .tp-cha { display: flex; gap: 6px; }
+        .tp-cha button { min-width: 78px; padding: 8px 10px; border: 2px solid #cbd5e1; border-radius: 8px; background: #fff; color: #334155; font-weight: 700; font-size: 15px; }
+        .tp-cha button.on { background: #1e40af; border-color: #2563eb; color: #fff; }
+        .tp-big { margin-left: auto; }
+        .tp-big b { font-size: 24px; margin-left: 8px; }
+        .tp-sum { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); border: 1px solid #dbe1ea; border-radius: 10px; margin-bottom: 10px; overflow: hidden; }
+        .tp-sum > div { padding: 9px 16px; border-left: 1px solid #dbe1ea; margin-left: -1px; }
+        .tp-sum b { display: block; font-size: 20px; }
+        .tp-sum span { font-size: 14px; color: #475569; }
+        #tsPrevBox .tp-k { color: var(--k); font-weight: 800; }
+        .tp-opt { display: flex; flex-wrap: wrap; gap: 6px 20px; align-items: center; margin-bottom: 8px; }
+        .tp-opt label { display: flex; gap: 7px; align-items: center; cursor: pointer; }
+        .tp-opt input { width: 17px; height: 17px; accent-color: #1e3a5f; margin: 0; }
+        .tp-lk { border: 0; background: none; color: #1d4ed8; text-decoration: underline; padding: 2px; font-size: 14px; }
+        .tp-bd > .tp-sc { flex: 1 1 auto; overflow: auto; min-height: 230px; border: 1px solid #dbe1ea; border-radius: 10px; }
+        #tsPrevBox table { width: 100%; border-collapse: separate; border-spacing: 0; font-variant-numeric: tabular-nums; margin: 0; }
+        #tsPrevBox th, #tsPrevBox td { padding: 7px 9px; border: 0; border-bottom: 1px solid #e2e8f0; text-align: right; white-space: nowrap; font-size: 15px; background: #fff; color: #1e293b; height: auto; }
+        #tsPrevBox th { position: sticky; top: 0; height: 36px; box-sizing: border-box; padding-top: 0; padding-bottom: 0; background: #eef2f8; font-size: 14px; font-weight: 700; z-index: 2; }
+        #tsPrevBox thead tr:nth-child(2) th { top: 36px; }
+        #tsPrevBox th:first-child[rowspan] { height: 72px; }
+        #tsPrevBox th[rowspan], #tsPrevBox td.tp-n { text-align: left; }
+        #tsPrevBox th.tp-c { text-align: center; }
+        #tsPrevBox td.tp-n, #tsPrevBox th[rowspan] { position: sticky; left: 0; z-index: 1; }
+        #tsPrevBox th[rowspan], #tsPrevBox tfoot td.tp-n { z-index: 3; }
+        #tsPrevBox .tp-v { border-left: 1px solid #dbe1ea; }
+        #tsPrevBox td.tp-m { color: var(--k); }
+        #tsPrevBox td.tp-t { font-weight: 800; }
+        #tsPrevBox td.tp-z { color: #64748b; font-weight: 400; }
+        .tp-nm { border: 0; background: none; font-weight: 800; font-size: 15px; color: inherit; padding: 2px 0; text-align: left; }
+        .tp-nm:hover { color: #1d4ed8; }
+        .tp-nm i { font-style: normal; font-weight: 400; display: inline-block; width: 18px; }
+        #tsPrevBox tr.tp-d td { background: #f8fafc; font-size: 14px; }
+        #tsPrevBox tr.tp-d td.tp-n { padding-left: 28px; white-space: normal; min-width: 210px; max-width: 330px; }
+        #tsPrevBox tr.tp-d em { font-style: normal; color: #92400e; display: block; }
+        #tsPrevBox tfoot td { position: sticky; bottom: 0; z-index: 2; background: #e2e8f0; font-weight: 800; border-bottom: 0; }
+        .tp-miss { background: #fff7ed; color: #7c2d12; border-radius: 9px; padding: 9px 14px; font-size: 14px; margin-top: 10px; max-height: 110px; overflow: auto; }
+        .tp-none { text-align: center; padding: 40px 16px; color: #475569; }
+        .tp-ft { display: flex; gap: 8px; justify-content: space-between; flex: none; padding: 12px 24px 16px; }
+        .tp-ft button { border: 1px solid #cbd5e1; background: #fff; color: #334155; border-radius: 9px; padding: 11px 20px; font-weight: 700; font-size: 15px; }
+        .tp-ft button.go { background: #1e3a5f; border-color: #1e3a5f; color: #fff; }
+        #tsPrevBox .tp-ft button:disabled { opacity: .45; cursor: not-allowed; }
+        @media (max-width: 700px) { #tsPrevBox td.tp-n, #tsPrevBox th[rowspan] { position: static; } #tsPrevBox th[rowspan], #tsPrevBox tfoot td.tp-n { position: sticky; left: auto; } .tp-hd { padding: 13px 16px; } .tp-bd { padding: 13px 14px 0; } .tp-ft { padding: 11px 14px 13px; } .tp-big { margin-left: 0; } .tp-ft button { padding: 11px 14px; } }
+        body.dark-mode #tsPrevBox { background: #0f172a; color: #e2e8f0; border: 1px solid #334155; }
+        body.dark-mode .tp-sum, body.dark-mode .tp-sum > div, body.dark-mode .tp-bd > .tp-sc, body.dark-mode #tsPrevBox .tp-v { border-color: #334155; }
+        body.dark-mode .tp-sum span, body.dark-mode .tp-none { color: #cbd5e1; }
+        body.dark-mode #tsPrevBox .tp-k, body.dark-mode #tsPrevBox td.tp-m { color: var(--kd); }
+        body.dark-mode #tsPrevBox th, body.dark-mode #tsPrevBox td { background: #0f172a; color: #e2e8f0; border-color: #334155; }
+        body.dark-mode #tsPrevBox th { background: #1e293b; }
+        body.dark-mode #tsPrevBox tr.tp-d td { background: #162033; }
+        body.dark-mode #tsPrevBox tfoot td { background: #283548; }
+        body.dark-mode #tsPrevBox td.tp-z { color: #94a3b8; }
+        body.dark-mode #tsPrevBox tr.tp-d em { color: #fcd34d; }
+        body.dark-mode .tp-lk, body.dark-mode .tp-nm:hover { color: #93c5fd; }
+        body.dark-mode .tp-miss { background: #3b2412; color: #fed7aa; }
+        body.dark-mode .tp-cha button:not(.on), body.dark-mode .tp-ft button:not(.go) { background: #1e293b; border-color: #475569; color: #e2e8f0; }
+        body.dark-mode .tp-ft button.go { background: #d4af37; border-color: #d4af37; color: #0f172a; }
 body.dark-mode #wsOverlay .ws-tbl .tel { color: #e2e8f0; }
 
 /* V22.9 학년도 설정: 학기 구분 고르기 */
@@ -3161,7 +3230,7 @@ body.dark-mode .sa-ct-cnt.on { color: #86efac; }
     <!-- ✨ [v21.3] 위쪽 남색 메뉴 : 예전 왼쪽 메뉴의 버튼을 모두 여기로 옮김 (버튼 이름·기능 그대로) -->
     <div class="tm-bar">
         <div class="brand tm-brand">
-            <div class="brand-top"><span class="brand-version">V25.9</span><span id="dataYearBadge" title="지금 명단이 몇 학년도 자료인지 표시합니다. 금액은 이 학년도 설정으로 계산돼요."></span></div>
+            <div class="brand-top"><span class="brand-version">V26.0</span><span id="dataYearBadge" title="지금 명단이 몇 학년도 자료인지 표시합니다. 금액은 이 학년도 설정으로 계산돼요."></span></div>
             <div class="brand-title">방과후 지원금 돌보미</div>
         </div>
         <nav class="tm-menu tabs">
@@ -3476,7 +3545,7 @@ body.dark-mode .sa-ct-cnt.on { color: #86efac; }
                 <div id="ys_currentNotice"></div></section>
             <section class="fs-card" id="fsHead"></section>
             <section class="fs-card" id="fsFund"><div class="fs-row"><h2>3. 지원금</h2><span class="fs-sp"></span><button type="button" class="fs-b pri" onclick="fsLk(()=>fsEdit())">＋ 새 지원금 만들기</button></div>
-                <p class="fs-help">지원금을 고르면 옵션과 학생 명단이 나와요.</p><div id="fsLock"></div><div class="fs-lay"><div class="fs-tabs" id="fsTabs"></div><div id="fsPane"></div></div></section>
+                <p class="fs-help">지원금을 고르면 옵션과 학생 명단이 나와요.</p><div class="fs-lay"><div class="fs-tabs" id="fsTabs"></div><div class="fs-rt"><div id="fsLock"></div><div id="fsPane"></div></div></div></section>
         </main>
         <dialog id="fsDlg"></dialog><dialog id="fsAsk" class="small"></dialog><div id="fsYears" popover="auto" aria-label="학년도 고르기"></div><div id="fsToast" role="status" popover="manual"></div>
     </div>
@@ -3847,7 +3916,7 @@ body.dark-mode .sa-ct-cnt.on { color: #86efac; }
     </div>
 
     <div id="tuitionStatementModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(15,23,42,0.75); z-index:99998; align-items:center; justify-content:center; backdrop-filter:blur(2px);">
-        <div style="background:white; border-radius:14px; overflow:hidden; width:92%; max-width:420px; box-shadow:0 25px 50px -12px rgba(0,0,0,0.5); border:1px solid #cbd5e1;">
+        <div id="tsSetupBox" style="background:white; border-radius:14px; overflow:hidden; width:92%; max-width:420px; box-shadow:0 25px 50px -12px rgba(0,0,0,0.5); border:1px solid #cbd5e1;">
             <div style="background:linear-gradient(135deg, #1e3a5f, #0f172a); padding:26px 24px 20px; text-align:center;">
                 <div style="width:46px; height:46px; background:rgba(212,175,55,0.15); border:2px solid #d4af37; border-radius:50%; display:flex; align-items:center; justify-content:center; margin:0 auto 10px; font-size:20px;">📋</div>
                 <div style="color:white; font-size:17px; font-weight:800;">방과후 정산파일(N월 교육비) 저장</div>
@@ -3869,10 +3938,11 @@ body.dark-mode .sa-ct-cnt.on { color: #86efac; }
                 <div id="tsSubjectOrder" style="max-height:190px; overflow-y:auto; border:1px solid #e2e8f0; border-radius:8px; padding:8px; background:#f8fafc; margin-bottom:18px;"></div>
                 <div style="display:flex; gap:8px;">
                     <button onclick="closeTuitionStatementModal()" style="flex:1; padding:11px; border-radius:8px; border:1px solid #cbd5e1; background:white; color:#475569; font-weight:700; cursor:pointer; font-size:13.5px;">취소</button>
-                    <button onclick="generateTuitionStatementExcel()" style="flex:1.4; padding:11px; border-radius:8px; border:none; background:#1e3a5f; color:white; font-weight:800; cursor:pointer; font-size:13.5px; box-shadow:0 4px 10px rgba(30,58,95,0.35);">정산파일 생성</button>
+                    <button onclick="openTsPreview()" style="flex:1.4; padding:11px; border-radius:8px; border:none; background:#1e3a5f; color:white; font-weight:800; cursor:pointer; font-size:13.5px; box-shadow:0 4px 10px rgba(30,58,95,0.35);">다음 (금액 미리 보기)</button>
                 </div>
             </div>
         </div>
+        <div id="tsPrevBox"></div>
     </div>
               
 			  
@@ -5561,6 +5631,8 @@ body.dark-mode .sa-ct-cnt.on { color: #86efac; }
             renderTsSubjectOrder();
             let mp = document.getElementById('tsMergeParts');
             if (mp) mp.checked = true;
+            document.getElementById('tsSetupBox').style.display = '';
+            document.getElementById('tsPrevBox').style.display = 'none';
             document.getElementById('tuitionStatementModal').style.display = 'flex';
         }
         function closeTuitionStatementModal() {
@@ -5877,6 +5949,82 @@ body.dark-mode .sa-ct-cnt.on { color: #86efac; }
             groups.forEach(group => { group.rowGroups = group.rowGroups.filter(rg => rg.rows && rg.rows.length > 0); });
             groups = groups.filter(g => g.rowGroups.length > 0);
             return groups;
+        }
+
+        // ✨ [V26.0] 정산 금액 미리 보기: [다음]을 누르면 엑셀을 만들기 전에 과목별·지원금별 금액을 보여 줌
+        //    계산은 정산파일과 같은 buildTuitionStatementGroups를 그대로 쓰고, tsPrevTot은 generateTuitionStatementExcel의 엑셀 수식과 같은 식.
+        //    ※ 엑셀 수식(1인당 강사료, ROUNDDOWN)을 바꾸면 tsPrevTot도 함께 바꿀 것
+        let tsPrev = { rows: [], open: {}, split: false };
+        function tsMissingStd(q, month) {
+            return savedSubjects.filter(sub => sub.sessions && sub.sessions[q] && toNum(sub.sessions[q][`m${month}`]) > 0 && !(sub.fees && sub.fees[q] && toNum(sub.fees[q].stdSessions) > 0)).map(sub => sub.name);
+        }
+        function tsPrevTot(rows, TF) {
+            let o = { all: [0, 0, 0] }; TF.forEach(k => { o[k] = [0, 0, 0]; }); // 인원 · 수강료 · 강사료
+            rows.forEach(row => {
+                let rk = k => k === 'fr' ? 'free' : k;
+                let cnt = TF.reduce((t, k) => t + (row[rk(k)] || 0), 0), fee = TF.reduce((t, k) => t + (row[rk(k) + 'TeacherFee'] || 0), 0);
+                let unit = cnt > 0 ? Math.round(fee / cnt / 10) * 10 : 0;
+                TF.forEach(k => {
+                    let n = row[rk(k)] || 0, v = [n, n * row.amount, Math.floor(n * unit / 10) * 10];
+                    v.forEach((x, i) => { o[k][i] += x; o.all[i] += x; });
+                });
+            });
+            return o;
+        }
+        // 수강생은 있는데 이번 차 차시가 없어서 정산파일에 나오지 않는 과목
+        function tsNoSessionSubs(q, month) {
+            let seen = {};
+            db.forEach(r => { let qd = r[`q${q}`]; ((qd && qd.subs) || []).forEach(s => { if (s.name && toNum(s.su) > 0) seen[s.name] = 1; }); });
+            return Object.keys(seen).filter(n => { let sub = savedSubjects.find(x => x.name === n); return !(sub && sub.sessions && sub.sessions[q] && toNum(sub.sessions[q][`m${month}`]) > 0); });
+        }
+        function openTsPreview(month) {
+            if (!tsState.q || !(month || tsState.month)) return alert('분기와 차를 선택해주세요.');
+            if (month) tsState.month = month;
+            let q = tsState.q, m = tsState.month, miss = tsMissingStd(q, m);
+            if (miss.length) { closeTuitionStatementModal(); alertMissingStdSessions(q, miss, '정산파일'); return; }
+            tsPrev.rows = [];
+            buildTuitionStatementGroups(q, m, document.getElementById('tsMergeParts').checked).forEach(g => g.rowGroups.forEach(rg => tsPrev.rows.push(rg)));
+            tsPrev.none = tsNoSessionSubs(q, m);
+            if (!month) tsPrev.open = {};
+            document.getElementById('tsSetupBox').style.display = 'none';
+            document.getElementById('tsPrevBox').style.display = 'flex';
+            renderTsPreview();
+            if (!month) document.querySelector('#tsPrevBox .tp-ft .go').focus({ preventScroll: true });
+        }
+        function backToTsSetup() {
+            document.getElementById('tsPrevBox').style.display = 'none';
+            document.getElementById('tsSetupBox').style.display = '';
+            renderTsMonthBtns();
+            renderTsSubjectOrder();
+        }
+        function tsPrevToggle(i) { let n = tsPrev.rows[i].displayName; tsPrev.open[n] = !tsPrev.open[n]; renderTsPreview(); let b = document.querySelectorAll('#tsPrevBox .tp-nm')[i]; if (b) b.focus({ preventScroll: true }); }
+        function tsPrevToggleAll(v) { tsPrev.rows.forEach(rg => { tsPrev.open[rg.displayName] = v; }); renderTsPreview(); }
+        function renderTsPreview() {
+            let box = document.getElementById('tsPrevBox'), q = tsState.q, m = tsState.month, label = `${q}분기 ${m}차`, E = escHtmlAttr;
+            let old = box.querySelector('.tp-sc'), st = old ? [old.scrollTop, old.scrollLeft] : [0, 0];
+            let TF = ['sk'].concat(FXSP()), KS = TF.concat('all'), rows = tsPrev.rows, sp = tsPrev.split;
+            let nm = k => k === 'sk' ? '수익자 부담' : (k === 'all' ? '합계' : fpName(k)), W = n => n.toLocaleString('ko-KR');
+            let kv = k => k === 'all' ? '' : ` style="--k:${fpCol(k)}; --kd:color-mix(in srgb, ${fpCol(k)} 45%, #fff)"`;
+            let T = tsPrevTot([].concat(...rows.map(rg => rg.rows)), TF);
+            let td = (n, k, c) => `<td class="${n ? (k === 'all' ? 'tp-t' : 'tp-m') : 'tp-z'}${c || ''}"${n ? kv(k) : ''}>${W(n)}</td>`;
+            let cells = t => KS.map(k => `<td class="tp-v${t[k][0] ? '' : ' tp-z'}">${W(t[k][0])}</td>` + (sp ? td(t[k][2], k) + td(t[k][1] - t[k][2], k) : td(t[k][1], k))).join('');
+            let allOpen = rows.length && rows.every(rg => tsPrev.open[rg.displayName]);
+            let cha = ''; for (let i = 1; i <= getMonthsPerQuarter(); i++) cha += `<button type="button" class="${i === m ? 'on' : ''}" aria-pressed="${i === m}" onclick="openTsPreview(${i})">${i}차</button>`;
+            box.classList.toggle('wide', TF.length > 3);
+            box.innerHTML = `<div class="tp-hd"><div><b>${label} 정산 금액 미리 보기</b><span>엑셀에 들어갈 금액과 같아요 · 환불·취소 금액을 뺀 금액이에요</span></div><button type="button" aria-label="닫기" onclick="closeTuitionStatementModal()">&times;</button></div><div class="tp-bd">`
+                + `<div class="tp-top"><div class="tp-cha">${cha}</div><div class="tp-big">${label} 합계<b>${W(T.all[1])}원</b></div></div>`
+                + (rows.length ? `<div class="tp-sum">${TF.map(k => `<div${kv(k)}><span class="tp-k">${E(nm(k))}</span> <span>${W(T[k][0])}명</span><b class="tp-k">${W(T[k][1])}원</b><span>강사료 ${W(T[k][2])} · 수용비 ${W(T[k][1] - T[k][2])}</span></div>`).join('')}</div>`
+                    + `<div class="tp-opt"><label><input type="checkbox" ${sp ? 'checked' : ''} onchange="tsPrev.split=this.checked; renderTsPreview()">강사료·수용비 나눠 보기</label><button type="button" class="tp-lk" onclick="tsPrevToggleAll(${!allOpen})">${allOpen ? '모두 접기' : '1인당 금액 모두 펼치기'}</button></div>`
+                    + `<div class="tp-sc" tabindex="0" role="region" aria-label="과목별 금액 표"><table><thead><tr><th rowspan="2">과목</th>${KS.map(k => `<th class="tp-c tp-v tp-k" colspan="${sp ? 3 : 2}"${k === 'all' ? '' : kv(k)}>${E(nm(k))}</th>`).join('')}</tr><tr>${KS.map(() => '<th class="tp-v">인원</th>' + (sp ? '<th>강사료</th><th>수용비</th>' : '<th>수강료</th>')).join('')}</tr></thead><tbody>`
+                    + rows.map((rg, i) => {
+                        let on = !!tsPrev.open[rg.displayName];
+                        return `<tr><td class="tp-n"><button type="button" class="tp-nm" aria-expanded="${on}" onclick="tsPrevToggle(${i})"><i>${on ? '▾' : '▸'}</i>${E(rg.displayName)}</button></td>${cells(tsPrevTot(rg.rows, TF))}</tr>`
+                            + (on ? rg.rows.map(row => `<tr class="tp-d"><td class="tp-n">1인당 ${W(row.amount)}원${row.notes.length ? `<em>${row.notes.map(E).join('<br>')}</em>` : ''}</td>${cells(tsPrevTot([row], TF))}</tr>`).join('') : '');
+                    }).join('') + `</tbody><tfoot><tr><td class="tp-n">합계</td>${cells(T)}</tr></tfoot></table></div>`
+                    : `<div class="tp-none">${label}에 정산할 수강 내역이 없어요.<br>[과목 &amp; 수강료 관리]에서 이 차의 차시가 적혀 있는지 확인해 주세요.</div>`)
+                + (tsPrev.none.length ? `<div class="tp-miss"><b>정산파일에 나오지 않는 과목: ${tsPrev.none.map(E).join(', ')}</b><br>수강생은 있지만 ${label} 차시가 없어요. 수업을 했다면 [과목 &amp; 수강료 관리]에서 차시를 적어 주세요.</div>` : '')
+                + `</div><div class="tp-ft"><button type="button" onclick="backToTsSetup()">이전</button><button type="button" class="go" ${rows.length ? '' : 'disabled'} onclick="generateTuitionStatementExcel()">${label} 정산파일 저장</button></div>`;
+            let sc = box.querySelector('.tp-sc'); if (sc) { sc.scrollTop = st[0]; sc.scrollLeft = st[1]; }
         }
 
         async function generateTuitionStatementExcel() {
@@ -20973,8 +21121,8 @@ function showBackupNudge() {
         { id: 'fundEdit', q: '지원금 이름·금액·학년을 고치려면? (잠겨 있어요)', kw: ['잠금풀기', '잠겨', '지원금잠', '옵션', '옵션고치기', '지원금고치', '지원금수정', '지원금변경', '지원금바꾸', '지원금이름', '지원학년', '학년바꾸', '학년늘', '금액고치', '지원금금액', '지원금금액바꾸', '지원금금액변경', '지원금액'],
           a: '<b>1. 학년도 지원금·분기제 설정</b> 왼쪽 목록에서 지원금을 고르고 <b>옵션 고치기</b>를 눌러요.<br><br>지금 쓰는 학년도와 지난 학년도는 이미 쓴 금액이 바뀌지 않게 <b>잠겨 있어요.</b> 꼭 고쳐야 할 때만 <b>잠금 풀기</b>를 누르고, 다 고쳤으면 <b>잠그기</b>를 눌러 주세요.<br>끝나면 위쪽 <b>💾 저장</b>을 눌러 주세요. 바꾸기 전에 금액이 달라지는 학생 수를 알려 주고, <b>마감한 분기 금액</b>은 그대로 둬요.<br>※ 자유수강권은 여러 곳에 같은 이름으로 쓰여서 이름을 바꿀 수 없어요.',
           opts: [{ label: '🧭 따라하기', guide: 'fundEdit' }, { label: '🔒 분기 마감은 뭐야?', faq: 'qclose' }] },
-        { id: 'fundStu', q: '지원금 받는 학생 명단을 보거나 추가·빼려면?', kw: ['지원금학생', '지원학생', '지원받는', '지원대상', '지원금명단', '학생명단', '학생추가', '학생빼', '빼기', '빼려', '제외', '지원금에추가', '지원금에넣', '지원학년아닌', '다른학년'],
-          a: '<b>1. 학년도 지원금·분기제 설정</b> 왼쪽 목록에서 지원금을 누르면 오른쪽 아래에 <b>학생 명단</b>이 나와요. 지원금액, 분기별 사용액, 총 사용, 잔액과 맨 아래 합계를 볼 수 있어요.<br><br>· <b>추가</b>: 학번(3-2-7)이나 이름으로 찾아 고르고 <b>＋ 학생 추가</b>를 눌러요. 지원 학년이 아닌 학생은 정말 추가할지 한 번 더 물어봐요.<br>· <b>빼기</b>: 학생 줄 끝의 <b>빼기</b>를 눌러요. 그 학생이 쓴 금액은 다음 순서 지원금이나 수익자 부담으로 바뀌어요.<br><br>직접 만든 지원금에서 학생 한 명의 한도만 다르면 <b>학생 정보 및 수강 변경</b> 창에서 그 지원금의 <b>이 학생 연간 한도</b>를 고쳐요.<br>방과후 수강 목록에 있는 학생만 추가할 수 있어요.',
+        { id: 'fundStu', q: '지원금 받는 학생 명단을 보거나 추가·빼려면?', kw: ['지원금학생', '지원학생', '지원받는', '지원대상', '지원금명단', '학생명단', '학생추가', '학생빼', '빼기', '빼려', '제외', '지원금에추가', '지원금에넣', '지원학년아닌', '다른학년', '지원학년아님', '이미등록', '추가가안', '추가안돼', '추가버튼', '명단에서찾'],
+          a: '<b>1. 학년도 지원금·분기제 설정</b> 왼쪽 목록에서 지원금을 누르면 오른쪽 아래에 <b>학생 명단</b>이 나와요. 지원금액, 분기별 사용액, 총 사용, 잔액과 맨 아래 합계를 볼 수 있어요.<br><br>· <b>추가</b>: 학번(3-2-7)이나 이름으로 찾아 고르고 <b>＋ 학생 추가</b>를 눌러요. 옆에 <b>이미 등록되어 있음</b>이나 <b>지원 학년 아님</b>이 나오는 학생은 추가할 수 없어서 버튼이 꺼져 있어요.<br>· <b>명단에서 찾기</b>: 같은 칸에서 이미 등록된 학생을 찾아 고르면 아래 명단의 그 학생 줄이 노랗게 표시돼요.<br>· <b>빼기</b>: 학생 줄 끝의 <b>빼기</b>를 눌러요. 그 학생이 쓴 금액은 다음 순서 지원금이나 수익자 부담으로 바뀌어요.<br><br>직접 만든 지원금에서 학생 한 명의 한도만 다르면 <b>학생 정보 및 수강 변경</b> 창에서 그 지원금의 <b>이 학생 연간 한도</b>를 고쳐요.<br>방과후 수강 목록에 있는 학생만 추가할 수 있어요.',
           opts: [{ label: '🧭 따라하기', guide: 'fundStu' }, { label: '🎓 자유수강권 대상자 등록', faq: 'neis' }] },
         { id: 'fundDel', q: '지원금을 삭제하거나 다시 쓰려면?', kw: ['지원금삭제', '지원금지우', '지원금없애', '삭제한지원금', '지원금되살', '지원금복구', '다시쓰기', '삭제할수없', '삭제가안', '삭제안'],
           a: '<b>1. 학년도 지원금·분기제 설정</b>에서 지원금을 고르고 <b>지원금 삭제</b>를 눌러요. 실수로 지우지 않게 <b>지원금 이름 삭제</b>라고 적어야 지워져요. (예: 새싹지원금 삭제, 띄어쓰기는 상관없어요)<br><br>· 이미 쓴 금액은 다음 순서 지원금이나 수익자 부담으로 바뀌어요.<br>· <b>마감한 분기</b>에서 쓴 지원금은 삭제할 수 없어요.<br>· 초3지원금과 자유수강권은 삭제해도 왼쪽 목록의 <b>다시 쓰기</b>로 되살릴 수 있어요. <b>직접 만든 지원금은 되살릴 수 없으니</b> 먼저 백업해 주세요.',
@@ -21085,8 +21233,8 @@ function showBackupNudge() {
           a: '<b>업무,저장,인쇄 → 행정실 제출 → CMS 엑셀 수납 명단</b>에서 수익자·초3·자유수강으로 나눈 명단을 만들어요.', opts: [{ label: '🧭 따라하기', guide: 'adminRoster' }] },
         { id: 'qclose', q: '분기 마감은 어떻게 해? 마감을 풀려면?', kw: ['마감', '잠금', '잠가', '잠김', '마감풀기', '마감해제', '풀기', '확정', '고정'],
           a: '<b>N차(마지막 차) 방과후 정산파일</b>을 저장하면 그 분기를 마감할지 물어봐요. 마감한 분기는 금액이 <b>꽉 잠겨서</b> 프로그램이 업데이트되어 계산 방식이 바뀌어도 그대로예요.<br>마감은 <b>학생별·과목별</b> 화면의 <b>1분기 · 2분기 …</b> 버튼 옆 <b>자물쇠</b>를 눌러도 돼요. 열린 자물쇠를 누르면 마감, 닫힌 자물쇠를 누르면 마감 풀기예요. (학생별과 과목별은 같은 마감이에요)<br><br>지난 분기를 고쳐야 하면 마감을 풀어야 하는데, <b>뒤 분기부터 차례대로</b> 풀어야 해요. (예: 1·2·3분기가 마감됐는데 2분기를 고치려면 3분기 → 2분기 순서로 풀기) 앞 분기가 바뀌면 뒤 분기 금액도 같이 바뀌기 때문이에요.', opts: [{ label: '👉 어디 있는지 알려줘', guide: 'qclose' }] },
-        { id: 'statement', q: '강사료 정산파일(청구서)은 어떻게 만들어?', kw: ['정산', '정산파일', '정산서', '청구서', '청구', '교육비', '강사료지급', '강사료', '수용비', '품의'],
-          a: '<b>업무,저장,인쇄 → 행정실 제출 → 방과후 정산파일 (교육비)</b>에서 차별 강사료·수용비 정산파일을 만들어요.', opts: [{ label: '🧭 따라하기', guide: 'statement' }] },
+        { id: 'statement', q: '강사료 정산파일(청구서)은 어떻게 만들어?', kw: ['정산', '정산파일', '정산서', '청구서', '청구', '교육비', '강사료지급', '강사료', '수용비', '품의', '정산미리보기', '정산금액', '금액미리'],
+          a: '<b>업무,저장,인쇄 → 행정실 제출 → 방과후 정산파일 (교육비)</b>에서 차별 강사료·수용비 정산파일을 만들어요.<br><br>1. 분기와 차를 고르고 <b>다음 (금액 미리 보기)</b>를 눌러요.<br>2. 지원금별 합계와 과목별 금액을 확인해요. 과목 이름을 누르면 1인당 금액이 나와요.<br>3. 맞으면 <b>정산파일 저장</b>을 눌러 엑셀을 받아요. 고칠 것이 있으면 <b>이전</b>을 눌러요.', opts: [{ label: '🧭 따라하기', guide: 'statement' }] },
         { id: 'attendance', q: '출석부는 어떻게 만들어?', kw: ['출석부', '출석', '출결', '똑똑한'],
           a: '<b>업무,저장,인쇄 → 서류 → 똑똑한 출석부 만들기</b>에서 입력해 둔 명단으로 과목별 출석부를 만들어요.<br>출석부에 학생 연락처를 넣으려면 그 창의 <b>👥 학생 연락처 넣기</b>를 눌러요. <b>전교학생명단</b> 창이 열리고, 그 명단의 번호가 출석부에 들어가요. 옆에는 <b>N명 연락처 등록됨</b>이 보여요.', opts: [{ label: '🧭 따라하기', guide: 'attendance' }, { label: '👥 학생 연락처 넣는 곳', guide: 'attContact' }] },
         { id: 'opsReport', q: '운영보고서는 어떻게 만들어?', kw: ['운영보고서', '보고서', '결재', 'pdf'],
@@ -24873,13 +25021,26 @@ const fsSid = r => `${toNum(r.grade)}-${toNum(r.classNum)}-${toNum(r.studentNum)
 function fsHow(f, r) { return f.k === 'fr' ? (neisList.some(s => !['제외', '통보X', '특수반'].includes(s.status) && neisDbStudent(s) === r) ? '<span class="fs-bd p">NEIS</span>' : '<span class="fs-bd y">직접 추가</span>') : f.auto && f.grades.includes(toNum(r.grade)) ? '<span class="fs-bd">학년 자동</span>' : '<span class="fs-bd y">직접 추가</span>'; }
 function fsDrawUse(f) {
     let L = fsMembers(f.k).sort(fsSort), C = L.map(calcStudent), Q = Array.from({ length: maxQuarter }, (_, i) => 'q' + (i + 1)), sum = a => a.reduce((x, y) => x + y, 0), lim = L.map(r => fpLim(r, f.k)), us = C.map(c => fpUsed(c.total, f.k)); FS.pk = null;
-    fs$('fsBody').innerHTML = `<div class="fs-row" style="margin-bottom:12px"><div class="fs-cb"><input class="fs-f" id="fsCb" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="fsCbl" aria-label="학번이나 이름으로 학생 찾기" placeholder="학번이나 이름으로 찾기 (예: 3-2-7)" oninput="FS.pk=null;FS.hi=0;fsCbDraw()" onfocus="fsCbDraw()" onkeydown="fsCbKey(event)" onblur="setTimeout(()=>{let l=fs$('fsCbl');if(l)l.style.display='none'},180)"><div class="fs-cbl" id="fsCbl" role="listbox"></div></div><button type="button" class="fs-b pri" onclick="fsAdd()">＋ 학생 추가</button></div>
-        <div class="fs-sc"><table class="fs-t"><thead><tr><th>학년</th><th>반</th><th>번호</th><th>이름</th><th>지원금액</th>${Q.map((q, i) => `<th>${i + 1}분기</th>`).join('')}<th>총 사용</th><th>잔액</th><th>정한 방법</th><th>빼기</th></tr></thead><tbody>${L.map((r, i) => `<tr><td>${toNum(r.grade)}</td><td>${toNum(r.classNum)}</td><td>${toNum(r.studentNum)}</td><td><b>${fsE(r.name)}</b></td><td class="n">${fsN(lim[i])}</td>${Q.map(q => `<td class="n">${fsN(fpUsed(C[i][q], f.k))}</td>`).join('')}<td class="n"><b>${fsN(us[i])}</b></td><td class="n">${fsN(Math.max(0, lim[i] - us[i]))}</td><td>${fsHow(f, r)}</td><td><button type="button" class="fs-b del sm" onclick="fsRm('${fsE(r.id)}')">빼기</button></td></tr>`).join('') || `<tr><td colspan="${maxQuarter + 9}" style="padding:26px">${f.k === 'fr' && !neisList.length ? 'NEIS 명단을 올리면 학생이 나와요.' : '지원받는 학생이 없어요.'}</td></tr>`}</tbody>
+    fs$('fsBody').innerHTML = `<div class="fs-row" style="margin-bottom:12px"><div class="fs-cb"><input class="fs-f" id="fsCb" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="fsCbl" aria-label="학번이나 이름으로 학생 찾기" placeholder="학번이나 이름으로 찾기 (예: 3-2-7)" oninput="FS.pk=null;FS.hi=0;fsCbDraw()" onfocus="fsCbDraw()" onkeydown="fsCbKey(event)" onblur="setTimeout(()=>{let l=fs$('fsCbl');if(l)l.style.display='none'},180)"><div class="fs-cbl" id="fsCbl" role="listbox"></div></div><button type="button" class="fs-b pri" id="fsAddB" disabled onclick="fsAdd()">＋ 학생 추가</button><span class="fs-aw" id="fsAddW" role="status"></span></div>
+        <div class="fs-sc"><table class="fs-t"><thead><tr><th>학년</th><th>반</th><th>번호</th><th>이름</th><th>지원금액</th>${Q.map((q, i) => `<th>${i + 1}분기</th>`).join('')}<th>총 사용</th><th>잔액</th><th>정한 방법</th><th>빼기</th></tr></thead><tbody>${L.map((r, i) => `<tr data-id="${fsE(r.id)}"><td>${toNum(r.grade)}</td><td>${toNum(r.classNum)}</td><td>${toNum(r.studentNum)}</td><td><b>${fsE(r.name)}</b></td><td class="n">${fsN(lim[i])}</td>${Q.map(q => `<td class="n">${fsN(fpUsed(C[i][q], f.k))}</td>`).join('')}<td class="n"><b>${fsN(us[i])}</b></td><td class="n">${fsN(Math.max(0, lim[i] - us[i]))}</td><td>${fsHow(f, r)}</td><td><button type="button" class="fs-b del sm" onclick="fsRm('${fsE(r.id)}')">빼기</button></td></tr>`).join('') || `<tr><td colspan="${maxQuarter + 9}" style="padding:26px">${f.k === 'fr' && !neisList.length ? 'NEIS 명단을 올리면 학생이 나와요.' : '지원받는 학생이 없어요.'}</td></tr>`}</tbody>
         ${L.length ? `<tfoot><tr><td colspan="4">합계 ${L.length}명</td><td class="n">${fsN(sum(lim))}</td>${Q.map(q => `<td class="n">${fsN(sum(C.map(c => fpUsed(c[q], f.k))))}</td>`).join('')}<td class="n">${fsN(sum(us))}</td><td class="n">${fsN(sum(L.map((r, i) => Math.max(0, lim[i] - us[i]))))}</td><td colspan="2"></td></tr></tfoot>` : ''}</table></div>`;
 }
-function fsCbList() { let k = fsNm(fs$('fsCb').value), p = x => String(toNum(x)).padStart(2, '0'); return db.filter(r => !fpOn(r, FS.tab)).filter(r => { let g = toNum(r.grade), c = toNum(r.classNum), n = toNum(r.studentNum); return !k || fsNm(r.name).includes(k) || [`${g}-${c}-${n}`, `${g}${c}${n}`, `${g}${p(c)}${p(n)}`, `${g}학년${c}반${n}번`].some(s => s.startsWith(k)); }).sort(fsSort).slice(0, 60); }
-function fsCbDraw() { let f = fsList().find(x => x.k === FS.tab), L = fsCbList(), l = fs$('fsCbl'); if (FS.hi >= L.length) FS.hi = 0; l.style.display = 'block'; fs$('fsCb').setAttribute('aria-expanded', 'true'); l.innerHTML = L.map((r, i) => `<button type="button" role="option" aria-selected="${i === FS.hi}" class="${i === FS.hi ? 'hi' : ''}" onmousedown="event.preventDefault();fsCbPick('${fsE(r.id)}')"><span>${fsSid(r)}</span><b>${fsE(r.name)}</b>${f.grades.includes(toNum(r.grade)) ? '' : '<em>지원 학년 아님</em>'}</button>`).join('') || '<p>찾는 학생이 없어요.</p>'; }
-function fsCbPick(id) { let r = db.find(x => x.id == id); if (!r) return; FS.pk = id; fs$('fsCb').value = `${fsSid(r)} ${r.name}`; fs$('fsCbl').style.display = 'none'; fs$('fsCb').setAttribute('aria-expanded', 'false'); }
+// ✨ [V26.0] 찾기 칸: 이미 등록된 학생도 찾아지고, 추가할 수 없으면 까닭을 보여 줌 (빈칸이면 추가할 수 있는 학생부터)
+function fsWhy(r) { let f = fsList().find(x => x.k === FS.tab); return fpOn(r, FS.tab) ? '이미 등록되어 있음' : f.grades.includes(toNum(r.grade)) ? '' : '지원 학년 아님'; }
+function fsOne() { // 적은 글자로 한 명이 정해지면 그 학생 (5-1-3처럼 학번을 다 적으면 5-1-30은 빼고)
+    let v = fs$('fsCb').value.trim(); if (!v) return null; let L = fsCbList(), E = L.filter(r => fsSid(r) === v || r.name === v); return E.length === 1 ? E[0] : L.length === 1 ? L[0] : null;
+}
+function fsAddBtn() { // 고른 학생(또는 하나만 찾아진 학생)을 추가할 수 있을 때만 [학생 추가]를 켬. 이미 등록된 학생은 아래 명단에서 표시
+    let r = FS.pk ? db.find(x => x.id == FS.pk) : fsOne(), w = r ? fsWhy(r) : '', on = r && fpOn(r, FS.tab);
+    fs$('fsAddB').disabled = !r || !!w;
+    fs$('fsAddW').innerHTML = r && w ? `<b>${fsSid(r)} ${fsE(r.name)}</b> · ${w}` : '';
+    document.querySelectorAll('#fsBody tr.fs-hit').forEach(t => t.classList.remove('fs-hit'));
+    let t = on && [...document.querySelectorAll('#fsBody tr[data-id]')].find(x => x.dataset.id === String(r.id)); if (t) t.classList.add('fs-hit');
+    return t;
+}
+function fsCbList() { let k = fsNm(fs$('fsCb').value), p = x => String(toNum(x)).padStart(2, '0'); return db.filter(r => { let g = toNum(r.grade), c = toNum(r.classNum), n = toNum(r.studentNum); return !k || fsNm(r.name).includes(k) || [`${g}-${c}-${n}`, `${g}${c}${n}`, `${g}${p(c)}${p(n)}`, `${g}학년${c}반${n}번`].some(s => s.startsWith(k)); }).sort((a, b) => (k ? 0 : !!fsWhy(a) - !!fsWhy(b)) || fsSort(a, b)).slice(0, 60); }
+function fsCbDraw() { let f = fsList().find(x => x.k === FS.tab), L = fsCbList(), l = fs$('fsCbl'); if (FS.hi >= L.length) FS.hi = 0; l.style.display = 'block'; fs$('fsCb').setAttribute('aria-expanded', 'true'); l.innerHTML = L.map((r, i) => `<button type="button" role="option" aria-selected="${i === FS.hi}" class="${i === FS.hi ? 'hi' : ''}" onmousedown="event.preventDefault();fsCbPick('${fsE(r.id)}')"><span>${fsSid(r)}</span><b>${fsE(r.name)}</b>${fsWhy(r) ? `<em>${fsWhy(r)}</em>` : ''}</button>`).join('') || '<p>찾는 학생이 없어요.</p>'; fsAddBtn(); }
+function fsCbPick(id) { let r = db.find(x => x.id == id); if (!r) return; FS.pk = id; fs$('fsCb').value = `${fsSid(r)} ${r.name}`; fs$('fsCbl').style.display = 'none'; fs$('fsCb').setAttribute('aria-expanded', 'false'); let t = fsAddBtn(); if (t) t.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
 function fsCbKey(e) { let L = fsCbList(); if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); if (L.length) FS.hi = (FS.hi + (e.key === 'ArrowDown' ? 1 : -1) + L.length) % L.length; fsCbDraw(); } else if (e.key === 'Enter') { e.preventDefault(); if (FS.pk) fsAdd(); else if (L[FS.hi]) fsCbPick(L[FS.hi].id); } else if (e.key === 'Escape') fs$('fsCbl').style.display = 'none'; }
 function fsPut(r, k, on) { // 학생을 지원금에 넣고 빼기
     if (k === 'g3') r.hasG3 = on; else if (k === 'fr') { r.hasFree = on; if (!on) { r.freeTier = ''; } }
@@ -24888,10 +25049,10 @@ function fsPut(r, k, on) { // 학생을 지원금에 넣고 빼기
 function fsAdd() {
     if (fsRO()) return fsToast('과거 기록을 보는 중에는 고칠 수 없어요');
     let f = fsList().find(x => x.k === FS.tab);
-    if (!FS.pk) { let L = fs$('fsCb').value.trim() ? fsCbList() : []; if (L.length === 1) fsCbPick(L[0].id); else { fsToast('목록에서 학생을 골라 주세요'); fs$('fsCb').focus(); return; } }
+    if (!FS.pk) { let o = fsOne(); if (o) fsCbPick(o.id); else { fsToast('목록에서 학생을 골라 주세요'); fs$('fsCb').focus(); return; } }
     let r = db.find(x => x.id == FS.pk), who = `${toNum(r.grade)}학년 ${fsE(r.name)}`, inN = neisList.find(s => !['제외', '통보X', '특수반'].includes(s.status) && neisDbStudent(s) === r);
     let go = () => { let el = fs$('fsAdt'); fsCh(() => { if (f.k === 'fr') r.freeTier = el ? el.value : (inN ? translateFreeTier(inN.familyTier) : (r.freeTier || '기초생활수급자')); fsPut(r, f.k, true); if (f.k === 'fr' && inN) syncNeisStudentToDb(inN); persistData(); }); fsAfter(); fsDone('학생을 추가했어요. 이제 이 지원금을 써요'); };
-    if (!f.grades.includes(toNum(r.grade))) return fsAsk('지원 학년이 아닌 학생이에요', `<b>${fsE(f.name)}</b>${fsEun(f.name)} <b>${f.grades.map(g => g + '학년').join(', ')}</b> 학생을 지원하려고 만든 지원금이에요.<br>${who} 학생은 지원 학년이 아니에요.<br><br>그래도 정말 <b class="fs-err">${who}</b> 학생을 추가할까요?`, '그래도 추가', go);
+    if (fsWhy(r)) return fsToast(fsWhy(r)); // ✨ [V26.0] 지원 학년이 아니거나 이미 등록된 학생은 추가하지 않음
     if (f.k === 'fr' && !inN) return fsAsk('NEIS 명단에 없는 학생이에요', `<b>자유수강권</b>은 NEIS 수혜수급자 명단에 있는 학생을 지원하는 지원금이에요.<br><br><label>계층 <select class="fs-f" id="fsAdt">${FS_TIER.map(t => `<option>${t}</option>`).join('')}</select></label><br><br>그래도 정말 <b class="fs-err">${who}</b> 학생을 추가할까요?`, '그래도 추가', go);
     go();
 }
