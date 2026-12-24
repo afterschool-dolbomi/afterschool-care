@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>방과후 지원금 돌보미 V25.8</title>
+    <title>방과후 지원금 돌보미 V25.9</title>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap">
    <script>/* 아이콘 도구 lucide 1.67.0 — V23.3: 프로그램이 쓰는 아이콘 6개만 남김 (달력·필터·현황·달·해·안내). 그리는 부분은 원본 그대로.
    새 아이콘(data-lucide="이름")을 쓰려면 lucide 1.67.0에서 그 모양을 아래 I_ 목록과 Tw에 더해야 보임 */
@@ -2355,6 +2355,7 @@ body.dark-mode #ofsOverlay .ofs-cha.on { background: #3f1d1d; border-color: #f87
 #wsOverlay .ws-hd { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 14px 18px; background: #1e293b; color: #fff; }
 #wsOverlay .ws-t { font-size: 17px; font-weight: 800; }
 #wsOverlay .ws-s { font-size: 12px; color: #cbd5e1; margin-top: 3px; }
+#wsOverlay .ws-hd > div { flex: 1; min-width: 0; } #wsOverlay .ws-bk { flex-shrink: 0; height: 34px; padding: 0 14px; border: none; border-radius: 8px; background: #fde68a; color: #1e293b; font-family: inherit; font-size: 14px; font-weight: 800; cursor: pointer; white-space: nowrap; }
 #wsOverlay .ws-x { background: transparent; border: 1px solid rgba(255,255,255,.35); color: #fff; border-radius: 8px; width: 30px; height: 30px; cursor: pointer; flex-shrink: 0; }
 #wsOverlay .ws-bd { padding: 14px 18px; overflow: auto; font-size: 13px; color: #334155; display: flex; flex-direction: column; gap: 10px; min-height: 0; }
 #wsOverlay .ws-info { background: #f8fafc; border: 1px solid #e2e8f0; border-left: 3px solid #d4af37; border-radius: 8px; padding: 10px 12px; line-height: 1.65; font-size: 12.5px; }
@@ -3160,7 +3161,7 @@ body.dark-mode .sa-ct-cnt.on { color: #86efac; }
     <!-- ✨ [v21.3] 위쪽 남색 메뉴 : 예전 왼쪽 메뉴의 버튼을 모두 여기로 옮김 (버튼 이름·기능 그대로) -->
     <div class="tm-bar">
         <div class="brand tm-brand">
-            <div class="brand-top"><span class="brand-version">V25.8</span><span id="dataYearBadge" title="지금 명단이 몇 학년도 자료인지 표시합니다. 금액은 이 학년도 설정으로 계산돼요."></span></div>
+            <div class="brand-top"><span class="brand-version">V25.9</span><span id="dataYearBadge" title="지금 명단이 몇 학년도 자료인지 표시합니다. 금액은 이 학년도 설정으로 계산돼요."></span></div>
             <div class="brand-title">방과후 지원금 돌보미</div>
         </div>
         <nav class="tm-menu tabs">
@@ -20772,19 +20773,28 @@ function showBackupNudge() {
     })();
     var neisOpen = function () { var p = document.getElementById('yearSettingsPanelWrap'); return !!(p && p.classList.contains('open')); };
     var YS1 = { sel: '#btnYearSettings', text: '여기 <b>1. 학년도 지원금·분기제 설정</b>을 눌러 주세요.', skipIf: neisOpen };
-    var FUNDPICK = { sel: '#fsTabs', pos: ['right', 'bottom'], text: '왼쪽 목록에서 볼 <b>지원금</b>을 눌러 주세요.' };
+    var FUNDPICK = { sel: '#fsTabs', only: '#fsTabs > .fs-tab:not(:last-of-type)', pos: ['right', 'bottom'], text: '왼쪽 목록에서 볼 <b>지원금</b>을 눌러 주세요.' };
     var ORDTAB = { sel: '#fsTabs > .fs-tab:last-of-type', pos: ['right', 'top'], text: '<b>지원금 쓰는 순서</b>를 눌러 주세요.' };
     var NEIS2 = { sel: '#ys_free', pos: ['right', 'bottom'], text: '왼쪽 목록에서 <b>자유수강권</b>을 눌러 주세요.' };
     var NEIS3 = { sel: '#fsNeisTab', pos: ['bottom', 'top'], text: '<b>NEIS 명단</b>을 눌러 주세요.' };
+    // ✨ [V25.9] 출석부에서 '학생 연락처 넣기'를 눌렀을 때만 나오는 안내. 창을 닫으면 출석부 안내로 이어짐
+    var wsShut = function () { var o = document.getElementById('wsOverlay'); return !(o && o.getClientRects().length); };
+    var WS_OPT = [
+        { opt: '연락처 넣기', skipIf: wsShut, sel: '#wsBody .ws-act label', pos: ['bottom', 'right'], wait: true, hint: '👇 이미 올렸으면 아래 버튼을 눌러 주세요', text: '<b>명단 엑셀 올리기</b>로 학교 전교생 명단 엑셀을 올리면 번호가 한 번에 들어가요.<br>학년·반·번호·이름·연락처 칸이 있으면 돼요.' },
+        { opt: '연락처 넣기', skipIf: wsShut, sel: '#wsBody', mark: '#wsOverlay button[onclick*="wsSetF(\'miss\')"]', pos: ['top'], force: true, wait: true, noScroll: true, hint: '👇 다 고쳤으면 아래 버튼을 눌러 주세요', text: '한 명씩 고칠 수도 있어요.<br>· <b>번호가 없는 학생</b>: <b>방과후 아동 중 번호 없음</b>을 누르고, 칸에 번호를 적고 <b>Enter</b><br>· <b>번호가 바뀐 학생</b>: 이름을 검색해서 줄 끝 <b>✏️</b><br>· <b>명단에 없는 학생</b>: <b>➕ 학생 한 명 추가</b>' },
+        { opt: '연락처 넣기', skipIf: wsShut, sel: '#wsBack', pos: ['bottom', 'left'], text: '다 됐으면 <b>출석부 만들기로 돌아가기</b>를 눌러 주세요.<br>적던 출석부는 그대로 있어요.' }
+    ];
+    var SA_BOX = function (btn) { return function () { return document.querySelector('#saFooter ' + btn) && document.querySelector('#smartAttModal > div'); }; };
+    var SA_STEP = function (btn, text, more) { return Object.assign({ sel: SA_BOX(btn), only: '#saFooter ' + btn, mark: '#saFooter ' + btn, pos: ['right', 'left'], slack: 60, force: true, noScroll: true, text: text }, more || {}); };
     var GUIDES = {
         // ✨ [V25.7] 지원금 만들기·관리
         fundNew: [YS1, { sel: '#fsFund > .fs-row .fs-b.pri', pos: ['left', 'bottom'], text: '<b>＋ 새 지원금 만들기</b>를 눌러 주세요.<br>잠겨 있다고 나오면 <b>잠금 풀기</b>를 누르면 만들기 창이 열려요. 이름부터 차례로 적고 맨 아래 <b>지원금 만들기</b>를 누르면 돼요.' }],
         fundEdit: [YS1, FUNDPICK, { sel: '#fsPane .fs-ph .fs-b:not(.del)', pos: ['left', 'bottom'], text: '<b>옵션 고치기</b>를 눌러 주세요.<br>잠겨 있다고 나오면 <b>잠금 풀기</b>를 누르면 고치는 창이 열려요. 볼 것만 있으면 <b>취소</b>를 누르세요.' }],
-        fundStu: [YS1, FUNDPICK, { sel: '#fsBody > .fs-row', pos: ['top', 'bottom'], text: '학번(3-2-7)이나 이름을 적어 학생을 고른 다음 <b>＋ 학생 추가</b>를 눌러요.<br>빼려면 아래 명단에서 그 학생 줄 끝의 <b>빼기</b>를 눌러요.' }],
-        fundDel: [YS1, FUNDPICK, { sel: '#fsPane .fs-ph .fs-b.del', pos: ['left', 'bottom'], hint: '정말 삭제할 때만 누르세요', text: '<b>지원금 삭제</b>를 누르면 몇 명이 얼마를 썼는지 보여 줘요. <b>지원금 이름 삭제</b>라고 적어야 지워져요.' }],
+        fundStu: [YS1, FUNDPICK, { sel: '#fsBody', under: '.fs-top', pos: ['left'], slack: 60, force: true, wait: true, hint: '👇 다 했으면 아래 버튼을 눌러 주세요', text: '학번(3-2-7)이나 이름을 적어 학생을 고른 다음 <b>＋ 학생 추가</b>를 눌러요.<br>빼려면 아래 명단에서 그 학생 줄 끝의 <b>빼기</b>를 눌러요.' }],
+        fundDel: [YS1, FUNDPICK, { sel: '#fsPane .fs-ph .fs-b.red', pos: ['left', 'bottom'], hint: '정말 삭제할 때만 누르세요', text: '<b>지원금 삭제</b>를 누르면 몇 명이 얼마를 썼는지 보여 줘요. <b>지원금 이름 삭제</b>라고 적어야 지워져요.' }],
         fundOrder: [YS1, ORDTAB, { sel: '#fsPane .fs-ord', pos: ['bottom', 'top'], hint: '순서를 바꿀 때만 ▲ ▼ 를 누르세요', text: '위에 있는 지원금부터 써요. <b>▲ 위로 / ▼ 아래로</b>로 바꿔요.<br>바로 아래에서 <b>육아기근로단축</b> 예외도 켜고 끌 수 있어요.' }],
         fundMats: [YS1, ORDTAB, { sel: '#fsPane .fs-pick', pos: ['top', 'bottom'], hint: '✓ 표시가 지금 쓰는 방법이에요. 바꿀 때만 누르세요', text: '<b>통째로만 내기</b>와 <b>나눠서 내기</b> 중에서 골라요.' }],
-        headCount: [YS1, { sel: '#fsHead', pos: ['bottom', 'top'], text: '<b>기준일</b>과 <b>학년별 인원</b>을 적고 위쪽 <b>💾 저장</b>을 눌러 주세요.<br>전교학생명단을 올려 두었으면 <b>전교학생명단에서 가져오기</b>가 편해요.' }],
+        headCount: [YS1, { sel: '#fsHead', pos: ['bottom', 'top'], wait: true, hint: '👇 다 적었으면 아래 버튼을 눌러 주세요', text: '<b>기준일</b>과 <b>학년별 인원</b>을 적어 주세요.<br>전교학생명단을 올려 두었으면 <b>전교학생명단에서 가져오기</b>가 편해요.' }, { sel: '#ysSaveBtn', pos: ['left', 'bottom'], text: '<b>💾 저장</b>을 누르면 끝이에요.' }],
         fundFile: [YS1, { sel: '#yearSettingsPanelWrap button[onclick="fsExport()"]', pos: ['bottom', 'left'], text: '<b>설정 파일로 저장</b>을 누르면 지원금 설정이 파일로 저장돼요.<br>받은 파일은 바로 옆 <b>설정 파일 불러오기</b>로 넣어요.' }],
         neisAf: [YS1, NEIS2, NEIS3, { sel: '#neisAfBar', pos: ['top', 'bottom'], text: '방과후 수강 목록에 <b>있음 · 없음 · 이름 다름</b>으로 골라 볼 수 있어요.<br><b>없음</b> 학생은 줄 안의 <b>＋ 수강 목록에 추가</b>를 누르면 한 명씩 들어가요.' }],
         sampleUpload: [
@@ -20799,7 +20809,8 @@ function showBackupNudge() {
         addStudent: [
             { sel: '#btn-add-student', text: '여기 <b>학생 개별 추가</b>를 눌러 주세요.', skipIf: function () { return document.getElementById('slidePanel').classList.contains('active'); } },
             { sel: '.form-row.f-who', pos: ['bottom', 'left'], wait: true, hint: '👇 다 적었으면 아래 버튼을 눌러 주세요', text: '<b>학년·반·번호·성명·학부모 연락처</b>를 적어 주세요.<br>전교학생명단에 있는 학생이면 학번만 적어도 <b>연락처가 저절로</b> 채워져요.' },
-            { sel: '#slidePanel button[onclick="saveRecord()"]', pos: ['top', 'left'], text: '지원금과 과목까지 적은 뒤 <b>저장하기</b>를 누르면 끝이에요.<br>완전 신규 학생은 <b>전교학생명단에도 자동으로</b> 추가돼요.' }
+            { sel: '#slidePanel .panel-body', pos: ['left', 'right'], slack: 60, force: true, noScroll: true, wait: true, hint: '👇 다 적었으면 아래 버튼을 눌러 주세요', text: '이제 <b>지원금</b>과 분기별 <b>수강 과목</b>을 적어 주세요.<br>안쪽을 아래로 내리면서 적으면 돼요.' },
+            { sel: '#slidePanel button[onclick="saveRecord()"]', pos: ['top', 'left'], text: '<b>저장하기</b>를 누르면 끝이에요.<br>완전 신규 학생은 <b>전교학생명단에도 자동으로</b> 추가돼요.' }
         ],
         neis: [
             { sel: '#btnYearSettings', text: '여기 <b>1. 학년도 지원금·분기제 설정</b>을 눌러 주세요.', skipIf: neisOpen },
@@ -20850,12 +20861,13 @@ function showBackupNudge() {
         ],
         bogang: [
             { sel: '#btn-bogang-manage', pos: 'bottom', text: '여기 <b>보강관리</b>를 눌러 주세요.<br>보강수업을 해서 <b>일부 학생</b>의 차시를 뒤 차로 미룰 때 써요.' },
-            { sel: '#bgQSeg', text: '보강수업을 한 <b>분기</b>를 골라 주세요.' },
+            { sel: '#bgQSeg', only: 'button', text: '보강수업을 한 <b>분기</b>를 골라 주세요.' },
             { sel: '#bgSubject', text: '보강수업을 한 <b>과목(부서)</b>을 골라 주세요.' },
-            { sel: '#bgFromSeg', text: '<b>보내는 차</b>: 수업을 못 한 차를 골라 주세요.<br>예) 3월에 못 했으면 1차' },
-            { sel: '#bgToSeg', text: '<b>받는 차</b>: 보강수업을 한 차를 골라 주세요.<br>그 아래 <b>옮길 차시 수</b>도 확인해 주세요.' },
-            { sel: '#bgStuBox', text: '보강한 <b>학생</b>을 체크해 주세요.<br>오른쪽 숫자는 옮긴 뒤 차별 차시예요.' },
-            { sel: '#bgAddBtn', text: '보강한 학생을 <b>모두 체크</b>했으면 <b>담기</b>를 눌러 주세요.<br>다른 부서도 같은 방법으로 더 담을 수 있어요.' },
+            { sel: '#bgFromSeg', only: 'button', text: function () { return document.querySelector('#bgFromSeg button:not(:disabled)') ? '<b>보내는 차</b>: 수업을 못 한 차를 골라 주세요.<br>예) 3월에 못 했으면 1차' : '이 과목은 이 분기에 <b>옮길 차시</b>가 없어요. 아래 <b>안내 그만 보기</b>를 누르고, <b>⚙ 3. 과목 & 수강료 관리</b>에서 차시를 먼저 적어 주세요.'; } },
+            { sel: '#bgToSeg', only: 'button', text: '<b>받는 차</b>: 보강수업을 한 차를 골라 주세요.' },
+            { sel: '#bogangModal .bg-step', wait: true, hint: '👇 맞으면 아래 버튼을 눌러 주세요', text: '<b>옮길 차시 수</b>가 맞는지 보고, 다르면 − + 로 바꿔 주세요.' },
+            { sel: '#bogangModal .bg-pane:nth-child(2)', pos: ['left', 'right'], wait: true, hint: '👇 모두 체크했으면 아래 버튼을 눌러 주세요', text: '보강한 <b>학생을 모두</b> 체크해 주세요.<br>오른쪽 숫자는 옮긴 뒤 차별 차시예요.' },
+            { sel: '#bgAddBtn', text: '<b>담기</b>를 눌러 주세요.<br>다른 부서는 안내가 끝난 뒤 같은 방법으로 더 담을 수 있어요.' },
             { sel: '#bgApplyBtn', text: '마지막으로 <b>전체 적용</b>을 누르면 반영돼요.<br>분기 수강료·지원금은 그대로이고 <b>1·2·3차 청구 금액만</b> 바뀌어요.' }
         ],
         menuWhere: [{ sel: '#tmSetBtn', pos: 'bottom', text: '예전 왼쪽 메뉴는 모두 여기 <b>⚙ 설정·명단·백업</b> 안에 있어요. 눌러 보세요!' }],
@@ -20871,11 +20883,11 @@ function showBackupNudge() {
             { sel: function () { var b = document.querySelector('#saBody button[onclick^="saSelectCha"]'); return b && b.parentNode; }, only: 'button', pos: ['right', 'bottom'], text: '몇 <b>차</b> 출석부인지 눌러 주세요.' },
             { sel: function () { var b = document.querySelector('#sa_title'); return b && b.parentNode.parentNode; }, clip: '#saBody', pos: ['right', 'left', 'bottom'], wait: true, hint: '👇 다 적었으면 아래 버튼을 눌러 주세요', text: '<b>제목, 수업 기간, 실장·담당자 이름</b>을 적어 주세요.<br>도장 그림과 글꼴도 고를 수 있어요. 한 번 적으면 다음에도 나와요.' },
             { sel: function () { var b = document.querySelector('#saBody [data-sa-teacher], #saBody [data-sa-group]'); return b && b.parentNode.parentNode; }, clip: '#saBody', pos: ['right', 'left', 'top'], wait: true, skipIf: function () { return !document.querySelector('#saBody [data-sa-teacher], #saBody [data-sa-group]'); }, hint: '👇 다 적었으면 아래 버튼을 눌러 주세요', text: '강좌마다 <b>강사 이름</b>을 적어 주세요.<br>학년도가 바뀌기 전까지 기억해 둬요.' },
-            { sel: '#saContactBtn', pos: ['right', 'top'], wait: true, hint: '👇 넘어가려면 아래 버튼을 눌러 주세요', text: '출석부에 <b>학부모 연락처</b>도 넣으려면 여기를 눌러요. 옆에 등록된 인원이 보여요.<br>이미 넣었거나 필요 없으면 그냥 넘어가세요.' },
-            { sel: '#saFooter button[onclick="saNext()"]', pos: ['right', 'top'], text: '<b>다음</b>으로 넘어가요.' },
-            { sel: '#saFooter button[onclick*="step=3"]', pos: ['right', 'top'], text: '학년·반·번호·이름·연락처가 잘 찾아졌는지 위에서 보고 눌러 주세요.' },
-            { sel: '#saFooter button[onclick="saBuild()"]', pos: ['right', 'top'], text: '보충 수업으로 <b>차시가 늘어난 강좌</b>만 위에서 숫자를 바꾸고, <b>출석부 만들기</b>를 눌러 주세요.' },
-            { sel: '#saFooter button[onclick="saDownload()"]', pos: ['right', 'top'], text: '다 됐어요! 여기를 누르면 <b>엑셀 파일</b>로 저장돼요.<br>학생이 적은 강좌는 위에서 <b>강좌 합치기</b>를 체크할 수 있어요.' }],
+            { sel: '#saContactBtn', pos: ['right', 'top'], wait: true, tap: true, hint: '👇 필요 없으면 아래 버튼을 눌러 주세요', text: '출석부에 <b>학부모 연락처</b>도 넣거나 고치려면 여기를 눌러요. 넣는 방법을 알려 드려요.<br>옆의 숫자가 등록된 인원이에요. 이미 다 넣었으면 그냥 넘어가세요.' }].concat(WS_OPT, [
+            SA_STEP('button[onclick="saNext()"]', '적은 내용을 한 번 보고 <b>다음</b>을 눌러 주세요.', { went: function () { return !!(saState && saState.step === 2); } }),
+            SA_STEP('button[onclick*="step=3"]', '학년·반·번호·이름·연락처가 잘 찾아졌는지 보고 <b>다음</b>을 눌러 주세요.'),
+            SA_STEP('button[onclick="saBuild()"]', '보충 수업으로 <b>차시가 늘어난 강좌</b>만 숫자를 바꾸고, <b>출석부 만들기</b>를 눌러 주세요.'),
+            SA_STEP('button[onclick="saDownload()"]', '다 됐어요! <b>똑똑한 출석부 다운로드</b>를 누르면 엑셀 파일로 저장돼요.<br>학생이 적은 강좌는 <b>강좌 합치기</b>를 먼저 체크하세요.', { slow: 20000, pos: ['left', 'right'], slack: 0 })]),
         opsReport: [PE_FIRST, { sel: PE('openOpsReport'), text: '<b>서류</b> 칸의 <b>운영보고서</b>를 눌러 주세요.' }],
         calcChange: [{ sel: '#btn-snapshot-manage', text: '백업과 지금 금액을 비교하려면 <b>6. 날짜별 과거 기록</b>을 누르고, 목록에서 그날 기록의 <b>[비교]</b>를 눌러 주세요.' }],
         refundRoster: [PE_FIRST, { sel: PE('openRefundRosterModal'), text: '<b>행정실 제출</b> 칸의 <b>환불 내역 명단</b>을 눌러 주세요.' }],
@@ -20902,21 +20914,21 @@ function showBackupNudge() {
             PE_FIRST,
             { sel: PE('wsOpen'), text: '메뉴 맨 아래 <b>👥 전교학생명단</b>을 눌러 주세요.' },
             { sel: '#wsOverlay button[onclick*="wsSetF(\'miss\')"]', pos: ['bottom'], text: '<b>방과후 아동 중 번호 없음</b>을 눌러 주세요.<br>방과후 학생 중 번호가 없는 학생만 모아서 보여 줘요.' },
-            { sel: function () { return document.querySelector('#wsList .ws-pin') || document.querySelector('#wsList'); }, pos: ['bottom', 'right'], text: '연락처 칸에 번호를 적고 <b>Enter</b>를 누르면 저장돼요. 다음 학생 칸으로 바로 넘어가요.<br>노란 줄에 <b>비슷한 학생</b>이 보이면 반이나 번호가 조금 다르게 들어간 거예요. <b>[이 학생으로 연결]</b>을 누르면 그 번호를 그대로 써요.' }
+            { sel: function () { return document.querySelector('#wsList .ws-pin') && document.querySelector('#wsBody') || document.querySelector('#wsList'); }, pos: ['top'], force: true, noScroll: true, wait: true, hint: '👇 다 적었으면 아래 버튼을 눌러 주세요', text: '연락처 칸에 번호를 적고 <b>Enter</b>를 누르면 저장돼요. 다음 학생 칸으로 바로 넘어가요.<br>노란 줄에 <b>비슷한 학생</b>이 보이면 반이나 번호가 조금 다르게 들어간 거예요. <b>[이 학생으로 연결]</b>을 누르면 그 번호를 그대로 써요.' }
         ],
         rosterEdit: [
             PE_FIRST,
             { sel: PE('wsOpen'), text: '메뉴 맨 아래 <b>👥 전교학생명단</b>을 눌러 주세요.' },
-            { sel: function () { return document.querySelector('#wsAddBtn') || document.querySelector('#wsList'); }, pos: ['bottom', 'left'], text: '표의 줄마다 <b>✏️ 고치기</b>로 학년·반·번호·이름·연락처를 고치고, <b>🗑</b>로 지워요.<br>명단에 없는 학생은 여기 <b>➕ 학생 한 명 추가</b>로 넣어요.<br>고친 뒤 방과후 학생과 연결됐는지 표 위에 알려 줘요.' }
+            { sel: '#wsBody', mark: '#wsAddBtn', pos: ['top'], force: true, noScroll: true, wait: true, hint: '👇 다 고쳤으면 아래 버튼을 눌러 주세요', text: '표의 줄마다 <b>✏️ 고치기</b>로 학년·반·번호·이름·연락처를 고치고, <b>🗑</b>로 지워요.<br>명단에 없는 학생은 여기 <b>➕ 학생 한 명 추가</b>로 넣어요.' }
         ],
         attContact: [
             PE_FIRST,
             { sel: PE('openSmartAttModal'), text: '<b>서류</b> 칸의 <b>똑똑한 출석부 만들기</b>를 눌러 주세요.' },
             { sel: '#saContactBtn', text: '여기 <b>👥 학생 연락처 넣기</b>를 누르면 전교학생명단 창이 열려요.<br>번호를 넣고 창을 닫으면 옆의 <b>N명 연락처 등록됨</b> 숫자가 바로 바뀌어요.' }
-        ],
+        ].concat(WS_OPT),
         // ✨ [V25.8]
         yearList: [YS1, { sel: '#ys_year', pos: ['bottom', 'right'], text: '이 칸을 누르면 <b>학년도 목록</b>이 펼쳐져요.<br>· 글씨를 누르면 그 학년도를 봐요.<br>· 글씨 옆 작은 <b>✕</b>를 누르면 목록에서 지워요.<br>· 맨 아래 <b>＋ 다른 학년도 적기</b>로 목록에 없는 학년도를 적어요.' }],
-        schoolName: [YS1, { sel: '#fsSchool', pos: ['bottom', 'right'], text: '여기에 <b>학교명</b>을 적고 위쪽 <b>💾 저장</b>을 눌러 주세요.<br>필요한 서류에 저절로 들어가요.' }],
+        schoolName: [YS1, { sel: '#fsSchool', pos: ['bottom', 'right'], wait: true, hint: '👇 다 적었으면 아래 버튼을 눌러 주세요', text: '여기에 <b>학교명</b>을 적어 주세요.<br>필요한 서류에 저절로 들어가요.' }, { sel: '#ysSaveBtn', pos: ['left', 'bottom'], text: '<b>💾 저장</b>을 누르면 끝이에요.' }],
         matBill: [PE_FIRST, { sel: PE('mqOpen'), text: '<b>행정실 제출</b> 칸의 <b>교재/재료비 청구서</b>를 눌러 주세요.<br>분기를 고르고 <b>견적서 엑셀 받기</b>를 누르면 돼요.' }],
         eduSettle: [YS1, FUNDPICK, { sel: '#fsPane .fs-seg button[onclick*="edu"]', pos: ['bottom', 'top'], text: '<b>교육청 제출 자료</b>를 눌러 주세요.<br><b>신청할 분기</b>를 고르고 <b>엑셀 파일 만들기</b>를 누르면 돼요.' }],
         undo: [
@@ -21235,7 +21247,7 @@ function showBackupNudge() {
     function startGuide(id) {
         var steps = GUIDES[id]; if (!steps) return;
         endGuide(true); closeChat();
-        G.steps = steps; G.i = 0; buildLayer(); showStep();
+        G.steps = steps; G.i = 0; G.moved = 0; buildLayer(); showStep();
     }
     // ✨ [V25.7] 고르는 칸(드롭다운)과 확인 단계(wait)는 누르기만 해서는 넘어가지 않음.
     // 드롭다운은 값을 고르면, 나머지는 말풍선의 [확인했어요, 다음]을 누르면 넘어감. ok()가 거짓이면 그대로 기다림
@@ -21258,8 +21270,58 @@ function showBackupNudge() {
             }, 220);
         })();
     }, true);
+    // ✨ [V25.9] 다른 창이 안내할 곳을 가리면 안내를 잠깐 멈추고, 그 창이 닫히면 이어서 안내
+    function outerWin(top, el) {
+        var r = null;
+        for (var e = top; e && e !== document.body; e = e.parentElement) if (!e.contains(el) && (e.tagName === 'DIALOG' || getComputedStyle(e).position === 'fixed')) r = e;
+        if (!r) return null; var b = r.getBoundingClientRect(); return b.width > 240 && b.height > 160 ? r : null; // 위쪽 메뉴 막대·작은 알림은 창으로 보지 않음
+    }
+    function coverOf(el, h) {
+        if (!(el instanceof Element) || h.w < 4 || h.h < 4) return null;
+        var root = null, P = [[0.5, 0.5], [0.2, 0.3], [0.8, 0.3], [0.2, 0.7], [0.8, 0.7]];
+        for (var i = 0; i < P.length; i++) {
+            var top = document.elementsFromPoint(h.x + h.w * P[i][0], h.y + h.h * P[i][1]).filter(function (e) { return !e.closest('.dbg-dim,.dbg-ring,.dbg-bubble,#dbgToast,#dbChatFab'); })[0];
+            if (!top || el.contains(top) || top.contains(el)) return null;
+            var w = outerWin(top, el); if (!w) return null; root = w;
+        }
+        return root;
+    }
+    function shutBtn(root) {
+        var L = [].slice.call(root.querySelectorAll('button,a,[onclick]')).filter(function (b) { return b.getClientRects().length; });
+        var by = function (re) { return L.filter(function (b) { return re.test(b.textContent.replace(/\s+/g, '')); })[0]; };
+        return by(/^[✕×✖X]$/) || by(/^✕?닫기$/) || by(/^취소$/);
+    }
+    function drawPause(root) {
+        var n = G.nodes, b = n.bubs[0], x = shutBtn(root), vw = window.innerWidth, vh = window.innerHeight;
+        if (!G.paused) {
+            G.paused = true; G.rects = null; n.dim.style.display = 'none'; n.bubs[1].style.visibility = 'hidden'; n.rings[1].style.display = 'none';
+            b.querySelector('.dbg-step').textContent = '잠깐 멈췄어요';
+            b.querySelector('.dbg-text').innerHTML = '안내할 곳이 이 창에 가려져 있어요.<br>이 창에서 볼일을 마치고 <b>창을 닫으면</b> 따라하기가 이어져요.';
+            b.querySelector('.dbg-hint').textContent = x ? '👆 반짝이는 곳을 누르면 창이 닫혀요' : '창을 닫으면 이어져요';
+            b.querySelector('.dbg-next').style.display = 'none';
+        }
+        if (x) { var h = holeOf({}, x, vw, vh); n.rings[0].style.display = 'block'; box(n.rings[0], h.x, h.y, h.w, h.h); placeBubble(b, { pos: ['right', 'left', 'bottom'] }, h, vw, vh); }
+        else { n.rings[0].style.display = 'none'; b.style.left = '12px'; b.style.top = (vh - b.offsetHeight - 12) + 'px'; b.style.visibility = 'visible'; }
+    }
+    // 화면이 바뀌어 안내할 곳이 없어지면, 지금 화면에 맞는 단계를 찾음 (뒤 단계 먼저, 없으면 앞 단계로)
+    function findStep() {
+        var can = function (j) {
+            var s = G.steps[j]; if (s.opt || (s.skipIf && s.skipIf())) return false;
+            if (resolve(s)) return true;
+            var e = null; try { e = typeof s.sel === 'string' ? document.querySelector(s.sel) : null; } catch (x) {}
+            return !!(e && e.closest('#tmDD,#tmWorkDD'));
+        }, j;
+        for (j = G.i + 1; j < G.steps.length; j++) if (can(j)) return j;
+        for (j = G.i - 1; j >= 0; j--) if (can(j)) return j;
+        return -1;
+    }
+    function stepLabel() {
+        var st = G.steps[G.i], same = function (s) { return (s.opt || '') === (st.opt || ''); };
+        var all = G.steps.filter(same), k = all.indexOf(st) + 1;
+        return all.length > 1 || st.opt ? (st.opt || '따라하기') + ' ' + k + ' / ' + all.length : '여기예요!';
+    }
     function showStep() {
-        var st = G.steps[G.i], n = G.nodes; G.el = null; G.lost = 0; G.rects = null;
+        var st = G.steps[G.i], n = G.nodes; G.el = null; G.lost = 0; G.rects = null; G.paused = false; G.cov = 0; if (CLIP_OK) n.dim.style.display = '';
         if (st.skipIf && st.skipIf()) { nextStep(); return; } // 이미 그 창이 열려 있으면 이 단계는 건너뜀
         // 왼쪽 메뉴가 접혀 있으면 펼친 뒤 안내
         var sb = document.querySelector('.sidebar'), raw = null; try { if (typeof st.sel === 'string') raw = document.querySelector(st.sel); } catch (e) {}
@@ -21267,7 +21329,8 @@ function showBackupNudge() {
         if (typeof tmOpenDD === 'function') tmOpenDD(!!(raw && raw.closest && raw.closest('#tmDD'))); // ✨ [v21.3] 위쪽 ⚙ 설정 메뉴 안 버튼이면 펼침
         if (typeof tmOpenWorkDD === 'function') tmOpenWorkDD(!!(raw && raw.closest && raw.closest('#tmWorkDD'))); // ✨ [v22.2] 업무,저장,인쇄 메뉴
         var b = n.bubs[0];
-        b.querySelector('.dbg-step').textContent = G.steps.length > 1 ? ('따라하기 ' + (G.i + 1) + ' / ' + G.steps.length) : '여기예요!';
+        b.querySelector('.dbg-step').textContent = stepLabel();
+        b.querySelector('.dbg-next').textContent = G.i === G.steps.length - 1 ? '다 했어요 ✓' : '확인했어요, 다음 →';
         b.querySelector('.dbg-text').innerHTML = typeof st.text === 'function' ? st.text() : st.text;
         b.querySelector('.dbg-hint').textContent = st.hint || HINT;
         n.bubs[1].querySelector('.dbg-text').innerHTML = st.also ? st.also.text : '';
@@ -21319,18 +21382,30 @@ function showBackupNudge() {
         if (typeof tmOpenWorkDD === 'function') ts.forEach(function (t) { var dd = document.getElementById('tmWorkDD'), raw = null; try { if (typeof t.sel === 'string') raw = document.querySelector(t.sel); } catch (e) {} if (raw && dd && dd.contains(raw) && !dd.classList.contains('on')) tmOpenWorkDD(true); }); // ✨ [v22.2]
         var els = ts.map(resolve);
         if (els.some(function (e) { return !e; })) {
-            // 다음 화면이 뜰 때까지 잠깐 기다림 (약 5초). 그래도 없으면 안내를 끝냄
-            if (++G.lost > 300) { endGuide(true); toast('안내할 곳을 찾지 못했어요. 열려 있는 창을 닫고 다시 물어봐 주세요.'); return; }
+            if (st.skipIf && st.skipIf()) { nextStep(); return; }
+            // 다음 화면이 뜰 때까지 잠깐 기다림. 그래도 없으면 맞는 단계로 옮기고, 그것도 없으면 안내를 끝냄
+            var now = performance.now(); if (!G.lost || document.querySelector('dialog[open]')) G.lost = now;
+            var gone = now - G.lost, to = gone > (st.slow || 1500) && G.moved < 6 ? findStep() : -1;
+            if (to >= 0) { G.moved++; if (to < G.i) toast('화면이 바뀌어서 앞 단계부터 다시 안내할게요.'); G.i = to; showStep(); return; }
+            if (gone > 6000 + (st.slow || 0)) { endGuide(true); toast('안내할 곳을 찾지 못했어요. 열려 있는 창을 닫고 다시 물어봐 주세요.'); return; }
             G.rects = null; n.dim.style.clipPath = 'none';
             n.rings.forEach(function (x) { x.style.display = 'none'; }); n.bubs.forEach(function (x) { x.style.visibility = 'hidden'; });
             G.raf = requestAnimationFrame(tick); return;
         }
         G.lost = 0;
+        var cov = coverOf(els[0], holeOf(ts[0], els[0], vw, vh));
+        if (cov) { if (!G.cov) G.cov = performance.now(); if (G.paused || performance.now() - G.cov > 250) { drawPause(cov); G.raf = requestAnimationFrame(tick); return; } }
+        else if (G.paused) { showStep(); return; } else G.cov = 0;
         n.bubs[0].querySelector('.dbg-next').style.display = mustWait(st, els[0]) ? '' : 'none';
         if (G.el !== els[0]) { G.el = els[0]; if (!st.noScroll) { try { if (st.under) els[0].style.scrollMarginTop = '80px'; els[0].scrollIntoView({ block: st.under ? 'start' : 'center', inline: 'nearest' }); } catch (e) {} } }
         var path = 'M0 0H' + vw + 'V' + vh + 'H0Z', rects = [];
         for (var k = 0; k < 2; k++) {
-            if (!ts[k]) { n.rings[k].style.display = 'none'; n.bubs[k].style.visibility = 'hidden'; continue; }
+            if (!ts[k]) {
+                n.bubs[k].style.visibility = 'hidden';
+                var mk = st.mark && resolve({ sel: st.mark }), mr = mk && holeOf({}, mk, vw, vh); // ✨ [V25.9] 창 전체를 밝힐 때 누를 버튼에도 테두리
+                n.rings[k].style.display = mr ? 'block' : 'none'; if (mr) box(n.rings[k], mr.x, mr.y, mr.w, mr.h);
+                continue;
+            }
             var h = holeOf(ts[k], els[k], vw, vh); rects.push(h);
             path += ' M' + h.x + ' ' + h.y + 'H' + (h.x + h.w) + 'V' + (h.y + h.h) + 'H' + h.x + 'Z';
             n.rings[k].style.display = 'block'; box(n.rings[k], h.x, h.y, h.w, h.h);
@@ -21360,10 +21435,10 @@ function showBackupNudge() {
         var px = e.clientX, py = e.clientY, inside;
         if (px || py) inside = G.rects.some(function (q) { return px >= q.x && px <= q.x + q.w && py >= q.y && py <= q.y + q.h; });
         else inside = !!(G.el && G.el.contains(e.target)); // 키보드(Enter)로 누른 경우
-        if (!inside || mustWait(G.steps[G.i], G.el)) return;
+        if (!inside || (mustWait(G.steps[G.i], G.el) && !G.steps[G.i].tap)) return; // tap: 눌러도, [다음]을 눌러도 넘어감
         if (G.steps[G.i].only && !(e.target.closest && e.target.closest(G.steps[G.i].only))) return; // ✨ [V25.8] 정해 둔 버튼을 눌렀을 때만
         var at = G.i, steps = G.steps;
-        setTimeout(function () { if (G.steps === steps && G.i === at) nextStep(); }, 220);
+        setTimeout(function () { if (G.steps === steps && G.i === at && !(steps[at].went && !steps[at].went())) nextStep(); }, 220); // went: 정말 넘어갔을 때만 다음으로
     }, true);
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && G.steps) endGuide(); });
     window.dbGuideStart = startGuide;
@@ -23872,10 +23947,11 @@ function wsOpen() {
     var ov = document.getElementById('wsOverlay');
     if (!ov) {
         ov = document.createElement('div'); ov.id = 'wsOverlay';
-        ov.innerHTML = '<div class="ws-box"><div class="ws-hd"><div><div class="ws-t">👥 전교학생명단 · 연락처</div><div class="ws-s">똑똑한 출석부의 학생 연락처와 같은 명단이에요 · 한쪽에 올리면 양쪽에 똑같이 들어가요</div></div><button type="button" class="ws-x" onclick="wsClose()" title="닫기">✕</button></div><div class="ws-bd" id="wsBody"></div></div>';
+        ov.innerHTML = '<div class="ws-box"><div class="ws-hd"><div><div class="ws-t">👥 전교학생명단 · 연락처</div><div class="ws-s">똑똑한 출석부의 학생 연락처와 같은 명단이에요 · 한쪽에 올리면 양쪽에 똑같이 들어가요</div></div><button type="button" id="wsBack" class="ws-bk" onclick="wsClose()">← 출석부 만들기로 돌아가기</button><button type="button" class="ws-x" onclick="wsClose()" title="닫기">✕</button></div><div class="ws-bd" id="wsBody"></div></div>';
         document.body.appendChild(ov);
         ov.addEventListener('mousedown', function (e) { if (e.target === ov) wsClose(); });
     }
+    var sm = document.getElementById('smartAttModal'); document.getElementById('wsBack').style.display = sm && sm.getClientRects().length ? '' : 'none'; // ✨ [V25.9] 출석부에서 왔을 때만
     WS.q = ''; ov.style.display = 'flex'; wsRender();
 }
 function wsClose() { var ov = document.getElementById('wsOverlay'); if (ov) ov.style.display = 'none'; }
