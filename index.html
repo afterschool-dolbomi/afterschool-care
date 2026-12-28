@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>방과후 지원금 돌보미 V27.0</title>
+    <title>방과후 지원금 돌보미 V27.1</title>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap">
    <script>/* 아이콘 도구 lucide 1.67.0 — V23.3: 프로그램이 쓰는 아이콘 6개만 남김 (달력·필터·현황·달·해·안내). 그리는 부분은 원본 그대로.
    새 아이콘(data-lucide="이름")을 쓰려면 lucide 1.67.0에서 그 모양을 아래 I_ 목록과 Tw에 더해야 보임 */
@@ -2013,6 +2013,11 @@ body.dark-mode .stv-seg button.on { background: #2563eb; color: #fff; }
 .stl-ln.tot .v { font-size: 18px; }
 .stl-ln.sub { --c: #475569; }
 .stl-ln.g3 { --c: #0ea5e9; --vc: #0284c7; }
+/* ✨ [V27.0] 수강료 / 교재비+재료비 나눠 보기 */
+.stl-ln.fee { --c: #0d9488; } .stl-ln.mat { --c: #d97706; }
+.stl-ln.in .k { padding-left: 14px; } .stl-ln.in .k i { font-style: normal; font-size: 11.5px; font-weight: 600; color: var(--text-gray); letter-spacing: -0.3px; }
+.stl-ln .sp { grid-column: 1 / -1; margin-top: -6px; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 2px 14px; font-size: 12.5px; font-weight: 600; color: var(--text-gray); font-variant-numeric: tabular-nums; }
+.stl-ln .sp b { font-weight: 800; color: var(--text-dark); }
 .stl-ln.fr { --c: #8b5cf6; --vc: #7c3aed; }
 .stl-ln.sk { --c: #ef4444; --vc: #dc2626; }
 .stl-ln.st0 { --c: #94a3b8; }
@@ -2381,7 +2386,13 @@ body.dark-mode #ofsOverlay .ofs-cha.on { background: #3f1d1d; border-color: #f87
 .sd-hdr-tel { display: inline-flex; align-items: center; margin-left: 10px; padding: 3px 12px; border-radius: 999px; background: rgba(212,175,55,.16); border: 1px solid rgba(212,175,55,.6); color: #fde68a; font-size: 16px; font-weight: 800; cursor: pointer; vertical-align: middle; letter-spacing: .2px; white-space: nowrap; }
 .sd-hdr-tel:hover { background: rgba(212,175,55,.3); }
 #wsOverlay { position: fixed; inset: 0; z-index: 100020; background: rgba(15,23,42,.45); display: none; align-items: center; justify-content: center; padding: 20px; }
-#wsOverlay .ws-box { background: #fff; border-radius: 16px; width: min(860px, 100%); max-height: 92vh; display: flex; flex-direction: column; overflow: hidden; border-top: 3px solid #d4af37; box-shadow: 0 24px 60px rgba(15,23,42,.35); }
+#wsOverlay .ws-box { background: #fff; border-radius: 16px; width: min(1180px, 100%); max-height: 94vh; display: flex; flex-direction: column; overflow: hidden; border-top: 3px solid #d4af37; box-shadow: 0 24px 60px rgba(15,23,42,.35); }
+#wsOverlay .ws-opt { background: #f5f3ff; border: 1px solid #ddd6fe; border-radius: 8px; padding: 10px 14px; font-size: 14px; line-height: 1.6; color: #3b2a6b; }
+body.dark-mode #wsOverlay .ws-opt { background: #1e1b3a; border-color: #4c3d8f; color: #ddd6fe; } body.dark-mode #wsOverlay .ws-tbl td.nm a { color: #93c5fd; }
+#wsOverlay .ws-tbl { min-width: 860px; } #wsOverlay .ws-tbl .ws-ed { cursor: pointer; } #wsOverlay .ws-tbl .ws-ed:hover { background: #f5f3ff; box-shadow: inset 0 0 0 1px #c4b5fd; }
+#wsOverlay .ws-tbl .as.mat { background: #ede9fe; color: #6d28d9; font-size: 12.5px; } #wsOverlay .ws-tbl .as.dol { background: #ffedd5; color: #c2410c; font-size: 12.5px; }
+#wsOverlay #wsCnt { margin-left: auto; font-size: 13px; font-weight: 700; color: #6d28d9; } #wsOverlay #wsCnt + input { margin-left: 0; min-width: 260px; }
+body.dark-mode #wsOverlay .ws-tbl .ws-ed:hover { background: #312e81; } body.dark-mode #wsOverlay #wsCnt { color: #c4b5fd; }
 #wsOverlay .ws-hd { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 14px 18px; background: #1e293b; color: #fff; }
 #wsOverlay .ws-t { font-size: 17px; font-weight: 800; }
 #wsOverlay .ws-s { font-size: 12px; color: #cbd5e1; margin-top: 3px; }
@@ -2405,7 +2416,7 @@ body.dark-mode #ofsOverlay .ofs-cha.on { background: #3f1d1d; border-color: #f87
 #wsOverlay .ws-flt button b { color: #b91c1c; } #wsOverlay .ws-flt button.on b { color: #fde68a; }
 #wsOverlay .ws-flt input { margin-left: auto; border: 1.5px solid #d4af37; border-radius: 999px; padding: 6px 12px; font-size: 12.5px; min-width: 160px; outline: none; }
 #wsOverlay .ws-tbl-wrap { border: 1px solid #e2e8f0; border-radius: 10px; overflow: auto; max-height: 46vh; }
-#wsOverlay .ws-tbl { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+#wsOverlay .ws-tbl { width: 100%; border-collapse: collapse; font-size: 13.5px; }
 #wsOverlay .ws-tbl th { position: sticky; top: 0; background: #f1f5f9; color: #334155; font-weight: 800; padding: 7px 8px; border-bottom: 1px solid #e2e8f0; text-align: center; }
 #wsOverlay .ws-tbl td { padding: 6px 8px; border-bottom: 1px solid #f1f5f9; text-align: center; }
 #wsOverlay .ws-tbl td.nm a { color: #1d4ed8; font-weight: 700; cursor: pointer; text-decoration: underline; }
@@ -3316,7 +3327,7 @@ body.dark-mode .sa-ct-cnt.on { color: #86efac; }
     <!-- ✨ [v21.3] 위쪽 남색 메뉴 : 예전 왼쪽 메뉴의 버튼을 모두 여기로 옮김 (버튼 이름·기능 그대로) -->
     <div class="tm-bar">
         <div class="brand tm-brand">
-            <div class="brand-top"><span class="brand-version">V27.0</span><span id="dataYearBadge" title="지금 명단이 몇 학년도 자료인지 표시합니다. 금액은 이 학년도 설정으로 계산돼요."></span></div>
+            <div class="brand-top"><span class="brand-version">V27.1</span><span id="dataYearBadge" title="지금 명단이 몇 학년도 자료인지 표시합니다. 금액은 이 학년도 설정으로 계산돼요."></span></div>
             <div class="brand-title">방과후 지원금 돌보미</div>
         </div>
         <nav class="tm-menu tabs">
@@ -3673,7 +3684,7 @@ body.dark-mode .sa-ct-cnt.on { color: #86efac; }
 		   
 		   
 		  <div id="statusPanelWrap" style="position:fixed; top:0; left:0; width:100%; height:100%; background:var(--sidebar-bg); padding:0; z-index:500; opacity:0; pointer-events:none; transition:opacity 0.25s ease; overflow-y:auto;">
-            <div class="stv-head"><div><div class="stv-title">현황</div><div class="stv-sub">지금 입력된 명단 기준 · 1년 전체</div></div><button type="button" class="stv-close" onclick="toggleStatusPanel()">✕ 닫기</button></div><div class="stv-body"><div class="stl"><div class="stl-box"><h3>인원 <span>전체 학생 대비</span></h3><div class="stl-ln tot"><div class="k">전체 학생</div><div class="t"><b data-bar="s_totalStudents"></b></div><div class="v"><span id="s_totalStudents">0</span></div></div><div class="stl-ln g3"><div class="k" id="statG3Label">초3지원금 대상자</div><div class="t"><b data-bar="s_g3Count"></b></div><div class="v"><span id="s_g3Count">0</span><small data-pct="s_g3Count"></small></div></div><div class="stl-ln fr"><div class="k">자유수강권 대상자</div><div class="t"><b data-bar="s_freeCount"></b></div><div class="v"><span id="s_freeCount">0</span><small data-pct="s_freeCount"></small></div></div><div class="stl-ln sk"><div class="k">수익자 (지원금 없음)</div><div class="t"><b data-bar="s_beneficiaryCount"></b></div><div class="v"><span id="s_beneficiaryCount">0</span><small data-pct="s_beneficiaryCount"></small></div></div></div><div class="stl-box"><h3>금액 <span>1년 합계 · 총 수강 금액 대비</span></h3><div class="stl-ln tot"><div class="k">총 수강 금액</div><div class="t"><b data-bar="s_totalSpent"></b></div><div class="v"><span id="s_totalSpent">0</span></div></div><div class="stl-ln sub"><div class="k" id="statSubsidyLabel">지원금 집행액</div><div class="t"><b data-bar="s_totalSubsidy"></b></div><div class="v"><span id="s_totalSubsidy">0</span><small data-pct="s_totalSubsidy"></small></div></div><div class="stl-ln g3"><div class="k" id="statG3UsedLabel">초3지원금 사용액</div><div class="t"><b data-bar="s_g3Used"></b></div><div class="v"><span id="s_g3Used">0</span><small data-pct="s_g3Used"></small></div></div><div class="stl-ln fr"><div class="k">자유수강권 사용액</div><div class="t"><b data-bar="s_freeUsed"></b></div><div class="v"><span id="s_freeUsed">0</span><small data-pct="s_freeUsed"></small></div></div><div class="stl-ln sk"><div class="k">수익자 수납액</div><div class="t"><b data-bar="s_beneficiaryTotal"></b></div><div class="v"><span id="s_beneficiaryTotal">0</span><small data-pct="s_beneficiaryTotal"></small></div></div></div><div class="stl-box"><h3>지원금 쓰는 상태 <span id="stlSupN">지원 학생 대비</span></h3><div class="stl-ln st0"><div class="k">아직 안 씀</div><div class="t"><b data-bar="s_stNone"></b></div><div class="v"><span id="s_stNone">0</span><small data-pct="s_stNone"></small></div></div><div class="stl-ln st1"><div class="k">다 씀 (소진)</div><div class="t"><b data-bar="s_stDone"></b></div><div class="v"><span id="s_stDone">0</span><small data-pct="s_stDone"></small></div></div><div class="stl-ln st2"><div class="k">넘침 (초과)</div><div class="t"><b data-bar="s_stOver"></b></div><div class="v"><span id="s_stOver">0</span><small data-pct="s_stOver"></small></div></div></div><div class="stl-box"><h3>자유수강권 계층 <span>지원금을 쓰고 있는 학생</span></h3><div id="statusTierSection"></div></div></div><section class="stv-sec stl-q"><div class="stv-qh"><h3>분기별 강좌 인원</h3><div class="stv-seg" id="stvSeg"><button type="button" data-k="dup" class="on" onclick="stvSetMode('dup')">중복 표시</button><button type="button" data-k="dedup" onclick="stvSetMode('dedup')">중복 안 함</button></div><button type="button" class="stv-info" onclick="stvInfo()" title="어떻게 세는지 보기">ⓘ 세는 방법</button><span class="stv-gap"></span><button type="button" class="stv-btn" onclick="resetSubjectOrder()" title="드래그로 바꾼 강좌 순서를 기본 순서로 되돌립니다">↺ 강좌 순서 처음대로</button><button type="button" class="stv-btn pri" onclick="openQuarterTableExportModal()">현황표 인쇄 · 엑셀저장</button></div><div class="stv-hint">⠿ 를 끌어서 강좌 줄 순서를 바꿀 수 있어요. 분기끼리 같은 강좌를 같은 줄에 맞출 때 쓰세요.</div><div id="quarterSubjectTables"></div></section>
+            <div class="stv-head"><div><div class="stv-title">현황</div><div class="stv-sub">지금 입력된 명단 기준 · 1년 전체</div></div><button type="button" class="stv-close" onclick="toggleStatusPanel()">✕ 닫기</button></div><div class="stv-body"><div class="stl"><div class="stl-box"><h3>인원 <span>전체 학생 대비</span></h3><div class="stl-ln tot"><div class="k">전체 학생</div><div class="t"><b data-bar="s_totalStudents"></b></div><div class="v"><span id="s_totalStudents">0</span></div></div><div class="stl-ln g3"><div class="k" id="statG3Label">초3지원금 대상자</div><div class="t"><b data-bar="s_g3Count"></b></div><div class="v"><span id="s_g3Count">0</span><small data-pct="s_g3Count"></small></div></div><div class="stl-ln fr"><div class="k">자유수강권 대상자</div><div class="t"><b data-bar="s_freeCount"></b></div><div class="v"><span id="s_freeCount">0</span><small data-pct="s_freeCount"></small></div></div><div class="stl-ln sk"><div class="k">수익자 (지원금 없음)</div><div class="t"><b data-bar="s_beneficiaryCount"></b></div><div class="v"><span id="s_beneficiaryCount">0</span><small data-pct="s_beneficiaryCount"></small></div></div></div><div class="stl-box"><h3>금액 <span>1년 합계 · 총 수강 금액 대비</span></h3><div class="stl-ln tot"><div class="k">총 수강 금액</div><div class="t"><b data-bar="s_totalSpent"></b></div><div class="v"><span id="s_totalSpent">0</span></div></div><div class="stl-ln fee in"><div class="k" title="강사료 + 수용비">수강료 <i>강사료+수용비</i></div><div class="t"><b data-bar="s_feeSpent"></b></div><div class="v"><span id="s_feeSpent">0</span><small data-pct="s_feeSpent"></small></div></div><div class="stl-ln mat in"><div class="k" title="교재비 + 재료비(교구비)">교재비+재료비</div><div class="t"><b data-bar="s_matSpent"></b></div><div class="v"><span id="s_matSpent">0</span><small data-pct="s_matSpent"></small></div></div><div class="stl-ln sub"><div class="k" id="statSubsidyLabel">지원금 집행액</div><div class="t"><b data-bar="s_totalSubsidy"></b></div><div class="v"><span id="s_totalSubsidy">0</span><small data-pct="s_totalSubsidy"></small></div></div><div class="stl-ln g3"><div class="k" id="statG3UsedLabel">초3지원금 사용액</div><div class="t"><b data-bar="s_g3Used"></b></div><div class="v"><span id="s_g3Used">0</span><small data-pct="s_g3Used"></small></div></div><div class="stl-ln fr"><div class="k">자유수강권 사용액</div><div class="t"><b data-bar="s_freeUsed"></b></div><div class="v"><span id="s_freeUsed">0</span><small data-pct="s_freeUsed"></small></div></div><div class="stl-ln sk"><div class="k">수익자 수납액</div><div class="t"><b data-bar="s_beneficiaryTotal"></b></div><div class="v"><span id="s_beneficiaryTotal">0</span><small data-pct="s_beneficiaryTotal"></small></div></div></div><div class="stl-box"><h3>지원금 쓰는 상태 <span id="stlSupN">지원 학생 대비</span></h3><div class="stl-ln st0"><div class="k">아직 안 씀</div><div class="t"><b data-bar="s_stNone"></b></div><div class="v"><span id="s_stNone">0</span><small data-pct="s_stNone"></small></div></div><div class="stl-ln st1"><div class="k">다 씀 (소진)</div><div class="t"><b data-bar="s_stDone"></b></div><div class="v"><span id="s_stDone">0</span><small data-pct="s_stDone"></small></div></div><div class="stl-ln st2"><div class="k">넘침 (초과)</div><div class="t"><b data-bar="s_stOver"></b></div><div class="v"><span id="s_stOver">0</span><small data-pct="s_stOver"></small></div></div></div><div class="stl-box"><h3>자유수강권 계층 <span>지원금을 쓰고 있는 학생</span></h3><div id="statusTierSection"></div></div></div><section class="stv-sec stl-q"><div class="stv-qh"><h3>분기별 강좌 인원</h3><div class="stv-seg" id="stvSeg"><button type="button" data-k="dup" class="on" onclick="stvSetMode('dup')">중복 표시</button><button type="button" data-k="dedup" onclick="stvSetMode('dedup')">중복 안 함</button></div><button type="button" class="stv-info" onclick="stvInfo()" title="어떻게 세는지 보기">ⓘ 세는 방법</button><span class="stv-gap"></span><button type="button" class="stv-btn" onclick="resetSubjectOrder()" title="드래그로 바꾼 강좌 순서를 기본 순서로 되돌립니다">↺ 강좌 순서 처음대로</button><button type="button" class="stv-btn pri" onclick="openQuarterTableExportModal()">현황표 인쇄 · 엑셀저장</button></div><div class="stv-hint">⠿ 를 끌어서 강좌 줄 순서를 바꿀 수 있어요. 분기끼리 같은 강좌를 같은 줄에 맞출 때 쓰세요.</div><div id="quarterSubjectTables"></div></section>
 
                         <div id="quarterTableExportModal" onclick="event.stopPropagation();" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(15,23,42,0.75); z-index:99999; align-items:center; justify-content:center; backdrop-filter:blur(2px);">
                 <div style="background:white; border-radius:14px; overflow:hidden; width:92%; max-width:420px; box-shadow:0 25px 50px -12px rgba(0,0,0,0.5); border:1px solid #cbd5e1;">
@@ -9688,6 +9699,7 @@ function toggleStatusPanel() {
                 if(c.status === "지원금 초과") st.over++;
                 // ✨ 지원금을 하나도 안 쓰는 '수익자 아동' 집계
                 if(fpNone(r)) { st.beneficiaryCount++; st.beneficiaryTotal += c.total.exp; }
+                stlMatAdd(st.mat || (st.mat = {}), r, c); // ✨ [V27.0] 교재비+재료비
             });
 
             document.getElementById('s_totalStudents').innerText = st.tot + '명';
@@ -9703,6 +9715,7 @@ function toggleStatusPanel() {
             document.getElementById('s_beneficiaryCount').innerText = st.beneficiaryCount + '명';
             if (typeof fpStatusRows === 'function') fpStatusRows(st.x || {}); // ✨ [V25.7] 직접 만든 지원금 줄
            document.getElementById('s_beneficiaryTotal').innerText = formatMoney(st.beneficiaryTotal);
+            stlSplit(st);
             
             // ✨ 동적 초3(~N)지원금 명칭 일괄 갱신
             document.querySelectorAll('#statG3Label').forEach(el => el.innerText = getG3Label() + ' 대상자');
@@ -11162,7 +11175,8 @@ function updateG3LimitTotal() {
             if (oldR && !p && !had && !move) return; // 예전 학생은 번호를 적었을 때만 명단에 넣음
             const val = p || (FPH.touched ? '' : (had ? C[k] : move ? C[move] : ''));
             if (had && C[k] === val && !move) return;
-            if (wsSaveContacts(cur => { if (move) delete cur[move]; cur[k] = val; }) && !oldR && !had && !move) appToast(`👥 ${rec.name} 학생을 전교학생명단에도 추가했어요`);
+            const saved = wsSaveContacts(cur => { if (move) delete cur[move]; cur[k] = val; }); if (saved && move) wsCareMove(move, k);
+            if (saved && !oldR && !had && !move) appToast(`👥 ${rec.name} 학생을 전교학생명단에도 추가했어요`);
         }
         // 전교학생명단이 '전교생 전체'인지: 방과후 학생만 들어 있거나 방과후 학생보다 적으면 전교생 수로 쓰지 않음
         function wsIsWhole(C) {
@@ -15193,7 +15207,7 @@ function updateG3LimitTotal() {
         function nfSetRead() {
             const rpt = saLoadAll(RPT_KEY); delete rpt.school; delete rpt._year;
             return {
-                rpt, att: saLoadAll(SA_STORE_KEY), tel: saLoadAll(SA_CONTACT_KEY), wf: hdWfGet(),
+                rpt, att: saLoadAll(SA_STORE_KEY), tel: saLoadAll(SA_CONTACT_KEY), care: saLoadAll(WS_CARE_KEY), wf: hdWfGet(),
                 order: { ts: ensureTsOrderList().slice(), home: ensureSubjectOrderList().slice() },
                 fund: { yearly: yearlySettings, plan: fundPlan, colors: FS.cust, hide: fsYearOffMap() }
             };
@@ -15219,7 +15233,7 @@ function updateG3LimitTotal() {
             };
             const parts = [
                 ['운영보고서', saLoadAll(RPT_KEY), set.rpt, rptSave], ['출석부', saLoadAll(SA_STORE_KEY), set.att, v => saSaveAll(SA_STORE_KEY, v)],
-                ['학부모 연락처', saLoadAll(SA_CONTACT_KEY), set.tel, v => saSaveAll(SA_CONTACT_KEY, v)], ['업무 흐름 체크', hdWfGet(), set.wf, v => { try { localStorage.setItem(WF_KEY, JSON.stringify(v)); } catch (e) { console.error(e); } }]
+                ['학부모 연락처', saLoadAll(SA_CONTACT_KEY), set.tel, v => saSaveAll(SA_CONTACT_KEY, v)], ['맞춤형/돌봄·귀가방법', saLoadAll(WS_CARE_KEY), set.care, v => saSaveAll(WS_CARE_KEY, v)], ['업무 흐름 체크', hdWfGet(), set.wf, v => { try { localStorage.setItem(WF_KEY, JSON.stringify(v)); } catch (e) { console.error(e); } }]
             ].map(([name, cur, bak, save]) => { diff = 0; const out = mix(cur, bak, false); return { name, cur, bak, save, out, diff }; });
             const od = set.order || {}, same = (cur, bak) => { const c = cur.filter(x => bak.includes(x)); return c.join('\n') === bak.filter(x => c.includes(x)).join('\n'); };
             const ordDiff = !blank && (!same(savedSubjects.map(s => s.name), subs) || !same(ensureTsOrderList(), od.ts || []) || !same(ensureSubjectOrderList(), od.home || []));
@@ -16511,7 +16525,7 @@ function updateG3LimitTotal() {
                     <div class="uw-rule"><span class="uw-mark uw-ok">✔</span><span><b>환불관리·보강관리</b> 기록과 담아 둔 환불 목록</span></div>
                     <div class="uw-rule"><span class="uw-mark uw-ok">✔</span><span><b>과목 & 수강료 관리</b>의 금액·차시와 날짜별 과거 기록</span></div>
                     <div class="uw-rule"><span class="uw-mark uw-ok">✔</span><span><b>운영보고서</b>에 적은 글과 전교생 수, <b>출석부</b> 담당자·강사 이름·도장·과목 순서</span></div>
-                    <div class="uw-rule"><span class="uw-mark uw-ok">✔</span><span><b>지원금 종류와 설정</b>, <b>전교학생명단(학부모 연락처)</b>, 업무 흐름 체크</span></div>
+                    <div class="uw-rule"><span class="uw-mark uw-ok">✔</span><span><b>지원금 종류와 설정</b>, <b>전교학생명단(학부모 연락처, 맞춤형/돌봄, 귀가방법)</b>, 업무 흐름 체크</span></div>
                     <div class="uw-rule uw-warnrule"><span class="uw-mark uw-no">!</span><span>지금 명단에 같은 학생이 있으면 <b>백업 파일 내용으로 바뀌어요.</b> 백업에 없는 학생은 그대로 남아요.</span></div>
                 </div></div>` : `<div class="uw-card uw-form">
                     <div class="uw-ic">📄</div>
@@ -19704,6 +19718,14 @@ async function buildSmartAttendanceWorkbook(ExcelJS, tplBuffer, job) {
         function saYear() { return String(getCurrentAcademicYear()); }
         function saMem() { let all = saLoadAll(SA_STORE_KEY); return all[saYear()] || { teachers: {} }; }
         function saContacts() { let all = saLoadAll(SA_CONTACT_KEY); return all[saYear()] || {}; }
+        // ✨ [V27.1] 전교학생명단의 맞춤형/돌봄·귀가방법 (선택). 연락처와 같은 열쇠를 쓰고 따로 저장 → 연락처 자료 모양은 그대로
+        const WS_CARE_KEY = 'edusync_ws_care_v1'; // { [학년도]: { '학년-반-번호-이름': { c: '맞춤형'|'돌봄'|'맞춤형+돌봄', h: 귀가방법 } } }
+        const WS_CARE = ['맞춤형', '돌봄', '맞춤형+돌봄'];
+        function wsCareAll() { return saLoadAll(WS_CARE_KEY)[saYear()] || {}; }
+        function wsCareNorm(v) { let t = String(v == null ? '' : v).replace(/\s/g, ''), m = /맞춤|늘봄/.test(t), d = /돌봄/.test(t); return m && d ? WS_CARE[2] : m ? WS_CARE[0] : d ? WS_CARE[1] : ''; }
+        function wsHomeNorm(v) { return String(v == null ? '' : v).replace(/\s+/g, ' ').trim().slice(0, 40); }
+        function wsCareSave(fn) { let all = saLoadAll(WS_CARE_KEY), cur = all[saYear()] || {}, was = JSON.stringify(cur); fn(cur); Object.keys(cur).forEach(k => { let x = cur[k]; if (!x || (!x.c && !x.h)) delete cur[k]; }); if (JSON.stringify(cur) === was) return true; all[saYear()] = cur; return saSaveAll(WS_CARE_KEY, all); }
+        function wsCareMove(from, to) { if (from && from !== to) wsCareSave(cur => { if (cur[from]) { cur[to] = Object.assign({}, cur[from], cur[to]); delete cur[from]; } }); } // 학번·이름을 고쳤을 때 같이 옮김
         function saNum(v) { return parseInt(String(v == null ? '' : v).replace(/[^0-9]/g, ''), 10) || 0; } // '3학년', '2반' 같은 글자도 숫자만 읽음
         function saStudentKey(g, c, n, name) { return `${saNum(g)}-${saNum(c)}-${saNum(n)}-${String(name || '').replace(/\s/g, '')}`; }
         // 연락처 찾기: ① 학년·반·번호·이름이 모두 같은 학생 → ② 없으면 이름이 같은 학생이 연락처 명단에 딱 1명일 때만 사용
@@ -21202,15 +21224,20 @@ async function buildSmartAttendanceWorkbook(ExcelJS, tplBuffer, job) {
         async function saDownloadContactSample() {
             let contacts = saContacts();
             let wb = new ExcelJS.Workbook(), ws = wb.addWorksheet('연락처');
-            ws.columns = [{ header: '학년', key: 'g', width: 7 }, { header: '반', key: 'c', width: 7 }, { header: '번호', key: 'n', width: 7 }, { header: '이름', key: 'name', width: 12 }, { header: '연락처', key: 'p', width: 18 }];
-            ws.getRow(1).eachCell(c => { c.font = { bold: true }; c.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFFDE68A' } }; c.alignment = { horizontal: 'center' }; c.border = { top: { style: 'thin' }, bottom: { style: 'thin' }, left: { style: 'thin' }, right: { style: 'thin' } }; });
+            ws.columns = [{ header: '학년', key: 'g', width: 7 }, { header: '반', key: 'c', width: 7 }, { header: '번호', key: 'n', width: 7 }, { header: '이름', key: 'name', width: 12 }, { header: '연락처', key: 'p', width: 18 }, { header: '맞춤형/돌봄', key: 'care', width: 16 }, { header: '귀가방법', key: 'home', width: 26 }];
+            ws.spliceRows(1, 0, []); // ✨ [V27.1] 맨 위 안내 줄 (올릴 때는 제목 줄을 찾아서 읽으므로 상관없음)
+            ws.mergeCells('A1:G1'); ws.getCell('A1').value = "맞춤형/돌봄과 귀가방법은 선택이에요. 안 적어도 돼요.\n맞춤형/돌봄은 칸의 ▼ 에서 고르고(1·2학년), 귀가방법은 자유롭게 적으세요. 예: 자율 귀가, 학원 차";
+            ws.getCell('A1').alignment = { wrapText: true, vertical: 'middle', horizontal: 'left' }; ws.getCell('A1').font = { bold: true, color: { argb: 'FF1E3A5F' } }; ws.getRow(1).height = 40;
+            let care = wsCareAll();
+            ws.getRow(2).eachCell(c => { c.font = { bold: true }; c.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFFDE68A' } }; c.alignment = { horizontal: 'center' }; c.border = { top: { style: 'thin' }, bottom: { style: 'thin' }, left: { style: 'thin' }, right: { style: 'thin' } }; });
             let list = [...db].sort((a, b) => (toNum(a.grade) - toNum(b.grade)) || (toNum(a.classNum) - toNum(b.classNum)) || (toNum(a.studentNum) - toNum(b.studentNum)));
             list.forEach(r => {
-                let row = ws.addRow({ g: toNum(r.grade) || '', c: toNum(r.classNum) || '', n: toNum(r.studentNum) || '', name: r.name || '', p: saFindPhone(contacts, r) || '' });
-                row.getCell(5).numFmt = '@';
+                let row = ws.addRow({ g: toNum(r.grade) || '', c: toNum(r.classNum) || '', n: toNum(r.studentNum) || '', name: r.name || '', p: saFindPhone(contacts, r) || '', care: (care[wsKeyOf(r)] || {}).c || '', home: (care[wsKeyOf(r)] || {}).h || '' });
+                row.getCell(5).numFmt = '@'; row.getCell(7).numFmt = '@';
+                row.getCell(6).dataValidation = { type: 'list', allowBlank: true, formulae: ['"' + WS_CARE.join(',') + '"'], showErrorMessage: true, errorTitle: '맞춤형/돌봄', error: '목록에서 골라 주세요. 없으면 비워 두세요.' };
                 row.eachCell({ includeEmpty: true }, c => { c.alignment = { horizontal: 'center' }; c.border = { top: { style: 'thin' }, bottom: { style: 'thin' }, left: { style: 'thin' }, right: { style: 'thin' } }; });
             });
-            ws.views = [{ state: 'frozen', ySplit: 1 }];
+            ws.views = [{ state: 'frozen', ySplit: 2 }];
             let buffer = await wb.xlsx.writeBuffer();
             let link = document.createElement('a');
             link.href = URL.createObjectURL(new Blob([buffer], { type: 'application/octet-stream' }));
@@ -21228,33 +21255,39 @@ async function buildSmartAttendanceWorkbook(ExcelJS, tplBuffer, job) {
                 let head = null, cols = {};
                 ws.eachRow((row, rn) => {
                     if (head) return;
-                    let found = {};
-                    row.eachCell((c, cn) => { let t = txt(c.value).replace(/\s/g, ''); if (/^학년$/.test(t)) found.g = cn; else if (/^반$/.test(t)) found.c = cn; else if (/^번호$/.test(t)) found.n = cn; else if (/^(이름|성명)$/.test(t)) found.name = cn; else if (/연락처|전화|휴대폰|핸드폰/.test(t) && !found.p) found.p = cn; });
-                    if (found.name && found.p) { head = rn; cols = found; }
+                    let found = { care: [] };
+                    row.eachCell((c, cn) => { let t = txt(c.value).replace(/\s/g, ''); if (/^학년$/.test(t)) found.g = cn; else if (/^반$/.test(t)) found.c = cn; else if (/^번호$/.test(t)) found.n = cn; else if (/^(이름|성명)$/.test(t)) found.name = cn; else if (/연락처|전화|휴대폰|핸드폰/.test(t) && !found.p) found.p = cn; else if (/연락처|전화|휴대폰|핸드폰/.test(t)) return; else if (/귀가|하교/.test(t)) found.home = found.home || cn; else if (/맞춤|늘봄|돌봄/.test(t)) found.care.push({ cn, only: wsCareNorm(t) }); });
+                    if (found.name && (found.p || found.care.length || found.home)) { head = rn; cols = found; }
                 });
                 if (!head) { alert("연락처 엑셀에서 '이름'과 '연락처' 제목 칸을 찾지 못했어요. 샘플 양식을 받아서 사용해 주세요."); return; }
-                let all = saLoadAll(SA_CONTACT_KEY), cur = all[saYear()] || {}, n = 0;
+                let all = saLoadAll(SA_CONTACT_KEY), cur = all[saYear()] || {}, n = 0, extra = {}, nc = 0, nh = 0, odd = [];
                 ws.eachRow((row, rn) => {
                     if (rn <= head) return;
-                    let name = txt(row.getCell(cols.name).value), phone = txt(row.getCell(cols.p).value);
-                    if (!name || !phone) return;
+                    let name = txt(row.getCell(cols.name).value), phone = cols.p ? txt(row.getCell(cols.p).value) : '';
+                    // ✨ [V27.1] 맞춤형/돌봄: 한 칸에 적거나, '맞춤형'·'돌봄' 칸이 따로 있고 O 표시만 한 것도 읽음
+                    let kinds = cols.care.map(x => { let v = txt(row.getCell(x.cn).value).trim(); if (!v || /^([xX×\-]|아니오|아니요|미참여|없음|해당없음|0|false)$/.test(v)) return ''; let k = wsCareNorm(v); if (!k && x.only !== WS_CARE[2] && /^([oOvV○◯●✓✔]|1|예|네|참여|true)$/.test(v)) k = x.only; if (!k && odd.length < 200) odd.push(`${name}: ${v}`); return k; });
+                    let care = wsCareNorm(kinds.join('')), home = cols.home ? wsHomeNorm(txt(row.getCell(cols.home).value)) : '';
+                    if (!name || (!phone && !care && !home)) return;
                     let g = cols.g ? txt(row.getCell(cols.g).value) : '', c = cols.c ? txt(row.getCell(cols.c).value) : '', num = cols.n ? txt(row.getCell(cols.n).value) : '';
                     if (/^1\d{9}$/.test(phone)) phone = '0' + phone; // 엑셀이 숫자로 바꾸며 앞의 0이 빠진 경우 (010… → 10…)
                     if (/^01\d{9}$/.test(phone)) phone = phone.replace(/(\d{3})(\d{4})(\d{4})/, '$1-$2-$3');
                     else if (/^01\d{8}$/.test(phone)) phone = phone.replace(/(\d{3})(\d{3})(\d{4})/, '$1-$2-$3');
-                    cur[saStudentKey(g, c, num, name)] = phone; n++;
+                    let key = saStudentKey(g, c, num, name);
+                    if (phone) { cur[key] = phone; n++; } else if (!(key in cur)) cur[key] = '';
+                    if (care || home) { extra[key] = { c: care, h: home }; if (care) nc++; if (home) nh++; }
                 });
                 all[saYear()] = cur;
-                if (saSaveAll(SA_CONTACT_KEY, all)) alert(`연락처 ${n}명을 등록했어요.`);
+                if (saSaveAll(SA_CONTACT_KEY, all) && wsCareSave(C => Object.keys(extra).forEach(k => { let x = C[k] || (C[k] = {}); if (extra[k].c) x.c = extra[k].c; if (extra[k].h) x.h = extra[k].h; })))
+                    alert(`연락처 ${n}명을 등록했어요.` + (nc || nh ? `\n맞춤형/돌봄 ${nc}명, 귀가방법 ${nh}명도 넣었어요.` : '') + (odd.length ? `\n\n맞춤형/돌봄 칸을 읽지 못한 학생 ${odd.length}명 (맞춤형, 돌봄, 맞춤형+돌봄 중에서 적어 주세요)\n${odd.slice(0, 5).join('\n')}${odd.length > 5 ? '\n…' : ''}` : ''));
                 saRender();
             } catch (e) {
                 console.error(e); alert('연락처 엑셀을 읽는 중 오류가 발생했어요: ' + e.message);
             } finally { input.value = ''; }
         }
         function saClearContacts() {
-            if (!confirm('등록된 연락처를 모두 지울까요?')) return;
+            if (!confirm('등록된 연락처를 모두 지울까요?\n맞춤형/돌봄과 귀가방법도 함께 지워져요.')) return;
             saCaptureInputs();
-            let all = saLoadAll(SA_CONTACT_KEY); delete all[saYear()]; saSaveAll(SA_CONTACT_KEY, all); saRender();
+            let all = saLoadAll(SA_CONTACT_KEY); delete all[saYear()]; saSaveAll(SA_CONTACT_KEY, all); wsCareSave(C => Object.keys(C).forEach(k => delete C[k])); saRender();
         }
 
 </script>
@@ -23933,18 +23966,40 @@ function fpStatusRows(X) {
     });
     [['s_g3Count', 'g3'], ['s_g3Used', 'g3'], ['s_freeCount', 'fr'], ['s_freeUsed', 'fr']].forEach(function (d) { var e = document.getElementById(d[0]); e = e && e.closest('.stl-ln'); if (e) e.style.display = fpHas(d[1]) ? '' : 'none'; });
 }
+// ✨ [V27.0] 수강료 / 교재비+재료비 나눠 보기: 교재비+재료비만 세고, 수강료는 '금액 - 교재비+재료비'라서 두 금액의 합은 늘 원래 금액과 같음 (환불을 뺀 금액)
+function stlMatAdd(M, r, c) {
+    var add = function (k, v) { M[k] = (M[k] || 0) + v; };
+    for (var i = 1; i <= maxQuarter; i++) {
+        var q = 'q' + i, R = c[q], d = r[q]; if (!R || !d) continue;
+        var m = Array.isArray(d.subs) ? d.subs.reduce(function (t, s) { return t + Math.max(0, toNum(s.gy) - toNum(s.rGy)) + Math.max(0, toNum(s.j) - toNum(s.rJ)); }, 0) : toNum(d.gy) + toNum(d.j);
+        m = Math.min(m, toNum(R.exp)); add('all', m); if (fpNone(r)) add('sk', m);
+        ['g3', 'fr'].concat(FXK().filter(function (k) { return k !== 'g3' && k !== 'fr' && k !== 'sk'; })).forEach(function (k) {
+            var u = ((c.allocs || {})[q] || []).reduce(function (t, a) { var v = fpAl(a, k); return t + v.Gy + v.J; }, 0); u = Math.min(u, fpUsed(R, k)); add(k, u); add('sup', u);
+        });
+    }
+}
+function stlSplit(st) {
+    var M = st.mat || {}, set = function (id, v) { document.getElementById(id).innerText = formatMoney(v); };
+    set('s_feeSpent', st.spent - (M.all || 0)); set('s_matSpent', M.all || 0);
+    [['s_totalSubsidy', 'sup', st.subsidy], ['s_g3Used', 'g3', st.g3Used], ['s_freeUsed', 'fr', st.freeUsed], ['s_beneficiaryTotal', 'sk', st.beneficiaryTotal]].concat(FX().map(function (f) { return ['s_u_' + f.k, f.k, ((st.x || {})[f.k] || {}).used || 0]; })).forEach(function (d) {
+        var e = document.getElementById(d[0]); e = e && e.closest('.stl-ln'); if (!e) return;
+        var s = e.querySelector('.sp'); if (!s) { s = document.createElement('div'); s.className = 'sp'; e.appendChild(s); }
+        s.style.display = d[2] > 0 ? '' : 'none';
+        s.innerHTML = '<span>수강료 <b>' + formatMoney(d[2] - (M[d[1]] || 0)) + '</b></span><span>교재비+재료비 <b>' + formatMoney(M[d[1]] || 0) + '</b></span>';
+    });
+}
 function stlBars() {
     var tot = stlNum('s_totalStudents'), sp = stlNum('s_totalSpent'), sup = Math.max(0, tot - stlNum('s_beneficiaryCount'));
-    var base = { s_g3Count: tot, s_freeCount: tot, s_beneficiaryCount: tot, s_totalSubsidy: sp, s_g3Used: sp, s_freeUsed: sp, s_beneficiaryTotal: sp, s_stNone: sup, s_stDone: sup, s_stOver: sup };
+    var base = { s_g3Count: tot, s_freeCount: tot, s_beneficiaryCount: tot, s_totalSubsidy: sp, s_g3Used: sp, s_freeUsed: sp, s_beneficiaryTotal: sp, s_feeSpent: sp, s_matSpent: sp, s_stNone: sup, s_stDone: sup, s_stOver: sup };
     FX().forEach(function (f) { base['s_n_' + f.k] = tot; base['s_u_' + f.k] = sp; }); // ✨ [V25.7]
     document.querySelectorAll('#statusPanelWrap [data-bar]').forEach(function (b) {
         var id = b.getAttribute('data-bar'), d = base[id], v = stlNum(id);
         var w = d === undefined ? (v > 0 ? 100 : 0) : (d > 0 ? Math.min(100, v / d * 100) : 0);
         b.style.width = w.toFixed(1) + '%';
         var pc = document.querySelector('#statusPanelWrap [data-pct="' + id + '"]');
-        if (pc) pc.textContent = d > 0 ? Math.round(v / d * 100) + '%' : '';
+        var pt = d > 0 ? Math.round(v / d * 100) + '%' : ''; if (pc && pc.textContent !== pt) pc.textContent = pt; // 바뀐 때만 씀 (같은 글자를 다시 쓰면 끝없이 다시 그림)
     });
-    var sn = document.getElementById('stlSupN'); if (sn) sn.textContent = '지원 학생 ' + sup + '명 대비';
+    var sn = document.getElementById('stlSupN'); sup = '지원 학생 ' + sup + '명 대비'; if (sn && sn.textContent !== sup) sn.textContent = sup;
 }
 (function () {
     var go = function () {
@@ -24892,10 +24947,10 @@ function wsToast(msg) { appToast(msg, { ms: 1800 }); }
         + '<span class="tm-copy">ⓒ인천갈월초 늘봄행정실무사 · <span class="ws-cpy2">&lt;무단 복제·재배포 및 상업적 이용 금지&gt;</span></span></div>');
 })();
 function wsList() {
-    var c = saContacts(), out = [];
+    var c = saContacts(), out = [], E = wsCareAll();
     Object.keys(c).forEach(function (k) {
         var a = k.split('-'), g = Number(a[0]) || 0, cl = Number(a[1]) || 0, n = Number(a[2]) || 0, nm = a.slice(3).join('-');
-        out.push({ k: k, g: g, c: cl, n: n, name: nm, p: c[k] });
+        out.push({ k: k, g: g, c: cl, n: n, name: nm, p: c[k], care: (E[k] || {}).c || '', home: (E[k] || {}).h || '' });
     });
     var bh = {};
     db.forEach(function (r) { bh[saStudentKey(r.grade, r.classNum, r.studentNum, r.name)] = r; });
@@ -24923,18 +24978,20 @@ function wsRender() {
     var b = document.getElementById('wsBody'); if (!b) return;
     var d = wsList(), all = d.list, bhKeys = Object.keys(d.byKey);
     var withPhone = bhKeys.filter(function (k) { return saContacts()[k]; }).length;
-    var html = '<div class="ws-info"><b>📋 넣는 방법</b> · 학교에 있는 <b>전교생 명단 엑셀</b>을 그대로 올리면 돼요. 제목 칸에 <b>학년·반·번호·이름</b>과 <b>연락처</b>(전화·휴대폰도 가능)가 있으면 돼요. 칸 순서나 다른 칸은 상관없어요.'
+    var careBox = function (re, nm) { var L = all.filter(function (x) { return re.test(x.care); }); return '<div><b>' + L.length + '</b>명<span>' + nm + ' 등록 인원</span><span>그중 방과후 수강 ' + L.filter(function (x) { return x.r; }).length + '명</span></div>'; }; // 맞춤형+돌봄 학생은 양쪽에 다 셈
+    var html = '<div class="ws-opt"><b>맞춤형/돌봄</b>과 <b>귀가방법</b>은 <b>선택</b>이에요. 안 적어도 돼요.<br>표에서 칸을 눌러 바로 적거나, <b>방과후 아동 양식 받기</b> 엑셀에 적어서 올리세요. 엑셀에서 비워 둔 칸은 지금 내용을 그대로 둬요.</div>'
+        + '<div class="ws-info"><b>📋 넣는 방법</b> · 학교에 있는 <b>전교생 명단 엑셀</b>을 그대로 올리면 돼요. 제목 칸에 <b>학년·반·번호·이름</b>과 <b>연락처</b>(전화·휴대폰도 가능)가 있으면 돼요. 칸 순서나 다른 칸은 상관없어요.'
         + '<br><span class="muted">※ 연락처가 두 칸(부/모)이면 왼쪽 칸을 써요 · 엑셀이 지운 앞자리 0은 자동으로 붙여요 · 다시 올리면 같은 학생 번호는 새 번호로 바뀌어요 · 이 컴퓨터에만 ' + saYear() + '학년도 동안 저장돼요</span></div>'
         + '<div class="ws-act"><label class="ws-b pri">📤 명단 엑셀 올리기<input type="file" accept=".xlsx" style="display:none;" onchange="wsUpload(this)"></label>'
         + '<button type="button" class="ws-b" onclick="saDownloadContactSample()">📥 방과후 아동 양식 받기</button>'
         + (all.length ? '<button type="button" class="ws-lnk" onclick="wsClear()">명단 지우기</button>' : '')
         + '</div>'
-        + '<div class="ws-stat"><div><b>' + all.length.toLocaleString() + '</b>명<span>전교학생명단</span></div><div><b>' + withPhone + '</b> / ' + db.length + '명<span>방과후 아동 중 전화번호 연결</span></div>'
+        + '<div class="ws-stat"><div><b>' + all.length.toLocaleString() + '</b>명<span>전교학생명단</span></div><div><b>' + withPhone + '</b> / ' + db.length + '명<span>방과후 아동 중 전화번호 연결</span></div>' + careBox(/맞춤/, '맞춤형') + careBox(/돌봄/, '돌봄')
         + '<div class="tip">💡 학생 이름을 누르면 나오는 창 맨 위에 📞 전화번호가 보여요 (학년·반·번호·이름이 모두 같은 학생만)</div></div>'
         + '<div class="ws-flt"><button type="button" class="' + (WS.f === 'all' ? 'on' : '') + '" onclick="wsSetF(\'all\')">전교생 전체</button>'
         + '<button type="button" class="' + (WS.f === 'as' ? 'on' : '') + '" onclick="wsSetF(\'as\')">방과후 수강 아동</button>'
         + '<button type="button" class="' + (WS.f === 'miss' ? 'on' : '') + '" onclick="wsSetF(\'miss\')">방과후 아동 중 번호 없음 <b>' + (db.length - withPhone) + '</b></button>'
-        + '<input type="search" placeholder="🔍 이름 검색" value="' + saEsc(WS.q) + '" oninput="wsSearch(this.value)"></div>'
+        + '<span id="wsCnt"></span><input type="search" placeholder="🔍 이름, 1학년, 맞춤형, 돌봄" title="여러 개를 함께 적을 수 있어요. 예: 1학년 돌봄" value="' + saEsc(WS.q) + '" oninput="wsSearch(this.value)"></div>'
         + '<div class="ws-tbl-wrap" id="wsList"></div>';
     b.innerHTML = html; wsRenderList();
 }
@@ -25282,6 +25339,7 @@ function wsLinkCand(i, j) {
     if (!confirm('전교생 명단의 「' + wsWho(cd.g, cd.c, cd.n, cd.name) + '」을(를)\n방과후 명단과 같게 「' + wsWho(saNum(r.grade), saNum(r.classNum), saNum(r.studentNum), String(r.name || '').replace(/\s/g, '')) + '」(으)로 고쳐서 연결할까요?\n\n전화번호 ' + cd.p + ' 를 그대로 써요.\n(방과후 명단 쪽 학년·반·번호가 틀렸다면, 연결하지 말고 학생 정보 수정에서 고쳐 주세요)')) return;
     var ok = wsSaveContacts(function (cur) { if (!(cd.k in cur)) return false; cur[me] = cur[cd.k]; delete cur[cd.k]; });
     if (!ok) return;
+    wsCareMove(cd.k, me);
     WS.msg = { t: 'ok', h: '✅ <b>' + saEsc(r.name) + '</b> 학생을 전교생 명단과 연결했어요 · 📞 ' + saEsc(cd.p) };
     wsToast('✅ ' + r.name + ' 학생 연결했어요');
     wsRefresh(i);
@@ -25300,7 +25358,7 @@ function wsPinSave(i) {
 }
 
 // ----- 전교생 줄 고치기 · 지우기 · 새 학생 추가 -----
-function wsEditStart(i) { if (wsRO()) return; var x = WS.rows[i]; if (!x) return; WS.edit = x.k; WS.msg = null; wsRefresh(); wsFocusEdit(); }
+function wsEditStart(i, id) { if (wsRO()) return; var x = WS.rows[i]; if (!x) return; WS.edit = x.k; WS.msg = null; wsRefresh(); wsFocusEdit(); var el = id && document.getElementById(id); if (el) el.focus(); }
 function wsAddStart() {
     if (wsRO()) { alert('지금은 과거 기록을 보는 중(보기 전용)이라 고칠 수 없어요.'); return; }
     WS.edit = '__new__'; WS.f = 'all'; WS.q = ''; WS.msg = null; wsRender(); wsFocusEdit();
@@ -25319,6 +25377,8 @@ function wsEditSave() {
     if (newK !== oldK && (newK in cur0) && !confirm('「' + wsWho(g, c, n, name) + '」 학생이 이미 명단에 있어요 (' + (cur0[newK] || '번호 없음') + ').\n지금 적은 내용으로 바꿀까요?')) return;
     var linked = wsLinkedMap(), wasR = oldK ? linked[oldK] : null, nowR = linked[newK];
     if (!wsSaveContacts(function (cur) { if (oldK && oldK !== newK) delete cur[oldK]; cur[newK] = p; })) return;
+    var care = v('wsE_care'), home = wsHomeNorm(v('wsE_home'));
+    wsCareSave(function (C) { if (oldK && oldK !== newK) delete C[oldK]; C[newK] = { c: care, h: home }; });
     WS.edit = null;
     if (nowR) WS.msg = { t: 'ok', h: '✅ 저장했어요 · 방과후 <b>' + saEsc(nowR.name) + '</b> 학생과 연결됐어요 (상세창에 📞 번호가 보여요)' };
     else if (wasR) WS.msg = { t: 'warn', h: '⚠️ 저장했어요 · 그런데 방과후 <b>' + saEsc(wasR.name) + '</b> 학생과 <b>연결이 끊겼어요</b>. 학년·반·번호·이름이 방과후 명단(' + saEsc(wsWho(saNum(wasR.grade), saNum(wasR.classNum), saNum(wasR.studentNum), wasR.name)) + ')과 같아야 연결돼요.' };
@@ -25330,6 +25390,7 @@ function wsDel(i) {
     var x = WS.rows[i]; if (!x || !x.k) return;
     if (!confirm('「' + wsWho(x.g, x.c, x.n, x.name) + '」 학생을 전교생 명단에서 지울까요?' + (x.r ? '\n\n방과후 수강 아동이라 상세창의 📞 전화번호도 함께 사라져요.' : ''))) return;
     if (!wsSaveContacts(function (cur) { delete cur[x.k]; })) return;
+    wsCareSave(function (C) { delete C[x.k]; });
     WS.msg = { t: 'ok', h: '🗑 「' + saEsc(wsWho(x.g, x.c, x.n, x.name)) + '」 학생을 명단에서 지웠어요' };
     wsRefresh();
 }
@@ -25364,17 +25425,29 @@ function wsDel(i) {
     window.wsClear = function () { WS.edit = null; WS.msg = null; var o = origClear.apply(this, arguments); wsRefreshDetail(); return o; };
 })();
 
+// ✨ [V27.1] 검색: 이름 · 학년(1학년, 1) · 반(2반) · 학번(1-2-3) · 맞춤형/돌봄 · 귀가방법. 띄어서 여러 개를 적으면 모두 맞는 학생만
+function wsMatch(x, q) {
+    var low = function (s) { return String(s || '').replace(/\s/g, '').toLowerCase(); }, nm = low(x.name), all = low(q); if (!all || nm.indexOf(all) >= 0) return true;
+    return q.toLowerCase().replace(/(\d+)\s*(학년|반|번)/g, ' $1$2 ').trim().split(/\s+/).every(function (t) {
+        var m = t.match(/^(\d+)(학년|반|번)$/); if (m) return Number(m[1]) === (m[2] === '학년' ? x.g : m[2] === '반' ? x.c : x.n);
+        if (/^\d+(-\d+){1,2}$/.test(t)) { var a = t.split('-').map(Number); return a[0] === x.g && a[1] === x.c && (a.length < 3 || a[2] === x.n); }
+        if (/^\d$/.test(t)) return Number(t) === x.g;
+        if (t === '늘봄') t = '맞춤';
+        return nm.indexOf(t) >= 0 || low(x.care).indexOf(t) >= 0 || low(x.home).indexOf(t) >= 0;
+    });
+}
 window.wsRenderList = function () {
     var el = document.getElementById('wsList'); if (!el) return;
-    var ro = wsRO(), d = wsList(), q = String(WS.q || '').replace(/\s/g, ''), rows, c = saContacts();
+    var ro = wsRO(), d = wsList(), q = String(WS.q || '').trim(), rows, c = saContacts(), E = wsCareAll();
     if (WS.f === 'miss') {
         var linked = wsLinkedMap();
         rows = db.filter(function (r) { return !c[wsKeyOf(r)]; })
-            .map(function (r) { return { k: wsKeyOf(r), g: saNum(r.grade), c: saNum(r.classNum), n: saNum(r.studentNum), name: String(r.name || ''), p: '', r: r, miss: true, inList: (wsKeyOf(r) in c) }; })
+            .map(function (r) { return { k: wsKeyOf(r), g: saNum(r.grade), c: saNum(r.classNum), n: saNum(r.studentNum), name: String(r.name || ''), p: '', r: r, miss: true, inList: (wsKeyOf(r) in c), care: (E[wsKeyOf(r)] || {}).c || '', home: (E[wsKeyOf(r)] || {}).h || '' }; })
             .sort(function (a, b) { return (a.g - b.g) || (a.c - b.c) || (a.n - b.n); });
         rows.forEach(function (x) { x.cands = wsCands(x.r, c, linked); });
     } else rows = d.list.filter(function (x) { return WS.f === 'all' || x.r; });
-    if (q) rows = rows.filter(function (x) { return x.name.replace(/\s/g, '').indexOf(q) >= 0; });
+    if (q) rows = rows.filter(function (x) { return wsMatch(x, q); });
+    var cnt = document.getElementById('wsCnt'); if (cnt) cnt.textContent = q ? '찾은 학생 ' + rows.length + '명' : '';
     var lim = 500, more = rows.length > lim;
     rows = rows.slice(0, lim); WS.rows = rows;
     var adding = WS.edit === '__new__' && !ro && WS.f !== 'miss';
@@ -25385,9 +25458,11 @@ window.wsRenderList = function () {
         return '<tr class="ws-erow"><td>' + inp('wsE_g', x ? (x.g || '') : '', 'num', '학년', 'number') + '</td><td>' + inp('wsE_c', x ? (x.c || '') : '', 'num', '반', 'number') + '</td><td>' + inp('wsE_n', x ? (x.n || '') : '', 'num', '번호', 'number') + '</td>'
             + '<td>' + inp('wsE_name', x ? x.name : '', 'nm', '이름') + '</td><td>' + inp('wsE_p', x ? (x.p || '') : '', 'tel', '010-0000-0000', 'tel') + '</td>'
             + '<td>' + (x && x.r ? '<span class="as">수강</span>' : '') + '</td>'
+            + '<td><select id="wsE_care" class="ws-ein" aria-label="맞춤형/돌봄" onkeydown="' + k + '(event)">' + [''].concat(WS_CARE).map(function (o) { return '<option value="' + o + '"' + (o === (x ? x.care : '') ? ' selected' : '') + '>' + (o || '없음') + '</option>'; }).join('') + '</select></td>'
+            + '<td><input id="wsE_home" class="ws-ein" list="wsHomeL" maxlength="40" value="' + saEsc(x ? x.home : '') + '" placeholder="예: 자율 귀가" onkeydown="' + k + '(event)"><datalist id="wsHomeL">' + ['자율 귀가', '보호자 동행', '형제자매와 귀가', '학원 차', '돌봄교실로 이동'].concat(d.list.map(function (z) { return z.home; })).filter(function (z, j, L) { return z && L.indexOf(z) === j; }).slice(0, 30).map(function (z) { return '<option value="' + saEsc(z) + '">'; }).join('') + '</datalist></td>'
             + '<td class="ws-mg"><button type="button" class="ws-mini pri" onclick="wsEditSave()">저장</button><button type="button" class="ws-mini" onclick="wsEditCancel()">취소</button></td></tr>';
     };
-    var html = '<table class="ws-tbl"><thead><tr><th>학년</th><th>반</th><th>번호</th><th>이름</th><th>연락처</th><th>방과후</th>' + (ro ? '' : '<th>' + (WS.f === 'miss' ? '' : '고치기') + '</th>') + '</tr></thead><tbody>';
+    var html = '<table class="ws-tbl"><thead><tr><th>학년</th><th>반</th><th>번호</th><th>이름</th><th>연락처</th><th>방과후</th><th>맞춤형/돌봄</th><th>귀가방법</th>' + (ro ? '' : '<th>' + (WS.f === 'miss' ? '' : '고치기') + '</th>') + '</tr></thead><tbody>';
     if (adding) html += editRow(null);
     rows.forEach(function (x, i) {
         if (!ro && WS.f !== 'miss' && WS.edit === x.k) { html += editRow(x); return; }
@@ -25397,16 +25472,17 @@ window.wsRenderList = function () {
         else tel = x.p ? '<span class="tel" onclick="wsCopy(\'' + saEsc(x.p) + '\')" title="누르면 복사">' + saEsc(x.p) + '</span>' : '<span class="muted">없음</span>';
         html += '<tr' + (x.cands && x.cands.length ? ' class="has-sug"' : '') + '><td>' + (x.g || '-') + '</td><td>' + (x.c || '-') + '</td><td>' + (x.n || '-') + '</td><td class="nm">' + nm + '</td><td>' + tel + '</td>'
             + '<td>' + (x.r ? '<span class="as">수강</span>' : '') + '</td>'
+            + ['care', 'home'].map(function (z) { var ed = !ro && !x.miss, t = x[z]; return '<td' + (ed ? ' class="ws-ed" title="눌러서 적기" onclick="wsEditStart(' + i + ',\'wsE_' + z + '\')"' : '') + '>' + (!t ? '' : z === 'home' ? saEsc(t) : t.split('+').map(function (o) { return '<span class="as ' + (o === '돌봄' ? 'dol' : 'mat') + '">' + saEsc(o) + '</span>'; }).join(' ')) + '</td>'; }).join('')
             + (ro ? '' : '<td class="ws-mg">' + (x.miss ? '' : '<button type="button" class="ws-ico" title="고치기" onclick="wsEditStart(' + i + ')">✏️</button><button type="button" class="ws-ico del" title="명단에서 지우기" onclick="wsDel(' + i + ')">🗑</button>') + '</td>')
             + '</tr>';
         if (x.cands && x.cands.length) {
-            html += '<tr class="ws-sug"><td colspan="' + (ro ? 6 : 7) + '">' + x.cands.map(function (cd, j) {
+            html += '<tr class="ws-sug"><td colspan="' + (ro ? 8 : 9) + '">' + x.cands.map(function (cd, j) {
                 return '<div class="ws-sug-i">🔎 전교생 명단에 비슷한 학생: <b>' + saEsc(wsWho(cd.g, cd.c, cd.n, cd.name)) + '</b> · ' + saEsc(cd.p) + ' <span class="why">' + cd.why + '</span>'
                     + (ro ? '' : ' <button type="button" class="ws-mini gold" onclick="wsLinkCand(' + i + ',' + j + ')" title="전교생 명단의 학년·반·번호·이름을 방과후 명단과 같게 고쳐서 연결해요">이 학생으로 연결</button>') + '</div>';
             }).join('') + '</td></tr>';
         }
     });
-    html += '</tbody></table>' + (more ? '<div class="ws-empty">앞의 ' + lim + '명만 보여요. 이름으로 검색해 주세요.</div>' : '');
+    html += '</tbody></table>' + (more ? '<div class="ws-empty">앞의 ' + lim + '명만 보여요. 이름이나 학년으로 검색해 주세요.</div>' : '');
     el.innerHTML = html;
 };
 
@@ -26180,6 +26256,7 @@ function unRead() {
         let id = t === 's' ? String(x && x.id) : t === 'j' ? String(x && x.name) : [x.grade, x.classNum, x.studentNum, x.name].join('-');
         c[id] = (c[id] || 0) + 1; let k = `${t}:${id}${c[id] > 1 ? '#' + c[id] : ''}`; m.set(k, JSON.stringify(x)); pos.set(k, i); }); });
     let ct = unJ(SA_CONTACT_KEY, {}); Object.keys(ct).forEach(y => Object.keys(ct[y] || {}).forEach(k => m.set(`c:${y}|${k}`, JSON.stringify(ct[y][k]))));
+    let cr = unJ(WS_CARE_KEY, {}); Object.keys(cr).forEach(y => Object.keys(cr[y] || {}).forEach(k => m.set(`h:${y}|${k}`, JSON.stringify(cr[y][k]))));
     Object.keys(UN_RAW).forEach(k => { let v = localStorage.getItem(k); if (v !== null) m.set('k:' + k, v); });
     return { m, pos };
 }
@@ -26190,7 +26267,7 @@ function unStore() { return unDb('readwrite', s => s.put({ v: 1, bar: UN.bar, op
 function unWho(k, v) { let x; try { x = JSON.parse(v); } catch (e) {} return k[0] === 's' && x ? `${x.grade}-${x.classNum}-${x.studentNum} ${x.name}` : k[0] === 'j' && x ? x.name : (k[0] === 'n' || k[0] === 'p') && x ? `${x.grade}-${x.classNum}-${x.studentNum} ${x.name}` : ''; }
 function unLines(ch) {
     let L = [], nm = { s: '학생', j: '과목', n: 'NEIS 명단', p: '특수학급 명단' };
-    Object.keys(ch).forEach(k => { let [a, b] = ch[k], t = k[0]; if (nm[t]) L.push(`${nm[t]} ${b == null ? '삭제' : a == null ? '추가' : '고침'}: ${unWho(k, b == null ? a : b)}`); else if (t === 'c') L.push(`학부모 연락처 ${b == null ? '삭제' : a == null ? '추가' : '고침'}: ${k.split('|').slice(1).join('|')}`); else L.push(UN_RAW[k.slice(2)] + ' 고침'); });
+    Object.keys(ch).forEach(k => { let [a, b] = ch[k], t = k[0]; if (nm[t]) L.push(`${nm[t]} ${b == null ? '삭제' : a == null ? '추가' : '고침'}: ${unWho(k, b == null ? a : b)}`); else if (t === 'c') L.push(`학부모 연락처 ${b == null ? '삭제' : a == null ? '추가' : '고침'}: ${k.split('|').slice(1).join('|')}`); else if (t === 'h') L.push(`맞춤형/돌봄·귀가방법 ${b == null ? '삭제' : a == null ? '추가' : '고침'}: ${k.split('|').slice(1).join('|')}`); else L.push(UN_RAW[k.slice(2)] + ' 고침'); });
     return L;
 }
 function unCapture() {
@@ -26237,7 +26314,7 @@ function unApply() {
         let out = at.map(k => val.get(k));
         W[UN_ARR[t]] = '[' + out.join(',') + ']';
     });
-    let ck = Object.keys(to).filter(k => k.startsWith('c:')); if (ck.length) { let ct = unJ(SA_CONTACT_KEY, {}); ck.forEach(k => { let i = k.indexOf('|'), y = k.slice(2, i), s = k.slice(i + 1); ct[y] = ct[y] || {}; if (to[k].b === null) delete ct[y][s]; else ct[y][s] = JSON.parse(to[k].b); }); W[SA_CONTACT_KEY] = JSON.stringify(ct); }
+    [['c:', SA_CONTACT_KEY], ['h:', WS_CARE_KEY]].forEach(([pre, KEY]) => { let ck = Object.keys(to).filter(k => k.startsWith(pre)); if (!ck.length) return; let ct = unJ(KEY, {}); ck.forEach(k => { let i = k.indexOf('|'), y = k.slice(2, i), s = k.slice(i + 1); ct[y] = ct[y] || {}; if (to[k].b === null) delete ct[y][s]; else ct[y][s] = JSON.parse(to[k].b); }); W[KEY] = JSON.stringify(ct); });
     Object.keys(to).filter(k => k.startsWith('k:')).forEach(k => { W[k.slice(2)] = to[k].b; });
     try { Object.keys(W).forEach(k => { old[k] = localStorage.getItem(k); if (W[k] === null) localStorage.removeItem(k); else localStorage.setItem(k, W[k]); }); }
     catch (e) { Object.keys(old).forEach(k => { try { if (old[k] === null) localStorage.removeItem(k); else localStorage.setItem(k, old[k]); } catch (_) {} }); return appToast('저장 공간이 모자라서 되돌리지 못했어요. 자료는 그대로예요.', { err: true, ms: 5000 }); }
@@ -26273,7 +26350,7 @@ function unDraw() {
 }
 document.addEventListener('keydown', e => { if (e.key === 'Escape') unClose(); });
 (function () {
-    let watch = new Set(Object.values(UN_ARR).concat(Object.keys(UN_RAW), [SA_CONTACT_KEY, QC_KEY, 'edusync_data_year'])), P = Storage.prototype;
+    let watch = new Set(Object.values(UN_ARR).concat(Object.keys(UN_RAW), [SA_CONTACT_KEY, WS_CARE_KEY, QC_KEY, 'edusync_data_year'])), P = Storage.prototype;
     ['setItem', 'removeItem', 'clear'].forEach(f => { let o = P[f]; P[f] = function (k) { let r = o.apply(this, arguments); if (this === window.localStorage && (f === 'clear' || watch.has(String(k)))) unSoon(); return r; }; });
     let a = alAdd; alAdd = function (lines, title) { if (lines && lines.length && !unRO()) { UN.pend.push({ title: title || '', lines: lines.slice(0, 60) }); unSoon(); } return a.apply(this, arguments); };
     let init = () => setTimeout(() => { UN.base = unRead(); UN.bar = unBar(); unDb('readonly', s => s.get('undo')).then(v => { if (v && v.bar === UN.bar && Array.isArray(v.ops)) { UN.ops = UN.ops.concat(v.ops).slice(0, UN_MAX); unDraw(); } }).catch(() => {}); }, 1200);
