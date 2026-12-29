@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>방과후 지원금 돌보미 V27.2</title>
+    <title>방과후 지원금 돌보미 V27.3</title>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap">
    <script>/* 아이콘 도구 lucide 1.67.0 — V23.3: 프로그램이 쓰는 아이콘 6개만 남김 (달력·필터·현황·달·해·안내). 그리는 부분은 원본 그대로.
    새 아이콘(data-lucide="이름")을 쓰려면 lucide 1.67.0에서 그 모양을 아래 I_ 목록과 Tw에 더해야 보임 */
@@ -1532,6 +1532,10 @@ body.dark-mode #fsNeis div:has(>.detail-inner-table){background:var(--card-bg)!i
         .anl .a-nt { padding:10px 14px; border-radius:8px; background:#f5f3ff; border:1px solid #ddd6fe; color:#3b2a6b; margin-bottom:12px; } .anl .a-nt.err { background:#fef2f2; border-color:#fecaca; color:#991b1b; }
         .anl .a-hd { flex-shrink:0; padding:14px 18px 10px; display:flex; flex-wrap:wrap; gap:8px 12px; align-items:center; } .anl .a-hd .sp { flex:1; } .anl .a-hd b.big { font-size:17px; } .anl .a-hd label { display:inline-flex; align-items:center; gap:6px; cursor:pointer; }
         .anl .a-y { background:#fef3c7; color:#78350f; border:1px solid #fcd34d; border-radius:8px; padding:2px 10px; font-weight:800; } .anl .a-ok { background:#dcfce7; color:#166534; border:1px solid #86efac; border-radius:8px; padding:2px 10px; font-weight:800; }
+        .anl button.glow { background:#fff7d6; border-color:#e0a800; color:#5c4300; animation:anlGlow 1.8s ease-in-out infinite; } .anl button.glow:hover { background:#ffedad; } .anl .w button.glow b { color:inherit; }
+        @keyframes anlGlow { 0%,100% { box-shadow:0 0 0 0 rgba(234,179,8,0); } 50% { box-shadow:0 0 0 4px rgba(234,179,8,.38); } }
+        body.dark-mode .anl .w button.glow { background:#5a4312; border-color:#e0a800; color:#fef3c7; }
+        @media (prefers-reduced-motion: reduce) { .anl button.glow { animation:none; box-shadow:0 0 0 3px rgba(234,179,8,.38); } }
         .anl select { border:1px solid #94a3b8; border-radius:8px; padding:6px 8px; background:white; color:inherit; font:inherit; }
         .anl .a-tb { flex:1; overflow:auto; min-height:0; margin:0 18px; background:white; border:1px solid #cbd5e1; border-radius:10px; }
         .anl .a-in { flex-shrink:0; padding:10px 18px; color:#475569; }
@@ -3369,7 +3373,7 @@ body.dark-mode .sa-ct-cnt.on { color: #86efac; }
     <!-- ✨ [v21.3] 위쪽 남색 메뉴 : 예전 왼쪽 메뉴의 버튼을 모두 여기로 옮김 (버튼 이름·기능 그대로) -->
     <div class="tm-bar">
         <div class="brand tm-brand">
-            <div class="brand-top"><span class="brand-version">V27.2</span><span id="dataYearBadge" title="지금 명단이 몇 학년도 자료인지 표시합니다. 금액은 이 학년도 설정으로 계산돼요."></span></div>
+            <div class="brand-top"><span class="brand-version">V27.3</span><span id="dataYearBadge" title="지금 명단이 몇 학년도 자료인지 표시합니다. 금액은 이 학년도 설정으로 계산돼요."></span></div>
             <div class="brand-title">방과후 지원금 돌보미</div>
         </div>
         <nav class="tm-menu tabs">
@@ -8066,7 +8070,7 @@ function toggleStatusPanel() {
         //  · 이미 적어 둔 금액은 그대로 두고 빈칸만 채움. [안내장 금액으로]를 누른 줄만 바꿈. 학생 기록의 수강료는 바꾸지 않음
         //  · 요일·시간·강사명·안내장 총 차시는 과목의 info = { 분기: { t: 강사명, d: { 요일(0=월): 시간 }, n: 총 차시 } } 에 저장
         const SUB_DAYS = '월화수목금토';
-        function subInfoOf(sub, q) { let i = (sub && sub.info && sub.info[q]) || {}; return { t: i.t || '', d: i.d || {}, n: toNum(i.n) }; }
+        function subInfoOf(sub, q) { let i = (sub && sub.info && sub.info[q]) || {}; return { t: i.t || '', d: i.d || {}, n: toNum(i.n), o: toNum(i.o) }; } // o = 안내장에 나온 순서 (1부터, 0이면 모름)
         function subDayText(sub) { // 왼쪽 목록에 보일 요일·시간 (적혀 있는 가장 뒤 분기)
             for (let q = maxQuarter; q >= 1; q--) { let d = subInfoOf(sub, q).d, g = {}; Object.keys(d).sort().forEach(k => (g[d[k]] = g[d[k]] || []).push(SUB_DAYS[k])); let t = Object.keys(g).map(k => g[k].join('·') + ' ' + k); if (t.length) return t.join(', '); }
             return '';
@@ -8269,7 +8273,7 @@ function toggleStatusPanel() {
             }
             function warn(r, i, e) {
                 const a = [], n = needN(r), b = needB(r);
-                if (n) a.push(`<b>${n}</b>${r.like && !dup(r) ? `<br>${btn('use', i, E(r.like) + '에 넣기')} ${btn('fresh', i, '새 과목으로')}` : ''}`);
+                if (n) a.push(`<b>${n}</b>${r.like && !dup(r) ? `<br><button type="button" class="sm glow" onclick="anl.go('use',${i})">기존과목 <b>${E(r.like)}</b>에 넣기</button> ${btn('fresh', i, '새 과목으로 만들기')}` : ''}`);
                 else a.push(e.old ? '<span class="tag">이미 있는 과목</span>' : '<span class="tag nw">새 과목</span>');
                 if (e.diff.length) a.push(r.over ? `안내장 금액으로 바꿔요 ${btn('over', i, '원래 금액 그대로')}` : `적어 둔 금액 그대로 둬요<br><span class="raw">안내장: ${e.diff.join(', ')}</span> ${btn('over', i, '안내장 금액으로')}`);
                 if (!r.when.length || r.when.some(w => !w[1])) a.push('요일이나 시간을 못 읽었어요. 저장한 뒤 과목명을 눌러 적어 주세요.');
@@ -8293,14 +8297,14 @@ function toggleStatusPanel() {
                 const q = S.q, L = S.rows.filter(r => r.on); if (!L.length || qcIsLocked(q)) return;
                 const bad = L.filter(r => !r.name || dup(r)); if (bad.length) return alert(`과목 이름을 확인해 주세요.\n${bad.map(r => r.name || '(이름 없음)').filter((x, i, a) => a.indexOf(x) === i).join(', ')}\n\n이름이 비어 있거나 같은 이름이 두 번 있어요.`);
                 const n = left(); if (n && !confirm(`확인할 칸이 ${n}개 남아 있어요.\n비어 있는 교재비·재료비는 0원으로 들어가고, 비슷한 과목은 새 과목으로 만들어져요.\n\n이대로 저장할까요?`)) return;
-                const plan = L.map(r => [r, eff(r)]), R = { q, nw: [], fee: [], keep: 0, over: plan.filter(([r, e]) => r.over && e.old).length, names: [] }, log = [];
-                plan.forEach(([r, e]) => {
+                const plan = L.map(r => [r, eff(r)]), R = { q, nw: [], fee: [], keep: 0, over: plan.filter(([r, e]) => r.over && e.old).length, names: [] }, log = [], inUp = new Set(L.map(r => r.name)), o0 = Math.max(0, ...savedSubjects.map(s => inUp.has(s.name) ? 0 : subInfoOf(s, q).o)); // 안내장을 나눠 올리면 앞에 올린 과목 다음 순서
+                plan.forEach(([r, e], at) => {
                     let sub = cur(r); const was = !!sub; if (!sub) { sub = { name: r.name, fees: {}, sessions: {} }; savedSubjects.push(sub); }
                     ensureSubjectFees(sub);
                     const f = sub.fees[q], a = JSON.stringify([f.g, f.s, f.su, f.gy, f.j].map(toNum));
                     if (e.g || e.s) { f.g = e.g; f.s = e.s; } f.su = e.su; f.gy = e.gy; f.j = e.j;
                     const i = subInfoOf(sub, q), d = {}; r.when.forEach(([k, t]) => { d[k] = d[k] ? d[k] + ', ' + t : t; });
-                    if (!sub.info) sub.info = {}; sub.info[q] = { t: r.tea || i.t, d: r.when.length ? d : i.d, n: r.ses || i.n };
+                    if (!sub.info) sub.info = {}; sub.info[q] = { t: r.tea || i.t, d: r.when.length ? d : i.d, n: r.ses || i.n, o: o0 + at + 1 };
                     const ch = JSON.stringify([f.g, f.s, f.su, f.gy, f.j].map(toNum)) !== a; R.names.push(r.name);
                     if (!was) R.nw.push(r.name); else if (ch) R.fee.push(r.name); else R.keep++;
                     log.push({ who: '과목 목록', txt: `${r.name} ${q}분기 ${!was ? '새 과목' : ch ? '금액 채움' : '요일·강사명 채움'}` });
@@ -8713,9 +8717,9 @@ function toggleStatusPanel() {
         function esInfoRead(old) {
             let info = JSON.parse(JSON.stringify(old || {}));
             for (let q = 1; q <= maxQuarter; q++) {
-                let d = {}, t = document.getElementById(`es_i${q}_t`).value.trim(), n = info[q] ? toNum(info[q].n) : 0;
+                let d = {}, t = document.getElementById(`es_i${q}_t`).value.trim(), n = info[q] ? toNum(info[q].n) : 0, o = info[q] ? toNum(info[q].o) : 0;
                 [...SUB_DAYS].forEach((x, k) => { let v = document.getElementById(`es_i${q}_d${k}`).value.trim(); if (v) d[k] = v; });
-                if (t || n || Object.keys(d).length) info[q] = { t, d, n }; else delete info[q];
+                if (t || n || o || Object.keys(d).length) info[q] = Object.assign({ t, d, n }, o ? { o } : {}); else delete info[q];
             }
             return info;
         }
@@ -20126,6 +20130,7 @@ async function buildSmartAttendanceWorkbook(ExcelJS, tplBuffer, job) {
                 teachers: Object.assign({}, prev.teachers || {}, saState.teachers),
                 sameTeacher: Object.assign({}, prev.sameTeacher || {}, saState.sameTeacher || {}),
                 groupMap: Object.assign({}, saState.groupMap || {}),
+                teacherFix: saState.teacherFix || {}, // ✨ [V27.3] { 분기: { 강좌명: { g: 안내장 강사명, v: 여기서 고친 이름 } } }
                 sessCount: Object.assign({}, saState.sessCount || {}) // ✨ [v19.4] { '분기-차': { 강좌명: 차시 수 } }
             };
             saSaveAll(SA_STORE_KEY, all);
@@ -20151,7 +20156,10 @@ async function buildSmartAttendanceWorkbook(ExcelJS, tplBuffer, job) {
                 });
             });
             let order = savedSubjects.map(x => x.name);
+            // ✨ [V27.3] 이 분기 안내장에 있는 과목은 안내장 순서대로 앞에, 없는 과목은 그 뒤에 예전 순서대로
+            let rank = {}; Object.keys(map).forEach(n => { let s = saGuideSub(n, q), i = s && subInfoOf(s, q); rank[n] = !i || !(i.o || i.n) ? 1e9 : i.o || 1e6; });
             let names = Object.keys(map).sort((a, b) => {
+                if (rank[a] !== rank[b]) return rank[a] - rank[b];
                 let ia = order.indexOf(a), ib = order.indexOf(b);
                 if (ia === -1 && ib === -1) return a.localeCompare(b);
                 if (ia === -1) return 1; if (ib === -1) return -1; return ia - ib;
@@ -21023,7 +21031,7 @@ async function buildSmartAttendanceWorkbook(ExcelJS, tplBuffer, job) {
                 step: 1, quarter: null, cha: null,
                 title: mem.title || '', period: '', chief: mem.chief || '', staff: mem.staff || '', fontName: mem.fontName || '맑은 고딕', localFonts: null,
                 chiefStamp: mem.chiefStamp || null, staffStamp: mem.staffStamp || null,
-                teachers: Object.assign({}, mem.teachers || {}), sameTeacher: Object.assign({}, mem.sameTeacher || {}), groupMap: Object.assign({}, mem.groupMap || {}), sessCount: JSON.parse(JSON.stringify(mem.sessCount || {})), subjects: [], result: null
+                teachers: Object.assign({}, mem.teachers || {}), sameTeacher: Object.assign({}, mem.sameTeacher || {}), groupMap: Object.assign({}, mem.groupMap || {}), teacherFix: JSON.parse(JSON.stringify(mem.teacherFix || {})), sessCount: JSON.parse(JSON.stringify(mem.sessCount || {})), subjects: [], result: null
             };
             document.getElementById('smartAttModal').style.display = 'flex';
             saRender();
@@ -21039,10 +21047,10 @@ async function buildSmartAttendanceWorkbook(ExcelJS, tplBuffer, job) {
             let v = id => { let el = document.getElementById(id); return el ? el.value.trim() : undefined; };
             ['title', 'period', 'chief', 'staff'].forEach(k => { let x = v('sa_' + k); if (x !== undefined) saState[k] = x; });
             let fsel = document.getElementById('sa_font'); if (fsel && fsel.value) saState.fontName = fsel.value;
-            document.querySelectorAll('[data-sa-teacher]').forEach(el => { saState.teachers[el.getAttribute('data-sa-teacher')] = el.value.trim(); });
+            document.querySelectorAll('[data-sa-teacher]').forEach(el => saPutTeacher(el.getAttribute('data-sa-teacher'), el.value.trim()));
             document.querySelectorAll('[data-sa-group]').forEach(el => {
                 let base = el.getAttribute('data-sa-group'), v = el.value.trim();
-                (saState.subjects || []).forEach(s => { if (saGroupKeyOf(s.name) === base) saState.teachers[s.name] = v; });
+                (saState.subjects || []).forEach(s => { if (saGroupKeyOf(s.name) === base) saPutTeacher(s.name, v); });
             });
         }
 
@@ -21102,10 +21110,33 @@ async function buildSmartAttendanceWorkbook(ExcelJS, tplBuffer, job) {
         }
         function saIsSameTeacher(base) {
             let v = (saState.sameTeacher || {})[base];
+            if (new Set((saState.subjects || []).filter(s => saGroupKeyOf(s.name) === base).map(s => saGuideNow(s.name)).filter(Boolean)).size > 1) return false; // [V27.3] 부마다 강사가 다르면 따로 보여 줌
             return v === undefined ? true : !!v; // 기본: 같음
         }
+        // ✨ [V27.3] '과목 & 수강료 관리'의 이 분기 강사명(안내장에서 읽은 이름)을 먼저 씀. 비어 있으면 예전처럼 직접 적고 기억함
+        function saGuideSub(name, q) {
+            let k = saVariantKey(name), has = s => { let i = subInfoOf(s, q); return !!(i.t || i.o || i.n); };
+            let s = savedSubjects.find(x => x.name === name); if (s && has(s)) return s;
+            let l = savedSubjects.filter(x => x && x.name && saVariantKey(x.name) === k && has(x)); // 요일 괄호만 다른 과목
+            return l.length === 1 ? l[0] : null;
+        }
+        function saGuideTeacher(name) { let s = saState && saState.quarter ? saGuideSub(name, saState.quarter) : null; return s ? subInfoOf(s, saState.quarter).t : ''; }
+        // 출석부 창에서 고친 이름이 있으면 그 이름. 과목 관리의 강사명이 바뀌면 새 이름을 씀
+        function saGuideNow(name) {
+            let g = saGuideTeacher(name); if (!g) return '';
+            let f = ((saState.teacherFix || {})[saState.quarter] || {})[name];
+            return f && f.g === g && f.v ? f.v : g;
+        }
+        function saPutTeacher(name, v) {
+            saState.teachers[name] = v;
+            let g = saGuideTeacher(name); if (!g) return;
+            let all = saState.teacherFix || (saState.teacherFix = {}), m = all[saState.quarter] || (all[saState.quarter] = {});
+            if (v && v !== g) m[name] = { g, v }; else delete m[name]; // 비우면 과목 관리의 강사명으로 돌아감
+        }
+        function saGroupTeacher(items) { return items.map(s => saGuideNow(s.name)).find(v => v) || items.map(s => saTeacherFor(s.name)).find(v => v) || ''; }
         // 강사명: 같은 강좌명이 없으면(요일 등이 바뀐 경우) 같은 과목·같은 부의 이전 강사명을 이어서 사용
         function saTeacherFor(name) {
+            let now = saGuideNow(name); if (now) return now;
             let t = saState.teachers || {};
             if (t[name]) return t[name];
             let base = saGroupKeyOf(name), variant = saVariantKey(name);
@@ -21120,8 +21151,8 @@ async function buildSmartAttendanceWorkbook(ExcelJS, tplBuffer, job) {
             if (!saState.sameTeacher) saState.sameTeacher = {};
             if (on) { // 켜면: 이미 적힌 이름 하나를 모든 부에 맞춤
                 let members = saState.subjects.filter(s => saGroupKeyOf(s.name) === base);
-                let val = members.map(s => saTeacherFor(s.name)).find(v => v) || '';
-                members.forEach(s => saState.teachers[s.name] = val);
+                let val = saGroupTeacher(members);
+                members.forEach(s => saPutTeacher(s.name, val));
             }
             saState.sameTeacher[base] = !!on;
             saPersist(); saRender();
@@ -21360,6 +21391,8 @@ async function buildSmartAttendanceWorkbook(ExcelJS, tplBuffer, job) {
                         💡 한 번 적은 강사명은 <b>학년도가 바뀌기 전까지 기억</b>돼요. 다음 차·다음 분기에도 같은 강좌면 <b>자동으로 채워지니</b> 다시 적지 않아도 돼요. (바뀐 강사만 고치면 돼요)<br>
                         👥 같은 부서로 묶인 강좌(1부·2부, A·B, 컴퓨터(컴기초)·컴퓨터(컴꾸러기) 등)는 <b>'모두 같은 강사'</b>를 켜면 이름 한 번만 적어도 모두 들어가요. 강사가 다르면 끄고 따로 적으세요.<br>
                         🔗 묶음이 잘못되었으면 아래 <b>'같은 부서 묶기 설정'</b>에서 고칠 수 있어요.</div>`;
+                    let gN = saState.subjects.filter(s => saGuideTeacher(s.name)).length, gR = saState.subjects.length - gN;
+                    if (gN) body += `<div style="font-size:14px; color:#1e3a8a; background:#dbeafe; border:1px solid #93c5fd; border-radius:8px; padding:10px 12px; margin-bottom:8px; line-height:1.6;">📄 '과목 &amp; 수강료 관리'에 있는 강사명을 <b>${gN}개 강좌</b>에 넣었어요.${gR ? ` 강사명이 없는 ${gR}개 강좌는 직접 적어 주세요.` : ''}</div>`;
                     let groups = saGroupSubjects(saState.subjects);
                     let rowHtml = (label, sub, badgeHtml, inputAttr, val, extra, zebra) => `<div style="display:flex; align-items:center; gap:8px; padding:8px 10px; ${zebra ? 'background:#f8fafc;' : ''}">
                             <div style="flex:1; min-width:0;"><div style="font-size:13px; font-weight:700; color:#1e293b; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${label}</div>
@@ -21376,7 +21409,7 @@ async function buildSmartAttendanceWorkbook(ExcelJS, tplBuffer, job) {
                         let toggle = `<label style="display:inline-flex; align-items:center; gap:4px; font-size:11px; font-weight:800; color:${same ? '#15803d' : '#64748b'}; background:${same ? '#dcfce7' : '#f1f5f9'}; border:1px solid ${same ? '#86efac' : '#e2e8f0'}; padding:1px 7px; border-radius:10px; cursor:pointer;">
                             <input type="checkbox" ${same ? 'checked' : ''} onchange="saToggleSame('${saEsc(g.base)}', this.checked)" style="margin:0;"> 모두 같은 강사</label>`;
                         if (same) {
-                            let val = g.items.map(s => saTeacherFor(s.name)).find(v => v) || '';
+                            let val = saGroupTeacher(g.items);
                             let tplSet = [...new Set(g.items.map(s => s.tpl))];
                             let badges = tplSet.length === 1 ? saTplBadge(g.items[0]) : g.items.map(saTplBadge).join('');
                             return rowHtml(`${saEsc(g.base)} <span style="font-weight:600; color:#64748b; font-size:12px;">(${g.items.length}개 강좌)</span>`,
