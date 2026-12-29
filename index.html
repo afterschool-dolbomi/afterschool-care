@@ -22181,6 +22181,11 @@ function showBackupNudge() {
         S.open = function () { WS.f = 'all'; WS.help = false; wsOpen(); };
         return S;
     }
+    var wsTourAll = [
+        { sel: '#wsBody .ws-act button[onclick="saDownloadContactSample()"]', pos: ['bottom', 'right'], wait: true, hint: '👇 봤으면 아래 버튼을 눌러 주세요', text: '여기가 <b>전교학생명단</b>이에요.<br>먼저 <b>엑셀 양식 받기</b>로 양식을 받아 <b>학년·반·번호·이름</b>을 적어 주세요. 나머지 칸은 아는 것만 적어도 돼요.' },
+        { sel: '#wsBody .ws-act label', pos: ['bottom', 'right'], wait: true, hint: '👇 봤으면 아래 버튼을 눌러 주세요', text: '다 적은 엑셀은 <b>명단 엑셀 올리기</b>로 올려 주세요. 전교생이 한 번에 들어가요.<br><br>다음에는 <b>⚙ 설정·명단·백업 → 2. 전교학생명단</b>에서 바로 열 수 있어요.' }
+    ];
+    wsTourAll.open = function () { WS.f = 'all'; WS.help = false; wsOpen(); };
     var FUNDPICK = { sel: '#fsTabs', only: '#fsTabs > .fs-tab:not(:last-of-type)', pos: ['right', 'bottom'], text: '왼쪽 목록에서 볼 <b>지원금</b>을 눌러 주세요.' };
     var ORDTAB = { sel: '#fsTabs > .fs-tab:last-of-type', pos: ['right', 'top'], text: '<b>지원금 쓰는 순서</b>를 눌러 주세요.' };
     var NEIS2 = { sel: '#ys_free', pos: ['right', 'bottom'], text: '왼쪽 목록에서 <b>자유수강권</b>을 눌러 주세요.' };
@@ -22253,6 +22258,8 @@ function showBackupNudge() {
         wsTourMat: wsTour('th:nth-child(8)', '학생 줄의 <b>맞춤형/돌봄</b> 칸을 누르면 고르는 칸이 나와요.<br><b>맞춤형</b>을 고르고 줄 끝의 <b>저장</b>을 눌러 주세요. 둘 다 다니면 <b>맞춤형+돌봄</b>을 골라요.', '<b>맞춤형/돌봄</b> 칸에 <b>맞춤형</b>이라고'),
         wsTourDol: wsTour('th:nth-child(8)', '학생 줄의 <b>맞춤형/돌봄</b> 칸을 누르면 고르는 칸이 나와요.<br><b>돌봄</b>을 고르고 줄 끝의 <b>저장</b>을 눌러 주세요. 둘 다 다니면 <b>맞춤형+돌봄</b>을 골라요.', '<b>맞춤형/돌봄</b> 칸에 <b>돌봄</b>이라고'),
         wsTourTel: wsTour('.f-miss', '위쪽 <b>연락처 없는 아동</b>을 누르면 번호를 넣을 학생만 모아서 보여 줘요.<br>연락처 칸에 번호를 적고 <b>Enter</b>를 누르면 저장되고 다음 학생으로 넘어가요.<br>이미 넣은 번호는 줄 끝의 <b>✏️</b>로 고쳐요.', '<b>연락처</b> 칸에 전화번호를'),
+        wsTourAll: wsTourAll,
+        mq6: [YS1, { sel: '#ys_quarterSystem', pos: ['bottom', 'right'], wait: true, hint: '👇 골랐으면 아래 버튼을 눌러 주세요', text: '이 칸에서 <b>6분기제(2개월씩 운영)</b>를 골라 주세요.<br>잠겨 있다고 나오면 <b>잠금 풀기</b>, 이어서 <b>바꾸기</b>를 눌러요.' }, { sel: '#ysSaveBtn', pos: ['bottom', 'left'], text: '마지막으로 <b>💾 저장</b>을 눌러 주세요.' }],
         quarterSys: [YS1, { sel: '#ys_quarterSystem', pos: ['bottom', 'right'], wait: true, hint: '👇 확인했으면 아래 버튼을 눌러 주세요', text: '이 칸에서 <b>4분기제(3개월씩 운영)</b>와 <b>6분기제(2개월씩 운영)</b> 중에서 골라요.<br>2분기나 3분기까지만 운영하면 <b>4분기제</b>로 두면 돼요. 이미 4분기제이면 바꾸지 않아도 돼요.' }],
         subject: [{ sel: '#btn-subject-manage', text: '여기 <b>3. 과목 & 수강료 관리</b>를 눌러 과목 이름과 수강료를 적어 주세요.' }],
         yearSet: [{ sel: '#btnYearSettings', text: '여기 <b>1. 학년도 지원금·분기제 설정</b>을 눌러 주세요.' }],
@@ -22395,6 +22402,16 @@ function showBackupNudge() {
         { id: 'freeLimit', q: '육아기근로시간단축·전입·전출 학생의 자유수강권 지원 총액을 바꾸려면?', kw: ['육아기', '근로시간단축', '근로단축', '육아', '단축', '지원총액', '총액', '총한도', '한도', '한도변경', '한도조정', '한도줄', '금액줄', '줄이', '전출입', '전입출', '전입', '전출', '전학', '다른학교', '마감일', '종료일', '사용한금액', '쓴금액'],
           a: '<b>1. 학년도 지원금·분기제 설정 → 자유수강권 → NEIS 명단</b> 표의 관리 칸에서 <b>🚌전출입/지원총액변경</b>을 누르면 돼요.<br><br>· <b>육아기근로시간단축</b> 학생: <b>💰 자유수강권 지원 총액</b> 칸이 바로 보여요. 지원 마감일까지 쓴 금액만큼으로 줄여서 적어 주세요. 종료 7일 전 알림을 기다리지 않고 <b>언제든</b> 바꿀 수 있어요.<br>· <b>전입·전출</b> 학생: 전입이나 전출을 체크하면 총액 칸이 나와요. 다른 학교에서 이미 쓴 금액이 있으면 남은 금액만큼으로 적어 주세요.<br>· 그 밖의 학생은 기본 금액(예: 600,000원) 그대로예요.<br><br>0원부터 기본 금액 사이로 적을 수 있고, 저장하면 NEIS 명단과 방과후 학생 금액이 <b>함께</b> 바뀌어 전체 계산에 바로 들어가요.<br>바꾼 금액은 명단 표의 <b>지원금 총액</b> 칸에 보라색으로 보여요. (예: 350,000원 · 기본 600,000원 · 육아기)',
           opts: [{ label: '👉 어디서 바꾸는지 알려줘', guide: 'freeLimit' }] },
+        // ✨ [V27.5] 새학기 질문
+        { id: 'newTerm', q: '새학기 설정은 어떻게 해?', kw: ['새학기', '새학기설정', '새학기준비', '신학기', '신학기설정', '학기초설정', '3월설정'],
+          a: '<b>지난 학년도에도 돌보미를 썼다면</b> 먼저 <b>🎓 새 학년도 시작</b>을 해 주세요. 지난 자료를 백업하고 명단을 정리해 줘요. 올해 처음 쓴다면 바로 아래 순서로 하면 돼요.<br><br>모두 <b>⚙ 설정·명단·백업</b>에 있어요.<br>① <b>1. 학년도 지원금·분기제 설정</b>: 지원금 금액과 분기제가 맞는지 확인해요.<br>② <b>2. 전교학생명단</b>: 전교생 명단을 올리고 특수학급 학생을 표시해요.<br>③ <b>1번 → 자유수강권 → NEIS 명단</b>: 자유수강자 명단을 올려요.<br>④ <b>3. 과목 & 수강료 관리</b>: 과목과 수강료를 적어요.<br>⑤ <b>코디마스터 수강료 업로드</b> 또는 <b>4. 단체 명단 엑셀 업로드</b>: 1분기 수강 학생을 올려요.',
+          opts: [{ label: '🎓 새 학년도 시작 (작년에도 썼어요)', faq: 'newYear' }, { label: '① 지원금·분기제 설정', guide: 'yearSet' }, { label: '② 전교학생명단 넣기', faq: 'rosterAll' }, { label: '③ 자유수강자 명단 올리기', faq: 'neis' }, { label: '④ 과목과 수강료 적기', faq: 'subject' }, { label: '⑤ 아동 수강 등록', faq: 'enroll' }] },
+        { id: 'mq6', q: '2개월씩 운영하는 분기제로 바꾸려면 어떻게 해? (6분기제)', kw: ['2개월', '2개월씩', '두달', '두달씩', '6분기제', '6분기', '분기제변경', '분기제바꾸', '분기제바꿔'],
+          a: '<b>6분기제(2개월씩 운영)</b>로 바꾸면 돼요.<br><br>① <b>⚙ 설정·명단·백업 → 1. 학년도 지원금·분기제 설정</b>을 열어요.<br>② <b>분기제</b> 칸에서 <b>6분기제(2개월씩 운영)</b>를 골라요.<br>③ 잠겨 있다고 나오면 <b>잠금 풀기</b>를 누르고, 이어서 <b>바꾸기</b>를 눌러요.<br>④ 위쪽 <b>💾 저장</b>을 눌러요.<br><br>※ <b>학생 명단을 넣기 전에</b> 바꿔 주세요. 명단을 넣은 뒤에 바꾸면 분기별 금액 계산이 달라져요.',
+          opts: [{ label: '👉 분기제 칸 알려줘', guide: 'mq6' }, { label: '📅 2·3분기만 운영하는 학교', faq: 'quarterSys' }] },
+        { id: 'rosterAll', q: '전교학생명단은 어떻게 넣어?', kw: ['전교학생명단', '전교생명단', '전교학생', '전교명단', '전교생올리', '전교생등록', '전교생넣'],
+          a: '<b>⚙ 설정·명단·백업 → 2. 전교학생명단</b>에서 엑셀로 한꺼번에 넣어요.<br><br>① <b>엑셀 양식 받기</b>를 눌러 양식을 받아요.<br>② <b>학년·반·번호·이름</b>을 적어요. 연락처, 특수학급, 맞춤형/돌봄, 귀가방법은 아는 것만 적어도 돼요.<br>③ <b>명단 엑셀 올리기</b>로 올려요.<br><br>한두 명은 <b>학생 한 명 추가</b>로 바로 넣을 수 있어요. 이 명단은 연락처와 특수학급, 돌봄을 관리하는 명단이에요. <b>방과후 수강은 따로 등록</b>해 주세요.',
+          opts: [{ label: '👉 전교학생명단 열어서 보기', guide: 'wsTourAll' }, { label: '🧩 특수학급 명단 관리', faq: 'special' }, { label: '🙋 아동 수강 등록', faq: 'enroll' }] },
         // ✨ [V27.5] 전교학생명단 등록 질문
         { id: 'regSp', q: '특수학급 등록은 어떻게 해?', kw: ['특수학급등록', '특수등록', '특수반등록', '특수학급어떻게', '특수학급추가', '특수학급입력', '특수학급올리', '특수학급엑셀', '도움반등록', '특수아동', '특수학생'],
           a: '<b>전교학생명단</b>의 <b>특수학급</b> 칸에 등록해요.<br><br>· <b>한 명씩:</b> 학생 줄의 <b>특수학급</b> 칸을 누르면 바로 등록돼요.<br>· <b>여러 명:</b> 엑셀 양식의 <b>특수학급</b> 칸에 <b>O</b>를 적어 올려요.<br><br>등록하면 자유수강 지원금을 중복으로 쓰지 않게 자동으로 막아 줘요.',
@@ -22414,7 +22431,7 @@ function showBackupNudge() {
           opts: [{ label: '👉 분기제 칸 알려줘', guide: 'quarterSys' }, { label: '✏️ 지원금 옵션 고치기', faq: 'fundEdit' }] },
         { id: 'special', q: '특수학급 학생은 어디서 관리해? (자유수강 중복 걸러내기)', kw: ['특수', '특수학급', '특수반', '도움반', '중복', '중복수강', '중복불가', '걸러', '특수학급명단', '특수학급표시'],
           a: '위쪽 <b>⚙ 설정·명단·백업</b>의 <b>2. 전교학생명단</b>에서 관리해요. (예전 <b>특수학급 명단 관리</b>가 이 안으로 들어왔어요)<br><br>· <b>한 명씩:</b> 학생 줄의 <b>특수학급</b> 칸을 누르면 표시되고, 한 번 더 누르면 지워져요.<br>· <b>엑셀로 한꺼번에:</b> <b>엑셀 양식 받기</b>로 받은 파일의 <b>특수학급</b> 칸에 <b>O</b>를 적어 <b>명단 엑셀 올리기</b>로 올려요.<br><br>특수학급 아동은 자유수강 지원을 <b>중복으로 받을 수 없어서</b>, 나이스 자유수강자 명단이나 코디마스터를 올릴 때, 자유수강 학생을 추가할 때 <b>학번이 같은 학생을 자동으로 막아 줘요.</b> (자유수강자 명단에는 <b>특수반</b>으로 표시돼요) 그래서 <b>NEIS 명단</b>보다 먼저 표시해 두는 게 좋아요.<br><br>이미 자유수강을 쓰고 있던 학생은 금액이 바뀔 수 있어서 자동으로 끄지 않아요. 명단 위의 주황색 안내에서 학생을 눌러 <b>자유수강권</b> 체크를 빼면 꺼져요.', opts: [{ label: '👉 어디 있는지 알려줘', guide: 'special' }] },
-        { id: 'subject', q: '과목과 수강료는 어디서 등록해?', kw: ['과목', '강좌', '수강료', '강사료', '수용비', '교재비', '재료비', '과목등록', '과목추가', '과목수정', '금액', '단가', '부서'],
+        { id: 'subject', q: '과목과 수강료는 어디서 등록해?', kw: ['수강과목등록', '수강과목추가', '수강과목입력', '과목', '강좌', '수강료', '강사료', '수용비', '교재비', '재료비', '과목등록', '과목추가', '과목수정', '금액', '단가', '부서'],
           a: '위쪽 <b>⚙ 설정·명단·백업</b>의 <b>3. 과목 & 수강료 관리</b>에서 우리 학교 방과후 과목 이름과 수강료(강사료·수용비)를 적어요. 신청 안내장에 나간 과목 이름과 금액 그대로 적어 주세요.<br><br><b>학생 명단보다 먼저</b> 적어야 해요. 입력 양식에는 과목명만 적고, 금액은 여기 적힌 그 분기 금액으로 들어가요.', opts: [{ label: '👉 어디 있는지 알려줘', guide: 'subject' }] },
         { id: 'year', q: '지원금 금액이나 분기 수는 어디서 바꿔?', kw: ['학년도', '분기제', '분기설정', '6분기', '4분기', '지원금금액', '지원금설정', '한도', '설정', '초3'],
           a: '위쪽 <b>⚙ 설정·명단·백업</b>의 <b>1. 학년도 지원금·분기제 설정</b>에서 학년도마다 지원금과 분기제를 정해요. 처음 쓸 때 가장 먼저 확인해 주세요.<br>같은 화면에서 새 지원금을 만들고, 학년별 인원을 적고, 지원받는 학생 명단도 볼 수 있어요.', opts: [{ label: '👉 어디 있는지 알려줘', guide: 'yearSet' }, { label: '📅 2·3분기만 운영하는 학교', faq: 'quarterSys' }, { label: '✏️ 지원금 금액·학년 고치기', faq: 'fundEdit' }, { label: '➕ 새 지원금 만들기', faq: 'fundNew' }, { label: '📅 학년도 목록에서 넣기·지우기', faq: 'yearList' }] },
@@ -22514,7 +22531,7 @@ function showBackupNudge() {
           opts: [{ label: '💾 백업하는 방법', faq: 'backup' }, { label: '♻️ 복원하는 방법', faq: 'restore' }] },
         { id: 'reset', q: '예제 학생을 지우고 싶어 (데이터 초기화)', kw: ['초기화', '예제', '샘플학생', '연습', '지우', '삭제', '전체삭제', '비우', '처음부터'],
           a: '위쪽 <b>⚙ 설정·명단·백업</b>의 <b>데이터 초기화</b>에서 전체 또는 분기별로 지울 수 있어요. 지운 내용은 되살릴 수 없으니 먼저 <b>5번</b>으로 백업해 주세요. 백업 엑셀이 있으면 나중에 복원할 수 있어요.', opts: [{ label: '👉 어디 있는지 알려줘', guide: 'reset' }] },
-        { id: 'detail', q: '학생의 수강 과목과 금액을 보거나 고치려면?', kw: ['상세', '수강내역', '수강과목', '내역', '고치', '수정', '변경', '금액수정', '이름', '과목변경', '바꾸'],
+        { id: 'detail', q: '학생의 수강 과목과 금액을 보거나 고치려면?', kw: ['개별학생', '학생금액', '금액관리', '학생한명씩', '상세', '수강내역', '수강과목', '내역', '고치', '수정', '변경', '금액수정', '이름', '과목변경', '바꾸'],
           a: '표에서 <b>학생 이름</b>을 누르면 분기별 수강 과목·환불을 보는 상세창이 열려요.<br>학생 정보나 지원금, 과목을 고치려면 그 줄의 <b>수정</b> 버튼을 누르거나, 상세창의 <b>학생 정보 및 수강 변경</b>을 누르세요.<br><br>수정 창에서 과목 칸을 누르고 목록에서 고르면 그 과목 금액이 들어가요. 따로 적어 둔 금액이 있으면 바꿀지 먼저 물어봐요.<br>직접 고친 금액은 코디마스터나 명단을 다시 올려도 그대로예요.',
           opts: [{ label: '👉 이름 누르는 곳 알려줘', guide: 'nameCol' }, { label: '👉 수정 버튼 알려줘', guide: 'editCol' }, { label: '🔢 과목은 몇 개까지?', faq: 'maxSubs' }] },
         { id: 'search', q: '학생을 빨리 찾으려면? (이름·학년·학번)', kw: ['검색', '찾기', '찾으', '이름검색', '필터', '골라', '학년별', '학년검색', '반검색', '학번검색', '학번으로', '학년으로', '학년만', '검색창'],
@@ -22568,7 +22585,14 @@ function showBackupNudge() {
         { id: 'contact', q: '문의는 어디로 해?', kw: ['문의', '연락', '오류', '에러', '버그', '고장', '안돼', '안되', '전화', '질문'],
           a: '위쪽 <b>⚙ 설정·명단·백업</b>의 <b>문의 · 실습 영상</b>을 누르면 돌보미 사용 방법을 설명하는 유튜브 영상이 열려요.<br>궁금한 점은 그 영상에 <b>댓글</b>로 남겨 주세요. 개발자가 답글을 달아 드려요.<br><span style="color:#b91c1c;">※ 댓글은 누구나 볼 수 있으니 학생 이름 같은 개인정보는 적지 마세요.</span>', opts: [{ label: '🎬 영상 보고 댓글로 문의하기 (새 창)', url: 'https://youtu.be/tHAhCjcMA2s' }] }
     ];
-    var POPULAR = ['menuWhere', 'fundNew', 'enroll', 'subject', 'refund', 'bogang', 'backup', 'statement']; // ✨ [v22.1]
+    // ✨ [V27.5] 첫 화면 질문: 3월에는 새학기 질문, 4월~다음 해 2월에는 학기 중 질문 (컴퓨터 날짜 기준으로 저절로 바뀜)
+    //   [질문 id, 버튼에 보일 글]
+    var POP_MARCH = [['newTerm', '새학기 설정은 어떻게 해?'], ['fundNew', '새 지원금은 어떻게 만들어?'], ['mq6', '2개월씩 운영하는 분기제로 바꾸려면 어떻게 해?'], ['rosterAll', '전교학생명단은 어떻게 넣어?'], ['subject', '수강 과목 등록은 어떻게 해?'],
+        ['enroll', '아동 수강 등록은 어떻게 해?'], ['special', '특수학급 명단은 어떻게 관리해?'], ['attendance', '출석부는 어떻게 만들어?'], ['detail', '학생 한 명씩 금액을 관리하려면 어떻게 해?'], ['adminRoster', 'CMS 수납 명단은 어떻게 만들어?']];
+    var POP_USUAL = [['refund', '환불은 어떻게 처리해?'], ['statement', '강사료 정산파일(청구서)은 어떻게 만들어?'], ['enroll', '다음 분기 아동 수강 등록은 어떻게 해?'], ['convRefund', '분기 중간에 자유수강자가 된 학생은 어떻게 해?'], ['bogang', '보강수업을 하면 어떻게 해? (보강관리)'],
+        ['adminRoster', 'CMS 수납 명단은 어떻게 만들어?'], ['attendance', '출석부는 어떻게 만들어?'], ['detail', '학생 한 명씩 금액을 관리하려면 어떻게 해?'], ['qclose', '분기 마감은 어떻게 해?'], ['backup', '백업(저장)은 어떻게 해?']];
+    function popMarch() { return new Date().getMonth() === 2; }
+    function popOpts() { return (popMarch() ? POP_MARCH : POP_USUAL).map(function (p) { return { label: p[1], faq: p[0] }; }); }
     function faqById(id) { for (var i = 0; i < FAQ.length; i++) if (FAQ[i].id === id) return FAQ[i]; return null; }
 
     // ---------- 비슷한 질문 찾기 (낱말 일치 + 글자 2개씩 겹치는 정도) ----------
@@ -22634,9 +22658,9 @@ function showBackupNudge() {
     }
     function botSay(html, opts) { setTimeout(function () { addBot(html, opts); }, 280); }
     function faqOpts(list) { return list.map(function (f) { return { label: f.q, faq: f.id }; }); }
-    function showPopular(lead) { botSay(lead, faqOpts(POPULAR.map(faqById))); }
+    function showPopular(lead) { botSay(lead, popOpts()); }
     function pickOption(o) {
-        if (o.faq) { var f = faqById(o.faq); if (!f) return; if (lastQuery) { logQuestion(lastQuery, '선택: ' + f.q); lastQuery = ''; } addUser(f.q); botSay(f.a, f.opts); return; }
+        if (o.faq) { var f = faqById(o.faq); if (!f) return; if (lastQuery) { logQuestion(lastQuery, '선택: ' + f.q); lastQuery = ''; } addUser(o.label); botSay(f.a, f.opts); return; }
         if (o.guide) { addUser(o.label); startGuide(o.guide); return; }
         if (o.url) { window.open(o.url, '_blank'); return; }
         if (o.popular) { addUser(o.label); showPopular('많이 묻는 질문이에요. 골라 보세요.'); return; }
@@ -22652,17 +22676,19 @@ function showBackupNudge() {
             botSay('혹시 이런 질문인가요? 맞는 것을 골라 주세요.', faqOpts(hits).concat([{ label: '찾는 질문이 없어요', popular: true, sub: true }]));
         } else {
             botSay('죄송해요, 딱 맞는 질문을 찾지 못했어요. 😢<br><b>환불</b>, <b>백업</b>, <b>출석부</b>처럼 짧은 낱말로 다시 적어 보시거나 아래에서 골라 주세요.',
-                faqOpts(POPULAR.map(faqById)).concat([{ label: '🎬 사용 방법 영상 보기 (새 창)', url: 'https://youtu.be/tHAhCjcMA2s', sub: true }]));
+                popOpts().concat([{ label: '🎬 사용 방법 영상 보기 (새 창)', url: 'https://youtu.be/tHAhCjcMA2s', sub: true }]));
         }
     }
     function openChat() {
         $('dbChatWin').classList.add('open'); $('dbChatFab').classList.add('open');
+        var first = !started;
         if (!started) {
             started = true;
             addBot('안녕하세요! <b>돌보미 챗봇</b>이에요. 🎧<br>궁금한 것을 아래 칸에 적어 주세요. 비슷한 질문을 찾아서 설명해 드리고, 어디를 눌러야 하는지도 알려 드려요.' +
-                (logOn() ? '<div style="margin-top:8px; padding:7px 10px; background:#fef9c3; border-radius:8px; font-size:14px; color:#713f12;">※ 여기에 적은 질문 글은 프로그램을 더 좋게 만들기 위해 개발자에게 전달돼요. <b style="color:#b91c1c;">학생 이름 같은 개인정보는 적지 마세요.</b></div>' : ''), faqOpts(POPULAR.map(faqById)));
+                (logOn() ? '<div style="margin-top:8px; padding:7px 10px; background:#fef9c3; border-radius:8px; font-size:14px; color:#713f12;">※ 여기에 적은 질문 글은 프로그램을 더 좋게 만들기 위해 개발자에게 전달돼요. <b style="color:#b91c1c;">학생 이름 같은 개인정보는 적지 마세요.</b></div>' : '') +
+                '<div style="margin-top:10px; font-weight:800; color:#1e3a5f;">' + (popMarch() ? '🌱 새학기에 많이 하는 질문이에요' : '📌 많이 하는 질문이에요') + '</div>', popOpts());
         }
-        setTimeout(function () { try { $('dbChatInput').focus(); } catch (e) {} scrollDown(); }, 60);
+        setTimeout(function () { try { $('dbChatInput').focus(); } catch (e) {} if (first) $('dbChatBody').scrollTop = 0; else scrollDown(); }, 60); // 처음 열 때는 첫 질문부터 보이게
     }
     function closeChat() { $('dbChatWin').classList.remove('open'); $('dbChatFab').classList.remove('open'); }
     window.dbChatOpen = openChat;
