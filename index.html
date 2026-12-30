@@ -1561,6 +1561,11 @@ body.dark-mode #fsNeis div:has(>.detail-inner-table){background:var(--card-bg)!i
         .anl td.t { text-align:left; line-height:1.45; white-space:nowrap; } .anl .d { display:inline-block; background:#e0f2fe; color:#075985; border-radius:5px; padding:0 6px; font-weight:700; margin-right:4px; }
         .anl td.w, .anl th.w { text-align:left; min-width:225px; color:#78350f; padding-left:8px; } .anl .raw { color:#475569; } .anl .tag { display:inline-block; border-radius:6px; padding:0 8px; font-weight:700; background:#e0f2fe; color:#075985; } .anl .tag.nw { background:#dcfce7; color:#166534; }
         .anl .a-sum { background:white; border:1px solid #cbd5e1; border-radius:10px; padding:4px 18px; margin:14px 0; max-width:560px; } .anl .a-sum div { display:flex; justify-content:space-between; padding:9px 0; border-bottom:1px solid #e9eef4; font-size:15px; } .anl .a-sum div:last-child { border:none; }
+        .gsf { background:white; border:1px solid #cbd5e1; border-radius:10px; padding:10px 16px; margin:12px 0; font-size:14px; line-height:1.55; color:#1e293b; text-align:left; } .gsf summary { cursor:pointer; font-size:15px; font-weight:700; } .gsf summary b { color:#1d4ed8; } .gsf p { margin:6px 0 8px !important; color:#475569; }
+        .gsf .gsf-w { overflow:auto; max-height:46vh; border:1px solid #e2e8f0; border-radius:8px; } .gsf table.gsf-t { width:100% !important; min-width:620px !important; border-collapse:separate; border-spacing:0; font-size:14px; background:none; }
+        .gsf .gsf-t th { position:sticky !important; top:0 !important; z-index:1; background:#f1f5f9 !important; color:#1e293b !important; padding:8px 10px !important; font-weight:800; white-space:nowrap; text-align:center; border:none; border-bottom:1px solid #cbd5e1; } .gsf .gsf-t td { position:static !important; background:none; color:inherit; padding:7px 10px !important; border:none; border-bottom:1px solid #e9eef4; text-align:center; white-space:nowrap; }
+        .gsf .gsf-t td.n { text-align:right; } .gsf .gsf-t td.n b { color:#1d4ed8; } .gsf .gsf-t td i { font-style:normal; color:#b45309; } .gsf .gsf-t td.o { color:#64748b; }
+        body.dark-mode .gsf { background:#1f2937; border-color:#4b5563; color:#e5e7eb; } body.dark-mode .gsf p, body.dark-mode .gsf .gsf-t td.o { color:#cbd5e1; } body.dark-mode .gsf summary b, body.dark-mode .gsf .gsf-t td.n b { color:#93c5fd; } body.dark-mode .gsf .gsf-t td i { color:#fcd34d; } body.dark-mode .gsf .gsf-w, body.dark-mode .gsf .gsf-t td { border-color:#374151; } body.dark-mode .gsf .gsf-t th { background:#374151 !important; color:#e5e7eb !important; border-color:#4b5563; }
         table.sm-fee.inf input { text-align:center; font-size:14px; padding:7px 3px; } table.sm-fee.inf { font-size:14px; }
         .sm-inf-t { margin:18px 0 6px; font-size:14px; font-weight:800; color:#1e3a5f; } .sm-inf-t span { font-weight:500; color:#64748b; }
         body.dark-mode .anl, body.dark-mode .sm-inf-t { color:#e5e7eb; } body.dark-mode .anl h4 { color:#f3f4f6; } body.dark-mode .anl .a-in, body.dark-mode .anl .raw, body.dark-mode .sm-inf-t span, body.dark-mode .anl .a-drop p { color:#cbd5e1; }
@@ -4552,7 +4557,7 @@ body.dark-mode .sa-ct-cnt.on { color: #86efac; }
             reconcileRefundLogs(); // ✨ 그 이후에도 어긋난 금액이 생기면 매번 자동 보정
             repairRefundLogSplitDrift(); // ✨ "미지정" 항목이 중복 생성된 것을 실제 금액은 그대로 두고 한 줄로 정리 (딱 한 번만 실행)
             repairRefundLogDecimalDrift(); // ✨ 과거에 소수점 원 단위로 저장된 환불 내역을 정수로 정리 (딱 한 번만 실행)
-            try { if (fillGSFromSubjectFees() > 0) persistData(); } catch (e) {} // ✨ [v18.3] 수강료만 있고 강사료·수용비가 빈 수강 기록을 과목 기준단가로 채움
+            try { let rec = []; if (fillGSFromSubjectFees(null, rec) > 0) { persistData(); gsfLog(rec); } } catch (e) {} // ✨ [v18.3] 수강료만 있고 강사료·수용비가 빈 수강 기록을 과목 기준단가로 채움
             setTimeout(() => {
                 try { checkDupUntaggedRefundsOnStart(); } catch (e) {} // ✨ [v18.3] 중복 '미지정' 환불 한 번에 정리
                 try { runCalcChangeCheckOnStart(); } catch (e) { window.__calcSnapUnlocked = true; } // ✨ [v18.4] 지난번과 금액이 달라진 학생 알려주기
@@ -5306,7 +5311,7 @@ body.dark-mode .sa-ct-cnt.on { color: #86efac; }
                 if (d.need.gs && d.g > 0 && d.g + d.s === d.su) { f.g = d.g; f.s = d.s; f.su = d.su; }
                 if (d.need.gy && d.gy > 0) f.gy = d.gy;
                 if (d.need.j && d.j > 0) f.j = d.j;
-                let on = JSON.stringify(f) !== a; if (on) R.fee++;
+                let on = JSON.stringify(f) !== a; if (on) { let o = JSON.parse(a), v = x => [x.g, x.s, x.su, x.gy, x.j].map(toNum); R.fee++; (R.feeL = R.feeL || []).push({ name: d.name, a: v(o), b: v(f) }); }
                 if (d.m.some(x => toNum(x) > 0)) {
                     if (d.need.std) f.stdSessions = d.std;
                     if (d.need.sess) { let o = Object.assign({}, sub.sessions[q]); d.m.forEach((x, k) => { o['m' + (k + 1)] = toNum(x); }); sub.sessions[q] = o; }
@@ -5318,16 +5323,17 @@ body.dark-mode .sa-ct-cnt.on { color: #86efac; }
             persistSubjects();
             renderSubjectList();
             // L·Q열이 없는 학교에서 강사료를 직접 적었으면, 수강료가 같은 학생의 빈 강사료·수용비도 채움 (과목 & 수강료 관리에서 저장할 때와 같음)
-            R.stu = fillGSFromSubjectFees(R.names);
+            R.rec = []; R.stu = fillGSFromSubjectFees(R.names, R.rec);
             if (R.stu > 0) persistData();
             renderGrid();
             if (R.log.length) alAdd(R.log, `${q}분기 과목 금액·차시 채움 (${R.log.length}과목)`); // 최근 작업 기록 (되돌리기 제목)
+            gsfLog(R.rec); if (cmf.anl) anl.more(R.rec);
             if (cmf.anl) { cmfClose(); renderSubjectManagerList(); anl.draw(); return appToast(`${R.sess}개 과목의 차시를 저장했어요`); }
             cmf.res = R; cmfGo(4);
         }
         function cmfStep4() {
             let R = cmf.res, ln = (a, b) => `<div class="cf-ln"><span>${a}</span><b>${b}</b></div>`;
-            return `<div class="cf s">${cmfHd('저장했어요', `'과목 &amp; 수강료 관리' ${cmf.q}분기 칸에 들어갔어요`)}<div class="cf-b">${ln('금액을 채운 과목', R.fee + '개')}${ln('차시를 채운 과목', R.sess + '개')}${ln('이미 다 적혀 있던 과목', (cmf.rows.length - cmf.todo.length) + '개')}${R.stu ? ln('강사료·수용비도 채운 학생 기록', R.stu + '건') : ''}
+            return `<div class="cf ${R.fee || R.stu ? '' : 's'}">${cmfHd('저장했어요', `'과목 &amp; 수강료 관리' ${cmf.q}분기 칸에 들어갔어요`)}<div class="cf-b">${ln('금액을 채운 과목', R.fee + '개')}${ln('차시를 채운 과목', R.sess + '개')}${ln('이미 다 적혀 있던 과목', (cmf.rows.length - cmf.todo.length) + '개')}${gsfSubHtml(R.feeL, '금액을 채운 과목')}${gsfStuHtml(R.rec)}
                 ${R.no.length ? `<div class="cf-ask w"><b>차시가 비어 있는 과목: ${qcEsc(R.no.join(', '))}</b><br>정산파일을 만들기 전에 [과목 &amp; 수강료 관리]에서 적어 주세요.</div>` : ''}</div>
                 <div class="cf-ft"><button type="button" onclick="cmfClose();openSubjectManager()">과목 &amp; 수강료 관리 열기</button><button type="button" class="go" onclick="cmfClose()">닫기</button></div></div>`;
         }
@@ -8260,7 +8266,7 @@ function toggleStatusPanel() {
                     const s1 = feeT.match(/(\d+)차시/) || feeT.match(/(?:^|[^주\d])(\d+)회/), s2 = feeT.match(/(\d+)주/) || cols.map((x, c) => x === 'day' ? flat((at(r, c) || { x: '' }).x).match(/(\d+)주/) : null).find(Boolean) || flat(feeHd).match(/(\d+)주/);
                     const row = { on: true, dept: clean(dp.name), name: clean(dp.name + cname), when, tea: '', mask: '', su, ses: s1 ? +s1[1] : s2 ? s2[1] * Math.max(1, when.length) : 0, g: gFee(su), gy: 0, j: 0, raw: '', bk: '', gj: false };
                     const tc = get('tea'); row.tea = clean((tc ? lines(tc.x).map(l => l.replace(PHONE, '').trim()).filter(Boolean) : dp.tea).join(', '));
-                    if (/[가-힣][*○◯OＯ0][가-힣]?/.test(row.tea)) { row.mask = row.tea; row.tea = ''; }
+                    if (/[가-힣]\s*[*＊○◯〇●ㅇOＯ0]/.test(row.tea)) { row.mask = row.tea; row.tea = ''; }
                     ['gj', 'gy', 'j'].forEach(k => { const q = get(k); if (!q) return; const b = book(q.x), to = k === 'gj' ? 'j' : k; row.raw = (row.raw + ' ' + lines(q.x).join(' ')).trim(); row[to] = b.v; if (k === 'gj') row.gj = !(/재료비/.test(q.x) && !/교재/.test(q.x)); if (b.why) { row.bk = b.why; row.bkK = to; } });
                     out.push(row); prev = { cl, fc, dc, row };
                 }
@@ -8285,10 +8291,25 @@ function toggleStatusPanel() {
                 return best;
             }
             const cur = r => savedSubjects.find(x => x && x.name === r.name);
+            // 강사명이 가려져 있거나 없으면: 과목 관리에 적은 이름 → 똑똑한 출석부에 적어 둔 이름. 가린 이름(손*명)과 맞을 때만 넣음
+            const HID = /[*＊○◯〇●ㅇOＯ0]/;
+            const bare = s => String(s).replace(/\(.*?\)|강사님?|선생님?/g, '').replace(/\s/g, '');
+            const fits = (mask, name) => { if (!mask) return true; const M = mask.split(',').map(bare).filter(Boolean); return name.split(/[,·\/]/).map(bare).filter(Boolean).every(n => M.some(m => m.length === n.length ? [...m].every((c, i) => HID.test(c) || c === n[i]) : m[0] === n[0])); };
+            function attTea(name) {
+                const t = (S.att || {}).teachers || {}, ks = Object.keys(t).filter(k => t[k]), k0 = key(saVariantKey(name)); if (!ks.length) return '';
+                const k = ks.find(x => x === name) || ks.find(x => key(saVariantKey(x)) === k0); if (k) return t[k];
+                const b = saAutoGroup(name), v = [...new Set(ks.filter(x => saAutoGroup(x) === b).map(x => t[x]))]; // 다른 부의 강사가 한 명뿐이면 같은 강사로 봄
+                return v.length === 1 && ((S.att || {}).sameTeacher || {})[b] !== false ? v[0] : '';
+            }
+            function teaOf(r) {
+                if (r.teaEd || (r.tea && !r.teaBy)) return; r.tea = r.teaBy = r.teaNo = '';
+                const own = subInfoOf(cur(r), S.q).t, L = [[own, '과목 관리'], [attTea(r.name), '똑똑한 출석부']]; if (r.like && r.mask) L.push([attTea(r.like), '똑똑한 출석부']);
+                for (const [n, by] of L) { if (!n) continue; if (fits(r.mask, n)) { r.tea = clean(n); r.teaBy = by; r.teaNo = ''; return; } r.teaNo = r.teaNo || `${by}에는 ${n}`; }
+            }
             const feeOf = (s, q) => { const f = (s && s.fees && s.fees[q]) || {}; return { su: toNum(f.su) || toNum(f.g) + toNum(f.s), g: toNum(f.g), s: toNum(f.s), gy: toNum(f.gy), j: toNum(f.j) }; };
             const swap = r => { [r.gy, r.j] = [r.j, r.gy]; };
             function bind(r) {
-                const s = cur(r); r.like = s || r.likeNo ? '' : likeOf(r.name);
+                const s = cur(r); r.like = s || r.likeNo ? '' : likeOf(r.name); teaOf(r);
                 if (!s || !r.gj || r.moved) return;
                 // 교재비·재료비가 한 칸인 안내장: 이 과목이 지금까지 적어 온 쪽에 맞춤
                 for (const q of [S.q, ...Array.from({ length: maxQuarter }, (_, i) => maxQuarter - i)]) { const f = feeOf(s, q); if (!!f.gy !== !!f.j) { if (f.gy ? r.j : r.gy) swap(r); break; } }
@@ -8310,7 +8331,7 @@ function toggleStatusPanel() {
             function start(list, name, tb) {
                 const m = name.match(/([1-6])\s*분기/), y = name.match(/(20\d\d)\s*학년도/); let q = m ? +m[1] : 0;
                 if (!q || q > maxQuarter) q = qcFirstOpenQ() || maxQuarter;
-                Object.assign(S, { rows: list, q, only: false, err: '', res: null, tb: tb || null, note: y && y[1] !== saYear() ? `${y[1]}학년도 안내장이에요. 지금 돌보미는 ${saYear()}학년도예요. 맞는 파일인지 확인해 주세요.` : '' });
+                Object.assign(S, { att: saMem(), rows: list, q, only: false, err: '', res: null, tb: tb || null, note: y && y[1] !== saYear() ? `${y[1]}학년도 안내장이에요. 지금 돌보미는 ${saYear()}학년도예요. 맞는 파일인지 확인해 주세요.` : '' });
                 if (!list.length) { S.step = 1; S.err = '이 파일에서 과목과 수강료가 있는 표를 못 찾았어요. 표가 그림으로 들어 있으면 읽을 수 없어요.'; } else { S.step = 2; list.forEach(bind); }
                 draw();
             }
@@ -8333,7 +8354,7 @@ function toggleStatusPanel() {
             function set(i, k, v) {
                 const r = S.rows[i], n = num(v);
                 if (k === 'name') { r.name = clean(v.trim()); r.likeNo = false; bind(r); }
-                else if (k === 'tea') r.tea = clean(v.trim());
+                else if (k === 'tea') { r.tea = clean(v.trim()); r.teaEd = true; r.teaBy = r.teaNo = ''; }
                 else if (k === 'ses') r.ses = n;
                 else if (k === 'su') { r.su = n; r.g = gFee(n); } else if (k === 'g') r.g = Math.min(n, r.su); else if (k === 's') r.g = Math.max(0, r.su - n);
                 else if (needB(r) && (r.gj || k === r.bkK) && v.trim()) S.rows.filter(x => x === r || (same(x, r) && needB(x))).forEach(x => { x[k] = n; x.bkOk = true; }); // 같은 과목의 다른 부 빈칸도 함께
@@ -8368,6 +8389,8 @@ function toggleStatusPanel() {
                 if (n) a.push(`<b>${n}</b>${r.like && !dup(r) ? `<br><button type="button" class="sm glow" onclick="anl.go('use',${i})">기존과목 <b>${E(r.like)}</b>에 넣기</button> ${btn('fresh', i, '새 과목으로 만들기')}` : ''}`);
                 else a.push(e.old ? '<span class="tag">이미 있는 과목</span>' : '<span class="tag nw">새 과목</span>');
                 if (e.diff.length) a.push(r.over ? `안내장 금액으로 바꿔요 ${btn('over', i, '원래 금액 그대로')}` : `적어 둔 금액 그대로 둬요<br><span class="raw">안내장: ${e.diff.join(', ')}</span> ${btn('over', i, '안내장 금액으로')}`);
+                if (r.teaBy) a.push(`<span class="raw">강사명은 ${r.teaBy}에서 가져왔어요</span>`);
+                if (r.teaNo) a.push(`<b>강사명을 확인해 주세요</b><br><span class="raw">안내장은 ${E(r.mask)}, ${E(r.teaNo)}</span>`);
                 if (!r.when.length || r.when.some(w => !w[1])) a.push('요일이나 시간을 못 읽었어요. 저장한 뒤 과목명을 눌러 적어 주세요.');
                 if (r.raw && !(e.hasB && !r.over)) a.push(`${b ? `<b>${r.bk}</b><br>` : ''}<span class="raw">안내장: ${E(r.raw)}</span>${b ? `<br>${btn('zero', i, '0원으로 두기')} 또는 직접 입력하세요` : ''}${r.gj && !b && (r.gy || r.j) ? ` <button type="button" class="sm" title="교재비와 재료비 자리 바꾸기" aria-label="교재비와 재료비 자리 바꾸기" onclick="anl.go('swap',${i})">⇄</button>` : ''}`);
                 return a.join('<br>');
@@ -8379,9 +8402,9 @@ function toggleStatusPanel() {
                     return `<tr class="${i && R[i - 1].dept !== r.dept ? 'g' : ''} ${r.on ? '' : 'skip'}"><td><input type="checkbox" ${r.on ? 'checked' : ''} aria-label="${E(r.name)} 넣기" onchange="anl.go('on',${i})"></td>${inp(i, 'name', r.name, 128, { y: needN(r) })}<td class="t">${whenHtml(r) || '-'}</td>${inp(i, 'tea', r.tea, 62)}${inp(i, 'su', won(e.su), 64, { keep: e.kS })}${inp(i, 'ses', r.ses || '', 32)}${inp(i, 'g', won(e.g), 60, { keep: e.kS })}${inp(i, 's', won(e.s), 52, { keep: e.kS })}${['gy', 'j'].map(k => inp(i, k, won(e[k]), 58, { y: b && (r.gj || k === r.bkK), keep: e.k[k] })).join('')}<td class="w">${warn(r, i, e)}</td></tr>`;
                 }).join('');
                 return `<div class="a-hd"><b class="big">${new Set(R.map(r => r.dept)).size}개 과목, ${R.length}개 반을 찾았어요</b>${L ? `<span class="a-y">확인할 칸 ${L}개</span>` : '<span class="a-ok">확인할 칸이 없어요</span>'}<label><input type="checkbox" ${S.only ? 'checked' : ''} onchange="anl.go('only')">확인할 것만 보기</label><span class="sp"></span><label>넣을 분기 <select onchange="anl.go('q',this.value)">${Array.from({ length: maxQuarter }, (_, k) => `<option value="${k + 1}" ${k + 1 === S.q ? 'selected' : ''}>${k + 1}분기${qcIsLocked(k + 1) ? ' (마감)' : ''}</option>`).join('')}</select></label></div>
-                    <div style="padding:0 18px; flex-shrink:0;">${S.tb && S.tb[0] > S.tb[1] ? `<div style="margin-bottom:10px">안내장에서 <b>수업 시간표만</b> 찾아 읽었어요. 빠진 과목이 없는지 한 번 봐 주세요.</div>` : ''}${S.note ? `<div class="a-nt err">${E(S.note)}</div>` : ''}${lock ? `<div class="a-nt err">${S.q}분기는 마감되어 과목 금액을 넣을 수 없어요. 다른 분기를 고르거나 마감을 풀어 주세요.</div>` : ''}${diff.length ? `<div class="a-nt">이미 적어 둔 금액과 안내장 금액이 다른 과목이 ${diff.length}개 있어요. <b>적어 둔 금액을 그대로 둬요.</b> <button type="button" class="sm" onclick="anl.go('overAll')">${diff.some(r => !r.over) ? '모두 안내장 금액으로' : '모두 원래 금액으로'}</button></div>` : ''}${R.some(r => r.gj && !eff(r).kB) ? `<div style="margin-bottom:10px">교재비와 재료비가 한 칸인 안내장이에요. 맞는 쪽으로 옮겨 주세요. <button type="button" class="sm" onclick="anl.go('all','gy')">모두 교재비로</button> <button type="button" class="sm" onclick="anl.go('all','j')">모두 재료비로</button></div>` : ''}</div>
+                    <div style="padding:0 18px; flex-shrink:0;">${S.tb && S.tb[0] > S.tb[1] ? `<div style="margin-bottom:10px">안내장에서 <b>수업 시간표만</b> 찾아 읽었어요. 빠진 과목이 없는지 한 번 봐 주세요.</div>` : ''}${R.some(r => r.teaBy === '똑똑한 출석부') ? `<div class="a-nt">안내장에 강사명이 가려져 있거나 없어서, <b>똑똑한 출석부에 적어 둔 강사명</b>을 ${R.filter(r => r.teaBy === '똑똑한 출석부').length}개 반에 넣었어요. 강사가 바뀌었으면 고쳐 주세요.</div>` : ''}${S.note ? `<div class="a-nt err">${E(S.note)}</div>` : ''}${lock ? `<div class="a-nt err">${S.q}분기는 마감되어 과목 금액을 넣을 수 없어요. 다른 분기를 고르거나 마감을 풀어 주세요.</div>` : ''}${diff.length ? `<div class="a-nt">이미 적어 둔 금액과 안내장 금액이 다른 과목이 ${diff.length}개 있어요. <b>적어 둔 금액을 그대로 둬요.</b> <button type="button" class="sm" onclick="anl.go('overAll')">${diff.some(r => !r.over) ? '모두 안내장 금액으로' : '모두 원래 금액으로'}</button></div>` : ''}${R.some(r => r.gj && !eff(r).kB) ? `<div style="margin-bottom:10px">교재비와 재료비가 한 칸인 안내장이에요. 맞는 쪽으로 옮겨 주세요. <button type="button" class="sm" onclick="anl.go('all','gy')">모두 교재비로</button> <button type="button" class="sm" onclick="anl.go('all','j')">모두 재료비로</button></div>` : ''}</div>
                     <div class="a-tb"><table><thead><tr><th>넣기</th><th>과목 이름</th><th>요일 · 시간</th><th>강사명</th><th>수강료</th><th>차시</th><th>강사료</th><th>수용비</th><th>교재비</th><th>재료비</th><th class="w">확인할 것</th></tr></thead><tbody>${body || '<tr><td colspan="11" style="padding:28px">확인할 것이 없어요</td></tr>'}</tbody></table></div>
-                    <div class="a-in">강사료는 안내장에 없어서 수강료 ÷ 1.05로 계산했어요. 한 번 봐 주세요.${R.some(r => r.mask) ? ' 강사명이 가려진 안내장이면 이름을 적거나 비워 두세요.' : ''}</div>
+                    <div class="a-in">강사료는 안내장에 없어서 수강료 ÷ 1.05로 계산했어요. 한 번 봐 주세요.${R.some(r => r.mask && !r.tea) ? ' 강사명이 가려진 안내장이면 이름을 적거나 비워 두세요.' : ''}</div>
                     <div class="sm-edit-foot"><span class="msg"></span><button type="button" onclick="anl.go('back')">다른 안내장 올리기</button><button type="button" class="go" ${lock || !on ? 'disabled style="opacity:.5"' : ''} onclick="anl.save()">${S.q}분기 과목 ${on}개 저장</button></div>`;
             }
             function save() {
@@ -8389,7 +8412,7 @@ function toggleStatusPanel() {
                 const q = S.q, L = S.rows.filter(r => r.on); if (!L.length || qcIsLocked(q)) return;
                 const bad = L.filter(r => !r.name || dup(r)); if (bad.length) return alert(`과목 이름을 확인해 주세요.\n${bad.map(r => r.name || '(이름 없음)').filter((x, i, a) => a.indexOf(x) === i).join(', ')}\n\n이름이 비어 있거나 같은 이름이 두 번 있어요.`);
                 const n = left(); if (n && !confirm(`확인할 칸이 ${n}개 남아 있어요.\n비어 있는 교재비·재료비는 0원으로 들어가고, 비슷한 과목은 새 과목으로 만들어져요.\n\n이대로 저장할까요?`)) return;
-                const plan = L.map(r => [r, eff(r)]), R = { q, nw: [], fee: [], keep: 0, over: plan.filter(([r, e]) => r.over && e.old).length, names: [] }, log = [], inUp = new Set(L.map(r => r.name)), o0 = Math.max(0, ...savedSubjects.map(s => inUp.has(s.name) ? 0 : subInfoOf(s, q).o)); // 안내장을 나눠 올리면 앞에 올린 과목 다음 순서
+                const plan = L.map(r => [r, eff(r)]), R = { q, nw: [], fee: [], feeL: [], keep: 0, keepL: [], rec: [], over: plan.filter(([r, e]) => r.over && e.old).length, names: [] }, log = [], inUp = new Set(L.map(r => r.name)), o0 = Math.max(0, ...savedSubjects.map(s => inUp.has(s.name) ? 0 : subInfoOf(s, q).o)); // 안내장을 나눠 올리면 앞에 올린 과목 다음 순서
                 plan.forEach(([r, e], at) => {
                     let sub = cur(r); const was = !!sub; if (!sub) { sub = { name: r.name, fees: {}, sessions: {} }; savedSubjects.push(sub); }
                     ensureSubjectFees(sub);
@@ -8398,12 +8421,13 @@ function toggleStatusPanel() {
                     const i = subInfoOf(sub, q), d = {}; r.when.forEach(([k, t]) => { d[k] = d[k] ? d[k] + ', ' + t : t; });
                     if (!sub.info) sub.info = {}; sub.info[q] = { t: r.tea || i.t, d: r.when.length ? d : i.d, n: r.ses || i.n, o: o0 + at + 1 };
                     const ch = JSON.stringify([f.g, f.s, f.su, f.gy, f.j].map(toNum)) !== a; R.names.push(r.name);
-                    if (!was) R.nw.push(r.name); else if (ch) R.fee.push(r.name); else R.keep++;
-                    log.push({ who: '과목 목록', txt: `${r.name} ${q}분기 ${!was ? '새 과목' : ch ? '금액 채움' : '요일·강사명 채움'}` });
+                    const A = JSON.parse(a), B = [f.g, f.s, f.su, f.gy, f.j].map(toNum);
+                    if (!was) R.nw.push(r.name); else if (ch) { R.fee.push(r.name); R.feeL.push({ name: r.name, a: A, b: B }); } else { R.keep++; R.keepL.push(r.name); }
+                    log.push({ who: '과목 목록', txt: `${r.name} ${q}분기 ${!was ? '새 과목' : ch ? '금액 바뀜: ' + ['강사료', '수용비', '수강료', '교재비', '재료비'].map((t, i) => A[i] !== B[i] ? `${t} ${gsfWon(A[i])} → ${gsfWon(B[i])}` : '').filter(Boolean).join(', ') : '요일·강사명 채움'}` });
                 });
                 persistSubjects(); renderSubjectList();
-                R.stu = fillGSFromSubjectFees(R.names); if (R.stu > 0) persistData();
-                renderGrid(); alAdd(log, `${q}분기 안내장으로 과목 만들기 (${R.names.length}과목)`);
+                R.stu = fillGSFromSubjectFees(R.names, R.rec); if (R.stu > 0) persistData();
+                renderGrid(); alAdd(log, `${q}분기 안내장으로 과목 만들기 (${R.names.length}과목)`); gsfLog(R.rec);
                 Object.assign(S, { step: 3, res: R, rows: [] });
                 subjectSearchText = ''; const sr = document.getElementById('smSearch'); if (sr) sr.value = '';
                 renderSubjectManagerList(); draw();
@@ -8425,9 +8449,9 @@ function toggleStatusPanel() {
                 cmfDraw();
             }
             function doneHtml() {
-                const R = S.res, ln = (a, b) => b ? `<div><span>${a}</span><b>${b}개</b></div>` : '', m = sessRows().length;
+                const R = S.res, nm = (a, L) => L.length ? `<details class="gsf"><summary>${a} <b>${L.length}개</b></summary><p>${L.map(E).join(', ')}</p></details>` : '', m = sessRows().length;
                 return `<div class="a-sc"><h4>✅ ${R.q}분기 과목을 저장했어요</h4><p>왼쪽 목록에서 초록색으로 보이는 과목이에요. 과목명을 누르면 고칠 수 있어요.</p>
-                    <div class="a-sum">${ln('새로 만든 과목', R.nw.length)}${ln('빈칸을 채우거나 금액을 바꾼 과목', R.fee.length)}${ln('금액은 그대로이고 요일·강사명만 넣은 과목', R.keep)}${R.stu ? `<div><span>비어 있던 강사료·수용비를 채운 학생 기록</span><b>${R.stu}건</b></div>` : ''}</div>${R.over ? `<div class="a-nt">안내장 금액으로 바꾼 과목이 ${R.over}개 있어요. 이미 등록된 학생의 수강료는 바꾸지 않았어요.</div>` : ''}
+                    ${gsfSubHtml(R.feeL, '빈칸을 채우거나 금액을 바꾼 과목')}${gsfStuHtml(R.rec)}${nm('새로 만든 과목', R.nw)}${nm('금액은 그대로이고 요일·강사명만 넣은 과목', R.keepL)}${R.fee.length || R.rec.length ? '<p style="margin:0 0 12px">이 내용은 <b>홈의 최근 작업</b>에서 다시 볼 수 있고, 잘못됐으면 <b>되돌리기</b>로 되돌릴 수 있어요.</p>' : ''}${R.over ? `<div class="a-nt">안내장 금액으로 바꾼 과목이 ${R.over}개 있어요. 이미 등록된 학생의 수강료는 바꾸지 않았어요.</div>` : ''}
                     ${m ? `<div class="a-nt"><b>차시가 비어 있는 과목이 ${m}개 있어요.</b><br>안내장에는 1차·2차·3차로 나눈 차시가 없어요. 차시를 적어야 환불과 정산파일이 맞게 계산돼요.<br><button type="button" class="go" style="margin-top:8px" onclick="anl.sess()">차시 한 번에 적기</button></div>` : ''}
                     <button type="button" onclick="anl.go('back')">다른 안내장 올리기</button></div>`;
             }
@@ -8450,7 +8474,8 @@ function toggleStatusPanel() {
                 if (d) d.classList.toggle('over', k === 'over'); if (k === 'drop' && S.step === 1) load(ev.dataTransfer.files[0]);
             }
             const opened = () => { if (S.step === 3) act.back(); S.err = ''; S.rows.forEach(bind); }, isNew = n => !!(S.step === 3 && S.res && S.res.names.includes(n));
-            return { load, pick, set, typing, go, save, sess, draw, drag, opened, isNew, start, readTable, state: () => S, left, eff };
+            const more = rec => { if (S.res && rec.length) { S.res.rec.push(...rec); S.res.stu = S.res.rec.length; } }; // 차시를 적으면서 더 채운 학생
+            return { more, load, pick, set, typing, go, save, sess, draw, drag, opened, isNew, start, readTable, state: () => S, left, eff };
         })();
 
       // ✨ [v18.0] 왼쪽 = 과목 목록(독립 스크롤), 오른쪽 = 단가 설정(독립 스크롤)
@@ -8710,7 +8735,7 @@ function toggleStatusPanel() {
                         }
                     }
                 });
-                let filled = fillGSFromSubjectFees([keepName]); // ✨ [v18.3] 수강료가 기준과 같으면 강사료·수용비도 채움
+                let rec = [], filled = fillGSFromSubjectFees([keepName], rec); setTimeout(() => gsfLog(rec), 0); // ✨ [v18.3] 수강료가 기준과 같으면 강사료·수용비도 채움
                 persistData();
                 renderGrid();
                 alert(`반영 완료. 학생 기록 ${updatedCount}건이 '${keepName}'(으)로 변경되었습니다.` + (filled ? `\n수강료가 기준단가와 같은 ${filled}건은 강사료·수용비도 함께 채웠습니다.` : ''));
@@ -8903,7 +8928,7 @@ function toggleStatusPanel() {
                 savedSubjects.push({ name: newName, fees, sessions, info: esInfoRead() });
                 persistSubjects();
                 renderSubjectList();
-                if (fillGSFromSubjectFees([newName]) > 0) { persistData(); renderGrid(); }
+                let rec = []; if (fillGSFromSubjectFees([newName], rec) > 0) { persistData(); renderGrid(); gsfLog(rec); gsfToast(rec); }
                 subjectEditDirty = false;
                 editSubjectForm(savedSubjects.length - 1, { force: true, savedMsg: `'${newName}' 과목을 추가했어요` });
                 return;
@@ -8922,7 +8947,7 @@ function toggleStatusPanel() {
             else editSubjectForm(idx, { force: true, savedMsg: '저장되었습니다' });
 
             // ✨ [v18.3] 수강료만 있고 강사료·수용비가 빈 학생 기록은 금액 변화 없이 강사료·수용비만 채움 (수강료가 기준과 같을 때만)
-            if (fillGSFromSubjectFees([newName]) > 0) { persistData(); renderGrid(); }
+            { let rec = []; if (fillGSFromSubjectFees([newName], rec) > 0) { persistData(); renderGrid(); gsfLog(rec); gsfToast(rec); } }
             if (!nameChanged && !feesChanged) return;
 
             let msgParts = [];
@@ -8963,7 +8988,7 @@ function toggleStatusPanel() {
                         }
                     }
                 });
-                let filledG = fillGSFromSubjectFees([newName]);
+                let rec = [], filledG = fillGSFromSubjectFees([newName], rec); setTimeout(() => gsfLog(rec), 0);
                 if (feesChanged) validateAndFixCalculations(); // ✨ [v20.9] 분기 합계(강사료·수용비·수강료)도 새 단가로 다시 맞춤
                 persistData();
                 renderGrid();
@@ -14128,13 +14153,14 @@ function updateG3LimitTotal() {
         // ✨ [v18.3] 학생 수강 기록에 수강료만 있고 강사료·수용비가 비어 있으면,
         //   같은 이름 과목의 기준 수강료와 '정확히 같을 때만' 기준 강사료·수용비로 채움 (코디마스터 업로드는 여기에 더해 L·Q열 비율로도 나눔)
         //   환불액도 같은 비율로 강사료/수용비에 나눠 맞춤. 바뀐 건수를 돌려줌
-        function fillGSFromSubjectFees(onlyNames) {
+        // ✨ [V27.5] rec 목록을 넘기면 누구의 어느 과목이 어떻게 바뀌었는지 적어 돌려줌. 마감한 분기는 건드리지 않음
+        function fillGSFromSubjectFees(onlyNames, rec) {
             let changed = 0;
             let nameSet = onlyNames ? new Set(onlyNames.map(n => String(n).trim())) : null;
             (db || []).forEach(r => {
                 for (let q = 1; q <= 6; q++) {
                     let qd = r[`q${q}`];
-                    if (!qd || !Array.isArray(qd.subs)) continue;
+                    if (!qd || !Array.isArray(qd.subs) || (typeof qcIsLocked === 'function' && qcIsLocked(q))) continue;
                     let touched = false;
                     qd.subs.forEach(s => {
                         let nm = String(s.name || '').trim();
@@ -14145,7 +14171,7 @@ function updateG3LimitTotal() {
                         if (!f) return;
                         let fg = toNum(f.g), fs = toNum(f.s);
                         if (!(fg > 0 || fs > 0) || fg + fs !== toNum(s.su)) return;
-                        s.g = fg; s.s = fs;
+                        s.g = fg; s.s = fs; let noSplit = !(toNum(s.rG) > 0) && !(toNum(s.rS) > 0);
                         // 환불액(수강료)도 강사료/수용비로 나눔
                         if (toNum(s.rSu) > 0 && !(toNum(s.rG) > 0) && !(toNum(s.rS) > 0)) {
                             let src = { g: fg, s: fs }, rg = 0, rs = 0, logged = 0;
@@ -14159,6 +14185,7 @@ function updateG3LimitTotal() {
                             s.rG = rg; s.rS = rs;
                         }
                         touched = true; changed++;
+                        if (rec) rec.push({ id: r.id, no: `${r.grade}-${r.classNum}-${r.studentNum}`, k: toNum(r.grade) * 1e6 + toNum(r.classNum) * 1e3 + toNum(r.studentNum), who: r.name, q, sub: nm, su: toNum(s.su), g: fg, s: fs, r: noSplit && toNum(s.rSu) > 0 ? [toNum(s.rSu), toNum(s.rG), toNum(s.rS)] : null });
                     });
                     if (touched) {
                         qd.g = qd.subs.reduce((t, x) => t + toNum(x.g), 0);
@@ -14167,6 +14194,26 @@ function updateG3LimitTotal() {
                 }
             });
             return changed;
+        }
+        // ✨ [V27.5] 채운 내용 보여 주기: 어느 과목·누구의 금액이 어떻게 바뀌었는지 (안내장 저장 뒤, 코디마스터 빈칸 채우기 뒤에 같이 씀)
+        const gsfPeople = rec => new Set(rec.map(x => x.id)).size, gsfWon = n => toNum(n) ? toNum(n).toLocaleString('ko-KR') : '빈칸';
+        const gsfCell = (a, b) => toNum(a) === toNum(b) ? `<td class="n o">${toNum(b) ? gsfWon(b) : '-'}</td>` : `<td class="n"><i>${gsfWon(a)}</i> → <b>${gsfWon(b)}</b></td>`;
+        function gsfLog(rec) { // 최근 작업에도 한 명씩 남김
+            if (!rec || !rec.length || typeof alAdd !== 'function') return;
+            alAdd(rec.map(x => ({ id: x.id, who: `${x.no} ${x.who}`, txt: `${x.sub} ${x.q}분기 강사료 빈칸 → ${gsfWon(x.g)}원, 수용비 빈칸 → ${x.s ? gsfWon(x.s) : 0}원 (수강료 ${gsfWon(x.su)}원 그대로)` })), `빈칸이던 강사료·수용비 채움 (학생 ${gsfPeople(rec)}명)`);
+        }
+        function gsfToast(rec) { if (rec && rec.length) appToast(`강사료·수용비가 비어 있던 학생 ${gsfPeople(rec)}명을 채웠어요. 누구인지는 홈의 '최근 작업'에서 볼 수 있어요`); }
+        function gsfStuHtml(rec) {
+            if (!rec || !rec.length) return '';
+            let L = rec.slice().sort((a, b) => a.k - b.k || a.q - b.q), rf = L.some(x => x.r);
+            return `<details class="gsf" open><summary>강사료·수용비 빈칸을 채운 학생 <b>${gsfPeople(rec)}명</b>${gsfPeople(rec) !== rec.length ? ` (과목 ${rec.length}건)` : ''}</summary>
+                <p>학생에게 <b>수강료만 적혀 있고 강사료·수용비가 비어 있던</b> 기록이에요. 수강료가 과목 금액과 똑같은 학생만 채웠고, <b>수강료는 바꾸지 않았어요.</b></p>
+                <div class="gsf-w"><table class="gsf-t"><thead><tr><th>학번</th><th>이름</th><th>과목</th><th>분기</th><th>수강료 (그대로)</th><th>강사료</th><th>수용비</th>${rf ? '<th>환불한 금액</th>' : ''}</tr></thead><tbody>${L.map(x => `<tr><td>${qcEsc(x.no)}</td><td><b>${qcEsc(x.who)}</b></td><td>${qcEsc(x.sub)}</td><td>${x.q}분기</td><td class="n o">${gsfWon(x.su)}</td><td class="n"><i>빈칸</i> → <b>${gsfWon(x.g)}</b></td><td class="n"><i>빈칸</i> → <b>${x.s ? gsfWon(x.s) : 0}</b></td>${rf ? `<td>${x.r ? `${gsfWon(x.r[0])} (강사료 ${x.r[1].toLocaleString('ko-KR')} + 수용비 ${x.r[2].toLocaleString('ko-KR')}로 나눔)` : '-'}</td>` : ''}</tr>`).join('')}</tbody></table></div></details>`;
+        }
+        function gsfSubHtml(L, title) { // L = [{ name, a:[강사료,수용비,수강료,교재비,재료비] 전, b: 후 }]
+            if (!L || !L.length) return '';
+            return `<details class="gsf" open><summary>${title} <b>${L.length}개</b></summary><p>색이 있는 칸이 바뀐 금액이에요. 회색은 그대로예요.</p>
+                <div class="gsf-w"><table class="gsf-t"><thead><tr><th>과목</th><th>강사료</th><th>수용비</th><th>수강료</th><th>교재비</th><th>재료비</th></tr></thead><tbody>${L.map(x => `<tr><td><b>${qcEsc(x.name)}</b></td>${x.b.map((v, i) => gsfCell(x.a[i], v)).join('')}</tr>`).join('')}</tbody></table></div></details>`;
         }
         function getSubjectGSRatioSource(s, q) {
             let g0 = toNum(s.g), s0 = toNum(s.s);
