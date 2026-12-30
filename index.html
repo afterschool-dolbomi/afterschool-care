@@ -8132,6 +8132,64 @@ function toggleStatusPanel() {
                 return [...doc.getElementsByTagNameNS('*', 'tbl')].filter(t => !up(t, 'tbl')).map(conv);
             }
 
+            // ---- 1-2) 옛 한글 파일(hwp): 파일 묶음(CFB)을 풀고 기록(record)을 차례로 읽어 같은 모양의 표로 만듦 ----
+            async function hwpTables(buf) {
+                const v = new DataView(buf), u = new Uint8Array(buf), u4 = o => v.getUint32(o, true), sz = 1 << v.getUint16(30, true), END = 0xFFFFFFFA, off = s => (s + 1) * sz, per = sz / 4, max = buf.byteLength / sz + 2;
+                const fatAt = []; for (let i = 0; i < 109; i++) { const s = u4(76 + i * 4); if (s < END) fatAt.push(s); }
+                for (let s = u4(68), n = 0; s < END && n < max; n++) { for (let i = 0; i < per - 1; i++) { const x = u4(off(s) + i * 4); if (x < END) fatAt.push(x); } s = u4(off(s) + (per - 1) * 4); }
+                const next = s => u4(off(fatAt[Math.floor(s / per)]) + (s % per) * 4);
+                const chain = s => { const a = []; while (s < END) { if (a.length > max) throw new Error('hwp'); a.push(s); s = next(s); } return a; };
+                const join = L => { const o = new Uint8Array(L.reduce((n, x) => n + x.length, 0)); let p = 0; L.forEach(x => { o.set(x, p); p += x.length; }); return o; };
+                const big = s => join(chain(s).map(k => u.subarray(off(k), off(k) + sz))), dir = big(u4(48)), dv = new DataView(dir.buffer), ent = [];
+                for (let p = 0; p + 128 <= dir.length; p += 128) { const n = dv.getUint16(p + 64, true); ent.push({ name: n > 2 ? new TextDecoder('utf-16le').decode(dir.subarray(p, p + n - 2)) : '', type: dir[p + 66], l: dv.getUint32(p + 68, true), r: dv.getUint32(p + 72, true), c: dv.getUint32(p + 76, true), s: dv.getUint32(p + 116, true), size: dv.getUint32(p + 120, true) }); }
+                const mini = big(ent[0].s), mf = u4(60) < END ? big(u4(60)) : new Uint8Array(0), mv = new DataView(mf.buffer);
+                const read = e => { if (e.size >= u4(56)) return big(e.s).subarray(0, e.size); const a = []; for (let s = e.s; s < END && a.length <= mf.length / 4; s = mv.getUint32(s * 4, true)) a.push(mini.subarray(s * 64, s * 64 + 64)); return join(a).subarray(0, e.size); };
+                const kids = d => { const o = [], st = [d.c]; while (st.length && o.length <= ent.length) { const e = ent[st.pop()]; if (!e || !e.type) continue; o.push(e); st.push(e.l, e.r); } return o; };
+                const root = kids(ent[0]), head = root.find(e => e.name === 'FileHeader'), body = root.find(e => e.name === 'BodyText'); if (!head || !body) throw new Error('hwp');
+                const fl = read(head)[36]; if (fl & 2) throw new Error('암호'); if (fl & 4) throw new Error('배포용');
+                const out = [], num2 = e => +e.name.replace(/\D/g, '');
+                for (const e of kids(body).filter(x => /^Section\d+$/.test(x.name)).sort((a, b) => num2(a) - num2(b))) {
+                    let d = read(e); if (fl & 1) d = await inflate(d); out.push(...recTables(d));
+                }
+                return out;
+            }
+            async function inflate(d) { // 압축이 끝난 뒤에 남는 글자가 있어도 앞에서 푼 것은 그대로 씀
+                const r = new Blob([d]).stream().pipeThrough(new DecompressionStream('deflate-raw')).getReader(), a = []; let n = 0;
+                try { for (;;) { const x = await r.read(); if (x.done) break; a.push(x.value); n += x.value.length; } } catch (e) { if (!n) throw e; }
+                const o = new Uint8Array(n); let p = 0; a.forEach(x => { o.set(x, p); p += x.length; }); return o;
+            }
+            function recTables(d) {
+                const v = new DataView(d.buffer, d.byteOffset, d.length), root = { lv: -1, k: [] }, st = [root];
+                for (let p = 0; p + 4 <= d.length;) { // 기록 머리: 종류 10비트, 깊이 10비트, 길이 12비트
+                    const h = v.getUint32(p, true); let n = h >>> 20; p += 4; if (n === 4095) { if (p + 4 > d.length) break; n = v.getUint32(p, true); p += 4; }
+                    const r = { t: h & 1023, lv: (h >>> 10) & 1023, p, n: Math.min(n, d.length - p), k: [] }; while (st[st.length - 1].lv >= r.lv) st.pop(); st[st.length - 1].k.push(r); st.push(r); p += n;
+                }
+                const isTbl = r => r.t === 71 && r.n >= 4 && v.getUint32(r.p, true) === 0x74626C20; // 'tbl '
+                function text(r) {
+                    let s = ''; for (let i = 0; i + 1 < r.n; i += 2) { const c = v.getUint16(r.p + i, true); if (c >= 32) s += String.fromCharCode(c); else if (c === 10) s += '\n'; else if (c === 9) { s += ' '; i += 14; } else if (c === 30 || c === 31) s += ' '; else if (c === 24) s += '-'; else if (c !== 0 && c !== 13 && c < 24) i += 14; }
+                    return s;
+                }
+                function walk(list, L, T) { // 표 안의 표는 따로 모음. 글상자 안의 글은 그 칸의 글로 봄
+                    list.forEach(r => { if (isTbl(r)) return T.push(conv(r)); if (r.t === 66) { const q = r.k.find(x => x.t === 67); L.push(q ? text(q) : ''); } walk(r.k, L, T); });
+                }
+                function conv(tb) {
+                    const cells = []; let on = false, c = null;
+                    tb.k.forEach(r => {
+                        if (r.t === 77) on = true;
+                        else if (on && r.t === 72 && r.n >= 16) { const g = i => v.getUint16(r.p + 8 + i * 2, true); c = { c: g(0), r: g(1), cs: g(2) || 1, rs: g(3) || 1, L: [], sub: [] }; cells.push(c); walk(r.k, c.L, c.sub); }
+                        else if (c) walk([r], c.L, c.sub);
+                    });
+                    return { cells: cells.map(x => ({ r: x.r, c: x.c, rs: x.rs, cs: x.cs, x: x.L.join('\n'), sub: x.sub })) };
+                }
+                const T = []; walk(root.k, [], T); return T;
+            }
+            // 파일 이름이 아니라 파일 속 첫 글자로 종류를 앎
+            async function fileTables(buf) {
+                const b = new Uint8Array(buf); if (b[0] === 0xD0 && b[1] === 0xCF) return hwpTables(buf);
+                if (/^HWP Doc/.test(String.fromCharCode(...b.subarray(0, 7)))) throw new Error('옛날');
+                return (await unzip(buf)).flatMap(xmlTables);
+            }
+
             // ---- 2) 표에서 과목 찾기 ----
             const lines = s => String(s || '').split('\n').map(x => x.replace(/\s+/g, ' ').trim()).filter(Boolean), flat = s => String(s || '').replace(/\s+/g, ''), clean = s => String(s).replace(/[<>"'`\\]/g, '');
             // 제목 칸의 글자를 보고 무슨 칸인지 정함. hs = 위에서 아래 순서의 제목들
@@ -8157,6 +8215,7 @@ function toggleStatusPanel() {
                 if (/\d원?[~∼]\d{1,3},\d{3}/.test(t)) return { v: 0, why: '금액이 여러 개예요' };
                 if (/신규/.test(t)) return { v: 0, why: '신규와 기존 금액이 달라요' };
                 if (/상이/.test(t)) return { v: 0, why: '학생마다 달라요' };
+                if (/권당/.test(t)) return { v: 0, why: '한 권 금액이에요. 쓰는 권수만큼 적어 주세요' };
                 return { v: num(a[0]), why: '' };
             }
             const gFee = su => Math.min(su, Math.ceil(su * 20 / 210 - 1e-9) * 10); // 강사료 = 수강료 ÷ 1.05, 10원 올림
@@ -8174,6 +8233,7 @@ function toggleStatusPanel() {
                 if (h0 < 0) return tb.cells.flatMap(k => k.sub.flatMap(s => readTable(s, parent)));
                 if (!cols[0]) cols[0] = parent ? 'cls' : 'dept';
                 cols.forEach((x, c) => { if (x === 'cls' && cols.indexOf('cls') < c) cols[c] = cols.includes('grade') ? '' : 'grade'; }); // '편성반' 제목 하나가 두 칸을 덮으면 앞은 반, 뒤는 학년
+                let prev = null, dsub = null; const dayX = x => flat(x).replace(/\(?\d+주(간|동안)?(수업)?\)?/g, ''); // '금 6주수업' → '금'
                 const fcol = cols.indexOf('fee'), feeHd = [at(h0, fcol), at(h1 - 1, fcol)].map(k => k ? k.x : '').join(' ');
                 for (let r = h1; r < R; r++) {
                     const get = k => { const c = cols.indexOf(k); return (c < 0 ? null : at(r, c)) || null; }, first = at(r, 0);
@@ -8181,21 +8241,28 @@ function toggleStatusPanel() {
                     const nest = tb.cells.filter(k => k.r === r && k.sub.length);
                     if (nest.length) { nest.forEach(k => k.sub.forEach(s => out.push(...readTable(s, dp)))); continue; }
                     if (!first || first.cs === W) continue;
+                    // 시간 칸에 요일 글자만 있는 줄은 작은 제목 (월 | 수). 같은 과목의 아랫줄은 칸마다 그 요일의 시간
+                    const tcs = cols.map((x, c) => x === 'time' ? [c, at(r, c)] : null).filter(x => x && x[1] && x[1].r === r), dh = tcs.map(([c, k]) => { const m = flat(k.x).match(/^([월화수목금토])(요일)?$/); return m ? [c, SUB_DAYS.indexOf(m[1])] : null; });
+                    if (tcs.length > 1 && dh.every(Boolean)) { dsub = { dc, h: dh }; continue; }
+                    if (dsub && dsub.dc !== dc) dsub = null;
                     const fc = get('fee'), feeT = flat(fc && fc.x), su = num((feeT.match(AMT) || [''])[0]); if (!su) continue;
                     const cl = get('cls'), cname = flat(lines(cl && cl.x).filter(l => !/학년/.test(l)).join('')), when = [];
                     cols.forEach((x, c) => { if (/^d\d/.test(x)) { const m = (at(r, c) || { x: '' }).x.match(TIME); if (m) when.push([+x[1], hm(m)]); } });
+                    if (dsub) dsub.h.forEach(([c, d]) => { const k = at(r, c), m = k && k.c === c && k.cs === 1 && k.x.match(TIME); if (m) when.push([d, hm(m)]); });
                     if (!when.length) {
                         // 요일 제목이 두 칸을 덮기도 해서 모두 살펴보고, 요일 글자만 있는 칸을 씀 ('미술회화'의 '화'를 요일로 읽지 않게)
-                        const only = [...(cols.map((x, c) => x === 'day' ? flat((at(r, c) || { x: '' }).x) : '').find(x => /^[월화수목금토.,·\/]+(요일)?$/.test(x)) || '').replace('요일', '')].filter(k => SUB_DAYS.includes(k));
+                        const only = [...(cols.map((x, c) => x === 'day' ? dayX((at(r, c) || { x: '' }).x) : '').find(x => /^[월화수목금토.,·\/]+(요일)?$/.test(x)) || '').replace('요일', '')].filter(k => SUB_DAYS.includes(k));
                         const tt = (get('time') || { x: '' }).x, m = tt.match(TIME), own = [...tt.replace(TIME, '')].filter(k => SUB_DAYS.includes(k));
                         (own.length ? own : only).forEach(d => when.push([SUB_DAYS.indexOf(d), m ? hm(m) : '']));
                     }
-                    const s1 = feeT.match(/(\d+)차시/), s2 = feeT.match(/(\d+)주/) || flat(feeHd).match(/(\d+)주/);
+                    // 같은 반·같은 수강료 칸에 시간이 두 줄이면 아랫줄은 방학 중 시간. 과목을 두 번 만들지 않고, 윗줄에 없는 요일만 더함
+                    if (prev && cl && prev.cl === cl && prev.fc === fc && prev.dc === dc && when.length && prev.row.when.length) { when.forEach(w => { if (!prev.row.when.some(p => p[0] === w[0])) prev.row.when.push(w); }); continue; }
+                    const s1 = feeT.match(/(\d+)차시/) || feeT.match(/(?:^|[^주\d])(\d+)회/), s2 = feeT.match(/(\d+)주/) || cols.map((x, c) => x === 'day' ? flat((at(r, c) || { x: '' }).x).match(/(\d+)주/) : null).find(Boolean) || flat(feeHd).match(/(\d+)주/);
                     const row = { on: true, dept: clean(dp.name), name: clean(dp.name + cname), when, tea: '', mask: '', su, ses: s1 ? +s1[1] : s2 ? s2[1] * Math.max(1, when.length) : 0, g: gFee(su), gy: 0, j: 0, raw: '', bk: '', gj: false };
                     const tc = get('tea'); row.tea = clean((tc ? lines(tc.x).map(l => l.replace(PHONE, '').trim()).filter(Boolean) : dp.tea).join(', '));
                     if (/[가-힣][*○◯OＯ0][가-힣]?/.test(row.tea)) { row.mask = row.tea; row.tea = ''; }
                     ['gj', 'gy', 'j'].forEach(k => { const q = get(k); if (!q) return; const b = book(q.x), to = k === 'gj' ? 'j' : k; row.raw = (row.raw + ' ' + lines(q.x).join(' ')).trim(); row[to] = b.v; if (k === 'gj') row.gj = !(/재료비/.test(q.x) && !/교재/.test(q.x)); if (b.why) { row.bk = b.why; row.bkK = to; } });
-                    out.push(row);
+                    out.push(row); prev = { cl, fc, dc, row };
                 }
                 return out;
             }
@@ -8240,21 +8307,21 @@ function toggleStatusPanel() {
             const needN = r => !r.name ? '과목 이름을 적어 주세요' : dup(r) ? '같은 이름이 두 번 있어요' : r.like ? '비슷한 과목이 이미 있어요' : '';
             const cnt = r => r.on ? (needB(r) ? 1 : 0) + (needN(r) ? 1 : 0) : 0, left = () => S.rows.reduce((n, r) => n + cnt(r), 0);
 
-            function start(list, name) {
+            function start(list, name, tb) {
                 const m = name.match(/([1-6])\s*분기/), y = name.match(/(20\d\d)\s*학년도/); let q = m ? +m[1] : 0;
                 if (!q || q > maxQuarter) q = qcFirstOpenQ() || maxQuarter;
-                Object.assign(S, { rows: list, q, only: false, err: '', res: null, note: y && y[1] !== saYear() ? `${y[1]}학년도 안내장이에요. 지금 돌보미는 ${saYear()}학년도예요. 맞는 파일인지 확인해 주세요.` : '' });
+                Object.assign(S, { rows: list, q, only: false, err: '', res: null, tb: tb || null, note: y && y[1] !== saYear() ? `${y[1]}학년도 안내장이에요. 지금 돌보미는 ${saYear()}학년도예요. 맞는 파일인지 확인해 주세요.` : '' });
                 if (!list.length) { S.step = 1; S.err = '이 파일에서 과목과 수강료가 있는 표를 못 찾았어요. 표가 그림으로 들어 있으면 읽을 수 없어요.'; } else { S.step = 2; list.forEach(bind); }
                 draw();
             }
             async function load(f) {
                 if (!f) return;
                 S.err = '';
-                if (!/\.hwpx$/i.test(f.name)) { S.err = /\.hwp$/i.test(f.name) ? '옛 한글 파일(hwp)이에요. 한글에서 열고 [다른 이름으로 저장하기]에서 hwpx로 저장해 올려 주세요.' : 'hwpx로 끝나는 한글 파일만 올릴 수 있어요.'; return draw(); }
-                let list; try { list = (await unzip(await f.arrayBuffer())).flatMap(xmlTables).flatMap(t => readTable(t)); } catch (e) { console.warn('안내장 읽기 실패', e); S.step = 1; S.err = '파일을 열지 못했어요. 암호가 걸렸거나 파일이 깨졌는지 확인해 주세요.'; return draw(); }
-                start(list, f.name);
+                if (!/\.hwpx?$/i.test(f.name)) { S.err = '한글 파일(hwp, hwpx)만 올릴 수 있어요.' + (/\.pdf$/i.test(f.name) ? ' PDF로 바꾸기 전의 한글 파일을 올려 주세요.' : ''); return draw(); }
+                let list, tb; try { const T = (await fileTables(await f.arrayBuffer())).map(t => readTable(t)); list = T.flat(); tb = [T.length, T.filter(x => x.length).length]; } catch (e) { console.warn('안내장 읽기 실패', e); S.step = 1; S.err = { '암호': '암호가 걸린 한글 파일이에요. 한글에서 암호를 풀고 저장한 다음 올려 주세요.', '배포용': '배포용으로 저장한 한글 파일이라 읽을 수 없어요. 배포용으로 바꾸기 전의 원본 파일을 올려 주세요.', '옛날': '아주 오래된 한글 파일이에요. 한글에서 열고 [다른 이름으로 저장하기]로 다시 저장해 올려 주세요.' }[e.message] || '파일을 열지 못했어요. 암호가 걸렸거나 파일이 깨졌는지 확인해 주세요.'; return draw(); }
+                start(list, f.name, tb);
             }
-            function pick() { const i = document.createElement('input'); i.type = 'file'; i.accept = '.hwpx'; i.onchange = () => load(i.files[0]); i.click(); }
+            function pick() { const i = document.createElement('input'); i.type = 'file'; i.accept = '.hwp,.hwpx'; i.onchange = () => load(i.files[0]); i.click(); }
 
             // ---- 4) 화면 ----
             // 칸에 적고 바로 다른 버튼을 눌러도 그 누름이 사라지지 않게, 손을 뗀 다음에 다시 그림
@@ -8312,7 +8379,7 @@ function toggleStatusPanel() {
                     return `<tr class="${i && R[i - 1].dept !== r.dept ? 'g' : ''} ${r.on ? '' : 'skip'}"><td><input type="checkbox" ${r.on ? 'checked' : ''} aria-label="${E(r.name)} 넣기" onchange="anl.go('on',${i})"></td>${inp(i, 'name', r.name, 128, { y: needN(r) })}<td class="t">${whenHtml(r) || '-'}</td>${inp(i, 'tea', r.tea, 62)}${inp(i, 'su', won(e.su), 64, { keep: e.kS })}${inp(i, 'ses', r.ses || '', 32)}${inp(i, 'g', won(e.g), 60, { keep: e.kS })}${inp(i, 's', won(e.s), 52, { keep: e.kS })}${['gy', 'j'].map(k => inp(i, k, won(e[k]), 58, { y: b && (r.gj || k === r.bkK), keep: e.k[k] })).join('')}<td class="w">${warn(r, i, e)}</td></tr>`;
                 }).join('');
                 return `<div class="a-hd"><b class="big">${new Set(R.map(r => r.dept)).size}개 과목, ${R.length}개 반을 찾았어요</b>${L ? `<span class="a-y">확인할 칸 ${L}개</span>` : '<span class="a-ok">확인할 칸이 없어요</span>'}<label><input type="checkbox" ${S.only ? 'checked' : ''} onchange="anl.go('only')">확인할 것만 보기</label><span class="sp"></span><label>넣을 분기 <select onchange="anl.go('q',this.value)">${Array.from({ length: maxQuarter }, (_, k) => `<option value="${k + 1}" ${k + 1 === S.q ? 'selected' : ''}>${k + 1}분기${qcIsLocked(k + 1) ? ' (마감)' : ''}</option>`).join('')}</select></label></div>
-                    <div style="padding:0 18px; flex-shrink:0;">${S.note ? `<div class="a-nt err">${E(S.note)}</div>` : ''}${lock ? `<div class="a-nt err">${S.q}분기는 마감되어 과목 금액을 넣을 수 없어요. 다른 분기를 고르거나 마감을 풀어 주세요.</div>` : ''}${diff.length ? `<div class="a-nt">이미 적어 둔 금액과 안내장 금액이 다른 과목이 ${diff.length}개 있어요. <b>적어 둔 금액을 그대로 둬요.</b> <button type="button" class="sm" onclick="anl.go('overAll')">${diff.some(r => !r.over) ? '모두 안내장 금액으로' : '모두 원래 금액으로'}</button></div>` : ''}${R.some(r => r.gj && !eff(r).kB) ? `<div style="margin-bottom:10px">교재비와 재료비가 한 칸인 안내장이에요. 맞는 쪽으로 옮겨 주세요. <button type="button" class="sm" onclick="anl.go('all','gy')">모두 교재비로</button> <button type="button" class="sm" onclick="anl.go('all','j')">모두 재료비로</button></div>` : ''}</div>
+                    <div style="padding:0 18px; flex-shrink:0;">${S.tb && S.tb[0] > S.tb[1] ? `<div style="margin-bottom:10px">안내장에서 <b>수업 시간표만</b> 찾아 읽었어요. 빠진 과목이 없는지 한 번 봐 주세요.</div>` : ''}${S.note ? `<div class="a-nt err">${E(S.note)}</div>` : ''}${lock ? `<div class="a-nt err">${S.q}분기는 마감되어 과목 금액을 넣을 수 없어요. 다른 분기를 고르거나 마감을 풀어 주세요.</div>` : ''}${diff.length ? `<div class="a-nt">이미 적어 둔 금액과 안내장 금액이 다른 과목이 ${diff.length}개 있어요. <b>적어 둔 금액을 그대로 둬요.</b> <button type="button" class="sm" onclick="anl.go('overAll')">${diff.some(r => !r.over) ? '모두 안내장 금액으로' : '모두 원래 금액으로'}</button></div>` : ''}${R.some(r => r.gj && !eff(r).kB) ? `<div style="margin-bottom:10px">교재비와 재료비가 한 칸인 안내장이에요. 맞는 쪽으로 옮겨 주세요. <button type="button" class="sm" onclick="anl.go('all','gy')">모두 교재비로</button> <button type="button" class="sm" onclick="anl.go('all','j')">모두 재료비로</button></div>` : ''}</div>
                     <div class="a-tb"><table><thead><tr><th>넣기</th><th>과목 이름</th><th>요일 · 시간</th><th>강사명</th><th>수강료</th><th>차시</th><th>강사료</th><th>수용비</th><th>교재비</th><th>재료비</th><th class="w">확인할 것</th></tr></thead><tbody>${body || '<tr><td colspan="11" style="padding:28px">확인할 것이 없어요</td></tr>'}</tbody></table></div>
                     <div class="a-in">강사료는 안내장에 없어서 수강료 ÷ 1.05로 계산했어요. 한 번 봐 주세요.${R.some(r => r.mask) ? ' 강사명이 가려진 안내장이면 이름을 적거나 비워 두세요.' : ''}</div>
                     <div class="sm-edit-foot"><span class="msg"></span><button type="button" onclick="anl.go('back')">다른 안내장 올리기</button><button type="button" class="go" ${lock || !on ? 'disabled style="opacity:.5"' : ''} onclick="anl.save()">${S.q}분기 과목 ${on}개 저장</button></div>`;
@@ -8366,7 +8433,8 @@ function toggleStatusPanel() {
             }
             function first() {
                 const tpl = document.getElementById('smGuideTpl');
-                return `<div class="a-sc"><h4>📄 안내장으로 과목 만들기</h4><p>방과후 안내장 한글 파일(hwpx)을 올리면 과목명, 요일, 시간, 강사명, 수강료, 교재비·재료비를 읽어서 과목을 한꺼번에 만들어요.</p>
+                return `<div class="a-sc"><h4>📄 안내장으로 과목 만들기</h4><p>방과후 안내장 한글 파일(hwp, hwpx)을 올리면 과목명, 요일, 시간, 강사명, 수강료, 교재비·재료비를 읽어서 과목을 한꺼번에 만들어요.</p>
+                    <div class="a-nt" style="margin-top:10px"><b>안내장을 편집하지 않고 그대로 올려도 돼요.</b><br>안내문, 환불 규정, 신청 방법이 함께 있어도 수업 시간표만 찾아서 읽어요. 몇 쪽인지 알려 주지 않아도 돼요.</div>
                     <div class="a-drop" id="anlDrop"><b style="font-size:16px">안내장 파일을 여기에 끌어다 놓으세요</b><p>저장하기 전에 먼저 보여 드려요. 파일은 이 컴퓨터 안에서만 읽어요.</p><button type="button" class="go" onclick="anl.pick()">파일 고르기</button></div>
                     ${S.err ? `<div class="a-nt err">${E(S.err)}</div>` : ''}
                     <h4 style="margin-top:22px">👈 과목을 하나씩 고치려면</h4><p style="margin-bottom:14px">왼쪽 목록에서 과목명을 누르세요. 차시, 강사료, 수용비, 수강료, 교재비, 재료비, 요일, 강사명이 이곳에 나와요.</p>${tpl ? tpl.innerHTML : ''}</div>`;
