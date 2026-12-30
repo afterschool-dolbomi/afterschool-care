@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>방과후 지원금 돌보미 V27.7</title>
+    <title>방과후 지원금 돌보미 V27.8</title>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap">
    <script>/* 아이콘 도구 lucide 1.67.0 — V23.3: 프로그램이 쓰는 아이콘 6개만 남김 (달력·필터·현황·달·해·안내). 그리는 부분은 원본 그대로.
    새 아이콘(data-lucide="이름")을 쓰려면 lucide 1.67.0에서 그 모양을 아래 I_ 목록과 Tw에 더해야 보임 */
@@ -1549,6 +1549,7 @@ body.dark-mode #fsNeis div:has(>.detail-inner-table){background:var(--card-bg)!i
         body.dark-mode .anl .w button.glow { background:#5a4312; border-color:#e0a800; color:#fef3c7; }
         @media (prefers-reduced-motion: reduce) { .anl button.glow { animation:none; box-shadow:0 0 0 3px rgba(234,179,8,.38); } }
         .anl select { border:1px solid #94a3b8; border-radius:8px; padding:6px 8px; background:white; color:inherit; font:inherit; }
+        .anl select.a-into { max-width:100%; padding:4px 6px; margin:3px 0; font-size:14px; }
         .anl .a-tb { flex:1; overflow:auto; min-height:0; margin:0 18px; background:white; border:1px solid #cbd5e1; border-radius:10px; }
         .anl .a-in { flex-shrink:0; padding:10px 18px; color:#475569; }
         .anl table { width:100% !important; min-width:990px !important; border-collapse:separate; border-spacing:0; font-size:14px; background:none; }
@@ -3399,7 +3400,7 @@ body.dark-mode .sa-ct-cnt.on { color: #86efac; }
     <!-- ✨ [v21.3] 위쪽 남색 메뉴 : 예전 왼쪽 메뉴의 버튼을 모두 여기로 옮김 (버튼 이름·기능 그대로) -->
     <div class="tm-bar">
         <div class="brand tm-brand">
-            <div class="brand-top"><span class="brand-version">V27.7</span><span id="dataYearBadge" title="지금 명단이 몇 학년도 자료인지 표시합니다. 금액은 이 학년도 설정으로 계산돼요."></span></div>
+            <div class="brand-top"><span class="brand-version">V27.8</span><span id="dataYearBadge" title="지금 명단이 몇 학년도 자료인지 표시합니다. 금액은 이 학년도 설정으로 계산돼요."></span></div>
             <div class="brand-title">방과후 지원금 돌보미</div>
         </div>
         <nav class="tm-menu tabs">
@@ -4480,6 +4481,7 @@ body.dark-mode .sa-ct-cnt.on { color: #86efac; }
                         db = oldDb.map(r => migrateRecord(r));
                     } catch(e) {}
                 } else {
+                    window.__smpNew = true; // ✨ [V27.8] 샘플 전교생 명단도 함께 (smpSeed)
                     // ✨ 데이터가 아예 없을 때 (처음 실행 시) 예제 데이터 삽입
                     let defaultTime = Date.now();
                     db = [
@@ -4521,6 +4523,7 @@ body.dark-mode .sa-ct-cnt.on { color: #86efac; }
             // ✨ 분기제는 이제 '학년도 지원금, 분기제 설정'에서 학년도별로 관리됩니다.
             //    현재 학년도에 저장된 값이 있으면 그 값을, 없으면 예전 방식(localStorage 전역값 또는 기본 4분기제)을 사용합니다.
             ensureDataYear(); // ✨ [v21.0] 학년도 꼬리표 정하기
+            if (window.__smpNew) { try { smpSeed(); } catch (e) { console.error(e); } }
             let curYearSetting = getYearSetting(getCurrentAcademicYear());
             let initMq = curYearSetting.quarterSystem || parseInt(localStorage.getItem('edusync_maxQuarter')) || 4;
             maxQuarter = initMq;
@@ -8091,7 +8094,7 @@ function toggleStatusPanel() {
         const anl = (() => {
             const E = s => qcEsc(s), won = n => n ? Number(n).toLocaleString('ko-KR') : '', num = s => parseInt(String(s).replace(/[^0-9]/g, ''), 10) || 0;
             const AMT = /\d{1,3}(?:,\d{3})+/g, TIME = /(\d{1,2}):(\d{2})\s*[~\-–∼]\s*(\d{1,2}):(\d{2})/, PHONE = /(?:01[016789][\-. )]*)?\d{3,4}[\-. ]\d{4}|01[016789]\d{7,8}/;
-            let S = { step: 1, rows: [], q: 1, only: false, err: '', note: '', res: null };
+            let S = { step: 1, rows: [], q: 1, only: false, err: '', note: '', res: null, base: null, prev: null, last: null }; // base = 다시 고칠 때 보는 '저장하기 전' 과목, prev = 되돌릴 저장, last = 방금 저장한 안내장 [V27.8]
 
             // ---- 1) 한글 파일 열기: 압축을 풀고 표를 꺼냄 ----
             async function unzip(buf) {
@@ -8263,16 +8266,50 @@ function toggleStatusPanel() {
                 let i = 0; while (i < a.length && i < b.length && a[i] === b[i]) i++;
                 return a.slice(i + 1) === b.slice(i + 1) || a.slice(i) === b.slice(i + 1) || a.slice(i + 1) === b.slice(i);
             };
-            function likeOf(name) {
-                const me = parts(name), used = new Set(S.rows.map(r => r.name)); let best = '', bs = 0;
-                savedSubjects.forEach(s => {
-                    if (!s || !s.name || used.has(s.name)) return; const o = parts(s.name), [x, y] = me.b.length < o.b.length ? [me.b, o.b] : [o.b, me.b]; let v = 0;
-                    if (key(s.name) === key(name)) v = 100; else if (me.p !== o.p || (me.d && o.d && me.d !== o.d)) v = 0; else if (me.b === o.b) v = 90; else if (near(me.b, o.b)) v = 80; else if (x.length >= 2 && y.includes(x)) v = 10 + x.length;
-                    if (v > bs) { bs = v; best = s.name; }
-                });
-                return best;
+            // ✨ [V27.8] 얼마나 비슷한 이름인지 (0~100). '원어민 영어 Starter' = '영어 starter'처럼 꾸미는 말·띄어쓰기·대소문자가 달라도 찾음
+            const nk = s => key(s).toLowerCase(), memo = {};
+            const word = n => memo[n] || (memo[n] = (() => {
+                const d = String(n).match(/\(([월화수목금토])\)/); let t = String(n).replace(/\([월화수목금토]\)/, '').trim(), p = '';
+                const m = t.match(/^(.*?[^A-Za-z])([A-Za-z])반?$/) || t.match(/^(.*?\D)(\d+)\s*(?:부|반|단계)?$/); if (m) { t = m[1]; p = m[2].toUpperCase(); }
+                const lv = (t.match(/초급|중급|고급|기초|심화|입문|저학년|고학년/) || [''])[0]; if (lv) t = t.replace(lv, '');
+                const k = t.replace(/[^0-9가-힣]/g, ''); return { d: d ? d[1] : '', p, lv, en: t.replace(/[^A-Za-z]/g, '').toLowerCase(), k, b: k.replace(/원어민|방과후|교실|수업|강좌|프로그램/g, '') || k };
+            })());
+            function score(a, b) {
+                if (nk(a) === nk(b)) return 100; const x = word(a), y = word(b); let v = 0;
+                if ((x.d && y.d && x.d !== y.d) || (x.p && y.p && x.p !== y.p) || (x.lv && y.lv && x.lv !== y.lv) || (x.en && y.en && x.en !== y.en && !near(x.en, y.en))) return 0;
+                const [s, l] = x.b.length < y.b.length ? [x.b, y.b] : [y.b, x.b], two = t => Array.from({ length: Math.max(0, t.length - 1) }, (_, i) => t.substr(i, 2));
+                if (x.k === y.k) v = 90; else if (x.b === y.b) v = 85; else if (near(x.b, y.b)) v = 80; else if (s.length >= 2 && l.includes(s)) v = 50 + s.length; else if (!s && x.en && y.en) v = 60;
+                else { const A = two(x.b), B = two(y.b), c = A.filter(t => B.includes(t)).length * 2 / (A.length + B.length || 1); if (c >= 0.6) v = Math.round(30 + c * 30); }
+                if (!!x.p !== !!y.p) v = v >= 80 ? v - 20 : 0; if (!!x.en !== !!y.en) v -= 25; if (!!x.lv !== !!y.lv) v -= 15;
+                return Math.max(0, v);
             }
-            const cur = r => savedSubjects.find(x => x && x.name === r.name);
+            const pool = () => S.base || savedSubjects, cur = r => pool().find(x => x && x.name === r.name);
+            const free = () => { const used = new Set(S.rows.map(r => r.name)); return pool().filter(s => s && s.name && !used.has(s.name)); };
+            function snap(r) { if (!r.name || cur(r)) return; const s = free().find(x => nk(x.name) === nk(r.name)); if (s) r.name = s.name; } // 띄어쓰기·대소문자만 다르면 같은 과목
+            // 모든 줄을 한꺼번에 다시 맞춤: 가장 비슷한 짝부터 정하고, 한 과목은 한 줄에만 권함
+            function rebind() {
+                const F = free(), L = [], used = new Set(), done = new Set(); S.rows.forEach(r => { r.like = ''; r.likeV = 0; if (r.name && !r.likeNo && !cur(r)) F.forEach(s => { const v = score(r.name, s.name); if (v >= 35) L.push([v, r, s.name]); }); });
+                L.sort((a, b) => b[0] - a[0]).forEach(([v, r, n]) => { if (done.has(r) || used.has(n)) return; done.add(r); used.add(n); r.like = n; r.likeV = v; });
+                S.rows.forEach(bind);
+            }
+            // ✨ [V27.8] 저장한 안내장 다시 고치기: 앞 저장이 넣은 값만 저장하기 전으로 되돌림. 그 뒤에 사람이 손댄 과목은 그대로 둠
+            const five = f => [f.g, f.s, f.su, f.gy, f.j].map(toNum), sig = (s, q) => JSON.stringify([five((s.fees || {})[q] || {}), (s.info || {})[q] || null]);
+            function undoInto(list, P) {
+                const st = {}; P.items.forEach(p => {
+                    const i = list.findIndex(x => x && x.name === p.name), s = list[i]; if (!s || sig(s, P.q) !== p.post) return;
+                    ['g', 's', 'su', 'gy', 'j'].forEach((k, n) => { s.fees[P.q][k] = p.f[n]; }); if (p.i) s.info[P.q] = JSON.parse(p.i); else if (s.info) delete s.info[P.q];
+                    if (p.isNew) { st[p.name] = s; list.splice(i, 1); }
+                }); return st;
+            }
+            function refresh() { S.base = null; if (S.prev) { S.base = JSON.parse(JSON.stringify(savedSubjects)); undoInto(S.base, S.prev); } }
+            const lastOk = () => S.last && S.last.y === saYear() && !(typeof isTimeTravelMode !== 'undefined' && isTimeTravelMode);
+            // 학생 기록에서 이 과목들의 칸 (빈칸 채우기를 되돌릴 때 씀)
+            const stuSubs = names => { const N = new Set(names), o = {}; db.forEach(r => { for (let q = 1; q <= 6; q++) ((r['q' + q] || {}).subs || []).forEach((s, i) => { if (N.has(String(s.name || '').trim())) o[r.id + '|' + q + '|' + i] = JSON.stringify(s); }); }); return o; };
+            function undoStu(P) {
+                let n = 0; const by = {}; P.stu.forEach(x => (by[x[0]] = by[x[0]] || []).push(x));
+                db.forEach(r => (by[r.id] || []).forEach(([, q, i, a, b]) => { const Q = r['q' + q], s = Q && Q.subs && Q.subs[i]; if (!s || qcIsLocked(q) || JSON.stringify(s) !== b) return; Object.keys(s).forEach(k => delete s[k]); Object.assign(s, JSON.parse(a)); Q.g = Q.subs.reduce((t, x) => t + toNum(x.g), 0); Q.s = Q.subs.reduce((t, x) => t + toNum(x.s), 0); n++; }));
+                return n;
+            }
             // 강사명이 가려져 있거나 없으면: 과목 관리에 적은 이름 → 똑똑한 출석부에 적어 둔 이름. 가린 이름(손*명)과 맞을 때만 넣음
             const HID = /[*＊○◯〇●ㅇOＯ0]/;
             const bare = s => String(s).replace(/\(.*?\)|강사님?|선생님?/g, '').replace(/\s/g, '');
@@ -8290,8 +8327,22 @@ function toggleStatusPanel() {
             }
             const feeOf = (s, q) => { const f = (s && s.fees && s.fees[q]) || {}; return { su: toNum(f.su) || toNum(f.g) + toNum(f.s), g: toNum(f.g), s: toNum(f.s), gy: toNum(f.gy), j: toNum(f.j) }; };
             const swap = r => { [r.gy, r.j] = [r.j, r.gy]; };
+            // ✨ [V27.8] 강사료·수용비: 앞 분기에 적어 둔 과목이면 그 비율로, 처음 넣는 과목이면 수강료 ÷ 1.05
+            const sesOf = (s, q) => subInfoOf(s, q).n || Object.keys((s.sessions || {})[q] || {}).reduce((t, k) => t + (/^m\d$/.test(k) ? toNum(s.sessions[q][k]) : 0), 0);
+            function split(r, su) {
+                const s = cur(r);
+                if (s && su) for (let p = S.q - 1; p >= 1; p--) {
+                    const o = feeOf(s, p), t = o.g + o.s; if (!t || t !== o.su) continue;
+                    const n0 = sesOf(s, p), n1 = r.ses || sesOf(s, S.q), x = n0 && n1 ? o.g * n1 / n0 : 0; let g;
+                    if (t === su) g = o.g; else if (!o.s) g = su; else if (x && Number.isInteger(x) && t * n1 === su * n0) g = x; // 차시에 딱 맞게 늘거나 준 금액
+                    else g = o.g === gFee(t) ? gFee(su) : Math.min(su, Math.round(su * o.g / t / 10) * 10);
+                    return { g, p, same: t === su, o, n0, n1 };
+                }
+                return { g: gFee(su) };
+            }
+            const calc = r => { if (r.gEd) return; const x = split(r, r.su); r.g = x.g; r.gBy = x.p ? x : null; };
             function bind(r) {
-                const s = cur(r); r.like = s || r.likeNo ? '' : likeOf(r.name); teaOf(r);
+                const s = cur(r); if (s || r.likeNo) r.like = ''; teaOf(r); calc(r);
                 if (!s || !r.gj || r.moved) return;
                 // 교재비·재료비가 한 칸인 안내장: 이 과목이 지금까지 적어 온 쪽에 맞춤
                 for (const q of [S.q, ...Array.from({ length: maxQuarter }, (_, i) => maxQuarter - i)]) { const f = feeOf(s, q); if (!!f.gy !== !!f.j) { if (f.gy ? r.j : r.gy) swap(r); break; } }
@@ -8299,7 +8350,8 @@ function toggleStatusPanel() {
             // 저장될 금액. 이미 적힌 금액이 먼저이고, 빈칸만 안내장 금액 (r.over = 안내장 금액으로 바꾸기)
             function eff(r) {
                 const s = cur(r), o = feeOf(s, S.q), kS = !!o.su && !r.over, hasB = !!(o.gy || o.j), kB = hasB && (!r.over || !(r.gy || r.j)), e = {};
-                e.su = kS ? o.su : r.su; e.g = !kS ? r.g : (o.g || o.s) ? o.g : o.su === r.su ? r.g : 0; e.s = kS && (o.g || o.s) ? o.s : e.g ? e.su - e.g : 0;
+                const x = kS && !(o.g || o.s) && o.su !== r.su ? split(r, o.su) : null; e.by = x ? (x.p ? x : null) : !kS || !(o.g || o.s) ? (r.gEd ? null : r.gBy) : null;
+                e.su = kS ? o.su : r.su; e.g = !kS ? r.g : (o.g || o.s) ? o.g : !x ? r.g : x.p ? x.g : 0; e.s = kS && (o.g || o.s) ? o.s : e.g ? e.su - e.g : 0;
                 if (r.gj) { e.gy = kB ? o.gy : r.gy; e.j = kB ? o.j : r.j; } else ['gy', 'j'].forEach(k => { e[k] = o[k] && !(r.over && r[k]) ? o[k] : r[k]; });
                 e.old = !!s; e.kS = kS; e.kB = r.gj ? kB : false; e.hasB = hasB; e.k = { gy: r.gj ? kB : !!o.gy && !(r.over && r.gy), j: r.gj ? kB : !!o.j && !(r.over && r.j) };
                 e.diff = []; if (o.su && r.su !== o.su) e.diff.push('수강료 ' + won(r.su) + '원'); if (hasB && (r.gy || r.j) && (r.gj ? r.gy + r.j !== o.gy + o.j : ['gy', 'j'].some(k => r[k] && o[k] && r[k] !== o[k]))) e.diff.push('교재/재료비 ' + won(r.gy + r.j) + '원');
@@ -8313,8 +8365,8 @@ function toggleStatusPanel() {
             function start(list, name, tb) {
                 const m = name.match(/([1-6])\s*분기/), y = name.match(/(20\d\d)\s*학년도/); let q = m ? +m[1] : 0;
                 if (!q || q > maxQuarter) q = qcFirstOpenQ() || maxQuarter;
-                Object.assign(S, { att: saMem(), rows: list, q, only: false, err: '', res: null, tb: tb || null, note: y && y[1] !== saYear() ? `${y[1]}학년도 안내장이에요. 지금 돌보미는 ${saYear()}학년도예요. 맞는 파일인지 확인해 주세요.` : '' });
-                if (!list.length) { S.step = 1; S.err = '이 파일에서 과목과 수강료가 있는 표를 못 찾았어요. 표가 그림으로 들어 있으면 읽을 수 없어요.'; } else { S.step = 2; list.forEach(bind); }
+                Object.assign(S, { att: saMem(), rows: list, q, only: false, err: '', res: null, base: null, prev: null, tb: tb || null, note: y && y[1] !== saYear() ? `${y[1]}학년도 안내장이에요. 지금 돌보미는 ${saYear()}학년도예요. 맞는 파일인지 확인해 주세요.` : '' });
+                if (!list.length) { S.step = 1; S.err = '이 파일에서 과목과 수강료가 있는 표를 못 찾았어요. 표가 그림으로 들어 있으면 읽을 수 없어요.'; } else { S.step = 2; list.forEach(r => { r.org = r.name; }); list.forEach(snap); rebind(); }
                 draw();
             }
             async function load(f) {
@@ -8335,10 +8387,10 @@ function toggleStatusPanel() {
             const same = (x, r) => x === r || (x.dept === r.dept && x.raw === r.raw);
             function set(i, k, v) {
                 const r = S.rows[i], n = num(v);
-                if (k === 'name') { r.name = clean(v.trim()); r.likeNo = false; bind(r); }
+                if (k === 'name') { r.name = clean(v.trim()); r.likeNo = false; snap(r); rebind(); } // 이름을 고칠 때마다 있는 과목과 다시 맞춰 봄
                 else if (k === 'tea') { r.tea = clean(v.trim()); r.teaEd = true; r.teaBy = r.teaNo = ''; }
-                else if (k === 'ses') r.ses = n;
-                else if (k === 'su') { r.su = n; r.g = gFee(n); } else if (k === 'g') r.g = Math.min(n, r.su); else if (k === 's') r.g = Math.max(0, r.su - n);
+                else if (k === 'ses') { r.ses = n; calc(r); }
+                else if (k === 'su') { r.su = n; r.gEd = false; calc(r); } else if (k === 'g') { r.g = Math.min(n, r.su); r.gEd = true; } else if (k === 's') { r.g = Math.max(0, r.su - n); r.gEd = true; }
                 else if (needB(r) && (r.gj || k === r.bkK) && v.trim()) S.rows.filter(x => x === r || (same(x, r) && needB(x))).forEach(x => { x[k] = n; x.bkOk = true; }); // 같은 과목의 다른 부 빈칸도 함께
                 else r[k] = n;
                 later();
@@ -8349,16 +8401,23 @@ function toggleStatusPanel() {
                 swap: i => { swap(S.rows[i]); S.rows[i].moved = true; },
                 over: i => { S.rows[i].over = !S.rows[i].over; },
                 // 1부를 묶으면 같은 과목의 다른 부도 함께
-                use: i => S.rows.filter(x => x.dept === S.rows[i].dept && x.like).forEach(x => { x.name = x.like; bind(x); }),
-                fresh: i => S.rows.filter(x => x.dept === S.rows[i].dept && x.like).forEach(x => { x.likeNo = true; bind(x); }),
+                use: i => { S.rows.filter(x => x.like && (x === S.rows[i] || (x.dept === S.rows[i].dept && x.likeV >= 75))).forEach(x => { x.name = x.like; }); rebind(); },
+                fresh: i => { const w = word(S.rows[i].name); S.rows.filter(x => x === S.rows[i] || (x.dept === S.rows[i].dept && x.like && word(x.name).k === w.k && word(x.name).en === w.en)).forEach(x => { x.likeNo = true; }); rebind(); },
+                into: (i, n) => { if (n) { S.rows[i].name = n; rebind(); } },
+                org: i => { S.rows[i].name = S.rows[i].org; S.rows[i].likeNo = false; rebind(); },
+                edit: () => {
+                    if (!lastOk()) return; if (qcIsLocked(S.last.prev.q)) return alert(`${S.last.prev.q}분기는 마감되어 고칠 수 없어요. 마감을 먼저 풀어 주세요.`);
+                    Object.assign(S, { step: 2, rows: S.last.rows, q: S.last.prev.q, tb: S.last.tb, note: S.last.note, prev: S.last.prev, res: null, err: '', only: false }); refresh(); rebind(); renderSubjectManagerList();
+                },
+                keep: () => { Object.assign(S, { step: 3, res: S.last.res, rows: [], prev: null, base: null }); renderSubjectManagerList(); },
                 on: i => { S.rows[i].on = !S.rows[i].on; },
                 all: k => S.rows.forEach(r => { if (r.gj && r[k === 'gy' ? 'j' : 'gy'] && !eff(r).kB) { swap(r); r.moved = true; } }),
                 only: () => { S.only = !S.only; },
                 overAll: () => { const L = S.rows.filter(r => eff(r).diff.length), v = L.some(r => !r.over); L.forEach(r => { r.over = v; }); },
-                q: v => { S.q = +v; S.rows.forEach(r => { r.over = false; bind(r); }); },
-                back: () => { S.step = 1; S.rows = []; S.err = ''; S.res = null; }
+                q: v => { S.q = +v; S.rows.forEach(r => { r.over = false; }); rebind(); },
+                back: () => { S.step = 1; S.rows = []; S.err = ''; S.res = S.prev = S.base = null; }
             };
-            const go = (k, v) => { act[k](v); draw(); };
+            const go = (k, v, w) => { act[k](v, w); draw(); };
             const btn = (k, i, t) => `<button type="button" class="sm" onclick="anl.go('${k}',${i})">${t}</button>`;
             const whenHtml = r => { const g = {}; r.when.forEach(([d, t]) => (g[t] = g[t] || []).push(SUB_DAYS[d])); return Object.entries(g).map(([t, d]) => `<span class="d">${d.join('·')}</span>${E(t)}`).join('<br>'); };
             const LB = { name: '과목 이름', tea: '강사명', su: '수강료', ses: '총 차시', g: '강사료', s: '수용비', gy: '교재비', j: '재료비' };
@@ -8370,6 +8429,9 @@ function toggleStatusPanel() {
                 const a = [], n = needN(r), b = needB(r);
                 if (n) a.push(`<b>${n}</b>${r.like && !dup(r) ? `<br><button type="button" class="sm glow" onclick="anl.go('use',${i})">기존과목 <b>${E(r.like)}</b>에 넣기</button> ${btn('fresh', i, '새 과목으로 만들기')}` : ''}`);
                 else a.push(e.old ? '<span class="tag">이미 있는 과목</span>' : '<span class="tag nw">새 과목</span>');
+                if (n || !e.old) { const F = free().map(s => [score(r.name, s.name), s.name]).sort((x, y) => y[0] - x[0] || x[1].localeCompare(y[1], 'ko')); if (F.length) a.push(`<select class="a-into" aria-label="${E(r.name)} 기존 과목에서 고르기" onchange="anl.go('into',${i},this.value)"><option value="">기존 과목에서 직접 고르기</option>${F.map(x => `<option value="${E(x[1])}">${E(x[1])}</option>`).join('')}</select>`); }
+                if (r.org && r.name !== r.org) a.push(`<span class="raw">안내장 이름: ${E(r.org)}</span> ${btn('org', i, '이 이름으로')}`);
+                if (e.by) a.push(`<span class="raw">${e.by.same ? `강사료·수용비는 <b>${e.by.p}분기와 똑같이</b> 넣었어요` : `강사료·수용비는 <b>${e.by.p}분기 비율</b>로 계산했어요 (${e.by.p}분기 ${won(e.by.o.g)} + ${won(e.by.o.s) || 0}${e.by.n0 && e.by.n1 ? `, ${e.by.n0}차시 → ${e.by.n1}차시` : ''})`}</span>`);
                 if (e.diff.length) a.push(r.over ? `안내장 금액으로 바꿔요 ${btn('over', i, '원래 금액 그대로')}` : `적어 둔 금액 그대로 둬요<br><span class="raw">안내장: ${e.diff.join(', ')}</span> ${btn('over', i, '안내장 금액으로')}`);
                 if (r.teaBy) a.push(`<span class="raw">강사명은 ${r.teaBy}에서 가져왔어요</span>`);
                 if (r.teaNo) a.push(`<b>강사명을 확인해 주세요</b><br><span class="raw">안내장은 ${E(r.mask)}, ${E(r.teaNo)}</span>`);
@@ -8381,12 +8443,12 @@ function toggleStatusPanel() {
                 const R = S.rows, L = left(), on = R.filter(r => r.on).length, lock = qcIsLocked(S.q), diff = R.filter(r => eff(r).diff.length);
                 const body = R.map((r, i) => {
                     if (S.only && !cnt(r)) return ''; const e = eff(r), b = needB(r);
-                    return `<tr class="${i && R[i - 1].dept !== r.dept ? 'g' : ''} ${r.on ? '' : 'skip'}"><td><input type="checkbox" ${r.on ? 'checked' : ''} aria-label="${E(r.name)} 넣기" onchange="anl.go('on',${i})"></td>${inp(i, 'name', r.name, 128, { y: needN(r) })}<td class="t">${whenHtml(r) || '-'}</td>${inp(i, 'tea', r.tea, 62)}${inp(i, 'su', won(e.su), 64, { keep: e.kS })}${inp(i, 'ses', r.ses || '', 32)}${inp(i, 'g', won(e.g), 60, { keep: e.kS })}${inp(i, 's', won(e.s), 52, { keep: e.kS })}${['gy', 'j'].map(k => inp(i, k, won(e[k]), 58, { y: b && (r.gj || k === r.bkK), keep: e.k[k] })).join('')}<td class="w">${warn(r, i, e)}</td></tr>`;
+                    return `<tr class="${i && R[i - 1].dept !== r.dept ? 'g' : ''} ${r.on ? '' : 'skip'}"><td><input type="checkbox" ${r.on ? 'checked' : ''} aria-label="${E(r.name)} 넣기" onchange="anl.go('on',${i})"></td>${inp(i, 'name', r.name, innerWidth > 1450 ? 165 : 128, { y: needN(r) })}<td class="t">${whenHtml(r) || '-'}</td>${inp(i, 'tea', r.tea, 62)}${inp(i, 'su', won(e.su), 64, { keep: e.kS })}${inp(i, 'ses', r.ses || '', 32)}${inp(i, 'g', won(e.g), 60, { keep: e.kS })}${inp(i, 's', won(e.s), 52, { keep: e.kS })}${['gy', 'j'].map(k => inp(i, k, won(e[k]), 58, { y: b && (r.gj || k === r.bkK), keep: e.k[k] })).join('')}<td class="w">${warn(r, i, e)}</td></tr>`;
                 }).join('');
                 return `<div class="a-hd"><b class="big">${new Set(R.map(r => r.dept)).size}개 과목, ${R.length}개 반을 찾았어요</b>${L ? `<span class="a-y">확인할 칸 ${L}개</span>` : '<span class="a-ok">확인할 칸이 없어요</span>'}<label><input type="checkbox" ${S.only ? 'checked' : ''} onchange="anl.go('only')">확인할 것만 보기</label><span class="sp"></span><label>넣을 분기 <select onchange="anl.go('q',this.value)">${Array.from({ length: maxQuarter }, (_, k) => `<option value="${k + 1}" ${k + 1 === S.q ? 'selected' : ''}>${k + 1}분기${qcIsLocked(k + 1) ? ' (마감)' : ''}</option>`).join('')}</select></label></div>
-                    <div style="padding:0 18px; flex-shrink:0;">${S.tb && S.tb[0] > S.tb[1] ? `<div style="margin-bottom:10px">안내장에서 <b>수업 시간표만</b> 찾아 읽었어요. 빠진 과목이 없는지 한 번 봐 주세요.</div>` : ''}${R.some(r => r.teaBy === '똑똑한 출석부') ? `<div class="a-nt">안내장에 강사명이 가려져 있거나 없어서, <b>똑똑한 출석부에 적어 둔 강사명</b>을 ${R.filter(r => r.teaBy === '똑똑한 출석부').length}개 반에 넣었어요. 강사가 바뀌었으면 고쳐 주세요.</div>` : ''}${S.note ? `<div class="a-nt err">${E(S.note)}</div>` : ''}${lock ? `<div class="a-nt err">${S.q}분기는 마감되어 과목 금액을 넣을 수 없어요. 다른 분기를 고르거나 마감을 풀어 주세요.</div>` : ''}${diff.length ? `<div class="a-nt">이미 적어 둔 금액과 안내장 금액이 다른 과목이 ${diff.length}개 있어요. <b>적어 둔 금액을 그대로 둬요.</b> <button type="button" class="sm" onclick="anl.go('overAll')">${diff.some(r => !r.over) ? '모두 안내장 금액으로' : '모두 원래 금액으로'}</button></div>` : ''}${R.some(r => r.gj && !eff(r).kB) ? `<div style="margin-bottom:10px">교재비와 재료비가 한 칸인 안내장이에요. 맞는 쪽으로 옮겨 주세요. <button type="button" class="sm" onclick="anl.go('all','gy')">모두 교재비로</button> <button type="button" class="sm" onclick="anl.go('all','j')">모두 재료비로</button></div>` : ''}</div>
+                    <div style="padding:0 18px; flex-shrink:0;">${S.prev ? `<div class="a-nt"><b>저장한 내용을 다시 고치는 중이에요.</b> 아까 고친 내용이 그대로 있어요. 틀린 곳만 고치고 아래 저장 버튼을 다시 눌러 주세요. <button type="button" class="sm" onclick="anl.go('keep')">고치지 않고 돌아가기</button></div>` : ''}${S.tb && S.tb[0] > S.tb[1] ? `<div style="margin-bottom:10px">안내장에서 <b>수업 시간표만</b> 찾아 읽었어요. 빠진 과목이 없는지 한 번 봐 주세요.</div>` : ''}${R.some(r => r.teaBy === '똑똑한 출석부') ? `<div class="a-nt">안내장에 강사명이 가려져 있거나 없어서, <b>똑똑한 출석부에 적어 둔 강사명</b>을 ${R.filter(r => r.teaBy === '똑똑한 출석부').length}개 반에 넣었어요. 강사가 바뀌었으면 고쳐 주세요.</div>` : ''}${S.note ? `<div class="a-nt err">${E(S.note)}</div>` : ''}${lock ? `<div class="a-nt err">${S.q}분기는 마감되어 과목 금액을 넣을 수 없어요. 다른 분기를 고르거나 마감을 풀어 주세요.</div>` : ''}${diff.length ? `<div class="a-nt">이미 적어 둔 금액과 안내장 금액이 다른 과목이 ${diff.length}개 있어요. <b>적어 둔 금액을 그대로 둬요.</b> <button type="button" class="sm" onclick="anl.go('overAll')">${diff.some(r => !r.over) ? '모두 안내장 금액으로' : '모두 원래 금액으로'}</button></div>` : ''}${R.some(r => r.gj && !eff(r).kB) ? `<div style="margin-bottom:10px">교재비와 재료비가 한 칸인 안내장이에요. 맞는 쪽으로 옮겨 주세요. <button type="button" class="sm" onclick="anl.go('all','gy')">모두 교재비로</button> <button type="button" class="sm" onclick="anl.go('all','j')">모두 재료비로</button></div>` : ''}</div>
                     <div class="a-tb"><table><thead><tr><th>넣기</th><th>과목 이름</th><th>요일 · 시간</th><th>강사명</th><th>수강료</th><th>차시</th><th>강사료</th><th>수용비</th><th>교재비</th><th>재료비</th><th class="w">확인할 것</th></tr></thead><tbody>${body || '<tr><td colspan="11" style="padding:28px">확인할 것이 없어요</td></tr>'}</tbody></table></div>
-                    <div class="a-in">강사료는 안내장에 없어서 수강료 ÷ 1.05로 계산했어요. 한 번 봐 주세요.${R.some(r => r.mask && !r.tea) ? ' 강사명이 가려진 안내장이면 이름을 적거나 비워 두세요.' : ''}</div>
+                    <div class="a-in">강사료·수용비는 안내장에 없어요. 앞 분기에 적어 둔 과목은 <b>그 비율</b>로, 처음 넣는 과목은 수강료 ÷ 1.05로 계산했어요. 한 번 봐 주세요.${R.some(r => r.mask && !r.tea) ? ' 강사명이 가려진 안내장이면 이름을 적거나 비워 두세요.' : ''}</div>
                     <div class="sm-edit-foot"><span class="msg"></span><button type="button" onclick="anl.go('back')">다른 안내장 올리기</button><button type="button" class="go" ${lock || !on ? 'disabled style="opacity:.5"' : ''} onclick="anl.save()">${S.q}분기 과목 ${on}개 저장</button></div>`;
             }
             function save() {
@@ -8394,21 +8456,32 @@ function toggleStatusPanel() {
                 const q = S.q, L = S.rows.filter(r => r.on); if (!L.length || qcIsLocked(q)) return;
                 const bad = L.filter(r => !r.name || dup(r)); if (bad.length) return alert(`과목 이름을 확인해 주세요.\n${bad.map(r => r.name || '(이름 없음)').filter((x, i, a) => a.indexOf(x) === i).join(', ')}\n\n이름이 비어 있거나 같은 이름이 두 번 있어요.`);
                 const n = left(); if (n && !confirm(`확인할 칸이 ${n}개 남아 있어요.\n비어 있는 교재비·재료비는 0원으로 들어가고, 비슷한 과목은 새 과목으로 만들어져요.\n\n이대로 저장할까요?`)) return;
-                const plan = L.map(r => [r, eff(r)]), R = { q, nw: [], fee: [], feeL: [], keep: 0, keepL: [], rec: [], over: plan.filter(([r, e]) => r.over && e.old).length, names: [] }, log = [], inUp = new Set(L.map(r => r.name)), o0 = Math.max(0, ...savedSubjects.map(s => inUp.has(s.name) ? 0 : subInfoOf(s, q).o)); // 안내장을 나눠 올리면 앞에 올린 과목 다음 순서
+                refresh(); const redo = S.prev, ord = savedSubjects.map(s => s && s.name), all = S.rows; if (redo && qcIsLocked(redo.q)) return alert(`${redo.q}분기는 마감되어 고칠 수 없어요. 마감을 먼저 풀어 주세요.`);
+                const plan = L.map(r => [r, eff(r)]), P = { q, items: [], stu: [] }, st = redo ? undoInto(savedSubjects, redo) : {}; let back = redo ? undoStu(redo) : 0; S.base = S.prev = null;
+                const R = { q, nw: [], fee: [], feeL: [], keep: 0, keepL: [], rec: [], over: plan.filter(([r, e]) => r.over && e.old).length, names: [] }, log = [], inUp = new Set(L.map(r => r.name)), o0 = Math.max(0, ...savedSubjects.map(s => inUp.has(s.name) ? 0 : subInfoOf(s, q).o)); // 안내장을 나눠 올리면 앞에 올린 과목 다음 순서
                 plan.forEach(([r, e], at) => {
-                    let sub = cur(r); const was = !!sub; if (!sub) { sub = { name: r.name, fees: {}, sessions: {} }; savedSubjects.push(sub); }
+                    let sub = cur(r); const was = !!sub, sn = st[r.name] ? r.name : r.saved, old = st[sn]; if (old) delete st[sn];
+                    if (!sub) { sub = old || { name: r.name, fees: {}, sessions: {} }; sub.name = r.name; savedSubjects.push(sub); if (old) ord[ord.indexOf(sn)] = r.name; }
                     ensureSubjectFees(sub);
+                    if (was && old && !sesOf(sub, q)) { ensureSubjectFees(old); sub.sessions[q] = old.sessions[q]; if (!toNum(sub.fees[q].stdSessions)) sub.fees[q].stdSessions = old.fees[q].stdSessions; } // 그사이 적은 차시도 옮김
+                    r.saved = r.name; const pi = sub.info && sub.info[q] ? JSON.stringify(sub.info[q]) : '';
                     const f = sub.fees[q], a = JSON.stringify([f.g, f.s, f.su, f.gy, f.j].map(toNum));
                     if (e.g || e.s) { f.g = e.g; f.s = e.s; } f.su = e.su; f.gy = e.gy; f.j = e.j;
                     const i = subInfoOf(sub, q), d = {}; r.when.forEach(([k, t]) => { d[k] = d[k] ? d[k] + ', ' + t : t; });
                     if (!sub.info) sub.info = {}; sub.info[q] = { t: r.tea || i.t, d: r.when.length ? d : i.d, n: r.ses || i.n, o: o0 + at + 1 };
+                    P.items.push({ name: r.name, isNew: !was, f: JSON.parse(a), i: pi, post: sig(sub, q) });
                     const ch = JSON.stringify([f.g, f.s, f.su, f.gy, f.j].map(toNum)) !== a; R.names.push(r.name);
                     const A = JSON.parse(a), B = [f.g, f.s, f.su, f.gy, f.j].map(toNum);
                     if (!was) R.nw.push(r.name); else if (ch) { R.fee.push(r.name); R.feeL.push({ name: r.name, a: A, b: B }); } else { R.keep++; R.keepL.push(r.name); }
                     log.push({ who: '과목 목록', txt: `${r.name} ${q}분기 ${!was ? '새 과목' : ch ? '금액 바뀜: ' + ['강사료', '수용비', '수강료', '교재비', '재료비'].map((t, i) => A[i] !== B[i] ? `${t} ${gsfWon(A[i])} → ${gsfWon(B[i])}` : '').filter(Boolean).join(', ') : '요일·강사명 채움'}` });
                 });
+                // 이름을 바꾸거나 뺀 과목: 다른 분기에 적은 것이 있으면 남기고, 없으면 목록에서 뺌
+                R.gone = []; Object.values(st).forEach(s => { if ([1, 2, 3, 4, 5, 6].some(k => feeOf(s, k).su || (k !== redo.q && sesOf(s, k)))) savedSubjects.push(s); else R.gone.push(s.name); });
+                if (redo) { const at = s => { const k = ord.indexOf(s.name); return k < 0 ? 1e9 : k; }; savedSubjects.sort((x, y) => at(x) - at(y)); }
                 persistSubjects(); renderSubjectList();
-                R.stu = fillGSFromSubjectFees(R.names, R.rec); if (R.stu > 0) persistData();
+                const s0 = stuSubs(R.names); R.stu = fillGSFromSubjectFees(R.names, R.rec); if (R.stu > 0 || back) persistData();
+                if (R.stu) { const s1 = stuSubs(R.names); Object.keys(s0).forEach(k => { if (s0[k] !== s1[k]) { const [id, sq, si] = k.split('|'); P.stu.push([id, +sq, +si, s0[k], s1[k]]); } }); }
+                S.last = { rows: all, prev: P, res: R, y: saYear(), tb: S.tb, note: S.note };
                 renderGrid(); alAdd(log, `${q}분기 안내장으로 과목 만들기 (${R.names.length}과목)`); gsfLog(R.rec);
                 Object.assign(S, { step: 3, res: R, rows: [] });
                 subjectSearchText = ''; const sr = document.getElementById('smSearch'); if (sr) sr.value = '';
@@ -8433,20 +8506,22 @@ function toggleStatusPanel() {
             function doneHtml() {
                 const R = S.res, nm = (a, L) => L.length ? `<details class="gsf"><summary>${a} <b>${L.length}개</b></summary><p>${L.map(E).join(', ')}</p></details>` : '', m = sessRows().length;
                 return `<div class="a-sc"><h4>✅ ${R.q}분기 과목을 저장했어요</h4><p>왼쪽 목록에서 초록색으로 보이는 과목이에요. 과목명을 누르면 고칠 수 있어요.</p>
+                    ${lastOk() ? `<div class="a-nt" style="margin-top:12px"><b>강사료나 수용비, 과목명이 틀린 게 있나요?</b><br>뒤로 가면 아까 고친 내용이 그대로 나와요. 틀린 것만 고쳐서 다시 저장하면 돼요.<br><button type="button" class="go" style="margin-top:8px" onclick="anl.go('edit')">← 뒤로 가서 고치기</button></div>` : ''}${R.gone && R.gone.length ? nm('과목 목록에서 뺀 과목', R.gone) : ''}
                     ${gsfSubHtml(R.feeL, '빈칸을 채우거나 금액을 바꾼 과목')}${gsfStuHtml(R.rec)}${nm('새로 만든 과목', R.nw)}${nm('금액은 그대로이고 요일·강사명만 넣은 과목', R.keepL)}${R.fee.length || R.rec.length ? '<p style="margin:0 0 12px">이 내용은 <b>홈의 최근 작업</b>에서 다시 볼 수 있고, 잘못됐으면 <b>되돌리기</b>로 되돌릴 수 있어요.</p>' : ''}${R.over ? `<div class="a-nt">안내장 금액으로 바꾼 과목이 ${R.over}개 있어요. 이미 등록된 학생의 수강료는 바꾸지 않았어요.</div>` : ''}
                     ${m ? `<div class="a-nt"><b>차시가 비어 있는 과목이 ${m}개 있어요.</b><br>안내장에는 1차·2차·3차로 나눈 차시가 없어요. 차시를 적어야 환불과 정산파일이 맞게 계산돼요.<br><button type="button" class="go" style="margin-top:8px" onclick="anl.sess()">차시 한 번에 적기</button></div>` : ''}
-                    <button type="button" onclick="anl.go('back')">다른 안내장 올리기</button></div>`;
+                    ${lastOk() ? `<button type="button" class="go" onclick="anl.go('edit')">← 뒤로 가서 고치기</button> ` : ''}<button type="button" onclick="anl.go('back')">다른 안내장 올리기</button></div>`;
             }
             function first() {
                 const tpl = document.getElementById('smGuideTpl');
                 return `<div class="a-sc"><h4>📄 안내장으로 과목 만들기</h4><p>방과후 안내장 한글 파일(hwp, hwpx)을 올리면 과목명, 요일, 시간, 강사명, 수강료, 교재비·재료비를 읽어서 과목을 한꺼번에 만들어요.</p>
                     <div class="a-nt" style="margin-top:10px"><b>안내장을 편집하지 않고 그대로 올려도 돼요.</b><br>안내문, 환불 규정, 신청 방법이 함께 있어도 수업 시간표만 찾아서 읽어요. 몇 쪽인지 알려 주지 않아도 돼요.</div>
                     <div class="a-drop" id="anlDrop"><b style="font-size:16px">안내장 파일을 여기에 끌어다 놓으세요</b><p>저장하기 전에 먼저 보여 드려요. 파일은 이 컴퓨터 안에서만 읽어요.</p><button type="button" class="go" onclick="anl.pick()">파일 고르기</button></div>
+                    ${lastOk() ? `<div class="a-nt"><b>방금 저장한 ${S.last.prev.q}분기 안내장에 고칠 것이 있나요?</b><br>파일을 다시 올리지 않아도 돼요. 고친 내용이 그대로 남아 있어요.<br><button type="button" class="go" style="margin-top:8px" onclick="anl.go('edit')">저장한 안내장 이어서 고치기</button></div>` : ''}
                     ${S.err ? `<div class="a-nt err">${E(S.err)}</div>` : ''}
                     <h4 style="margin-top:22px">👈 과목을 하나씩 고치려면</h4><p style="margin-bottom:14px">왼쪽 목록에서 과목명을 누르세요. 차시, 강사료, 수용비, 수강료, 교재비, 재료비, 요일, 강사명이 이곳에 나와요.</p>${tpl ? tpl.innerHTML : ''}</div>`;
             }
             function draw() {
-                const el = document.getElementById('anlRoot'); if (!el) return;
+                const el = document.getElementById('anlRoot'); if (!el) return; if (S.step === 2 && S.prev) refresh();
                 const f = document.activeElement && el.contains(document.activeElement) ? document.activeElement.id : '', b = el.querySelector('.a-tb'), sy = b ? b.scrollTop : 0, sx = b ? b.scrollLeft : 0;
                 el.innerHTML = S.step === 2 ? check() : S.step === 3 && S.res ? doneHtml() : first();
                 const nb = el.querySelector('.a-tb'); if (nb) { nb.scrollTop = sy; nb.scrollLeft = sx; } const fe = f && document.getElementById(f); if (fe) fe.focus({ preventScroll: true });
@@ -8455,7 +8530,7 @@ function toggleStatusPanel() {
                 if (!document.getElementById('anlRoot')) return; ev.preventDefault(); const d = document.getElementById('anlDrop');
                 if (d) d.classList.toggle('over', k === 'over'); if (k === 'drop' && S.step === 1) load(ev.dataTransfer.files[0]);
             }
-            const opened = () => { if (S.step === 3) act.back(); S.err = ''; S.rows.forEach(bind); }, isNew = n => !!(S.step === 3 && S.res && S.res.names.includes(n));
+            const opened = () => { if (S.step === 3) act.back(); S.err = ''; if (S.step === 2) { refresh(); rebind(); } }, isNew = n => !!(S.step === 3 && S.res && S.res.names.includes(n));
             const more = rec => { if (S.res && rec.length) { S.res.rec.push(...rec); S.res.stu = S.res.rec.length; } }; // 차시를 적으면서 더 채운 학생
             return { more, load, pick, set, typing, go, save, sess, draw, drag, opened, isNew, start, readTable, state: () => S, left, eff };
         })();
@@ -10329,6 +10404,7 @@ function toggleStatusPanel() {
 			
 			
 
+            if (currentTab === 'all' && (viewMode === 'subject' || window.isRealHome === false)) qFundFilter = 'all'; // ✨ [V27.8] 홈의 인원 필터는 홈을 벗어나면 풀림
             // --- ✨ 과목별 보기 모드 렌더링 로직 ---
             if (viewMode === 'subject') {
                 let subjectRows = [];
@@ -10705,6 +10781,15 @@ function toggleStatusPanel() {
 
             } else {
                 // --- 📊 학생별 보기 모드 (예전 이름: 전체 현황 보기) ---
+                // ✨ [V27.8] 홈에도 전체인원·지원금별·수익자 인원 버튼 (1년 합계 기준, 전체인원은 표에 나오는 모든 학생)
+                let homeQf = '';
+                if (currentTab === 'all' && window.isRealHome !== false) {
+                    const n = { all: viewData.length, sk: 0 }, ks = [...(fpHas('g3') ? ['g3'] : []), 'fr', ...FX().map(f => f.k)];
+                    viewData.forEach(({c}) => { if (c.total.over > 0) n.sk++; ks.forEach(k => { if (fpUsed(c.total, k) > 0) n[k] = (n[k] || 0) + 1; }); });
+                    if (qFundFilter !== 'all') viewData = viewData.filter(({c}) => qFundFilter === 'sk' ? c.total.over > 0 : fpUsed(c.total, qFundFilter) > 0);
+                    const b = (key, color, label, tip) => `<button type="button" class="qf-btn${qFundFilter === key ? ' on' : ''}" aria-pressed="${qFundFilter === key}" style="--qf:${color};" onclick="setQFundFilter('${key}')" title="${tip}">${key === 'all' ? '' : '<i class="qf-dot"></i>'}${label} <b>${n[key] || 0}명</b></button>`;
+                    homeQf = `<span class="qf-wrap no-print">${b('all', '#64748b', '전체인원', '모든 학생 보기 (필터 풀기)')}${b('sk', '#b91c1c', '수익자', '1년 동안 수익자 부담금이 있는 학생만 보기')}${ks.includes('g3') ? b('g3', 'var(--color-g3)', getG3LabelShort(), '1년 동안 ' + getG3LabelShort() + ' 지원금을 쓴 학생만 보기') : ''}${b('fr', 'var(--color-free)', '자유', '1년 동안 자유수강권을 쓴 학생만 보기')}${FX().map(f => b(f.k, fpV(f.k), escHtmlAttr(fpName(f.k)), '1년 동안 ' + escHtmlAttr(fpName(f.k)) + '을(를) 쓴 학생만 보기')).join('')}</span>`;
+                }
                 viewData.sort((a,b) => ((a.r.grade - b.r.grade || a.r.classNum - b.r.classNum || a.r.studentNum - b.r.studentNum)) * mainGridSortDir);
                 currentViewData = viewData;
 
@@ -10715,10 +10800,10 @@ function toggleStatusPanel() {
                     document.getElementById('tabBanner').innerHTML = `
                         <div style="position:relative; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px;">
                             <div>
-                                <span style="font-weight:700; font-size:16px; color:var(--text-dark);">📊 메인 홈 (학생별 보기)</span>
+                                <span style="font-weight:700; font-size:16px; color:var(--text-dark);">📊 메인 홈</span>
                                 <span style="font-size:13px; font-weight:600; color:var(--sidebar-accent); margin-left:12px;">※상세하게 보거나 환불입력은 아동 이름을 클릭 하세요!</span>
                             </div>
-                            ${gradeChipHtml()}
+                            <div style="display:flex; align-items:center; justify-content:flex-end; flex-wrap:wrap; gap:6px 14px; margin-left:auto;">${homeQf}${gradeChipHtml()}</div>
                         </div>
                     `;
                     
@@ -19534,10 +19619,13 @@ function updateG3LimitTotal() {
             let pick = ysPreferYear || curYear; // ✨ [v21.0] 새 학년도 따라하기 중이면 새 학년도를 먼저 골라 둠
             let years = new Set(Object.keys(yearlySettings).map(Number));
             // ✨ [V25.8] 명단의 학년도와 오늘 날짜 중 늦은 해부터 3년 뒤까지 (해가 바뀌면 저절로 늘어남) + 직접 적은 학년도
-            for (let y = curYear - 2, e = Math.max(curYear, getDateAcademicYear()) + 3; y <= e; y++) years.add(y);
-            fsYearOff().forEach(y => years.delete(y)); years.add(curYear); years.add(pick); // 목록에서 지운 학년도는 뺌
+            for (let y = curYear - 2, e = Math.max(curYear, getDateAcademicYear(), yvHome()) + 3; y <= e; y++) years.add(y);
+            YV.years.forEach(y => years.add(y)); // ✨ [V27.8] 명단을 보관해 둔 학년도
+            fsYearOff().forEach(y => years.delete(y));
+            years.forEach(y => { if (y < FS_FIRST) years.delete(y); }); // ✨ [V27.8] 프로그램을 쓰기 전 학년도는 목록에 안 나옴 (저장된 설정은 지우지 않음)
+            years.add(curYear); years.add(pick); years.add(yvHome()); // 목록에서 지운 학년도는 뺌
             let sortedYears = Array.from(years).sort((a,b) => a-b);
-            sel.innerHTML = sortedYears.map(y => `<option value="${y}" ${y === pick ? 'selected' : ''}>${y}학년도${y === curYear ? ' (지금 명단)' : ''}${!yearlySettings[y] ? ' · 미설정' : ''}</option>`).join('') + '<option value="other">＋ 다른 학년도 적기</option>';
+            sel.innerHTML = sortedYears.map(y => `<option value="${y}" ${y === pick ? 'selected' : ''}>${y}학년도${y === curYear ? (yvHome() !== curYear ? ' (지금 보는 명단)' : ' (지금 명단)') : y === yvHome() ? ' (올해 명단)' : yvHas(y) ? ' · 명단 있음' : !yearlySettings[y] ? ' · 미설정' : ''}</option>`).join('') + '<option value="other">＋ 다른 학년도 적기</option>';
             loadYearSetting();
         }
 
@@ -19622,6 +19710,7 @@ function updateG3LimitTotal() {
 function resetAllFilters() {
     document.getElementById('filterSubject').value = '';
     subjChipSel.clear(); // ✨ [v20.4] 과목 버튼 선택도 함께 해제
+    qFundFilter = 'all'; // ✨ [V27.8] 인원 버튼(수익자·초3·자유)도 함께 해제
     document.querySelectorAll('input[name="fltGrade"]').forEach(el => el.checked = false);
     document.querySelectorAll('input[name="fltStatus"], input[name="fltFeat"]').forEach(el => el.checked = false);
     let fundAll = document.querySelector('input[name="fltFund"][value=""]');
@@ -22457,7 +22546,7 @@ function showBackupNudge() {
             { sel: '#saContactBtn', text: '여기 <b>👥 학생 연락처 넣기</b>를 누르면 전교학생명단 창이 열려요.<br>번호를 넣고 창을 닫으면 옆의 <b>N명 연락처 등록됨</b> 숫자가 바로 바뀌어요.' }
         ].concat(WS_OPT),
         // ✨ [V25.8]
-        yearList: [YS1, { sel: '#ys_year', pos: ['bottom', 'right'], text: '이 칸을 누르면 <b>학년도 목록</b>이 펼쳐져요.<br>· 글씨를 누르면 그 학년도를 봐요.<br>· 글씨 옆 작은 <b>✕</b>를 누르면 목록에서 지워요.<br>· 맨 아래 <b>＋ 다른 학년도 적기</b>로 목록에 없는 학년도를 적어요.' }],
+        yearList: [YS1, { sel: '#ys_year', pos: ['bottom', 'right'], text: '이 칸을 누르면 <b>학년도 목록</b>이 펼쳐져요.<br>· 글씨를 누르면 그 학년도를 봐요. <b>명단 있음</b>이라고 적힌 학년도는 명단과 금액도 함께 바뀌어요.<br>· 글씨 옆 작은 <b>✕</b>를 누르면 목록에서 지워요.<br>· 맨 아래 <b>＋ 다른 학년도 적기</b>로 목록에 없는 학년도를 적어요.' }],
         schoolName: [YS1, { sel: '#fsSchool', pos: ['bottom', 'right'], wait: true, hint: '👇 다 적었으면 아래 버튼을 눌러 주세요', text: '여기에 <b>학교명</b>을 적어 주세요.<br>필요한 서류에 저절로 들어가요.' }, { sel: '#ysSaveBtn', pos: ['left', 'bottom'], text: '<b>💾 저장</b>을 누르면 끝이에요.' }],
         matBill: [PE_FIRST, { sel: PE('mqOpen'), text: '<b>행정실 제출</b> 칸의 <b>교재/재료비 청구서</b>를 눌러 주세요.<br>분기를 고르고 <b>견적서 엑셀 받기</b>를 누르면 돼요.' }],
         eduSettle: [YS1, FUNDPICK, { sel: '#fsPane .fs-seg button[onclick*="edu"]', pos: ['bottom', 'top'], text: '<b>교육청 제출 자료</b>를 눌러 주세요.<br><b>신청할 분기</b>를 고르면 정산·신청 금액이 표로 나와요.<br>엑셀은 자유수강권이면 <b>교육청 서식에 채우기</b>, 다른 지원금이면 <b>엑셀 파일 만들기</b>를 누르세요.' }],
@@ -22574,18 +22663,22 @@ function showBackupNudge() {
           a: '프로그램이 새 버전으로 바뀌면 만약을 위해 명단을 한 번 저장해 두시라고 <b>🏠 홈 → 확인할 일</b>에 알려 드려요.<br><b>백업하기</b>나 <b>5. 전체 명단 백업 (엑셀)</b>을 누르면 엑셀이 저장되고 안내는 저절로 사라져요. 지금 자료가 잘못된 것은 아니에요.<br><br><b>V27.0부터 백업 엑셀 모양이 새로 바뀌었어요.</b> 예전 백업 파일도 그대로 복원할 수 있지만, 출석부 도장·학부모 연락처처럼 <b>새로 담기는 내용</b>은 다시 백업해야 들어가요.',
           opts: [{ label: '👉 5번 백업 어디 있어?', guide: 'backup' }, { label: '📦 백업에 무엇이 들어 있어?', faq: 'backupWhat' }] },
         // ✨ [V25.8] 학년도 목록 · 학교명
-        { id: 'yearList', q: '학년도를 새로 넣거나 목록에서 지우려면?', kw: ['학년도목록', '학년도추가', '학년도지우', '학년도삭제', '학년도없', '학년도적기', '다른학년도', '학년도잘못', '학년도고르', '학년도선택', '학년도만들', '2029', '2030', '미설정', '지난학년도'],
-          a: '<b>⚙ 설정·명단·백업 → 1. 학년도 지원금·분기제 설정</b>에서 <b>학년도 칸</b>을 누르면 목록이 나와요. 해가 바뀌면 목록도 저절로 늘어나요.<br><br>· <b>목록에 없는 학년도</b>: 맨 아래 <b>＋ 다른 학년도 적기</b>를 누르고 2035처럼 적어요.<br>· <b>지우기</b>: 글씨 옆 작은 <b>✕</b>를 눌러요. 아무것도 적지 않은 학년도는 바로 사라지고, 적은 내용이 있으면 정말 지울지 물어봐요.<br>· <b>지금 명단의 학년도</b>에는 ✕가 없어서 지울 수 없어요.<br>· 지운 학년도가 다시 필요하면 <b>＋ 다른 학년도 적기</b>로 적어요.<br><br>※ 목록에서 다른 학년도를 골라도 <b>지금 명단은 바뀌지 않아요.</b> 새 학년도로 넘어가려면 <b>🎓 새 학년도 시작</b>을 눌러야 해요.',
-          opts: [{ label: '🧭 따라하기', guide: 'yearList' }, { label: '🎓 새 학년도 시작하는 방법', faq: 'newYear' }] },
+        { id: 'yearList', q: '학년도를 새로 넣거나 목록에서 지우려면?', kw: ['학년도목록', '학년도추가', '학년도지우', '학년도삭제', '학년도없', '학년도적기', '다른학년도', '학년도잘못', '학년도고르', '학년도선택', '학년도만들', '2029', '2030', '미설정'],
+          a: '<b>⚙ 설정·명단·백업 → 1. 학년도 지원금·분기제 설정</b>에서 <b>학년도 칸</b>을 누르면 목록이 나와요. 해가 바뀌면 목록도 저절로 늘어나요.<br><br>· <b>목록에 없는 학년도</b>: 맨 아래 <b>＋ 다른 학년도 적기</b>를 누르고 2035처럼 적어요.<br>· <b>지우기</b>: 글씨 옆 작은 <b>✕</b>를 눌러요. 아무것도 적지 않은 학년도는 바로 사라지고, 적은 내용이 있으면 정말 지울지 물어봐요.<br>· <b>지금 명단의 학년도</b>에는 ✕가 없어서 지울 수 없어요.<br>· 지운 학년도가 다시 필요하면 <b>＋ 다른 학년도 적기</b>로 적어요.<br><br>※ <b>명단 있음</b>이라고 적힌 학년도를 누르면 명단과 금액이 모두 <b>그 학년도로 바뀌어요.</b> 명단이 없는 학년도는 지원금 설정만 보여요.<br>※ 새 학년도로 넘어가려면 <b>🎓 새 학년도 시작</b>을 눌러야 해요.',
+          opts: [{ label: '🧭 따라하기', guide: 'yearList' }, { label: '🔁 작년 명단 보기·고치기', faq: 'yearView' }, { label: '🎓 새 학년도 시작하는 방법', faq: 'newYear' }] },
+        // ✨ [V27.8] 학년도 바꿔 보기
+        { id: 'yearView', q: '작년 명단(지난 학년도)을 다시 보거나 고치려면?', kw: ['작년', '전년도', '지난해', '작년학년도', '작년과목', '작년수강', '이전명단', '예전명단', '이전학년도', '작년보기', '지난학년도', '지난명단', '작년명단', '작년자료', '작년금액', '작년환불', '작년학생', '지난학년도자료', '지난학년도명단', '지난학년도보기', '지난학년도고치', '학년도바꾸', '학년도바꿔', '학년도전환', '명단있음', '학년도명단', '2026학년도', '돌아가기', '올해명단'],
+          a: '<b>⚙ 설정·명단·백업 → 1. 학년도 지원금·분기제 설정</b>의 <b>학년도 칸</b>에서 <b>명단 있음</b>이라고 적힌 학년도를 눌러요. 학생 명단, 수강·환불 금액, 과목, NEIS·특수학급 명단, 분기제, 분기 마감이 모두 그 학년도로 바뀌어요.<br><br><b>① 보기</b><br>처음에는 <b>잠겨 있어서</b> 보기만 돼요. 화면 위 파란 띠에 어느 학년도인지 나와요.<br><br><b>② 고치기</b><br>고칠 것이 있으면 위쪽 띠의 <b>✏️ 고치기</b>를 눌러요. 띠가 노란색으로 바뀌고, 고친 것은 <b>그 학년도에 저장</b>돼요. 올해 명단은 따로 보관돼서 금액이 바뀌지 않아요.<br><br><b>③ 돌아가기</b><br>다 했으면 위쪽 띠의 <b>↩ 돌아가기</b>를 눌러요.<br><br>※ 담아 두고 아직 적용하지 않은 환불이 있으면 먼저 적용하거나 비워야 고치기와 돌아가기가 돼요.<br>※ 고치기나 돌아가기로 학년도가 바뀌면 그 앞의 작업은 <b>최근 작업 되돌리기</b>로 되돌릴 수 없어요.<br>※ 백업 엑셀은 <b>지금 열려 있는 학년도</b>의 명단으로 만들어져요.',
+          opts: [{ label: '👉 어디 있는지 알려줘', guide: 'yearList' }, { label: '🎓 새 학년도 시작하는 방법', faq: 'newYear' }] },
         { id: 'schoolName', q: '학교명은 어디에 적어?', kw: ['학교명', '학교이름', '우리학교', '0000초등학교', '학교바꾸'],
           a: '<b>1. 학년도 지원금·분기제 설정</b>의 <b>1. 학년도와 분기제</b> 옆 칸에 한 번만 적고 위쪽 <b>💾 저장</b>을 눌러요. 학년도가 바뀌어도 다시 적지 않아요.<br><br><b>운영보고서, 교재/재료비 청구서, 방과후 정산파일 제목</b>에 저절로 들어가요.',
           opts: [{ label: '🧭 따라하기', guide: 'schoolName' }] },
         { id: 'newYear', q: '새 학년도는 어떻게 시작해? (명단정리 마법사)', kw: ['학년도는어떻게', '학년도어떻게', '학년도새로', '학년도만드', '학년도바꾸', '학년도넘어', '다음학년도', '새학기', '신학기', '학년바뀌', '명단정리', '마법사', '새로시작', '새학년도', '새 학년도', '학년도시작', '학년올리', '진급', '새해', '내년', '2월', '3월', '학년말', '마감'],
-          a: '1년에 한 번, <b>마지막 분기 환불과 정산이 모두 끝난 뒤</b>에 해요. (2월 말에서 3월 초)<br><b>⚙ 설정·명단·백업 → 1. 학년도 지원금·분기제 설정</b> 창 맨 위의 <b>🎓 새 학년도 시작</b>을 눌러요. 2~3월에는 홈의 <b>확인할 일</b>에도 보여요.<br><br><b>① 지금 명단 백업하기</b><br><b>따라하기로 백업하기</b>를 눌러 엑셀로 저장해요. 파일은 잘 보관해 주세요.<br><br><b>② 새 학년도 지원금·분기제 설정하기</b><br><b>따라하기로 설정하기</b>를 누르면 새 학년도가 저절로 골라져요. 지난 학년도 금액이 미리 채워져 있으니 교육청 공문과 다른 것만 고치고 <b>💾 저장</b>을 눌러요.<br><br><b>③ 지난 학년도 명단 정리하기</b><br>학생, 과목, NEIS, 특수학급 명단을 지울지 남길지 골라요. 처음에는 <b>(추천)</b>으로 골라져 있어요.<br><br><b>④ 시작하기</b><br>②를 저장해야 누를 수 있어요. 누르면 새 학년도로 바뀌고, 지난 명단은 <b>6. 날짜별 과거 기록</b>에 자동으로 보관돼요.<br><br>※ ②까지만 미리 해 두어도 지금 명단의 금액은 바뀌지 않아요. ④를 누른 뒤에는 <b>최근 작업 되돌리기</b>로 되돌릴 수 없어요.',
+          a: '1년에 한 번, <b>마지막 분기 환불과 정산이 모두 끝난 뒤</b>에 해요. (2월 말에서 3월 초)<br><b>⚙ 설정·명단·백업 → 1. 학년도 지원금·분기제 설정</b> 창 맨 위의 <b>🎓 새 학년도 시작</b>을 눌러요. 2~3월에는 홈의 <b>확인할 일</b>에도 보여요.<br><br><b>① 지금 명단 백업하기</b><br><b>따라하기로 백업하기</b>를 눌러 엑셀로 저장해요. 파일은 잘 보관해 주세요.<br><br><b>② 새 학년도 지원금·분기제 설정하기</b><br><b>따라하기로 설정하기</b>를 누르면 새 학년도가 저절로 골라져요. 지난 학년도 금액이 미리 채워져 있으니 교육청 공문과 다른 것만 고치고 <b>💾 저장</b>을 눌러요.<br><br><b>③ 지난 학년도 명단 정리하기</b><br>학생, 과목, NEIS, 특수학급 명단을 지울지 남길지 골라요. 처음에는 <b>(추천)</b>으로 골라져 있어요.<br><br><b>④ 시작하기</b><br>②를 저장해야 누를 수 있어요. 누르면 새 학년도로 바뀌고, 지난 명단은 자동으로 보관돼요. 학년도 칸에서 <b>지난 학년도</b>를 누르면 다시 볼 수 있어요.<br><br>※ ②까지만 미리 해 두어도 지금 명단의 금액은 바뀌지 않아요. ④를 누른 뒤에는 <b>최근 작업 되돌리기</b>로 되돌릴 수 없어요.',
           opts: [{ label: '🧭 따라하기', guide: 'newYear' }, { label: '📝 시작한 다음에는 뭘 해?', faq: 'newYearNext' }, { label: '📅 학년도 목록에서 넣기·지우기', faq: 'yearList' }] },
-        { id: 'newYearNext', q: '새 학년도를 시작한 다음에는 뭘 해야 해?', kw: ['시작한다음', '시작하고', '시작후', '학기초', '학년초', '처음할일', '3월할일', '지난명단', '작년명단', '작년자료', '지난학년도자료'],
-          a: '아래 순서로 하면 돼요. 모두 <b>⚙ 설정·명단·백업</b>에 있어요.<br><br>① <b>2. 전교학생명단</b>: 새 학년 전교생 명단 엑셀을 올려요. 특수학급 학생은 <b>특수학급</b> 칸에 표시해요.<br>② <b>3. 과목 & 수강료 관리</b>: 과목 이름은 남아 있으니 수강료와 차시를 새로 적어요.<br>③ <b>4. 단체 명단 엑셀 업로드</b>: 1분기 수강 학생을 넣어요.<br>④ <b>1번 → 자유수강권 → NEIS 명단</b>: 새로 받은 자유수강자 명단을 올려요.<br>⑤ <b>1번 → 2. 전교생 수</b>: 학년별 인원을 적어요.<br><br><b>지난 학년도 명단을 보려면</b> <b>6. 날짜별 과거 기록</b>의 <b>[학년도 마감]</b> 기록을 누르세요. 백업 엑셀로 보려면 새 학년도 명단을 넣은 다음 <b>4번 → 💾 백업 파일로 프로그램 복원</b>에 올리면 보기 전용으로 열 수 있어요.',
-          opts: [{ label: '👉 과목 & 수강료 관리', guide: 'subject' }, { label: '🙋 아동 수강 등록', faq: 'enroll' }, { label: '🎓 NEIS 명단 어디 있어?', guide: 'neis' }, { label: '🕘 날짜별 과거 기록', guide: 'snapshot' }] },
+        { id: 'newYearNext', q: '새 학년도를 시작한 다음에는 뭘 해야 해?', kw: ['시작한다음', '시작하고', '시작후', '학기초', '학년초', '처음할일', '3월할일'],
+          a: '아래 순서로 하면 돼요. 모두 <b>⚙ 설정·명단·백업</b>에 있어요.<br><br>① <b>2. 전교학생명단</b>: 새 학년 전교생 명단 엑셀을 올려요. 특수학급 학생은 <b>특수학급</b> 칸에 표시해요.<br>② <b>3. 과목 & 수강료 관리</b>: 과목 이름은 남아 있으니 수강료와 차시를 새로 적어요.<br>③ <b>4. 단체 명단 엑셀 업로드</b>: 1분기 수강 학생을 넣어요.<br>④ <b>1번 → 자유수강권 → NEIS 명단</b>: 새로 받은 자유수강자 명단을 올려요.<br>⑤ <b>1번 → 2. 전교생 수</b>: 학년별 인원을 적어요.<br><br><b>지난 학년도 명단을 보려면</b> <b>1번</b>의 <b>학년도 칸</b>에서 지난 학년도를 누르세요. 백업 엑셀로 보려면 새 학년도 명단을 넣은 다음 <b>4번 → 💾 백업 파일로 프로그램 복원</b>에 올리면 보기 전용으로 열 수 있어요.',
+          opts: [{ label: '👉 과목 & 수강료 관리', guide: 'subject' }, { label: '🙋 아동 수강 등록', faq: 'enroll' }, { label: '🎓 NEIS 명단 어디 있어?', guide: 'neis' }, { label: '🔁 작년 명단 보기·고치기', faq: 'yearView' }] },
         { id: 'convRefund', q: '분기 중간에 자유수강자가 된 학생은 어떻게 해?', kw: ['중간', '중간에', '분기중간', '도중', '뒤늦게', '나중에', '중간선정', '추가선정', '선정', '발표', '자유수강자추가', '자유수강추가', '자유수강자가추가', '추가되', '추가됐', '추가된', '추가로', '자유수강자가되', '자유수강자가됐', '자유수강자로', '자유수강으로', '수익자였', '수익자에서', '지원시작', '시작시점', '전환', '전환환불', '수익자환불', '자유수강전환', '지우기', '되돌리'],
           opts: [{ label: '👉 자유수강자 등록은 어디서 해?', guide: 'neis' }],
           a: '분기 중간에 자유수강자로 추가된 학생은, 먼저 <b>자유수강자로 등록</b>한 다음 <b>언제부터 지원하는지</b>를 알려 주면 돼요.<br><br>아동 이름을 눌러 상세창을 열고, 그 분기 표의 <b>과목명 글자 옆 🍼 지원 시작 시점</b>을 눌러요. 3단계로 진행돼요.<br>· <b>1단계</b>: 지원 시작일을 한 번 고르고, 그 분기 과목마다 지원 대상 차시(뒤에서부터)를 적어요.<br>· <b>2단계</b>: 앞 분기에 쓴 자유수강 금액을 수익자로 바꿀지 골라요.<br>· <b>3단계</b>: 수익자로 낸 돈을 <b>환불 명단</b>에 넣을 분기를 골라요. 교재비·재료비는 바꿀 금액만 적어요.<br>학생의 수강 금액은 그대로이고, 환불 명단에는 <b>전환</b> 꼬리표가 붙어요.<br>잘못 넣었으면 같은 창 1단계의 <b>🗑 지원 시작 시점 지우기</b>를 누르면 한 번에 되돌아가요.' },
@@ -22615,7 +22708,7 @@ function showBackupNudge() {
         { id: 'restore', q: '백업한 파일로 복원하려면? (컴퓨터를 바꿨어)', kw: ['복원', '복구', '되살', '불러오', '컴퓨터바꿨', '새컴퓨터', '다른컴퓨터', '옮기', '이사', '백업파일', '프로그램복원', '백업복원', '한분기만복원', '백업올리'],
           a: '<b>4. 단체 명단 엑셀 업로드 → 💾 백업 파일로 프로그램 복원</b>을 누르고, 전에 <b>5번</b>으로 받아 둔 백업 엑셀을 올리면 돼요.<br>모든 분기의 명단·금액·환불·보강·메모와 과목, 지원금 설정, 출석부·운영보고서에 적은 내용까지 한꺼번에 돌아와요. 바로 저장되지 않고 <b>미리보기</b>가 먼저 나와요.<br><br>· <b>새 컴퓨터</b>에서는 4번을 누르면 과목을 먼저 적으라는 안내가 나와요. 그 창의 <b>전에 받은 백업 엑셀을 복원하려고요</b>를 누르세요.<br>· <b>한 분기만</b> 복원하려면 분기를 고르고 백업 엑셀을 올린 다음, 미리보기에서 <b>N분기만 복원</b>을 고르세요.<br>· 지금 명단에 같은 학생이 있으면 <b>백업 내용으로 바뀌어요.</b> 백업에 없는 학생은 그대로 남아요.<br>· 지금 설정이 백업과 다르면 어느 쪽을 쓸지 물어봐요.<br><br>예전 버전에서 받은 백업도 복원돼요. 새 백업을 다른 컴퓨터에서 열 때는 그 컴퓨터의 돌보미도 <b>V27.0 이상</b>이어야 해요.', opts: [{ label: '🧭 따라하기', guide: 'restore' }, { label: '📦 백업에 무엇이 들어 있어?', faq: 'backupWhat' }] },
         { id: 'undo', q: '방금 잘못한 작업을 되돌리려면? (최근 작업 10개)', kw: ['되돌리', '되돌려', '방금', '잘못했', '잘못지', '잘못넣', '실수', '취소', '원래대로', '최근작업', '실행취소', '삭제했', '지웠'],
-          a: '<b>🏠 홈</b>의 <b>최근 작업</b> 카드에서 <b>↩ 되돌리기</b>를 누르면 최근 작업이 10개까지 나와요. 되돌릴 것만 체크하고 아래 버튼을 눌러요.<br><br>· 같은 학생이나 과목을 그 뒤에 또 고쳤으면 <b>그 작업도 함께</b> 골라져요.<br>· 되돌린 것도 다시 되돌릴 수 있어요.<br>· 분기를 마감하거나 새 학년도를 시작하면 그 앞의 작업은 되돌릴 수 없어요.<br><br>더 예전으로 돌아가려면 <b>6. 날짜별 과거 기록</b>을 쓰세요.',
+          a: '<b>🏠 홈</b>의 <b>최근 작업</b> 카드에서 <b>↩ 되돌리기</b>를 누르면 최근 작업이 10개까지 나와요. 되돌릴 것만 체크하고 아래 버튼을 눌러요.<br><br>· 같은 학생이나 과목을 그 뒤에 또 고쳤으면 <b>그 작업도 함께</b> 골라져요.<br>· 되돌린 것도 다시 되돌릴 수 있어요.<br>· 분기를 마감하거나, 새 학년도를 시작하거나, 지난 학년도를 고치러 가면 그 앞의 작업은 되돌릴 수 없어요.<br><br>더 예전으로 돌아가려면 <b>6. 날짜별 과거 기록</b>을 쓰세요.',
           opts: [{ label: '🧭 따라하기', guide: 'undo' }, { label: '🕘 예전 날짜로 돌아가기', faq: 'snapshot' }] },
         { id: 'snapshot', q: '예전 날짜 상태로 되돌리고 싶어', kw: ['과거', '예전', '되돌리', '날짜별', '타임머신', '기록', '실수', '잘못'],
           a: '위쪽 <b>⚙ 설정·명단·백업</b>의 <b>6. 날짜별 과거 기록</b>에서 저장해 둔 날짜를 골라 그때 모습을 볼 수 있고, 그 날짜로 덮어쓸 수도 있어요.', opts: [{ label: '👉 어디 있는지 알려줘', guide: 'snapshot' }] },
@@ -23141,7 +23234,7 @@ function renderNewYearWizard() {
         + grp('학생 명단 (수강·환불 내역 포함)', radio('students', 'clear', '지우기', '(추천)') + radio('students', 'keep', '남기기', '— 지난 학년도 금액이 새 학년도 기준으로 다시 계산되니 주의'))
         + grp('과목 목록', radio('subjects', 'clearFees', '과목 이름만 남기고 수강료·차시 비우기', '(추천)') + radio('subjects', 'keep', '그대로 남기기') + radio('subjects', 'clear', '모두 지우기'))
         + grp('NEIS 자유수강자 명단', radio('neis', 'clear', '지우기', '(추천 — 학년·반이 바뀌어 새로 받아야 해요)') + radio('neis', 'keep', '남기기'))
-        + grp('특수학급 명단', radio('special', 'clear', '지우기', '(추천)') + radio('special', 'keep', '남기기')));
+        + grp('전교생 명단 (특수학급, 연락처, 돌봄/맞춤형)', radio('special', 'clear', '지우기', '(추천 — 학년·반이 바뀌어 새로 올려야 해요)') + radio('special', 'keep', '남기기')));
     let canStart = sDone;
     let s4 = `<div style="display:flex; gap:8px; margin-top:6px;">
         <button data-esc="b" type="button" onclick="closeNewYearWizard()" style="flex:1; padding:12px; border-radius:8px; border:1px solid #cbd5e1; background:white; color:#475569; font-weight:700; cursor:pointer; font-size:14px;">닫기</button>
@@ -23200,7 +23293,7 @@ function nyExecute() {
     lines.push(`· 학생 명단: ${o.students === 'clear' ? '지우기' : '남기기'}`);
     lines.push(`· 과목 목록: ${o.subjects === 'clearFees' ? '이름만 남기고 수강료·차시 비우기' : (o.subjects === 'clear' ? '모두 지우기' : '그대로 남기기')}`);
     lines.push(`· NEIS 자유수강자 명단: ${o.neis === 'clear' ? '지우기' : '남기기'}`);
-    lines.push(`· 특수학급 명단: ${o.special === 'clear' ? '지우기' : '남기기'}`);
+    lines.push(`· 전교생 명단(특수학급, 연락처, 돌봄/맞춤형): ${o.special === 'clear' ? '지우기' : '남기기'}`);
     if (!confirm(`${t}학년도를 시작할까요?\n\n${lines.join('\n')}\n\n지우기 전에 지금 상태를 '6. 날짜별 과거 기록'에 [${f}학년도 마감]으로 보관합니다.`)) return;
 
     saveCurrentStateAsSnapshot(todayLocal(), `[${f}학년도 마감] 새 학년도 시작 전 자동 보관`, false);
@@ -23217,6 +23310,11 @@ function nyExecute() {
     });
     if (o.neis === 'clear') neisList = [];
     if (o.special === 'clear') specialList = [];
+    // ✨ [V27.8] 연락처·돌봄/맞춤형·귀가방법도 전교생 명단과 함께: 지우기 = 새 학년도를 빈 명단으로 시작, 남기기 = 새 학년도로 그대로 옮겨 적음 (지난 학년도 것은 그대로 둠)
+    [SA_CONTACT_KEY, WS_CARE_KEY].forEach(k => {
+        let all = saLoadAll(k); if (o.special === 'clear') { if (!all[t]) return; delete all[t]; } else { if (!all[f]) return; all[t] = Object.assign({}, all[f], all[t]); }
+        saSaveAll(k, all);
+    });
     setDataYear(t);
     try { // ✨ [V24.6] 지난 학년도 명단을 그대로 가져왔는지 기록 → 확인할 일에서 새 명단을 올리라고 알림
         if (neisList.length) localStorage.setItem('edusync_list_carried_neis_' + t, '1'); else localStorage.removeItem('edusync_list_carried_neis_' + t);
@@ -23230,7 +23328,7 @@ function nyExecute() {
     updateDataYearBadge(); checkNewYearBanner();
     closeNewYearWizard();
     ny = null;
-    alert(`🎓 ${t}학년도를 시작했어요!\n\n이제 금액은 ${t}학년도 설정으로 계산돼요.\n${f}학년도 자료는 '6. 날짜별 과거 기록'의 [${f}학년도 마감] 기록이나, 백업 엑셀을 '4. 단체 명단 엑셀 업로드'로 올려 보기 전용으로 볼 수 있어요.`);
+    alert(`🎓 ${t}학년도를 시작했어요!\n\n이제 금액은 ${t}학년도 설정으로 계산돼요.\n${f}학년도 자료를 다시 보려면 '1. 학년도 지원금·분기제 설정'의 학년도 칸에서 ${f}학년도를 눌러 주세요. 명단과 금액이 모두 ${f}학년도로 바뀌고, 필요하면 고칠 수도 있어요.`);
 }
 
 // ---------- 육아기근로단축 지원 종료 → 한도 도우미 ----------
@@ -26254,14 +26352,14 @@ function fsPinCur(y) {
 }
 // ---------- 학년도 목록 (글씨 옆 작은 X로 지움) ----------
 // 지운 학년도: { 학년도: 지운 때의 학년도 }. 앞으로 올 학년도를 지웠으면 새 학년도가 시작될 때 다시 나옴
-const FS_YOFF = 'edusync_year_hidden';
+const FS_YOFF = 'edusync_year_hidden', FS_FIRST = 2026; // FS_FIRST = 이 프로그램을 처음 쓴 학년도
 function fsYearOffMap() { try { return JSON.parse(localStorage.getItem(FS_YOFF) || '{}') || {}; } catch (e) { return {}; } }
 function fsYearOff() { let m = fsYearOffMap(), c = getCurrentAcademicYear(); return Object.keys(m).map(Number).filter(y => y < c || m[y] === c); }
 function fsYearHide(y, on) { let m = fsYearOffMap(); if (on) m[y] = getCurrentAcademicYear(); else if (m[y] === undefined) return; else delete m[y]; localStorage.setItem(FS_YOFF, JSON.stringify(m)); }
 function fsYearRedraw(y) { let k = ysPreferYear; ysPreferYear = y; try { initYearSettingsPanel(); } finally { ysPreferYear = k; } }
 function fsYearX(y) {
-    let c = getCurrentAcademicYear(); if (fsRO() || y === c) return;
-    let n = snapshots.filter(s => toNum((s.data || {}).dataYear) === y).length, set = !!(yearlySettings[y] || fundPlan[y]);
+    let c = getCurrentAcademicYear(); if (fsRO() || y === c || y === yvHome()) return;
+    let n = snapshots.filter(s => toNum((s.data || {}).dataYear) === y).length || (YV.years.has(y) ? 1 : 0), set = !!(yearlySettings[y] || fundPlan[y]);
     let go = () => {
         let d = fsDirty();
         if (set && !n) { fsPinCur(y); delete yearlySettings[y]; persistYearlySettings(); delete fundPlan[y]; persistFundPlan(); }
@@ -26274,7 +26372,7 @@ function fsYearX(y) {
 function fsYearClose() { let p = fs$('fsYears'); if (p && p.matches(':popover-open')) p.hidePopover(); }
 function fsYearList(keep) {
     let s = fs$('ys_year'), p = fs$('fsYears'), c = getCurrentAcademicYear(), r = s.getBoundingClientRect();
-    p.innerHTML = [...s.options].map(o => { let y = toNum(o.value), on = o.value === s.value; return `<div class="r${on ? ' on' : ''}"><button type="button" class="p" data-y="${o.value}"${on ? ' aria-current="true"' : ''}>${o.textContent}</button>${o.value === 'other' || y === c || fsRO() ? '' : `<button type="button" class="d" data-d="${y}" title="${y}학년도 지우기" aria-label="${y}학년도 지우기">✕</button>`}</div>`; }).join('');
+    p.innerHTML = [...s.options].map(o => { let y = toNum(o.value), on = o.value === s.value; return `<div class="r${on ? ' on' : ''}"><button type="button" class="p" data-y="${o.value}"${on ? ' aria-current="true"' : ''}>${o.textContent}</button>${o.value === 'other' || y === c || y === yvHome() || fsRO() ? '' : `<button type="button" class="d" data-d="${y}" title="${y}학년도 지우기" aria-label="${y}학년도 지우기">✕</button>`}</div>`; }).join('');
     p.style.left = r.left + 'px'; p.style.top = r.bottom + 3 + 'px'; p.style.minWidth = r.width + 'px'; p.style.maxHeight = Math.max(160, innerHeight - r.bottom - 16) + 'px';
     if (!p.matches(':popover-open')) p.showPopover();
     let e = p.querySelector('.on .p'); if (e) e.focus({ preventScroll: !!keep });
@@ -26359,11 +26457,11 @@ window.saveYearSetting = function () {
 };
 // 목록에 없는 학년도 적기: 오늘 기준 앞뒤 20년 (정해진 마지막 해가 없음)
 function fsYearAsk() {
-    let n = getDateAcademicYear(), lo = n - 20, hi = n + 20;
+    let n = getDateAcademicYear(), lo = Math.max(FS_FIRST, n - 20), hi = n + 20;
     fsAsk('몇 학년도를 볼까요?', `<div class="fs-row"><input id="fsYearIn" class="fs-f" type="text" inputmode="numeric" maxlength="4" placeholder="예) ${Math.max(n, getCurrentAcademicYear()) + 4}" aria-label="학년도" style="width:130px" onkeydown="if(event.key==='Enter'&&!event.isComposing){event.preventDefault();fs$('fsYes').click()}"><b>학년도</b></div><p class="fs-help" style="margin:10px 0 0">${lo}년부터 ${hi}년 사이에서 적어 주세요. 해가 바뀌면 이 범위도 함께 늘어나요.</p>`, '보기', () => {
         let y = toNum(fs$('fsYearIn').value.replace(/[^0-9]/g, ''));
         if (y < lo || y > hi) return setTimeout(() => { fsToast(`${lo}년부터 ${hi}년 사이에서 적어 주세요`); }, 0);
-        fsYearHide(y, false); fsYearRedraw(y);
+        fsYearHide(y, false); if (yvHas(y)) return yvGo(y); fsYearRedraw(y); setTimeout(() => yvFuture(y), 0);
     });
     fs$('fsYearIn').focus();
 }
@@ -27118,6 +27216,255 @@ const ESC_WIN = (() => {
         const w = ESC_WIN[id]; if (((w.ask && touched.has(id)) || (w.dirty && w.dirty())) && !sure()) return;
         w.x(); touched.delete(id);
     }, true);
+})();
+</script>
+<style>
+/* ===== ✨ [V27.8] 학년도 바꿔 보기 ===== */
+#yvBar { display: none; flex-shrink: 0; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px 14px; width: 100%; padding: 8px 14px; font-size: 15px; font-weight: 700; word-break: keep-all; background: #dbeafe; color: #1e3a8a; border-bottom: 2px solid #93c5fd; }
+#yvBar.on { display: flex; }
+#yvBar.edit { background: #fef3c7; color: #78350f; border-bottom-color: #fcd34d; }
+.yv-b { padding: 7px 14px; border-radius: 8px; border: 1px solid #93b4e8; background: #fff; color: #1e3a8a; font: inherit; font-size: 14px; font-weight: 800; cursor: pointer; }
+.yv-b.y { background: #fde68a; border-color: #eab308; color: #713f12; }
+.yv-b:hover { filter: brightness(.96); }
+.yv-in { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 8px 0; padding: 10px 14px; border-radius: 8px; background: #dbeafe; color: #1e3a8a; font-size: 15px; font-weight: 700; word-break: keep-all; }
+.yv-in.edit { background: #fef3c7; color: #78350f; }
+@media print { #yvBar { display: none !important; } }
+</style>
+<script>
+// ===== ✨ [V27.8] 학년도 바꿔 보기: 설정의 학년도 칸에서 고르면 명단·과목·NEIS·특수학급·분기제가 모두 그 학년도로 바뀜 =====
+// 보관: 지금 쓰지 않는 학년도의 자료는 IndexedDB(edusync_snap_db)의 'year:2026' 칸에 통째로. 없으면 날짜별 과거 기록의 [학년도 마감]에서 가져옴
+// 보기(잠김): isTimeTravelMode를 켜서 아무것도 저장되지 않음 (YV.on). 저장된 자료는 건드리지 않아 새로 고치면 올해로 돌아옴
+// 고치기: 지금 자료를 보관한 뒤 진짜로 자리를 바꿈 → 저장·마감·백업이 모두 평소처럼 그 학년도에 됨. 돌아갈 학년도는 edusync_year_main
+const YV_MAIN = 'edusync_year_main';
+var YV = { on: false, y: 0, live: null, src: null, cart: [], years: new Set(), busy: false, at: '' };
+const yvC = v => JSON.parse(JSON.stringify(v == null ? null : v));
+function yvLive() { return getDataYear() || getDateAcademicYear(); }
+function yvMain() { let m = toNum(localStorage.getItem(YV_MAIN)); return m && m !== yvLive() ? m : 0; } // 지난 학년도를 고치는 중이면 돌아갈 학년도
+function yvHome() { return yvMain() || yvLive(); }
+function yvSnapsOf(y) { return snapshots.filter(s => s && s.data && toNum(s.data.dataYear) === y && (s.data.db || []).length); }
+function yvHas(y) { return y !== getCurrentAcademicYear() && (y === yvLive() || YV.years.has(y) || yvSnapsOf(y).length > 0); }
+function yvPack() { return { db: yvC(db), savedSubjects: yvC(savedSubjects), neisList: yvC(neisList), specialList: yvC(specialList), maxQuarter: maxQuarter }; }
+function yvPut(y, p) { return unDb('readwrite', s => s.put(Object.assign({ v: 1, year: y, at: Date.now() }, p), 'year:' + y)).then(() => { YV.years.add(y); }); }
+function yvGet(y) { return unDb('readonly', s => s.get('year:' + y)); }
+function yvScan() { return unDb('readonly', s => s.getAllKeys()).then(k => { YV.years = new Set((k || []).map(String).filter(x => /^year:\d{4}$/.test(x)).map(x => +x.slice(5))); }).catch(e => console.warn(e)); }
+yvScan();
+// 그 학년도의 자료: 보관해 둔 것 → 고친 자료 → 학년도 마감 → 가장 늦게 남긴 기록
+async function yvSrc(y) {
+    let s = YV.years.has(y) ? await yvGet(y) : null;
+    if (s && Array.isArray(s.db)) return { p: s, note: '' };
+    let L = yvSnapsOf(y), t = x => parseInt(String(x.id).slice(0, 13), 10) || 0, last = a => a.sort((a, b) => t(b) - t(a))[0];
+    let g = last(L.filter(x => String(x.memo).indexOf(`[${y}학년도 고친 자료]`) === 0)) || last(L.filter(x => String(x.memo).indexOf(`[${y}학년도 마감]`) === 0)), b = g || last(L);
+    return b ? { p: b.data, note: g ? '' : `${b.date}에 남긴 기록`, qc: b.data.qclose || null } : null;
+}
+function yvSet(p) {
+    db = p.db || []; savedSubjects = p.savedSubjects || []; savedSubjects.forEach(ensureSubjectFees);
+    neisList = p.neisList || []; specialList = p.specialList || []; maxQuarter = toNum(p.maxQuarter) || 4;
+}
+function yvDraw() {
+    let k = YV.quiet; YV.quiet = true;
+    try {
+        fpReset(); stmtFeeCache = {}; applyQuarterSystem(maxQuarter); renderSubjectList(); qcAfterChange();
+        updateDataYearBadge(); checkNewYearBanner();
+        if (fs$('yearSettingsPanelWrap').classList.contains('open')) { FS.sub = 'use'; fsYearRedraw(getCurrentAcademicYear()); fsMark(); }
+    } finally { YV.quiet = k; }
+}
+// ---------- 학년도를 골랐을 때 ----------
+async function yvGo(y) {
+    if (YV.busy || y === getCurrentAcademicYear()) return;
+    if (isTimeTravelMode && !YV.on) return fsToast("지난 기록을 보는 중이에요. 맨 위의 [최신(오늘) 상태로 돌아가기]를 먼저 눌러 주세요");
+    if (fsDirty() && fs$('yearSettingsPanelWrap').classList.contains('open')) { fs$('ys_year').value = FS.y; return fsNag(); }
+    if (YV.on && y === yvLive()) return yvBack();
+    if (!YV.on && y === yvMain()) return yvHomeGo();
+    YV.busy = true;
+    try {
+        let s = await yvSrc(y); if (!s) return;
+        if (YV.on) yvOff(); // 다른 지난 학년도를 보던 중이면 먼저 내려놓음
+        YV.live = { db, savedSubjects, neisList, specialList, maxQuarter }; YV.cart = refundCart; refundCart = [];
+        YV.src = yvC({ db: s.p.db, savedSubjects: s.p.savedSubjects, neisList: s.p.neisList, specialList: s.p.specialList, maxQuarter: s.p.maxQuarter });
+        YV.qc = qcExport(y) || yvC(s.qc) || null; YV.on = true; YV.y = y; YV.note = s.note;
+        isTimeTravelMode = true; viewYearOverride = y; window.__qcView = yvC(YV.qc); yvSet(yvC(YV.src));
+        yvDraw(); fsToast(`${y}학년도 명단으로 바꿨어요. 지금은 보기만 돼요`);
+    } catch (e) { console.error(e); alert('지난 학년도 자료를 불러오지 못했어요. 지금 명단은 그대로예요.'); }
+    finally { YV.busy = false; }
+}
+function yvOff() { yvSet(YV.live); refundCart = YV.cart; YV.on = false; YV.y = 0; YV.live = YV.src = null; YV.cart = []; isTimeTravelMode = false; viewYearOverride = null; window.__qcView = null; }
+function yvBack() { if (!YV.on || YV.busy) return; yvOff(); yvDraw(); fsToast(`${yvLive()}학년도 명단으로 돌아왔어요`); }
+// ---------- 자리 바꾸기 (고치기 · 돌아가기) ----------
+const YV_KEYS = ['edusync_db_v3', 'edusync_subjects_v4', 'edusync_neis_list', 'edusync_special_list', 'edusync_data_year', YV_MAIN, 'edusync_maxQuarter', QC_KEY];
+async function yvSwap(to) {
+    if (YV.busy) return false; YV.busy = true;
+    let from = yvLive(), old = {}, wrote = false;
+    try {
+        if ((YV.on ? YV.cart : refundCart).length) { alert(`${from}학년도 환불관리에 담아 두고 아직 적용하지 않은 환불이 있어요.\n먼저 적용하거나 비운 뒤에 다시 눌러 주세요.`); return false; }
+        let s = await yvSrc(to); if (!s) { alert(`${to}학년도 자료를 찾지 못했어요. 지금 명단은 그대로예요.`); return false; }
+        if (YV.on) yvOff();
+        fsPinCur(to); // 지금 학년도가 지난 학년도 설정을 빌려 쓰고 있으면 적어 두어, 지난 학년도를 고쳐도 금액이 안 바뀌게 함
+        let now = yvPack(), before = await yvSrc(from), same = before && ['db', 'savedSubjects', 'neisList', 'specialList'].every(k => JSON.stringify(before.p[k] || []) === JSON.stringify(now[k]));
+        await yvPut(from, now);
+        let chk = await yvGet(from); if (!chk || JSON.stringify(chk.db) !== JSON.stringify(now.db)) throw new Error('보관 확인 실패'); // 보관이 확인된 뒤에만 바꿈
+        if (yvMain() && !same && now.db.length) { // 고친 지난 학년도는 날짜별 과거 기록에도 하나 남김 (백업 엑셀에 함께 들어감)
+            let memo = `[${from}학년도 고친 자료] 학년도를 바꿀 때 자동 보관`; snapshots = snapshots.filter(x => x.memo !== memo);
+            snapshots.push({ id: Date.now().toString() + Math.random().toString(36).slice(2, 7), date: todayLocal(), memo, isAuto: false, data: Object.assign(yvC(now), { dataYear: from, qclose: qcExport(from) }) });
+            snapshots.sort((a, b) => new Date(b.date) - new Date(a.date)); persistSnapshots();
+        }
+        let p = yvC({ db: s.p.db || [], savedSubjects: s.p.savedSubjects || [], neisList: s.p.neisList || [], specialList: s.p.specialList || [], maxQuarter: s.p.maxQuarter });
+        YV_KEYS.forEach(k => { old[k] = localStorage.getItem(k); }); wrote = true;
+        let main = yvMain(); yvSet(p);
+        localStorage.setItem('edusync_db_v3', JSON.stringify(db)); localStorage.setItem('edusync_subjects_v4', JSON.stringify(savedSubjects));
+        localStorage.setItem('edusync_neis_list', JSON.stringify(neisList)); localStorage.setItem('edusync_special_list', JSON.stringify(specialList));
+        if (!main && to < from) localStorage.setItem(YV_MAIN, String(from)); else if (to === main || !main) localStorage.removeItem(YV_MAIN);
+        if (s.qc && !qcAll()[to]) { let a = qcAll(); a[to] = yvC(s.qc); localStorage.setItem(QC_KEY, JSON.stringify(a)); }
+        localStorage.setItem('edusync_data_year', String(to)); wrote = false;
+        clearTimeout(__calcSnapTimer); yvDraw(); try { alResync(); } catch (e) {}
+        try { localStorage.setItem(CALC_SNAP_KEY, JSON.stringify(buildCalcSnapshot())); } catch (e) {} // 학년도가 바뀐 것을 '금액이 달라졌어요'로 알리지 않게
+        return true;
+    } catch (e) {
+        console.error(e);
+        if (wrote) { YV_KEYS.forEach(k => { try { localStorage.removeItem(k); } catch (_) {} }); YV_KEYS.forEach(k => { if (old[k] !== null) localStorage.setItem(k, old[k]); }); yvSet({ db: JSON.parse(old.edusync_db_v3 || '[]'), savedSubjects: JSON.parse(old.edusync_subjects_v4 || '[]'), neisList: JSON.parse(old.edusync_neis_list || '[]'), specialList: JSON.parse(old.edusync_special_list || '[]'), maxQuarter: toNum(old.edusync_maxQuarter) || 4 }); }
+        yvDraw(); alert('저장 공간 문제로 학년도를 바꾸지 못했어요. 명단은 바꾸기 전 그대로예요.'); return false;
+    } finally { YV.busy = false; }
+}
+function yvEdit() {
+    if (!YV.on) return; let y = YV.y, h = yvHome();
+    fsAsk(`${y}학년도를 고칠까요?`, `잠금을 풀면 고친 내용이 <b>${y}학년도에 저장</b>돼요.<br>${h}학년도 명단은 따로 잘 보관해 두고, 금액도 바뀌지 않아요.<br><br>다 고친 뒤에는 위쪽의 <b>[${h}학년도로 돌아가기]</b>를 눌러 주세요.`, '고치기', () => { yvSwap(y).then(ok => { if (ok) fsToast(`이제 ${y}학년도를 고칠 수 있어요`); }); });
+}
+function yvHomeGo() {
+    if (YV.on && !yvMain()) return yvBack();
+    let h = yvHome(), f = yvLive(); if (YV.on) yvOff();
+    if (fsDirty() && fs$('yearSettingsPanelWrap').classList.contains('open')) { fs$('ys_year').value = FS.y; return fsNag(); }
+    yvSwap(h).then(ok => { if (ok) fsToast(`${f}학년도를 저장하고 ${h}학년도 명단으로 돌아왔어요`); else yvDraw(); });
+}
+// ---------- 아직 시작하지 않은 학년도를 골랐을 때: 왜 명단이 안 바뀌는지, 어떻게 시작하는지 알려 줌 ----------
+function yvNotYet(y) { let c = yvLive(); return `<b>${y}학년도</b>는 아직 시작하지 않아서 지금은 <b>지원금 설정만</b> 볼 수 있어요. 명단은 ${c}학년도 그대로예요.`; }
+function yvStart() { fsLeave(() => { ysPreferYear = null; if (fs$('yearSettingsPanelWrap').classList.contains('open')) toggleYearSettingsPanel(); openNewYearWizard(); }); }
+function yvFuture(y) {
+    let c = yvLive(); if (y <= c || yvHas(y) || YV.on || yvMain() || document.querySelector('.dbg-bubble')) return; // 따라하기 중에는 띄우지 않음
+    fsAsk(`${y}학년도는 아직 시작하지 않았어요`, `그래서 눌러도 <b>명단은 ${c}학년도 그대로</b>이고, 지금은 <b>지원금 설정만</b> 미리 볼 수 있어요.<br><br>${y === c + 1 ? `${y}학년도 명단을 쓰려면` : `학년도는 차례대로 시작해요. <b>${c + 1}학년도</b>부터 시작하려면`} <b>🎓 새 학년도 시작</b>을 눌러 순서대로 따라 해 주세요.<br>${c}학년도 명단과 금액은 지워지지 않고 자동으로 보관돼요.`, '🎓 새 학년도 시작', () => setTimeout(yvStart, 0));
+    let b = document.querySelector('#fsAsk .fs-df button'); if (b) b.textContent = '설정만 볼게요';
+}
+// ---------- 잠긴 학년도에서 고치려고 하면: 원래대로 돌리고 알려 줌 ----------
+function yvTry() {
+    if (YV.quiet || YV.tm) return;
+    YV.tm = setTimeout(() => {
+        YV.tm = 0; if (!YV.on) return;
+        yvSet(yvC(YV.src)); yvDraw();
+        let d = document.getElementById('detailModal'), id = window.currentDetailId; if (d && d.style.display !== 'none' && d.getClientRects().length && typeof closeModal === 'function') closeModal('detail');
+        if (!fs$('fsAsk').open) fsAsk(`${YV.y}학년도는 잠겨 있어요`, `방금 고친 것은 <b>저장되지 않았어요.</b><br>고치려면 잠금을 푼 뒤에 다시 고쳐 주세요.`, '잠금 풀기', () => setTimeout(yvEdit, 0));
+    }, 0);
+}
+['persistData', 'persistSubjects', 'persistNeisList', 'persistSpecialList'].forEach(n => { let o = window[n]; window[n] = function () { if (YV.on) { yvTry(); return; } return o.apply(this, arguments); }; });
+// ---------- 위쪽 띠 · 설정 안의 안내 ----------
+function yvHtml() {
+    if (YV.on) return `<span>🔒 <b>${YV.y}학년도</b> 자료를 보고 있어요${YV.note ? ` (${YV.note})` : ''}. 잠겨 있어서 바뀌지 않아요.</span><button type="button" class="yv-b y" onclick="yvEdit()">✏️ 고치기</button><button type="button" class="yv-b" onclick="yvBack()">↩ ${yvLive()}학년도로 돌아가기</button>`;
+    let h = yvMain(); return h && !isTimeTravelMode ? `<span>✏️ <b>${yvLive()}학년도</b> 자료를 고치는 중이에요. 고친 것은 ${yvLive()}학년도에 저장돼요.</span><button type="button" class="yv-b" onclick="yvHomeGo()">↩ ${h}학년도로 돌아가기</button>` : '';
+}
+function yvBar() {
+    let b = document.getElementById('yvBar'), t = document.getElementById('timeTravelBanner');
+    if (!b) { b = document.createElement('div'); b.id = 'yvBar'; b.className = 'no-print'; b.setAttribute('role', 'status'); t.parentNode.insertBefore(b, t); }
+    let h = yvHtml(); b.innerHTML = h; b.className = 'no-print' + (h ? ' on' : '') + (h && !YV.on ? ' edit' : '');
+}
+(function () {
+    let ob = window.checkNewYearBanner; window.checkNewYearBanner = function () { let r = ob.apply(this, arguments); if (yvMain()) document.getElementById('newYearBanner').style.display = 'none'; yvBar(); return r; };
+    let bg = window.updateDataYearBadge; window.updateDataYearBadge = function () { let r = bg.apply(this, arguments), e = document.getElementById('dataYearBadge'); if (e && !viewYearOverride && yvMain()) { e.textContent = `${yvLive()}학년도 고치는 중`; e.classList.add('peek'); } return r; };
+    let sn = window.nySeason; window.nySeason = function () { return yvMain() ? false : sn.apply(this, arguments); };
+    let dr = window.fsDraw; window.fsDraw = function () {
+        let r = dr.apply(this, arguments), n = document.getElementById('ys_currentNotice'), c = getCurrentAcademicYear(); if (!n || !FS.y) return r;
+        let h = FS.y === c ? yvHtml() : ''; if (h) n.innerHTML = `<div class="yv-in${YV.on ? '' : ' edit'}">${h}</div>` + (YV.on ? '' : n.innerHTML);
+        else if (FS.y > c && !yvHas(FS.y) && !YV.on && !yvMain()) n.innerHTML = `<div class="yv-in edit"><span>${yvNotYet(FS.y)}</span><button type="button" class="yv-b y" onclick="yvStart()">🎓 새 학년도 시작</button></div>` + (yearlySettings[FS.y] ? '' : (n.querySelector('.fs-warn') || { outerHTML: '' }).outerHTML);
+        else if (FS.y < c && !yvHas(FS.y)) n.innerHTML += ` <b>${FS.y}학년도에는 저장된 학생 명단이 없어서 지원금 설정만 보여요.</b>`;
+        return r;
+    };
+    // 잠긴 학년도를 보는 중에는 안내 말의 단추 이름을 위쪽 띠에 맞춤
+    let ft = window.fsToast; window.fsToast = function (m) { return ft.call(this, YV.on && /^과거 기록을 보는 중/.test(m) ? `${YV.y}학년도는 잠겨 있어요. 위쪽 [✏️ 고치기]를 먼저 눌러 주세요` : m); };
+    let al = window.alert; window.alert = function (m) { return al.call(window, YV.on ? String(m).replace(/최신\(오늘\) 상태로 돌아가기/g, `${yvLive()}학년도로 돌아가기`) : m); };
+    let rl = window.returnToLive; window.returnToLive = function () { return YV.on ? yvBack() : rl.apply(this, arguments); };
+    const back = () => alert(`지금은 ${yvLive()}학년도를 고치는 중이에요.\n먼저 위쪽의 [${yvMain()}학년도로 돌아가기]를 눌러 주세요.`);
+    let nw = window.openNewYearWizard; window.openNewYearWizard = function () { if (YV.on) return alert(`지금은 ${YV.y}학년도를 보는 중이에요.\n먼저 위쪽의 [${yvLive()}학년도로 돌아가기]를 눌러 주세요.`); return yvMain() ? back() : nw.apply(this, arguments); };
+    // 새 학년도를 시작하면 지난 학년도 자료를 그 학년도 칸에 보관
+    let ne = window.nyExecute; window.nyExecute = function () { if (yvMain()) return back(); let f = yvLive(), p = yvPack(), r = ne.apply(this, arguments); if (yvLive() !== f) yvPut(f, p).catch(e => console.warn(e)); return r; };
+    // 고치는 중에는 다른 학년도 자료로 통째로 바꾸지 못하게 함
+    let ow = window.overwriteWithSnapshot; window.overwriteWithSnapshot = function () { if (yvMain() && viewYearOverride && viewYearOverride !== yvLive()) return alert(`지금은 ${yvLive()}학년도를 고치는 중이라 ${viewYearOverride}학년도 기록으로 덮어쓸 수 없어요.\n[최신(오늘) 상태로 돌아가기]를 누른 뒤 ${yvMain()}학년도로 먼저 돌아가 주세요.`); return ow.apply(this, arguments); };
+    let ua = window.uwApply; window.uwApply = function () { let m = null; try { m = uwState.wb ? readBackupMeta(uwState.wb) : null; } catch (e) {} if (yvMain() && m && toNum(m.dataYear) && toNum(m.dataYear) !== yvLive()) return back(); return ua.apply(this, arguments); };
+    // 학년도 칸에서 명단이 있는 학년도를 고르면 전부 바꿈
+    document.addEventListener('change', e => { if (!e.target || e.target.id !== 'ys_year') return; let y = toNum(e.target.value); if (!y) return; if (!(yvHas(y) || (y === yvMain() && !YV.on))) { setTimeout(() => yvFuture(y), 0); return; } e.stopPropagation(); yvGo(y); }, true);
+    // 다른 창(탭)에서 학년도를 바꾸면 이 창은 새로 불러옴 (두 학년도 자료가 섞이지 않게)
+    window.addEventListener('storage', e => { if (e.key !== 'edusync_data_year' || !e.oldValue || !e.newValue || e.oldValue === e.newValue) return; isTimeTravelMode = true; alert('다른 창에서 학년도를 바꿨어요. 이 창도 새로 불러올게요.'); location.reload(); });
+})();
+</script>
+<script>
+// ===== ✨ [V27.8] 샘플 학생: 전교생 명단까지 채워 두기 · 샘플이 남은 채 학교 명단을 올리려 하면 초기화부터 안내 =====
+// 전화번호는 실제로 쓰이지 않는 010-0000-000N. 지울 때는 샘플 값 그대로인 것만 지움 (학교에서 적은 것은 건드리지 않음)
+const SMP_LIST = [
+    { g: 1, c: 2, n: 15, name: '마동석', tel: '010-0000-0001', care: '돌봄', home: '보호자 동행' },
+    { g: 1, c: 3, n: 5, name: '전정국', tel: '010-0000-0002', care: '맞춤형', home: '형제자매와 귀가' },
+    { g: 2, c: 3, n: 15, name: '공명', tel: '010-0000-0003', care: '맞춤형+돌봄', home: '학원 차' },
+    { g: 3, c: 1, n: 2, name: '소지섭', tel: '010-0000-0004', care: '돌봄', home: '돌봄교실로 이동' },
+    { g: 3, c: 1, n: 10, name: '이준혁', tel: '010-0000-0005', care: '', home: '자율 귀가' },
+    { g: 6, c: 2, n: 17, name: '변우석', tel: '010-0000-0006', care: '', home: '보호자 동행', sp: true }
+];
+var SMP = { pass: false, wait: false };
+const smpKey = s => saStudentKey(s.g, s.c, s.n, s.name);
+const smpOf = r => SMP_LIST.find(s => s.name === r.name && s.g === toNum(r.grade) && s.c === toNum(r.classNum) && s.n === toNum(r.studentNum) && /^\d{13}[a-f]$/.test(String(r.id)));
+const smpSpOf = x => SMP_LIST.find(s => s.sp && s.name === x.name && s.g === toNum(x.grade) && s.c === toNum(x.classNum) && s.n === toNum(x.studentNum));
+function smpSeed() {
+    let y = saYear(), T = saLoadAll(SA_CONTACT_KEY), C = saLoadAll(WS_CARE_KEY);
+    if (Object.keys(T).length || Object.keys(C).length || localStorage.getItem('edusync_special_list')) return; // 이미 쓰던 자료가 있으면 넣지 않음
+    T[y] = {}; C[y] = {};
+    SMP_LIST.forEach(s => { let k = smpKey(s); T[y][k] = s.tel; C[y][k] = { c: s.care, h: s.home }; });
+    saSaveAll(SA_CONTACT_KEY, T); saSaveAll(WS_CARE_KEY, C);
+    specialList = SMP_LIST.filter(s => s.sp).map(s => ({ grade: s.g, classNum: s.c, studentNum: s.n, name: s.name })); persistSpecialList();
+}
+// 샘플 학생을 지우면 샘플 연락처·돌봄·특수학급 표시도 함께 지움
+function smpClean() {
+    if (isTimeTravelMode) return;
+    let y = saYear(), T = saLoadAll(SA_CONTACT_KEY), t = T[y] || {}, C = saLoadAll(WS_CARE_KEY), c = C[y] || {}, a = 0, b = 0;
+    SMP_LIST.forEach(s => {
+        let k = smpKey(s); if (t[k] !== s.tel || db.some(r => r.name === s.name && toNum(r.grade) === s.g && toNum(r.classNum) === s.c && toNum(r.studentNum) === s.n)) return;
+        delete t[k]; a++;
+        if (c[k] && (c[k].c || '') === s.care && (c[k].h || '') === s.home) { delete c[k]; b++; }
+        if (s.sp && specialList.some(smpSpOf)) { specialList = specialList.filter(x => smpSpOf(x) !== s); persistSpecialList(); }
+    });
+    if (a) saSaveAll(SA_CONTACT_KEY, T); if (b) saSaveAll(WS_CARE_KEY, C);
+}
+// 명단을 올리려 할 때: 샘플이 남아 있으면 먼저 알려 줌
+function smpGate(run) {
+    let L = db.filter(smpOf);
+    if (SMP.pass || !L.length || isTimeTravelMode || document.getElementById('tutorialClickBlocker').style.display === 'block') return run();
+    let own = L.length < db.length || neisList.length || specialList.some(x => !smpSpOf(x)), nm = L.map(r => fsE(r.name)).join(', ');
+    let where = '<b>⚙ 설정·명단·백업 → 데이터 초기화 → 🚨 모든 데이터 완전 초기화</b>';
+    fsAsk('샘플 학생이 아직 남아 있어요', own
+        ? `연습용 샘플 학생 <b>${L.length}명</b>이 우리 학교 자료와 섞여 있어요.<br>(${nm})<br><br>지금 전체 초기화를 하면 <b>우리 학교 자료까지 지워져요.</b> 홈 표에서 이 학생들만 <b>삭제</b>해 주세요.`
+        : `연습용 샘플 학생 <b>${L.length}명</b>이 들어 있어요.<br>(${nm})<br><br>그대로 올리면 우리 학교 명단과 섞여요. <b>먼저 샘플을 초기화한 뒤</b> 학교 명단을 올려 주세요.<br><br>초기화하는 곳<br>${where}<br><br>과목과 수강료는 지워지지 않아요.`, own ? '확인' : '👉 초기화하러 가기', () => { if (!own) setTimeout(smpGuide, 0); });
+    let b = document.querySelector('#fsAsk .fs-df button'); if (b) { b.textContent = '그냥 올릴게요'; b.onclick = () => { fs$('fsAsk').close(); SMP.pass = true; run(); }; }
+}
+function smpGuide() {
+    if (wsOpenNow()) wsClose();
+    let p = fs$('yearSettingsPanelWrap'); if (p.classList.contains('open')) { toggleYearSettingsPanel(); if (p.classList.contains('open')) return; }
+    closeResetModal(); SMP.wait = true;
+    window.dbGuideSet('smpReset', [
+        { sel: 'button[onclick="openResetModal()"]', text: '여기 <b>데이터 초기화</b>를 눌러 주세요.' },
+        { sel: '#resetButtonsArea button', pos: ['bottom', 'top'], text: '<b>🚨 모든 데이터 완전 초기화</b>를 누르고, 물어보면 <b>확인</b>을 눌러 주세요.<br>샘플 학생이 모두 지워져요.' }
+    ]);
+    window.dbGuideStart('smpReset');
+}
+(function () {
+    ['openUploadWizard', 'openCodimasterQuarterModal'].forEach(n => { let o = window[n]; window[n] = function () { let a = arguments; return smpGate(() => o.apply(window, a)); }; });
+    // 전교학생명단·NEIS 명단의 [엑셀 올리기]
+    document.addEventListener('click', e => {
+        let t = e.target; if (!t || t.type !== 'file' || !(t.id === 'neisExcelUpload' || /wsUpload/.test(t.getAttribute('onchange') || ''))) return;
+        let now = true, go = false; smpGate(() => { if (now) go = true; else t.click(); }); now = false;
+        if (!go) { e.preventDefault(); e.stopPropagation(); }
+    }, true);
+    let pd = window.persistData; window.persistData = function () { let r = pd.apply(this, arguments); try { smpClean(); } catch (e) { console.error(e); } return r; };
+    let rs = window.executeReset; window.executeReset = function (type) {
+        let had = db.length, r = rs.apply(this, arguments);
+        if (type === 'all' && had && !db.length && SMP.wait) {
+            SMP.wait = false; if (window.dbGuideEnd) window.dbGuideEnd(true);
+            fsAsk('샘플을 모두 지웠어요', '이제 우리 학교 명단을 올려 주세요.<br><br><b>⚙ 설정·명단·백업</b>에서 이 순서로 하면 돼요.<br>① <b>2. 전교학생명단</b><br>② <b>3. 과목 & 수강료 관리</b><br>③ <b>4. 단체 명단 엑셀 업로드</b> 또는 <b>코디마스터 수강료 업로드</b>', '👉 메뉴 열기', () => setTimeout(() => tmOpenDD(true), 0));
+            let b = document.querySelector('#fsAsk .fs-df button'); if (b) b.textContent = '닫기';
+        }
+        return r;
+    };
 })();
 </script>
 </body>
