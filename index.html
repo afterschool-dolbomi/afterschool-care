@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>방과후 지원금 돌보미 V27.9</title>
+    <title>방과후 지원금 돌보미 V28.0</title>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap">
    <script>/* 아이콘 도구 lucide 1.67.0 — V23.3: 프로그램이 쓰는 아이콘 6개만 남김 (달력·필터·현황·달·해·안내). 그리는 부분은 원본 그대로.
    새 아이콘(data-lucide="이름")을 쓰려면 lucide 1.67.0에서 그 모양을 아래 I_ 목록과 Tw에 더해야 보임 */
@@ -1124,6 +1124,7 @@ lucide.createIcons({icons});\``);if(typeof d>"u")throw new Error("`createIcons()
         .sw-body { padding:18px 20px 20px; overflow-x:auto; }
         .sw-wt { font-size:14px; font-weight:800; color:#1e3a5f; margin-bottom:14px; }
         .sw-f { margin-bottom:12px; }
+        .sw-nh { margin-top:7px; font-size:14px; line-height:1.6; color:#475569; word-break:keep-all; } .sw-nh:empty { display:none; } .sw-nb { margin-left:4px; padding:4px 11px; font:inherit; font-weight:700; color:#1e3a5f; background:#e0e7ff; border:1px solid #a5b4fc; border-radius:7px; cursor:pointer; } body.dark-mode .sw-nh { color:#cbd5e1; } body.dark-mode .sw-nb { color:#e0e7ff; background:#334155; border-color:#64748b; }
         .sw-f label { display:block; font-size:12px; font-weight:700; color:#374151; margin-bottom:5px; }
         .sw-inp { width:100%; padding:9px; border:1.5px solid #cbd5e1; border-radius:7px; font-size:14px; box-sizing:border-box; font-family:inherit; }
         .sw-chas { display:flex; gap:6px; margin-bottom:10px; }
@@ -2070,9 +2071,19 @@ body.dark-mode .stv-seg button.on { background: #2563eb; color: #fff; }
 .stl-ln .sp b { font-weight: 800; color: var(--text-dark); }
 .stl-ln.fr { --c: #8b5cf6; --vc: #7c3aed; }
 .stl-ln.sk { --c: #ef4444; --vc: #dc2626; }
-.stl-ln.st0 { --c: #94a3b8; }
-.stl-ln.st1 { --c: #f59e0b; }
-.stl-ln.st2 { --c: #ef4444; --vc: #dc2626; }
+/* ✨ [V28.0] 인원 아래에 자유수강권 계층, 그 아래 넓은 자리에 지원금·총 수강 금액 그래프 */
+.stl-col { display: flex; flex-direction: column; gap: 16px; min-width: 0; } .stl-col > .stl-box:last-child { flex: 1; }
+.stg-p { position: relative; overflow-x: auto; overflow-y: hidden; } .stg svg { display: block; } .stg text { font-family: inherit; font-variant-numeric: tabular-nums; }
+.stg .gr { stroke: var(--border-color); stroke-width: 1; opacity: .7; } .stg .gs { stroke: var(--border-color); stroke-width: 1; }
+.stg .ax { font-size: 13px; fill: var(--text-gray); } .stg .lb { font-size: 14px; font-weight: 700; fill: var(--text-dark); } .stg .lq { font-size: 15px; font-weight: 800; fill: var(--text-dark); } .stg .tv { font-size: 13px; font-weight: 800; fill: var(--text-dark); paint-order: stroke; stroke: var(--card-bg); stroke-width: 3px; }
+.stg { --stg-g3: #0ea5e9; --stg-fr: #8b5cf6; --stg-sk: #ef4444; --bar: #d6dffb; --bar2: #b9c7f5; } body.dark-mode .stg { --bar: #35456b; --bar2: #475c8f; }
+.stg .bar { fill: var(--bar); } .stg .bar.on { fill: var(--bar2); } .stg .hit { fill: transparent; outline: none; } .stg .hit:focus-visible { stroke: #3b82f6; stroke-width: 2; }
+.stg .ln { fill: none; stroke: var(--c); stroke-width: 2.5; stroke-linejoin: round; } .stg .sr > :not(.ln) { fill: var(--c); stroke: var(--card-bg); stroke-width: 1.5; } .stg-lg svg > :not(.ln), .stg-tip svg > :not(.ln) { fill: var(--c); }
+.stg-lg { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 22px; margin: 8px 0 4px; font-size: 14px; font-weight: 700; color: var(--text-dark); } .stg-lg span, .stg-tip span { display: inline-flex; align-items: center; gap: 7px; } .stg i.b { width: 26px; height: 14px; border-radius: 3px; background: var(--bar2); }
+.stg-tip { position: absolute; z-index: 2; pointer-events: none; min-width: 250px; padding: 12px 14px; background: var(--card-bg); color: var(--text-dark); border: 1px solid var(--border-color); border-radius: 10px; box-shadow: 0 8px 24px rgba(15,23,42,.18); font-size: 14px; } .stg-tip .h { display: block; font-size: 15px; margin-bottom: 6px; }
+.stg-tip .r { display: flex; justify-content: space-between; gap: 20px; padding: 3px 0; white-space: nowrap; font-variant-numeric: tabular-nums; } .stg-tip .r.s { margin-top: 5px; padding-top: 7px; border-top: 1px dashed var(--border-color); }
+.stg-note { margin-top: 8px; font-size: 14px; color: var(--text-gray); } .stg-tw { overflow-x: auto; margin-top: 8px; }
+.stg-t { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; } .stg-t th, .stg-t td { padding: 7px 12px; text-align: right; white-space: nowrap; border-bottom: 1px solid var(--border-color); color: var(--text-dark); } .stg-t th:first-child { text-align: left; } .stg-t thead th, .stg-t .sum > * { background: rgba(148,163,184,.14); font-weight: 800; } .stg-t .q1 > * { border-top: 2px solid var(--border-color); }
 .stl-ln.z .v, .stl-ln.z .k { color: var(--text-gray); opacity: 0.7; }
 .stl-ln.z .k::before { opacity: 0.5; }
 #statusTierSection .stl-ln { padding-top: 7px; padding-bottom: 7px; }
@@ -2625,7 +2636,7 @@ body.dark-mode #wsOverlay .ws-tbl .tel { color: #e2e8f0; }
 #wsOverlay .ws-hd > div { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; } #wsOverlay .ws-x { width: 34px; height: 34px; }
 #wsOverlay .ws-bd { flex: 1; } #wsOverlay .ws-b { font-size: 15px; height: 40px; padding: 0 16px; display: inline-flex; align-items: center; font-family: inherit; }
 #wsOverlay .ws-b:hover { background: #f1f5f9; } #wsOverlay .ws-b.pri:hover { background: #29507f; } #wsOverlay #wsHelpBtn[aria-expanded="true"] { background: #fef3c7; border-color: #d4af37; color: #78350f; }
-#wsOverlay .ws-q { margin-left: auto; width: 300px; max-width: 100%; height: 40px; border: 1.5px solid #d4af37; border-radius: 99px; padding: 0 16px; font-size: 15px; outline: none; font-family: inherit; }
+#wsOverlay .ws-q { margin-left: auto; width: 310px; max-width: 100%; height: 40px; border: 1.5px solid #d4af37; border-radius: 99px; padding: 0 16px; font-size: 15px; outline: none; font-family: inherit; }
 #wsOverlay .ws-info { font-size: 14px; line-height: 1.75; } #wsOverlay .ws-msg { font-size: 14px; }
 #wsOverlay .ws-flt button:not(.ws-lnk) { border-radius: 10px; font-size: 14px; padding: 6px 13px; font-family: inherit; } #wsOverlay .ws-flt button:not(.ws-lnk) b { font-size: 17px; margin-left: 3px; color: #0c4a6e; }
 #wsOverlay .ws-flt button.f-miss b { color: #b91c1c; } #wsOverlay .ws-flt button.f-sp:not(.on) { background: #fffbeb; border-color: #fbbf24; color: #92400e; } #wsOverlay .ws-flt button.f-sp:not(.on) b { color: #92400e; } #wsOverlay .ws-flt button.on:not(.ws-lnk) b { color: #fde68a; }
@@ -2812,7 +2823,7 @@ body.dark-mode .sa-ct-cnt.on { color: #86efac; }
 
 <div id="neisDateEditModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.6); z-index:99998; align-items:center; justify-content:center;">
         <div style="background:white; border-radius:16px; padding:24px; width:90%; max-width:320px; box-shadow:0 20px 25px -5px rgba(0,0,0,0.2);">
-            <div style="font-weight:800; font-size:16px; margin-bottom:6px; color:var(--text-dark);">📅 날짜 수정</div>
+            <div style="font-weight:800; font-size:16px; margin-bottom:6px; color:#1f2937;">📅 날짜 수정</div>
             <div style="display:flex; gap:6px; margin-bottom:10px;">
     <div style="flex:1;">
         <label style="font-size:11px; font-weight:700; color:#374151; display:block; margin-bottom:4px;">학년</label>
@@ -2834,6 +2845,7 @@ body.dark-mode .sa-ct-cnt.on { color: #86efac; }
             <div style="margin-bottom:10px;">
                 <label id="neisDateEditLabel1" style="font-size:12px; font-weight:700; color:#374151; display:block; margin-bottom:4px;">신청일자 (육아기 시작일)</label>
                 <input type="date" id="neisDateEdit1" style="width:100%; padding:8px; border:1px solid #d1d5db; border-radius:6px; font-size:14px; box-sizing:border-box;">
+                <div style="font-size:14px; color:#475569; line-height:1.5; margin-top:6px; word-break:keep-all;">🍼 지원 시작 시점의 <b>자유수강 지원 시작일</b>과 이어져 있어요. 여기서 바꾸면 그 날짜도 함께 바뀌어요.</div>
             </div>
             <div style="margin-bottom:16px;">
                 <label id="neisDateEditLabel2" style="font-size:12px; font-weight:700; color:#374151; display:block; margin-bottom:4px;">심사완료일자 (육아기 종료일)</label>
@@ -3444,7 +3456,7 @@ body.dark-mode .sa-ct-cnt.on { color: #86efac; }
     <!-- ✨ [v21.3] 위쪽 남색 메뉴 : 예전 왼쪽 메뉴의 버튼을 모두 여기로 옮김 (버튼 이름·기능 그대로) -->
     <div class="tm-bar">
         <div class="brand tm-brand">
-            <div class="brand-top"><span class="brand-version">V27.9</span><span id="dataYearBadge" title="지금 명단이 몇 학년도 자료인지 표시합니다. 금액은 이 학년도 설정으로 계산돼요."></span></div>
+            <div class="brand-top"><span class="brand-version">V28.0</span><span id="dataYearBadge" title="지금 명단이 몇 학년도 자료인지 표시합니다. 금액은 이 학년도 설정으로 계산돼요."></span></div>
             <div class="brand-title">방과후 지원금 돌보미</div>
         </div>
         <nav class="tm-menu tabs">
@@ -3801,7 +3813,7 @@ body.dark-mode .sa-ct-cnt.on { color: #86efac; }
 		   
 		   
 		  <div id="statusPanelWrap" style="position:fixed; top:0; left:0; width:100%; height:100%; background:var(--sidebar-bg); padding:0; z-index:500; opacity:0; pointer-events:none; transition:opacity 0.25s ease; overflow-y:auto;">
-            <div class="stv-head"><div><div class="stv-title">현황</div><div class="stv-sub">지금 입력된 명단 기준 · 1년 전체</div></div><button data-esc="b" type="button" class="stv-close" onclick="toggleStatusPanel()">✕ 닫기</button></div><div class="stv-body"><div class="stl"><div class="stl-box"><h3>인원 <span>전체 학생 대비</span></h3><div class="stl-ln tot"><div class="k">전체 학생</div><div class="t"><b data-bar="s_totalStudents"></b></div><div class="v"><span id="s_totalStudents">0</span></div></div><div class="stl-ln g3"><div class="k" id="statG3Label">초3지원금 대상자</div><div class="t"><b data-bar="s_g3Count"></b></div><div class="v"><span id="s_g3Count">0</span><small data-pct="s_g3Count"></small></div></div><div class="stl-ln fr"><div class="k">자유수강권 대상자</div><div class="t"><b data-bar="s_freeCount"></b></div><div class="v"><span id="s_freeCount">0</span><small data-pct="s_freeCount"></small></div></div><div class="stl-ln sk"><div class="k">수익자 (지원금 없음)</div><div class="t"><b data-bar="s_beneficiaryCount"></b></div><div class="v"><span id="s_beneficiaryCount">0</span><small data-pct="s_beneficiaryCount"></small></div></div></div><div class="stl-box"><h3>금액 <span>1년 합계 · 총 수강 금액 대비</span></h3><div class="stl-ln tot"><div class="k">총 수강 금액</div><div class="t"><b data-bar="s_totalSpent"></b></div><div class="v"><span id="s_totalSpent">0</span></div></div><div class="stl-ln fee in"><div class="k" title="강사료 + 수용비">수강료 <i>강사료+수용비</i></div><div class="t"><b data-bar="s_feeSpent"></b></div><div class="v"><span id="s_feeSpent">0</span><small data-pct="s_feeSpent"></small></div></div><div class="stl-ln mat in"><div class="k" title="교재비 + 재료비(교구비)">교재비+재료비</div><div class="t"><b data-bar="s_matSpent"></b></div><div class="v"><span id="s_matSpent">0</span><small data-pct="s_matSpent"></small></div></div><div class="stl-ln sub"><div class="k" id="statSubsidyLabel">지원금 집행액</div><div class="t"><b data-bar="s_totalSubsidy"></b></div><div class="v"><span id="s_totalSubsidy">0</span><small data-pct="s_totalSubsidy"></small></div></div><div class="stl-ln g3"><div class="k" id="statG3UsedLabel">초3지원금 사용액</div><div class="t"><b data-bar="s_g3Used"></b></div><div class="v"><span id="s_g3Used">0</span><small data-pct="s_g3Used"></small></div></div><div class="stl-ln fr"><div class="k">자유수강권 사용액</div><div class="t"><b data-bar="s_freeUsed"></b></div><div class="v"><span id="s_freeUsed">0</span><small data-pct="s_freeUsed"></small></div></div><div class="stl-ln sk"><div class="k">수익자 수납액</div><div class="t"><b data-bar="s_beneficiaryTotal"></b></div><div class="v"><span id="s_beneficiaryTotal">0</span><small data-pct="s_beneficiaryTotal"></small></div></div></div><div class="stl-box"><h3>지원금 쓰는 상태 <span id="stlSupN">지원 학생 대비</span></h3><div class="stl-ln st0"><div class="k">아직 안 씀</div><div class="t"><b data-bar="s_stNone"></b></div><div class="v"><span id="s_stNone">0</span><small data-pct="s_stNone"></small></div></div><div class="stl-ln st1"><div class="k">다 씀 (소진)</div><div class="t"><b data-bar="s_stDone"></b></div><div class="v"><span id="s_stDone">0</span><small data-pct="s_stDone"></small></div></div><div class="stl-ln st2"><div class="k">넘침 (초과)</div><div class="t"><b data-bar="s_stOver"></b></div><div class="v"><span id="s_stOver">0</span><small data-pct="s_stOver"></small></div></div></div><div class="stl-box"><h3>자유수강권 계층 <span>지원금을 쓰고 있는 학생</span></h3><div id="statusTierSection"></div></div></div><section class="stv-sec stl-q"><div class="stv-qh"><h3>분기별 강좌 인원</h3><div class="stv-seg" id="stvSeg"><button type="button" data-k="dup" class="on" onclick="stvSetMode('dup')">중복 표시</button><button type="button" data-k="dedup" onclick="stvSetMode('dedup')">중복 안 함</button></div><button type="button" class="stv-info" onclick="stvInfo()" title="어떻게 세는지 보기">ⓘ 세는 방법</button><span class="stv-gap"></span><button type="button" class="stv-btn" onclick="resetSubjectOrder()" title="드래그로 바꾼 강좌 순서를 기본 순서로 되돌립니다">↺ 강좌 순서 처음대로</button><button type="button" class="stv-btn pri" onclick="openQuarterTableExportModal()">현황표 인쇄 · 엑셀저장</button></div><div class="stv-hint">⠿ 를 끌어서 강좌 줄 순서를 바꿀 수 있어요. 분기끼리 같은 강좌를 같은 줄에 맞출 때 쓰세요.</div><div id="quarterSubjectTables"></div></section>
+            <div class="stv-head"><div><div class="stv-title">현황</div><div class="stv-sub">지금 입력된 명단 기준 · 1년 전체</div></div><button data-esc="b" type="button" class="stv-close" onclick="toggleStatusPanel()">✕ 닫기</button></div><div class="stv-body"><div class="stl"><div class="stl-col"><div class="stl-box"><h3>인원 <span>전체 학생 대비</span></h3><div class="stl-ln tot"><div class="k">전체 학생</div><div class="t"><b data-bar="s_totalStudents"></b></div><div class="v"><span id="s_totalStudents">0</span></div></div><div class="stl-ln g3"><div class="k" id="statG3Label">초3지원금 대상자</div><div class="t"><b data-bar="s_g3Count"></b></div><div class="v"><span id="s_g3Count">0</span><small data-pct="s_g3Count"></small></div></div><div class="stl-ln fr"><div class="k">자유수강권 대상자</div><div class="t"><b data-bar="s_freeCount"></b></div><div class="v"><span id="s_freeCount">0</span><small data-pct="s_freeCount"></small></div></div><div class="stl-ln sk"><div class="k">수익자 (지원금 없음)</div><div class="t"><b data-bar="s_beneficiaryCount"></b></div><div class="v"><span id="s_beneficiaryCount">0</span><small data-pct="s_beneficiaryCount"></small></div></div></div><div class="stl-box"><h3>자유수강권 계층 <span>지원금을 쓰고 있는 학생</span></h3><div id="statusTierSection"></div></div></div><div class="stl-box"><h3>금액 <span>1년 합계 · 총 수강 금액 대비</span></h3><div class="stl-ln tot"><div class="k">총 수강 금액</div><div class="t"><b data-bar="s_totalSpent"></b></div><div class="v"><span id="s_totalSpent">0</span></div></div><div class="stl-ln fee in"><div class="k" title="강사료 + 수용비">수강료 <i>강사료+수용비</i></div><div class="t"><b data-bar="s_feeSpent"></b></div><div class="v"><span id="s_feeSpent">0</span><small data-pct="s_feeSpent"></small></div></div><div class="stl-ln mat in"><div class="k" title="교재비 + 재료비(교구비)">교재비+재료비</div><div class="t"><b data-bar="s_matSpent"></b></div><div class="v"><span id="s_matSpent">0</span><small data-pct="s_matSpent"></small></div></div><div class="stl-ln sub"><div class="k" id="statSubsidyLabel">지원금 집행액</div><div class="t"><b data-bar="s_totalSubsidy"></b></div><div class="v"><span id="s_totalSubsidy">0</span><small data-pct="s_totalSubsidy"></small></div></div><div class="stl-ln g3"><div class="k" id="statG3UsedLabel">초3지원금 사용액</div><div class="t"><b data-bar="s_g3Used"></b></div><div class="v"><span id="s_g3Used">0</span><small data-pct="s_g3Used"></small></div></div><div class="stl-ln fr"><div class="k">자유수강권 사용액</div><div class="t"><b data-bar="s_freeUsed"></b></div><div class="v"><span id="s_freeUsed">0</span><small data-pct="s_freeUsed"></small></div></div><div class="stl-ln sk"><div class="k">수익자 수납액</div><div class="t"><b data-bar="s_beneficiaryTotal"></b></div><div class="v"><span id="s_beneficiaryTotal">0</span><small data-pct="s_beneficiaryTotal"></small></div></div></div></div><section class="stv-sec stl-q stg"><div class="stv-qh"><h3>지원금 · 총 수강 금액 그래프</h3><div class="stv-seg" id="stgSeg"><button type="button" data-k="cha" class="on" onclick="stgSet('cha')">차별</button><button type="button" data-k="q" onclick="stgSet('q')">분기별</button></div><span class="stv-gap"></span><button type="button" class="stv-btn" id="stgTb" onclick="stgSet('tb')">표로 보기</button></div><div id="stgBox"></div></section><section class="stv-sec stl-q"><div class="stv-qh"><h3>분기별 강좌 인원</h3><div class="stv-seg" id="stvSeg"><button type="button" data-k="dup" class="on" onclick="stvSetMode('dup')">중복 표시</button><button type="button" data-k="dedup" onclick="stvSetMode('dedup')">중복 안 함</button></div><button type="button" class="stv-info" onclick="stvInfo()" title="어떻게 세는지 보기">ⓘ 세는 방법</button><span class="stv-gap"></span><button type="button" class="stv-btn" onclick="resetSubjectOrder()" title="드래그로 바꾼 강좌 순서를 기본 순서로 되돌립니다">↺ 강좌 순서 처음대로</button><button type="button" class="stv-btn pri" onclick="openQuarterTableExportModal()">현황표 인쇄 · 엑셀저장</button></div><div class="stv-hint">⠿ 를 끌어서 강좌 줄 순서를 바꿀 수 있어요. 분기끼리 같은 강좌를 같은 줄에 맞출 때 쓰세요.</div><div id="quarterSubjectTables"></div></section>
 
                         <div id="quarterTableExportModal" onclick="event.stopPropagation();" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(15,23,42,0.75); z-index:99999; align-items:center; justify-content:center; backdrop-filter:blur(2px);">
                 <div style="background:white; border-radius:14px; overflow:hidden; width:92%; max-width:420px; box-shadow:0 25px 50px -12px rgba(0,0,0,0.5); border:1px solid #cbd5e1;">
@@ -10302,9 +10314,7 @@ function toggleStatusPanel() {
             document.getElementById('s_freeUsed').innerText = formatMoney(st.freeUsed);
             document.getElementById('s_g3Count').innerText = st.g3 + '명';
             document.getElementById('s_freeCount').innerText = st.free + '명';
-            document.getElementById('s_stNone').innerText = st.none + '명';
-            document.getElementById('s_stDone').innerText = st.done + '명';
-            document.getElementById('s_stOver').innerText = st.over + '명';
+            // ✨ [V28.0] '지원금 쓰는 상태' 칸은 없앰 (그 자리에 지원금·총 수강 금액 그래프)
             document.getElementById('s_beneficiaryCount').innerText = st.beneficiaryCount + '명';
             if (typeof fpStatusRows === 'function') fpStatusRows(st.x || {}); // ✨ [V25.7] 직접 만든 지원금 줄
            document.getElementById('s_beneficiaryTotal').innerText = formatMoney(st.beneficiaryTotal);
@@ -14993,8 +15003,22 @@ function updateG3LimitTotal() {
                 }),
                 early: [], rows: []
             };
+            // ✨ [V28.0] NEIS 신청일자와 같은 날짜: 비어 있으면 가져옴 (앞 분기에 이미 시작 시점이 있으면 이 분기 날짜는 신청일자와 다른 것이므로 잇지 않음)
+            let q0 = neisStartQ(r);
+            if (!q0 || q0 >= q) {
+                let nst = rsFindNeis(r.grade, r.classNum, r.studentNum, r.name).st;
+                swState.neis = { on: !!nst, d: neisIso(nst && nst.reqDate) };
+                if (!swState.date && swState.neis.d) { swState.date = swState.neis.d; swState.neis.got = true; }
+            }
             swRender();
             if (startStep === 3 && swState.wasOn) swNext(true);
+        }
+        function swDateSet(v) { swState.date = v; swState.dateTouched = true; let el = document.getElementById('swNeisHint'); if (el) el.innerHTML = swNeisHint(); }
+        function swNeisHint() {
+            let n = swState.neis; if (!n || !n.on) return '';
+            if (n.d && swState.date !== n.d && !swState.dateTouched) return `NEIS 명단의 신청일자는 <b>${neisKo(n.d)}</b>이에요. <button type="button" class="sw-nb" onclick="swDateSet('${n.d}'); swRender()">이 날짜로 쓰기</button>`;
+            if (n.d && swState.date === n.d) return (n.got && !swState.dateTouched ? '✅ NEIS 명단의 <b>신청일자</b>를 가져왔어요.' : '✅ NEIS 명단의 <b>신청일자</b>와 같아요.') + ' 여기서 바꾸면 신청일자도 함께 바뀌어요.';
+            return swState.date ? 'NEIS 명단의 <b>신청일자</b>도 이 날짜로 함께 바뀌어요.' : '여기에 적으면 NEIS 명단의 <b>신청일자</b>에도 들어가요.';
         }
 
         // ===== ✨ [v20.2] 지원 시작 시점 3단계 마법사 + 지원금 전환 환불 =====
@@ -15135,6 +15159,9 @@ function updateG3LimitTotal() {
             });
             persistData();
             let id = st.id;
+            // ✨ [V28.0] 바꾼 시작일을 NEIS 신청일자에도 (마감한 분기라 저장이 되돌려졌으면 하지 않음. 원래 서로 다르던 날짜를 손대지 않았으면 그대로)
+            let r2 = db.find(x => x.id == id);
+            if (st.neis && st.neis.on && st.date && (st.dateTouched || !st.neis.d) && neisStartOf(r2) === st.date) { if (neisDateFromStart(r2, st.date)) st.neisMsg = neisKo(st.date); persistData(); }
             st.step = 5; st.changed = [...new Set(changed)];
             swRender();
             showDetailModal(id);
@@ -15258,7 +15285,7 @@ function updateG3LimitTotal() {
             if (st.step === 1) {
                 body = `
                     <div class="sw-wt">언제부터 자유수강으로 지원하나요?</div>
-                    <div class="sw-f"><label>📅 자유수강 지원 시작일 (모든 과목 공통)</label><input type="date" class="sw-inp" style="max-width:240px;" value="${escHtmlAttr(st.date)}" onchange="swState.date = this.value"></div>
+                    <div class="sw-f"><label>📅 자유수강 지원 시작일 (모든 과목 공통)</label><input type="date" class="sw-inp" style="max-width:240px;" value="${escHtmlAttr(st.date)}" onchange="swDateSet(this.value)"><div id="swNeisHint" class="sw-nh">${swNeisHint()}</div></div>
                     <table class="sw-tb">
                         <tr><th>적용</th><th>과목</th><th>총 차시</th><th>지원 대상<br>차시 (뒤에서)</th><th>어느 차가 지원되나</th></tr>
                         ${st.subs.map((o, i) => `<tr id="swSubRow_${i}" class="${o.on ? '' : 'off'}">
@@ -15328,6 +15355,7 @@ function updateG3LimitTotal() {
             } else {
                 body = `
                     <div class="sw-wt">✅ 저장했어요</div>
+                    ${st.neisMsg ? `<div class="sw-note blue">NEIS 명단의 <b>신청일자</b>도 <b>${st.neisMsg}</b>로 맞췄어요.</div>` : ''}
                     ${(st.changed && st.changed.length) ? `<div class="sw-note">환불 명단에 넣은 곳: <b>${st.changed.join(', ')}</b><br>위쪽 <b>환불 명단</b> 버튼에서 <span style="background:#ea580c; color:white; font-weight:800; padding:1px 8px; border-radius:999px;">전환</span> 꼬리표가 붙은 줄로 확인할 수 있어요.</div>` : ''}
                     <div class="sw-note blue">청구서의 수익자·자유수강 금액이 바뀌었어요. 합계는 그대로입니다.<br><b>이미 낸 차의 청구서는 다시 뽑아 학교에 내 주세요.</b></div>
                     <div class="sw-btns"><button data-esc="b" type="button" class="sw-btn go" onclick="swClose()">닫기</button></div>`;
@@ -16262,6 +16290,37 @@ function updateG3LimitTotal() {
             if (!t.freeEndDate && st.confirmDate) { t.freeEndDate = st.confirmDate; ch = true; }
             if (st.freeLimit !== undefined && st.freeLimit !== '' && (t.freeLimit === undefined || t.freeLimit === '')) { t.freeLimit = toNum(st.freeLimit); ch = true; }
             return ch;
+        }
+        // ===== ✨ [V28.0] NEIS '신청일자' = 지원 시작 시점의 '자유수강 지원 시작일' (같은 날짜라서 한쪽에 쓰면 다른 쪽도 바뀜. 금액 계산에는 쓰지 않는 날짜) =====
+        //   한 학생에게 지원 시작 시점이 여러 분기면 가장 앞 분기가 신청일자와 짝. 뒤 분기는 앞 분기와 같은 날짜였을 때만 함께 바뀜. 마감한 분기는 바꾸지 않음
+        function neisIso(v) { const m = String(v || '').match(/^\s*(\d{4})\D?(\d{1,2})\D?(\d{1,2})(?!\d)/); return m && +m[2] >= 1 && +m[2] <= 12 && +m[3] >= 1 && +m[3] <= 31 ? `${m[1]}-${m[2].padStart(2, '0')}-${m[3].padStart(2, '0')}` : ''; }
+        function neisKo(d) { const p = String(d).split("-"); return `${p[0]}년 ${+p[1]}월 ${+p[2]}일`; }
+        function neisStartQ(r) { for (let q = 1; q <= maxQuarter; q++) if (swSubs(r, q).some(x => x.s.sessionRatioEnabled)) return q; return 0; }
+        function neisStartOf(r) { // 지원 시작 시점에 적어 둔 날짜
+            const q = r && r.hasFree ? neisStartQ(r) : 0, x = q ? swSubs(r, q).find(x => x.s.sessionRatioEnabled && x.s.freeApplyDate) : null;
+            return x ? neisIso(x.s.freeApplyDate) : '';
+        }
+        function neisReqShow(st) { return st.reqDate || neisStartOf(neisDbStudent(st)) || ''; }
+        // NEIS 신청일자 → 지원 시작일. fillOnly = 비어 있는 칸만 (엑셀로 올릴 때: 직접 적은 날짜는 그대로)
+        function neisDateToStart(r, date, fillOnly) {
+            const out = { q: [], locked: [] }, d = neisIso(date), q0 = r && r.hasFree ? neisStartQ(r) : 0; if (!d || !q0) return out;
+            const old = neisStartOf(r), lock = qcLockedList(); if (fillOnly && old) return out;
+            for (let q = 1; q <= maxQuarter; q++) {
+                let need = swSubs(r, q).filter(x => x.s.sessionRatioEnabled && neisIso(x.s.freeApplyDate) !== d && (q === q0 || (old && neisIso(x.s.freeApplyDate) === old)));
+                if (lock.includes(q)) { if (need.length) out.locked.push(q); continue; }
+                need.forEach(x => { x.s.freeApplyDate = d; });
+                if (need.length) out.q.push(q);
+                if (old) swSubs(r, q).forEach(x => { if (x.s.convRefund && x.s.convRefund.since === swSince(old)) x.s.convRefund.since = swSince(d); }); // 전환 환불의 'N월~' 표시
+            }
+            return out;
+        }
+        // 지원 시작일 → NEIS 신청일자. 바꿨으면 true
+        function neisDateFromStart(r, date) {
+            const d = neisIso(date), st = r ? rsFindNeis(r.grade, r.classNum, r.studentNum, r.name).st : null; if (!d || !st || isTimeTravelMode) return false;
+            r.freeAutoStartDate = d; if (neisIsYuka(st)) r.freeStartDate = d;
+            if (neisIso(st.reqDate) === d) return false;
+            st.reqDate = d; persistNeisList(); renderNeisList();
+            return true;
         }
         function neisCurLimit(st) { const r = neisDbStudent(st); return r ? getFreeLimitFor(r) : limitVal(st.freeLimit, getFreeAllowanceDefault()); }
         // ===== ✨ [V24.7] 자유수강자 명단 표: 지원금 총액 칸 (전입·전출·육아기 학생은 바로 고칠 수 있음) =====
@@ -17469,7 +17528,7 @@ function updateG3LimitTotal() {
                     <td style="text-align:center;">${afterSchoolHtml}</td>
                     <td style="text-align:center;">${st.familyTier}</td>
                     ${neisLimitCell(st, idx)}
-                    <td style="text-align:center;">${st.reqDate}</td>
+                    <td style="text-align:center;">${neisReqShow(st)}</td>
                     <td style="text-align:center;">${st.confirmDate}</td>
                     <td style="text-align:center; white-space:nowrap;">
                         <button class="btn-tool" style="color:white; background:#3b82f6; border:none; padding:4px 10px; border-radius:4px; font-size:11px; font-weight:bold; cursor:pointer; margin-right:4px;" onclick="editNeisDate(${idx})">수정</button>
@@ -17509,8 +17568,8 @@ function updateG3LimitTotal() {
     document.getElementById('neisEditClassNum').value = st.classNum || '';
     document.getElementById('neisEditStudentNum').value = st.studentNum || '';
     document.getElementById('neisEditName').value = st.name || '';
-    document.getElementById('neisDateEdit1').value = st.reqDate || '';
-    document.getElementById('neisDateEdit2').value = st.confirmDate || '';
+    document.getElementById('neisDateEdit1').value = neisIso(neisReqShow(st)); // ✨ [V28.0] 비어 있으면 지원 시작 시점에 적은 날짜
+    document.getElementById('neisDateEdit2').value = neisIso(st.confirmDate) || st.confirmDate || '';
     document.getElementById('neisDateEditModal').style.display = 'flex';
 }
 
@@ -17531,8 +17590,17 @@ function updateG3LimitTotal() {
     st.classNum = document.getElementById('neisEditClassNum').value.trim();
     st.studentNum = document.getElementById('neisEditStudentNum').value.trim();
     st.name = newName;
+    let oldReq = neisIso(st.reqDate);
     st.reqDate = document.getElementById('neisDateEdit1').value;
     st.confirmDate = document.getElementById('neisDateEdit2').value;
+    let dr = st.reqDate ? neisDbStudent(st) : null; // ✨ [V28.0] 지원 시작 시점의 시작일도 같이
+    if (dr && dr.hasFree) {
+        let res = neisDateToStart(dr, st.reqDate, oldReq === st.reqDate), ch = dr.freeAutoStartDate !== st.reqDate;
+        dr.freeAutoStartDate = st.reqDate;
+        if (ch || res.q.length) { persistData(); renderGrid(); }
+        if (res.q.length) wsRefreshDetail();
+        if (res.q.length || res.locked.length) appToast((res.q.length ? `${dr.name} 학생의 ${res.q.join('·')}분기 지원 시작일도 ${neisKo(st.reqDate)}로 바꿨어요.` : '') + (res.locked.length ? ` 마감한 ${res.locked.join('·')}분기의 지원 시작일은 그대로 뒀어요.` : ''), { ok: 1, ms: 4500 });
+    }
     if (neisIsYuka(st)) { // ✨ [V24.7] 육아기 학생은 방과후 학생의 지원 기간도 같이
         let yr = neisDbStudent(st);
         if (yr && yr.hasFree && (yr.freeStartDate !== st.reqDate || yr.freeEndDate !== st.confirmDate)) { yr.freeStartDate = st.reqDate; yr.freeEndDate = st.confirmDate; persistData(); renderGrid(); }
@@ -17573,6 +17641,7 @@ function updateG3LimitTotal() {
             if (!r.freeTier) { r.freeTier = translateFreeTier(st.familyTier); changed = true; }
             if (neisCopyYuka(r, st)) changed = true; // ✨ [V24.7] 육아기 기간·한도
             if (st.reqDate && r.freeAutoStartDate !== st.reqDate) { r.freeAutoStartDate = st.reqDate; changed = true; }
+            if (neisDateToStart(r, st.reqDate, true).q.length) changed = true; // ✨ [V28.0] 지원 시작일이 비어 있을 때만 채움
             return changed;
         }
 
@@ -24694,8 +24763,8 @@ function stlSplit(st) {
     });
 }
 function stlBars() {
-    var tot = stlNum('s_totalStudents'), sp = stlNum('s_totalSpent'), sup = Math.max(0, tot - stlNum('s_beneficiaryCount'));
-    var base = { s_g3Count: tot, s_freeCount: tot, s_beneficiaryCount: tot, s_totalSubsidy: sp, s_g3Used: sp, s_freeUsed: sp, s_beneficiaryTotal: sp, s_feeSpent: sp, s_matSpent: sp, s_stNone: sup, s_stDone: sup, s_stOver: sup };
+    var tot = stlNum('s_totalStudents'), sp = stlNum('s_totalSpent');
+    var base = { s_g3Count: tot, s_freeCount: tot, s_beneficiaryCount: tot, s_totalSubsidy: sp, s_g3Used: sp, s_freeUsed: sp, s_beneficiaryTotal: sp, s_feeSpent: sp, s_matSpent: sp };
     FX().forEach(function (f) { base['s_n_' + f.k] = tot; base['s_u_' + f.k] = sp; }); // ✨ [V25.7]
     document.querySelectorAll('#statusPanelWrap [data-bar]').forEach(function (b) {
         var id = b.getAttribute('data-bar'), d = base[id], v = stlNum(id);
@@ -24704,18 +24773,102 @@ function stlBars() {
         var pc = document.querySelector('#statusPanelWrap [data-pct="' + id + '"]');
         var pt = d > 0 ? Math.round(v / d * 100) + '%' : ''; if (pc && pc.textContent !== pt) pc.textContent = pt; // 바뀐 때만 씀 (같은 글자를 다시 쓰면 끝없이 다시 그림)
     });
-    var sn = document.getElementById('stlSupN'); sup = '지원 학생 ' + sup + '명 대비'; if (sn && sn.textContent !== sup) sn.textContent = sup;
+
 }
 (function () {
     var go = function () {
         var w = document.querySelector('#statusPanelWrap .stl'); if (!w) return;
-        var t = null; new MutationObserver(function () { clearTimeout(t); t = setTimeout(stlBars, 30); }).observe(w, { childList: true, characterData: true, subtree: true });
+        var t = null; new MutationObserver(function () { clearTimeout(t); t = setTimeout(function () { stlBars(); stgDraw(); }, 30); }).observe(w, { childList: true, characterData: true, subtree: true });
         stlBars();
     };
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
     var o = window.toggleStatusPanel;
     if (typeof o === 'function') window.toggleStatusPanel = function () { var r = o.apply(this, arguments); stlBars(); return r; };
 })();
+// ================= ✨ [V28.0] 현황 그래프: 막대 = 총 수강 금액, 선 = 지원금마다·수익자 부담 (환불을 뺀 금액) =================
+//  · 분기 금액은 위 '금액' 칸과 같은 계산(calcStudent). 차별 수강료는 과목별 보기·청구서와 같은 계산(computeSubChaFees)
+//  · 차별로 나눈 뒤 남는 금액(교재비·재료비 등)은 1차에 넣어서, 차를 모두 더하면 늘 분기 금액과 같음
+var STG = { v: 'cha', tb: false };
+function stgSet(v) {
+    if (v === 'tb') STG.tb = !STG.tb; else STG.v = v;
+    document.querySelectorAll('#stgSeg button').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-k') === STG.v); });
+    document.getElementById('stgTb').textContent = STG.tb ? '그래프로 보기' : '표로 보기';
+    stgDraw();
+}
+function stgData(v) {
+    var F = FXK().filter(function (k) { return k !== 'sk'; }), K = FXSP().concat('sk'), M = v === 'cha' ? getMonthsPerQuarter() : 1, C = [], q, m;
+    for (q = 1; q <= maxQuarter; q++) for (m = 1; m <= M; m++) C.push({ q: q, m: m, tot: 0, k: {} });
+    var add = function (q, m, k, x) { if (!x) return; var o = C[(q - 1) * M + m - 1]; o.tot += x; o.k[k] = (o.k[k] || 0) + x; };
+    db.forEach(function (r) {
+        var c = calcStudent(r);
+        for (var q = 1; q <= maxQuarter; q++) {
+            var R = c['q' + q]; if (!R || !toNum(R.exp)) continue;
+            var T = { sk: toNum(R.exp) }; F.forEach(function (k) { T[k] = fpUsed(R, k); T.sk -= T[k]; });
+            if (M === 1) { Object.keys(T).forEach(function (k) { add(q, 1, k, T[k]); }); continue; }
+            var P = {}; Object.keys(T).forEach(function (k) { P[k] = []; for (var m = 1; m <= M; m++) P[k][m] = 0; });
+            ((r['q' + q] || {}).subs || []).forEach(function (s, i) {
+                if (toNum(s.su) <= 0) return; // 과목 이름만 있거나 교재비·재료비만 있는 줄
+                var a = ((c.allocs || {})['q' + q] || [])[i], f = a && computeSubChaFees(r, q, s, a); if (!f || !f.ok) return;
+                for (var m = 1; m <= M; m++) { var n = f.net.m[m]; if (n) Object.keys(P).forEach(function (k) { P[k][m] += toNum(n[k]); }); }
+            });
+            Object.keys(T).forEach(function (k) {
+                var rest = T[k] - P[k].reduce(function (t, x) { return t + x; }, 0), m;
+                if (rest > 0) P[k][1] += rest; else for (m = M; m >= 1 && rest < 0; m--) { var d = Math.min(P[k][m], -rest); P[k][m] -= d; rest += d; }
+                for (m = 1; m <= M; m++) add(q, m, k, P[k][m]);
+            });
+        }
+    });
+    return { C: C, K: K, M: M, nm: K.map(function (k) { return k === 'sk' ? '수익자 부담' : fpName(k); }) };
+}
+function stgMark(i, x, y) { // 색을 구별하기 어려워도 알아보게 점 모양도 다르게
+    var s = 5, t = i % 4;
+    return t === 0 ? '<circle cx="' + x + '" cy="' + y + '" r="' + s + '"/>' : t === 1 ? '<rect x="' + (x - 4.5) + '" y="' + (y - 4.5) + '" width="9" height="9" rx="1"/>'
+        : t === 2 ? '<path d="M' + x + ' ' + (y - 6) + 'L' + (x + 6) + ' ' + (y + 4.5) + 'H' + (x - 6) + 'Z"/>' : '<path d="M' + x + ' ' + (y - 6) + 'L' + (x + 6) + ' ' + y + 'L' + x + ' ' + (y + 6) + 'L' + (x - 6) + ' ' + y + 'Z"/>';
+}
+function stgLb(D, o, full) { return D.M === 1 ? o.q + '분기' : (full ? o.q + '분기 ' : '') + o.m + '차'; }
+function stgDraw() {
+    var box = document.getElementById('stgBox'), pn = document.getElementById('statusPanelWrap'); if (!box || !pn || !pn.classList.contains('open')) return;
+    var D = stgData(STG.v), C = D.C, max = Math.max.apply(null, C.map(function (o) { return o.tot; })), won = function (v) { return formatMoney(v || 0); };
+    if (!(max > 0)) { box.innerHTML = '<div class="stv-none">아직 수강 금액이 없어요. 수강을 등록하면 그래프가 나와요.</div>'; return; }
+    var col = function (k) { return 'style="--c:' + (k === 'g3' || k === 'fr' || k === 'sk' ? 'var(--stg-' + k + ')' : 'var(--fx-' + k + ')') + '"'; };
+    var ic = function (i) { return '<svg width="26" height="14" aria-hidden="true"><path class="ln" d="M0 7H26"/>' + stgMark(i, 13, 7) + '</svg>'; };
+    var note = '<div class="stg-note">환불을 뺀 금액이에요.' + (D.M > 1 ? ' 교재비와 재료비는 1차에 들어 있어요.' : '') + ' 수익자 부담에는 지원 학생이 지원금을 넘겨서 낸 금액도 들어 있어요.</div>';
+    if (STG.tb) {
+        var sum = function (f) { return C.reduce(function (t, o) { return t + (f(o) || 0); }, 0); };
+        box.innerHTML = '<div class="stg-tw"><table class="stg-t"><thead><tr><th>' + (D.M === 1 ? '분기' : '분기 · 차') + '</th><th>총 수강 금액</th>' + D.nm.map(function (n) { return '<th>' + escHtmlAttr(n) + '</th>'; }).join('') + '</tr></thead><tbody>'
+            + C.map(function (o) { return '<tr' + (o.m === 1 && D.M > 1 ? ' class="q1"' : '') + '><th>' + stgLb(D, o, true) + '</th><td><b>' + won(o.tot) + '</b></td>' + D.K.map(function (k) { return '<td>' + won(o.k[k]) + '</td>'; }).join('') + '</tr>'; }).join('')
+            + '<tr class="sum"><th>1년 합계</th><td><b>' + won(sum(function (o) { return o.tot; })) + '</b></td>' + D.K.map(function (k) { return '<td><b>' + won(sum(function (o) { return o.k[k]; })) + '</b></td>'; }).join('') + '</tr></tbody></table></div>' + note;
+        return;
+    }
+    var W = Math.max(640, box.clientWidth || 1000), H = D.M === 1 ? 330 : 350, L = 98, Rr = 10, T = 26, B = D.M === 1 ? 34 : 56, ph = H - T - B, pw = (W - L - Rr) / C.length;
+    var p10 = Math.pow(10, Math.floor(Math.log10(max / 5))), st = [1, 2, 5, 10].map(function (x) { return x * p10; }).filter(function (x) { return max / x <= 6; })[0], top = Math.ceil(max / st) * st;
+    var Y = function (v) { return Math.round((T + ph - v / top * ph) * 10) / 10; }, X = function (i) { return Math.round((L + pw * (i + 0.5)) * 10) / 10; }, bw = Math.min(D.M === 1 ? 110 : 62, pw * 0.68), h = '', v;
+    for (v = 0; v <= top + 1; v += st) h += '<path class="gr" d="M' + L + ' ' + Y(v) + 'H' + (W - Rr) + '"/><text class="ax" x="' + (L - 10) + '" y="' + (Y(v) + 4) + '" text-anchor="end">' + won(v) + '</text>';
+    var last = 0; C.forEach(function (o) { if (o.tot > 0) last = o.q; }); // 아직 금액이 없는 뒤 분기에는 선을 긋지 않음
+    C.forEach(function (o, i) {
+        var y = Y(o.tot), bh = T + ph - y, x = X(i) - bw / 2, r = Math.min(4, bh);
+        if (bh > 0) h += '<path class="bar" data-i="' + i + '" d="M' + x + ' ' + (T + ph) + 'V' + (y + r) + 'q0 ' + (-r) + ' ' + r + ' ' + (-r) + 'h' + (bw - 2 * r) + 'q' + r + ' 0 ' + r + ' ' + r + 'V' + (T + ph) + 'Z"/>';
+        h += '<text class="lb" x="' + X(i) + '" y="' + (T + ph + 20) + '" text-anchor="middle">' + stgLb(D, o) + '</text>';
+        if (D.M > 1 && o.m === 1) h += (i ? '<path class="gs" d="M' + (L + pw * i) + ' ' + T + 'V' + (H - 8) + '"/>' : '') + '<text class="lq" x="' + (L + pw * (i + D.M / 2)) + '" y="' + (H - 12) + '" text-anchor="middle">' + o.q + '분기</text>';
+    });
+    D.K.forEach(function (k, j) {
+        var P = C.filter(function (o) { return o.q <= last; }).map(function (o, i) { return [X(i), Y(o.k[k] || 0)]; });
+        h += '<g class="sr" ' + col(k) + '><path class="ln" d="M' + P.map(function (p) { return p.join(' '); }).join('L') + '"/>' + P.map(function (p) { return stgMark(j, p[0], p[1]); }).join('') + '</g>';
+    });
+    C.forEach(function (o, i) { if (o.tot > 0) h += '<text class="tv" x="' + X(i) + '" y="' + (Y(o.tot) - 9) + '" text-anchor="middle">' + o.tot.toLocaleString() + '</text>'; });
+    C.forEach(function (o, i) { h += '<rect class="hit" data-i="' + i + '" x="' + (L + pw * i) + '" y="' + T + '" width="' + pw + '" height="' + (H - T) + '" tabindex="0" role="img" aria-label="' + stgLb(D, o, true) + ' 총 수강 금액 ' + won(o.tot) + D.K.map(function (k, j) { return ', ' + escHtmlAttr(D.nm[j]) + ' ' + won(o.k[k]); }).join('') + '"/>'; });
+    box.innerHTML = '<div class="stg-lg"><span><i class="b"></i>총 수강 금액</span>' + D.K.map(function (k, j) { return '<span ' + col(k) + '>' + ic(j) + escHtmlAttr(D.nm[j]) + '</span>'; }).join('') + '</div>'
+        + '<div class="stg-p"><svg width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '">' + h + '</svg><div class="stg-tip" hidden></div></div>' + note;
+    var tip = box.querySelector('.stg-tip'), show = function (e) {
+        var t = e.target.closest('.hit'); if (!t) return; var i = +t.getAttribute('data-i'), o = C[i], sup = 0; D.K.forEach(function (k) { if (k !== 'sk') sup += o.k[k] || 0; });
+        box.querySelectorAll('.bar').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-i') === String(i)); });
+        tip.innerHTML = '<b class="h">' + stgLb(D, o, true) + '</b><div class="r t"><span><i class="b"></i>총 수강 금액</span><b>' + won(o.tot) + '</b></div>' + D.K.map(function (k, j) { return '<div class="r" ' + col(k) + '><span>' + ic(j) + escHtmlAttr(D.nm[j]) + '</span><b>' + won(o.k[k]) + '</b></div>'; }).join('')
+            + '<div class="r s"><span>지원금 합계</span><b>' + won(sup) + '</b></div>';
+        tip.hidden = false; var w = tip.offsetWidth, x = X(i) + pw / 2 + 4; if (x + w > W) x = X(i) - pw / 2 - w - 4; tip.style.left = Math.max(0, x) + 'px'; tip.style.top = T + 'px';
+    }, hide = function () { tip.hidden = true; box.querySelectorAll('.bar.on').forEach(function (b) { b.classList.remove('on'); }); };
+    var sv = box.querySelector('.stg-p > svg'); sv.addEventListener('mouseover', show); sv.addEventListener('focusin', show); sv.addEventListener('mouseleave', hide); sv.addEventListener('focusout', hide);
+}
+(function () { var t; window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(stgDraw, 150); }); })();
 // 자유수강권 계층도 같은 장부 줄로
 window.renderStatusTierSection = function () {
     var box = document.getElementById('statusTierSection'); if (!box) return;
@@ -25816,7 +25969,7 @@ function wsRender() {
         + '<button type="button" class="ws-b" onclick="saDownloadContactSample()">📥 엑셀 양식 받기</button>'
         + (ro ? '' : '<button type="button" class="ws-b" id="wsAddBtn" onclick="wsAddStart()">➕ 학생 한 명 추가</button>')
         + '<button type="button" class="ws-b" id="wsHelpBtn" aria-expanded="' + !!WS.help + '" onclick="wsHelp()">❓ 작성 방법</button>'
-        + '<input type="search" class="ws-q" placeholder="🔍 이름, 1학년, 특수, 돌봄" title="여러 개를 함께 적을 수 있어요. 예: 1학년 돌봄" value="' + saEsc(WS.q) + '" oninput="wsSearch(this.value)"></div>';
+        + '<input type="search" class="ws-q" placeholder="🔍 이름, 1학년, 돌봄, 전화 뒷자리" title="이름, 학년, 반, 특수, 돌봄, 전화번호 뒷자리로 찾아요. 여러 개를 함께 적을 수 있어요. 예: 1학년 돌봄" value="' + saEsc(WS.q) + '" oninput="wsSearch(this.value)"></div>';
     if (ro) html += '<div class="ws-msg warn">🕰 지금은 과거 기록을 보는 중(보기 전용)이라 명단을 고칠 수 없어요.</div>';
     if (WS.help) html += '<div class="ws-info"><b>엑셀로 한꺼번에</b> · <b>전교생 명단 엑셀</b>에 <b>학년·반·번호·이름</b>이 있으면 그대로 올릴 수 있어요. 칸 순서나 다른 칸은 상관없어요.'
         + '<br>· <b>연락처, 특수학급, 맞춤형/돌봄, 귀가방법</b>은 아는 칸만 적어요. 비워 둔 칸은 지금 내용을 그대로 둬요.'
@@ -26346,8 +26499,12 @@ function wsDel(i) {
 // ✨ [V27.1] 검색: 이름 · 학년(1학년, 1) · 반(2반) · 학번(1-2-3) · 맞춤형/돌봄 · 귀가방법. 띄어서 여러 개를 적으면 모두 맞는 학생만
 function wsMatch(x, q) {
     var low = function (s) { return String(s || '').replace(/\s/g, '').toLowerCase(); }, nm = low(x.name), all = low(q); if (!all || nm.indexOf(all) >= 0) return true;
+    // ✨ [V28.0] 전화번호: 뒷자리 3자리 이상(5678), 또는 번호 전체(010-1234-5678 · 1234-5678 · 띄어 적어도 됨). 학번(3-2-11)은 숫자가 7개보다 적어 섞이지 않음
+    var tel = String(x.p || '').replace(/\D/g, ''), telEnd = function (n) { return !!tel && tel.slice(-n.length) === n; }, qn = all.replace(/-/g, '');
+    if (/^\d{7,}$/.test(qn)) return telEnd(qn);
     return q.toLowerCase().replace(/(\d+)\s*(학년|반|번)/g, ' $1$2 ').trim().split(/\s+/).every(function (t) {
         var m = t.match(/^(\d+)(학년|반|번)$/); if (m) return Number(m[1]) === (m[2] === '학년' ? x.g : m[2] === '반' ? x.c : x.n);
+        var td = t.replace(/-/g, ''); if ((/^\d{3,}$/.test(t) || /^\d{7,}$/.test(td)) && telEnd(td)) return true; // 다른 말과 함께 적은 전화번호 (예: 3학년 5678)
         if (/^\d+(-\d+){1,2}$/.test(t)) { var a = t.split('-').map(Number); return a[0] === x.g && a[1] === x.c && (a.length < 3 || a[2] === x.n); }
         if (/^\d$/.test(t)) return Number(t) === x.g;
         if (/^특수(학급|반)?$/.test(t)) return !!x.sp && !WS.hide; // ✨ [V27.5]
